@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Node
+node_modules/
+dist/
+
+# Cocos Creator
+library/
+temp/
+local/
+build/
