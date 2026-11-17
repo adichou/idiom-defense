@@ -1,0 +1,12 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "experimentalDecorators": true,
+    "useDefineForClassFields": false
+  },
+  "include": [
+    "assets/scripts/**/*.ts",
+    "node_modules/@cocos/creator-types/engine/cc.d.ts"
+  ],
+  "exclude": []
+}

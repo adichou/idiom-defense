@@ -1,0 +1,17 @@
+{
+  "fixedStep": 0.016666666666666666,
+  "maxFrameDelta": 0.1,
+  "visibilityGraceSeconds": 0.1,
+  "slowRecoverySeconds": 0.3,
+  "meaningSeconds": 0.8,
+  "tileFlySeconds": 0.15,
+  "toastSeconds": 2.4,
+  "speedUnlockLevel": 5,
+  "speeds": [1, 2],
+  "stages": [
+    { "name": "初出茅庐", "subtitle": "提笔成词，落字为兵", "from": 1, "to": 4 },
+    { "name": "群英荟萃", "subtitle": "集结群英，巧布阵局", "from": 5, "to": 12 },
+    { "name": "运筹帷幄", "subtitle": "胸有成竹，谋定而动", "from": 13, "to": 24 },
+    { "name": "一战成名", "subtitle": "以文会友，守住最后一程", "from": 25, "to": 30 }
+  ]
+}

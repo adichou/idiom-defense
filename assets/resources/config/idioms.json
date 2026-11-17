@@ -1,0 +1,862 @@
+[
+  {
+    "id": "GY01",
+    "word": "桃园结义",
+    "difficulty": 1,
+    "generalId": "G_GUANYU",
+    "chars": ["桃", "园", "结", "义"],
+    "pinyin": "táo yuán jié yì",
+    "meaning": "刘备、关羽、张飞在桃园结拜为兄弟，誓言同心协力。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "GY02",
+    "word": "单刀赴会",
+    "difficulty": 2,
+    "generalId": "G_GUANYU",
+    "chars": ["单", "刀", "赴", "会"],
+    "pinyin": "dān dāo fù huì",
+    "meaning": "关羽只带一口刀和少数随从去赴宴，形容胆识过人。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "GY03",
+    "word": "水淹七军",
+    "difficulty": 2,
+    "generalId": "G_GUANYU",
+    "chars": ["水", "淹", "七", "军"],
+    "pinyin": "shuǐ yān qī jūn",
+    "meaning": "关羽借汉水泛滥淹没于禁七军，形容善于借助天时地利。",
+    "source": "《三国志》"
+  },
+  {
+    "id": "GY04",
+    "word": "败走麦城",
+    "difficulty": 2,
+    "generalId": "G_GUANYU",
+    "chars": ["败", "走", "麦", "城"],
+    "pinyin": "bài zǒu mài chéng",
+    "meaning": "从顺利转为失败、陷入绝境。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "GY05",
+    "word": "大意失荆州",
+    "difficulty": 2,
+    "generalId": "G_GUANYU",
+    "chars": ["大", "意", "失", "荆", "州"],
+    "pinyin": "dà yì shī jīng zhōu",
+    "meaning": "因疏忽大意而丢失重要的东西或遭受失败。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "GY06",
+    "word": "刮骨疗毒",
+    "difficulty": 3,
+    "generalId": "G_GUANYU",
+    "chars": ["刮", "骨", "疗", "毒"],
+    "pinyin": "guā gǔ liáo dú",
+    "meaning": "用刀刮净骨头上的毒，形容意志坚强、忍痛从根本上解决问题。",
+    "source": "《三国演义》（正史见《三国志·关羽传》）"
+  },
+  {
+    "id": "GY07",
+    "word": "过五关斩六将",
+    "difficulty": 3,
+    "generalId": "G_GUANYU",
+    "chars": ["过", "五", "关", "斩", "六", "将"],
+    "pinyin": "guò wǔ guān zhǎn liù jiàng",
+    "meaning": "闯过五道关口、斩杀六员守将，形容克服重重阻难。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "XY01",
+    "word": "破釜沉舟",
+    "difficulty": 2,
+    "generalId": "G_XIANGYU",
+    "chars": ["破", "釜", "沉", "舟"],
+    "pinyin": "pò fǔ chén zhōu",
+    "meaning": "砸破锅、凿沉船，下定决心、不留退路。",
+    "source": "《史记·项羽本纪》"
+  },
+  {
+    "id": "XY02",
+    "word": "四面楚歌",
+    "difficulty": 1,
+    "generalId": "G_XIANGYU",
+    "chars": ["四", "面", "楚", "歌"],
+    "pinyin": "sì miàn chǔ gē",
+    "meaning": "四面都是楚地歌声，比喻陷入四面受敌的孤立境地。",
+    "source": "《史记·项羽本纪》"
+  },
+  {
+    "id": "XY03",
+    "word": "取而代之",
+    "difficulty": 1,
+    "generalId": "G_XIANGYU",
+    "chars": ["取", "而", "代", "之"],
+    "pinyin": "qǔ ér dài zhī",
+    "meaning": "夺取别人的地位而代替他，也指用一样东西代替另一样。",
+    "source": "《史记·项羽本纪》"
+  },
+  {
+    "id": "XY04",
+    "word": "作壁上观",
+    "difficulty": 3,
+    "generalId": "G_XIANGYU",
+    "chars": ["作", "壁", "上", "观"],
+    "pinyin": "zuò bì shàng guān",
+    "meaning": "人家交战，自己站在营垒上观看，比喻袖手旁观。",
+    "source": "《史记·项羽本纪》"
+  },
+  {
+    "id": "XY05",
+    "word": "沐猴而冠",
+    "difficulty": 3,
+    "generalId": "G_XIANGYU",
+    "chars": ["沐", "猴", "而", "冠"],
+    "pinyin": "mù hóu ér guān",
+    "meaning": "猴子戴上帽子装扮成人，比喻虚有其表、成不了大事。",
+    "source": "《史记·项羽本纪》"
+  },
+  {
+    "id": "XY06",
+    "word": "所向披靡",
+    "difficulty": 2,
+    "generalId": "G_XIANGYU",
+    "chars": ["所", "向", "披", "靡"],
+    "pinyin": "suǒ xiàng pī mǐ",
+    "meaning": "力量所到之处，敌人纷纷溃退，一切障碍都被扫除。",
+    "source": "《史记·项羽本纪》"
+  },
+  {
+    "id": "XY07",
+    "word": "衣锦还乡",
+    "difficulty": 2,
+    "generalId": "G_XIANGYU",
+    "chars": ["衣", "锦", "还", "乡"],
+    "pinyin": "yì jǐn huán xiāng",
+    "meaning": "富贵后穿着锦绣衣服回故乡，向亲友炫耀。",
+    "source": "《史记·项羽本纪》"
+  },
+  {
+    "id": "ZG01",
+    "word": "草船借箭",
+    "difficulty": 1,
+    "generalId": "G_ZHUGE",
+    "chars": ["草", "船", "借", "箭"],
+    "pinyin": "cǎo chuán jiè jiàn",
+    "meaning": "用扎满草人的船「借」来十万支箭，形容善用巧计达成目标。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "ZG02",
+    "word": "三顾茅庐",
+    "difficulty": 1,
+    "generalId": "G_ZHUGE",
+    "chars": ["三", "顾", "茅", "庐"],
+    "pinyin": "sān gù máo lú",
+    "meaning": "刘备三次到草庐拜访诸葛亮，形容诚心诚意邀请贤才。",
+    "source": "《三国志·诸葛亮传》（出师表）"
+  },
+  {
+    "id": "ZG03",
+    "word": "鞠躬尽瘁",
+    "difficulty": 2,
+    "generalId": "G_ZHUGE",
+    "chars": ["鞠", "躬", "尽", "瘁"],
+    "pinyin": "jū gōng jìn cuì",
+    "meaning": "勤勤恳恳，竭尽心力，为事业奋斗到最后一刻。",
+    "source": "《三国志·诸葛亮传》"
+  },
+  {
+    "id": "ZG04",
+    "word": "锦囊妙计",
+    "difficulty": 1,
+    "generalId": "G_ZHUGE",
+    "chars": ["锦", "囊", "妙", "计"],
+    "pinyin": "jǐn náng miào jì",
+    "meaning": "装在锦囊里的计策，比喻能及时解决危机的巧妙办法。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "ZG05",
+    "word": "七擒七纵",
+    "difficulty": 3,
+    "generalId": "G_ZHUGE",
+    "chars": ["七", "擒", "七", "纵"],
+    "pinyin": "qī qín qī zòng",
+    "meaning": "七次抓住又七次放走，指善于攻心、使对方真心归服。",
+    "source": "《汉晋春秋》"
+  },
+  {
+    "id": "ZG06",
+    "word": "挥泪斩马谡",
+    "difficulty": 2,
+    "generalId": "G_ZHUGE",
+    "chars": ["挥", "泪", "斩", "马", "谡"],
+    "pinyin": "huī lèi zhǎn mǎ sù",
+    "meaning": "忍着悲痛按制度处理亲近的人，形容执法无私。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "ZG07",
+    "word": "神机妙算",
+    "difficulty": 1,
+    "generalId": "G_ZHUGE",
+    "chars": ["神", "机", "妙", "算"],
+    "pinyin": "shén jī miào suàn",
+    "meaning": "惊人的机智、巧妙的谋划，形容善于估计形势、料事如神。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "HX01",
+    "word": "背水一战",
+    "difficulty": 2,
+    "generalId": "G_HANXIN",
+    "chars": ["背", "水", "一", "战"],
+    "pinyin": "bèi shuǐ yī zhàn",
+    "meaning": "背靠水边列阵，断绝退路、决一死战。",
+    "source": "《史记·淮阴侯列传》"
+  },
+  {
+    "id": "HX02",
+    "word": "多多益善",
+    "difficulty": 1,
+    "generalId": "G_HANXIN",
+    "chars": ["多", "多", "益", "善"],
+    "pinyin": "duō duō yì shàn",
+    "meaning": "越多越好，不嫌多。",
+    "source": "《史记·淮阴侯列传》"
+  },
+  {
+    "id": "HX03",
+    "word": "十面埋伏",
+    "difficulty": 2,
+    "generalId": "G_HANXIN",
+    "chars": ["十", "面", "埋", "伏"],
+    "pinyin": "shí miàn mái fú",
+    "meaning": "在十个方向设下伏兵，把敌人团团围住。",
+    "source": "楚汉垓下之战典故"
+  },
+  {
+    "id": "HX04",
+    "word": "国士无双",
+    "difficulty": 2,
+    "generalId": "G_HANXIN",
+    "chars": ["国", "士", "无", "双"],
+    "pinyin": "guó shì wú shuāng",
+    "meaning": "一国之中独一无二的人才。",
+    "source": "《史记·淮阴侯列传》"
+  },
+  {
+    "id": "HX05",
+    "word": "胯下之辱",
+    "difficulty": 3,
+    "generalId": "G_HANXIN",
+    "chars": ["胯", "下", "之", "辱"],
+    "pinyin": "kuà xià zhī rǔ",
+    "meaning": "韩信忍辱从别人胯下钻过，指能忍受常人不能忍的屈辱、成就大业。",
+    "source": "《史记·淮阴侯列传》"
+  },
+  {
+    "id": "HX06",
+    "word": "一饭千金",
+    "difficulty": 3,
+    "generalId": "G_HANXIN",
+    "chars": ["一", "饭", "千", "金"],
+    "pinyin": "yī fàn qiān jīn",
+    "meaning": "受人小小的恩惠，日后重重报答，形容知恩图报。",
+    "source": "《史记·淮阴侯列传》"
+  },
+  {
+    "id": "HX07",
+    "word": "暗度陈仓",
+    "difficulty": 2,
+    "generalId": "G_HANXIN",
+    "chars": ["暗", "度", "陈", "仓"],
+    "pinyin": "àn dù chén cāng",
+    "meaning": "表面上迷惑对方，暗中采取真正的行动、出其不意。",
+    "source": "《史记·淮阴侯列传》"
+  },
+  {
+    "id": "CC01",
+    "word": "望梅止渴",
+    "difficulty": 1,
+    "generalId": "G_CAOCAO",
+    "chars": ["望", "梅", "止", "渴"],
+    "pinyin": "wàng méi zhǐ kě",
+    "meaning": "想到梅子的酸味就流口水，比喻用空想安慰自己。",
+    "source": "《世说新语》"
+  },
+  {
+    "id": "CC02",
+    "word": "老骥伏枥",
+    "difficulty": 2,
+    "generalId": "G_CAOCAO",
+    "chars": ["老", "骥", "伏", "枥"],
+    "pinyin": "lǎo jì fú lì",
+    "meaning": "老马躺在马棚里仍想驰骋千里，比喻有志之士虽老仍有雄心。",
+    "source": "曹操《龟虽寿》"
+  },
+  {
+    "id": "CC03",
+    "word": "对酒当歌",
+    "difficulty": 2,
+    "generalId": "G_CAOCAO",
+    "chars": ["对", "酒", "当", "歌"],
+    "pinyin": "duì jiǔ dāng gē",
+    "meaning": "对着酒和歌声抒发情怀，感慨人生。",
+    "source": "曹操《短歌行》"
+  },
+  {
+    "id": "CC04",
+    "word": "唯才是举",
+    "difficulty": 3,
+    "generalId": "G_CAOCAO",
+    "chars": ["唯", "才", "是", "举"],
+    "pinyin": "wéi cái shì jǔ",
+    "meaning": "只要是有才能的人就予以任用。",
+    "source": "曹操《求贤令》"
+  },
+  {
+    "id": "CC05",
+    "word": "割发代首",
+    "difficulty": 3,
+    "generalId": "G_CAOCAO",
+    "chars": ["割", "发", "代", "首"],
+    "pinyin": "gē fà dài shǒu",
+    "meaning": "用剪下头发代替砍头受罚，比喻以身作则、严于律己。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "CC06",
+    "word": "横槊赋诗",
+    "difficulty": 3,
+    "generalId": "G_CAOCAO",
+    "chars": ["横", "槊", "赋", "诗"],
+    "pinyin": "héng shuò fù shī",
+    "meaning": "横握长矛吟诗作赋，形容能文能武的豪迈气概。",
+    "source": "苏轼《前赤壁赋》（咏曹操）"
+  },
+  {
+    "id": "CC07",
+    "word": "说曹操曹操到",
+    "difficulty": 3,
+    "generalId": "G_CAOCAO",
+    "chars": ["说", "曹", "操", "曹", "操", "到"],
+    "pinyin": "shuō cáo cāo cáo cāo dào",
+    "meaning": "正说起某人，某人恰好就到了。",
+    "source": "民间俗语"
+  },
+  {
+    "id": "ZL01",
+    "word": "运筹帷幄",
+    "difficulty": 2,
+    "generalId": "G_ZHANGLIANG",
+    "chars": ["运", "筹", "帷", "幄"],
+    "pinyin": "yùn chóu wéi wò",
+    "meaning": "在军帐中谋划全局，比喻从容指挥、制定作战策略。",
+    "source": "《史记·留侯世家》"
+  },
+  {
+    "id": "ZL02",
+    "word": "孺子可教",
+    "difficulty": 2,
+    "generalId": "G_ZHANGLIANG",
+    "chars": ["孺", "子", "可", "教"],
+    "pinyin": "rú zǐ kě jiào",
+    "meaning": "年轻人有出息、谦虚好学，值得教导。",
+    "source": "《史记·留侯世家》"
+  },
+  {
+    "id": "ZL03",
+    "word": "借箸代筹",
+    "difficulty": 3,
+    "generalId": "G_ZHANGLIANG",
+    "chars": ["借", "箸", "代", "筹"],
+    "pinyin": "jiè zhù dài chóu",
+    "meaning": "借筷子来比画天下大势，比喻替人出谋划策。",
+    "source": "《史记·留侯世家》"
+  },
+  {
+    "id": "ZL04",
+    "word": "功成身退",
+    "difficulty": 2,
+    "generalId": "G_ZHANGLIANG",
+    "chars": ["功", "成", "身", "退"],
+    "pinyin": "gōng chéng shēn tuì",
+    "meaning": "事情成功之后便不再贪恋权位、主动隐退，不居功自傲。",
+    "source": "《道德经》（张良功成不居为其典范）"
+  },
+  {
+    "id": "LX01",
+    "word": "火烧连营",
+    "difficulty": 2,
+    "generalId": "G_LUXUN",
+    "chars": ["火", "烧", "连", "营"],
+    "pinyin": "huǒ shāo lián yíng",
+    "meaning": "用火攻烧毁连成一片的敌军营寨，形容以智取胜。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "LX02",
+    "word": "忍辱负重",
+    "difficulty": 2,
+    "generalId": "G_LUXUN",
+    "chars": ["忍", "辱", "负", "重"],
+    "pinyin": "rěn rǔ fù zhòng",
+    "meaning": "忍受屈辱，承担重任。",
+    "source": "《三国志·陆逊传》"
+  },
+  {
+    "id": "JK01",
+    "word": "图穷匕见",
+    "difficulty": 2,
+    "generalId": "G_JINGKE",
+    "chars": ["图", "穷", "匕", "见"],
+    "pinyin": "tú qióng xiǎ xiàn",
+    "meaning": "地图展开到尽头，匕首露了出来，比喻事情发展到最后、真相显露。",
+    "source": "《战国策·燕策三》"
+  },
+  {
+    "id": "JK02",
+    "word": "白虹贯日",
+    "difficulty": 3,
+    "generalId": "G_JINGKE",
+    "chars": ["白", "虹", "贯", "日"],
+    "pinyin": "bái hóng guàn rì",
+    "meaning": "白色长虹穿过太阳，古人认为这是精诚感天的大事将发生的征兆。",
+    "source": "《史记·鲁仲连邹阳列传》"
+  },
+  {
+    "id": "JK03",
+    "word": "悲歌击筑",
+    "difficulty": 3,
+    "generalId": "G_JINGKE",
+    "chars": ["悲", "歌", "击", "筑"],
+    "pinyin": "bēi gē jī zhù",
+    "meaning": "荆轲在易水边击筑悲歌，形容悲壮慷慨的送别场面。",
+    "source": "《史记·刺客列传》"
+  },
+  {
+    "id": "HML01",
+    "word": "替父从军",
+    "difficulty": 2,
+    "generalId": "G_HUAMULAN",
+    "chars": ["替", "父", "从", "军"],
+    "pinyin": "tì fù cóng jūn",
+    "meaning": "代替年迈的父亲参军打仗，形容勇敢孝顺。",
+    "source": "《木兰诗》"
+  },
+  {
+    "id": "HML02",
+    "word": "巾帼英雄",
+    "difficulty": 1,
+    "generalId": "G_HUAMULAN",
+    "chars": ["巾", "帼", "英", "雄"],
+    "pinyin": "jīn guó yīng xióng",
+    "meaning": "女中豪杰，指勇敢有作为的女性。",
+    "source": "花木兰典故"
+  },
+  {
+    "id": "HML03",
+    "word": "扑朔迷离",
+    "difficulty": 2,
+    "generalId": "G_HUAMULAN",
+    "chars": ["扑", "朔", "迷", "离"],
+    "pinyin": "pū shuò mí lí",
+    "meaning": "雄兔脚扑朔、雌兔眼迷离，分不清雌雄，形容事物错综复杂、难以辨别。",
+    "source": "《木兰诗》"
+  },
+  {
+    "id": "ZYU01",
+    "word": "万事俱备",
+    "difficulty": 1,
+    "generalId": "G_ZHOUYU",
+    "chars": ["万", "事", "俱", "备"],
+    "pinyin": "wàn shì jù bèi",
+    "meaning": "所有事情都准备好了，只差最后一个关键条件。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "ZYU02",
+    "word": "羽扇纶巾",
+    "difficulty": 2,
+    "generalId": "G_ZHOUYU",
+    "chars": ["羽", "扇", "纶", "巾"],
+    "pinyin": "yǔ shàn guān jīn",
+    "meaning": "手摇羽扇、头戴纶巾，形容儒雅从容的儒将风度。",
+    "source": "苏轼《念奴娇·赤壁怀古》"
+  },
+  {
+    "id": "ZYU03",
+    "word": "顾曲周郎",
+    "difficulty": 3,
+    "generalId": "G_ZHOUYU",
+    "chars": ["顾", "曲", "周", "郎"],
+    "pinyin": "gù qǔ zhōu láng",
+    "meaning": "周瑜精通音乐，宴席上乐曲有误他必回头看，指精通音律的人。",
+    "source": "《三国志·吴书·周瑜传》"
+  },
+  {
+    "id": "ZYU04",
+    "word": "雅量高致",
+    "difficulty": 3,
+    "generalId": "G_ZHOUYU",
+    "chars": ["雅", "量", "高", "致"],
+    "pinyin": "yǎ liàng gāo zhì",
+    "meaning": "气度宽宏、情趣高尚，形容人品格不凡。",
+    "source": "《三国志·吴书·周瑜传》"
+  },
+  {
+    "id": "SB01",
+    "word": "围魏救赵",
+    "difficulty": 1,
+    "generalId": "G_SUNBIN",
+    "chars": ["围", "魏", "救", "赵"],
+    "pinyin": "wéi wèi jiù zhào",
+    "meaning": "不直接救援，而是围攻敌人的老巢，迫使敌人撤兵回救。",
+    "source": "《史记·孙子吴起列传》"
+  },
+  {
+    "id": "SB02",
+    "word": "因势利导",
+    "difficulty": 2,
+    "generalId": "G_SUNBIN",
+    "chars": ["因", "势", "利", "导"],
+    "pinyin": "yīn shì lì dǎo",
+    "meaning": "顺着事物发展的趋势加以引导，把事情引向有利的方向。",
+    "source": "《史记·孙子吴起列传》"
+  },
+  {
+    "id": "SB03",
+    "word": "增兵减灶",
+    "difficulty": 3,
+    "generalId": "G_SUNBIN",
+    "chars": ["增", "兵", "减", "灶"],
+    "pinyin": "zēng bīng jiǎn zào",
+    "meaning": "对外示弱迷惑敌人，暗中增强实力的计策。",
+    "source": "《史记·孙子吴起列传》"
+  },
+  {
+    "id": "SB04",
+    "word": "批亢捣虚",
+    "difficulty": 3,
+    "generalId": "G_SUNBIN",
+    "chars": ["批", "亢", "捣", "虚"],
+    "pinyin": "pī kàng dǎo xū",
+    "meaning": "抓住要害，打击敌人防备空虚之处。",
+    "source": "《史记·孙子吴起列传》"
+  },
+  {
+    "id": "LP01",
+    "word": "负荆请罪",
+    "difficulty": 2,
+    "generalId": "G_LIANPO",
+    "chars": ["负", "荆", "请", "罪"],
+    "pinyin": "fù jīng qǐng zuì",
+    "meaning": "背着荆条向对方请罪，形容主动认错、诚恳赔礼。",
+    "source": "《史记·廉颇蔺相如列传》"
+  },
+  {
+    "id": "LP02",
+    "word": "肉袒负荆",
+    "difficulty": 3,
+    "generalId": "G_LIANPO",
+    "chars": ["肉", "袒", "负", "荆"],
+    "pinyin": "ròu tǎn fù jīng",
+    "meaning": "光着上身、背着荆条，表示完全认错、任凭责罚。",
+    "source": "《史记·廉颇蔺相如列传》"
+  },
+  {
+    "id": "LP03",
+    "word": "廉颇老矣",
+    "difficulty": 3,
+    "generalId": "G_LIANPO",
+    "chars": ["廉", "颇", "老", "矣"],
+    "pinyin": "lián pō lǎo yǐ",
+    "meaning": "老将廉颇还能不能上阵？比喻人虽年老、壮志不减。",
+    "source": "辛弃疾《永遇乐·京口北固亭怀古》"
+  },
+  {
+    "id": "HZ01",
+    "word": "宝刀未老",
+    "difficulty": 2,
+    "generalId": "G_HUANGZHONG",
+    "chars": ["宝", "刀", "未", "老"],
+    "pinyin": "bǎo dāo wèi lǎo",
+    "meaning": "年纪虽大但本领一点没减。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "HZ02",
+    "word": "箭无虚发",
+    "difficulty": 2,
+    "generalId": "G_HUANGZHONG",
+    "chars": ["箭", "无", "虚", "发"],
+    "pinyin": "jiàn wú xū fā",
+    "meaning": "每一箭都射中目标，形容箭术高超。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "HZ03",
+    "word": "先登陷阵",
+    "difficulty": 3,
+    "generalId": "G_HUANGZHONG",
+    "chars": ["先", "登", "陷", "阵"],
+    "pinyin": "xiān dēng xiàn zhèn",
+    "meaning": "作战时总是最先冲锋攻入敌阵，形容作战勇猛。",
+    "source": "《三国志·蜀书·黄忠传》"
+  },
+  {
+    "id": "LM01",
+    "word": "手不释卷",
+    "difficulty": 1,
+    "generalId": "G_LVMENG",
+    "chars": ["手", "不", "释", "卷"],
+    "pinyin": "shǒu bù shì juàn",
+    "meaning": "书本不离手，形容勤奋好学。",
+    "source": "《三国志》注引《江表传》"
+  },
+  {
+    "id": "LM02",
+    "word": "吴下阿蒙",
+    "difficulty": 2,
+    "generalId": "G_LVMENG",
+    "chars": ["吴", "下", "阿", "蒙"],
+    "pinyin": "wú xià ā méng",
+    "meaning": "吕蒙没学习时的样子，比喻学识尚浅、进步空间很大的人。",
+    "source": "《三国志》注引《江表传》"
+  },
+  {
+    "id": "LM03",
+    "word": "刮目相看",
+    "difficulty": 1,
+    "generalId": "G_LVMENG",
+    "chars": ["刮", "目", "相", "看"],
+    "pinyin": "guā mù xiāng kàn",
+    "meaning": "擦亮眼睛、用新的眼光看待进步明显的人。",
+    "source": "《三国志》注引《江表传》"
+  },
+  {
+    "id": "LM04",
+    "word": "士别三日",
+    "difficulty": 2,
+    "generalId": "G_LVMENG",
+    "chars": ["士", "别", "三", "日"],
+    "pinyin": "shì bié sān rì",
+    "meaning": "读书人分别几天后再见面，就大有长进，要用新眼光看待。",
+    "source": "《三国志》注引《江表传》"
+  },
+  {
+    "id": "HQB01",
+    "word": "勇冠三军",
+    "difficulty": 2,
+    "generalId": "G_HUOQUBING",
+    "chars": ["勇", "冠", "三", "军"],
+    "pinyin": "yǒng guàn sān jūn",
+    "meaning": "勇猛居全军第一。霍去病因战功受封「冠军侯」，意即功冠全军。",
+    "source": "《史记·卫将军骠骑列传》"
+  },
+  {
+    "id": "HQB02",
+    "word": "封狼居胥",
+    "difficulty": 3,
+    "generalId": "G_HUOQUBING",
+    "chars": ["封", "狼", "居", "胥"],
+    "pinyin": "fēng láng jū xū",
+    "meaning": "霍去病大胜后在狼居胥山祭天，后来指建立显赫战功。",
+    "source": "《史记·卫将军骠骑列传》"
+  },
+  {
+    "id": "HQB03",
+    "word": "饮马瀚海",
+    "difficulty": 3,
+    "generalId": "G_HUOQUBING",
+    "chars": ["饮", "马", "瀚", "海"],
+    "pinyin": "yǐn mǎ hàn hǎi",
+    "meaning": "让战马喝到远方大湖的水，形容征战到达极远之地。",
+    "source": "《史记》（「登临翰海」衍生）"
+  },
+  {
+    "id": "WZX01",
+    "word": "日暮途穷",
+    "difficulty": 2,
+    "generalId": "G_WUZIXU",
+    "chars": ["日", "暮", "途", "穷"],
+    "pinyin": "rì mù tú qióng",
+    "meaning": "太阳落山、路到了尽头，比喻处境艰难、接近末日。",
+    "source": "《史记·伍子胥列传》"
+  },
+  {
+    "id": "WZX02",
+    "word": "倒行逆施",
+    "difficulty": 3,
+    "generalId": "G_WUZIXU",
+    "chars": ["倒", "行", "逆", "施"],
+    "pinyin": "dào xíng nì shī",
+    "meaning": "做事违反常理、不择手段，多指胡作非为。",
+    "source": "《史记·伍子胥列传》"
+  },
+  {
+    "id": "WZX03",
+    "word": "同病相怜",
+    "difficulty": 2,
+    "generalId": "G_WUZIXU",
+    "chars": ["同", "病", "相", "怜"],
+    "pinyin": "tóng bìng xiāng lián",
+    "meaning": "有同样不幸遭遇的人互相同情、互相帮助。",
+    "source": "《吴越春秋》"
+  },
+  {
+    "id": "WZX04",
+    "word": "吴市吹箫",
+    "difficulty": 3,
+    "generalId": "G_WUZIXU",
+    "chars": ["吴", "市", "吹", "箫"],
+    "pinyin": "wú shì chuī xiāo",
+    "meaning": "伍子胥落难时在吴国街头吹箫乞食，指英雄落魄、流落他乡。",
+    "source": "《史记·伍子胥列传》"
+  },
+  {
+    "id": "YF01",
+    "word": "精忠报国",
+    "difficulty": 1,
+    "generalId": "G_YUEFEI",
+    "chars": ["精", "忠", "报", "国"],
+    "pinyin": "jīng zhōng bào guó",
+    "meaning": "竭尽忠诚报效国家。",
+    "source": "《宋史·岳飞传》（岳母刺字）"
+  },
+  {
+    "id": "YF02",
+    "word": "怒发冲冠",
+    "difficulty": 2,
+    "generalId": "G_YUEFEI",
+    "chars": ["怒", "发", "冲", "冠"],
+    "pinyin": "nù fà chōng guān",
+    "meaning": "愤怒得头发竖起、顶起了帽子，形容愤怒到极点。",
+    "source": "岳飞《满江红》"
+  },
+  {
+    "id": "YF03",
+    "word": "直捣黄龙",
+    "difficulty": 3,
+    "generalId": "G_YUEFEI",
+    "chars": ["直", "捣", "黄", "龙"],
+    "pinyin": "zhí dǎo huáng lóng",
+    "meaning": "一直攻打到敌人腹地的老巢，比喻直接摧毁敌方根本。",
+    "source": "《宋史·岳飞传》"
+  },
+  {
+    "id": "YF04",
+    "word": "还我河山",
+    "difficulty": 2,
+    "generalId": "G_YUEFEI",
+    "chars": ["还", "我", "河", "山"],
+    "pinyin": "huán wǒ hé shān",
+    "meaning": "收复被侵占的国土，表达坚定的爱国决心。",
+    "source": "岳飞题字"
+  },
+  {
+    "id": "ZYN01",
+    "word": "一身是胆",
+    "difficulty": 2,
+    "generalId": "G_ZHAOYUN",
+    "chars": ["一", "身", "是", "胆"],
+    "pinyin": "yī shēn shì dǎn",
+    "meaning": "刘备赞赵云「子龙一身都是胆」，形容极其英勇无畏。",
+    "source": "《三国志·赵云传》注引《云别传》"
+  },
+  {
+    "id": "ZYN02",
+    "word": "偃旗息鼓",
+    "difficulty": 2,
+    "generalId": "G_ZHAOYUN",
+    "chars": ["偃", "旗", "息", "鼓"],
+    "pinyin": "yǎn qí xī gǔ",
+    "meaning": "放倒军旗、停止擂鼓，指隐藏行踪或不声张地行动。",
+    "source": "《三国志·赵云传》注引《云别传》"
+  },
+  {
+    "id": "ZYN03",
+    "word": "单骑救主",
+    "difficulty": 3,
+    "generalId": "G_ZHAOYUN",
+    "chars": ["单", "骑", "救", "主"],
+    "pinyin": "dān qí jiù zhǔ",
+    "meaning": "赵云长坂坡单枪匹马救出幼主，形容忠勇过人。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "ZF01",
+    "word": "万夫不当",
+    "difficulty": 2,
+    "generalId": "G_ZHANGFEI",
+    "chars": ["万", "夫", "不", "当"],
+    "pinyin": "wàn fū bù dāng",
+    "meaning": "一万人也抵挡不住，形容非常勇猛。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "ZF02",
+    "word": "据水断桥",
+    "difficulty": 3,
+    "generalId": "G_ZHANGFEI",
+    "chars": ["据", "水", "断", "桥"],
+    "pinyin": "jù shuǐ duàn qiáo",
+    "meaning": "张飞据守河水、拆断桥梁，一人吓退曹军追兵，形容勇猛镇敌。",
+    "source": "《三国志·蜀书·张飞传》"
+  },
+  {
+    "id": "ZF03",
+    "word": "义释严颜",
+    "difficulty": 3,
+    "generalId": "G_ZHANGFEI",
+    "chars": ["义", "释", "严", "颜"],
+    "pinyin": "yì shì yán yán",
+    "meaning": "张飞敬佩老将严颜的气节，义释放了他，形容待人宽宏有义气。",
+    "source": "《三国志·蜀书·张飞传》"
+  },
+  {
+    "id": "ZF04",
+    "word": "粗中有细",
+    "difficulty": 2,
+    "generalId": "G_ZHANGFEI",
+    "chars": ["粗", "中", "有", "细"],
+    "pinyin": "cū zhōng yǒu xì",
+    "meaning": "看似粗鲁的人其实也有细心周到的一面。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "LB01",
+    "word": "人中吕布",
+    "difficulty": 3,
+    "generalId": "G_LVBU",
+    "chars": ["人", "中", "吕", "布"],
+    "pinyin": "rén zhōng lǚ bù",
+    "meaning": "人中吕布、马中赤兔，指出类拔萃的人才。",
+    "source": "《三国演义》"
+  },
+  {
+    "id": "LB02",
+    "word": "辕门射戟",
+    "difficulty": 3,
+    "generalId": "G_LVBU",
+    "chars": ["辕", "门", "射", "戟"],
+    "pinyin": "yuán mén shè jǐ",
+    "meaning": "吕布在营门远处一箭射中小戟，化解了一场战事，形容箭术精湛、善于调停。",
+    "source": "《三国志·吕布传》"
+  },
+  {
+    "id": "LB03",
+    "word": "三姓家奴",
+    "difficulty": 3,
+    "generalId": "G_LVBU",
+    "chars": ["三", "姓", "家", "奴"],
+    "pinyin": "sān xìng jiā nú",
+    "meaning": "讥讽吕布反复无常、屡换主人，提醒人要有气节、珍惜自己的名声。",
+    "source": "《三国演义》"
+  }
+]

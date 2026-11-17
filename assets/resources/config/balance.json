@@ -1,0 +1,97 @@
+{
+  "baseHp": 5,
+  "stamina": {
+    "max": 20,
+    "init": 20,
+    "recoverSeconds": 600,
+    "costPerLevel": 2
+  },
+  "starAtk": {
+    "5": 100,
+    "4": 80,
+    "3": 60,
+    "2": 40
+  },
+  "starCrit": {
+    "5": 0.06,
+    "4": 0.05,
+    "3": 0.05,
+    "2": 0.04
+  },
+  "starAtkSpeed": {
+    "5": 1.1,
+    "4": 1.15,
+    "3": 1.2,
+    "2": 1.22
+  },
+  "starRangeCharge": {
+    "5": 280,
+    "4": 270,
+    "3": 265,
+    "2": 260
+  },
+  "starRangeSpell": {
+    "5": 320,
+    "4": 310,
+    "3": 305,
+    "2": 300
+  },
+  "critDamage": 1.5,
+  "monster": {
+    "eliteHpMul": 3,
+    "bossHpMul": 6,
+    "eliteSpeedMul": 0.85,
+    "bossSpeedMul": 0.75
+  },
+  "levelUp": {
+    "maxLevel": 3,
+    "lv1to2": {
+      "atkMul": 1.4,
+      "critAdd": 0.2,
+      "speedMul": 1.15
+    },
+    "lv2to3": {
+      "atkMul": 1.6,
+      "critAdd": 0.3,
+      "speedMul": 1.2
+    },
+    "critCap": 0.75
+  },
+  "waves": {
+    "clearGapSec": 4,
+    "forceGapSec": 18,
+    "spawnIntervalSec": 0.8
+  },
+  "boss": {
+    "campAttackIntervalSec": 2
+  },
+  "prep": {
+    "countdownSec": 3
+  },
+  "openingChars": 10,
+  "openingIdiomCount": [
+    1,
+    2
+  ],
+  "drop": {
+    "normalRate": 0.35,
+    "eliteCount": 1,
+    "bossCount": 2,
+    "slotCapacity": 12,
+    "guidedBias": 0.7,
+    "starWeight": {
+      "starMax": 2.0,
+      "starMaxMinus1": 1.0,
+      "lower": 0.5
+    },
+    "guidedMaxMissing": 3
+  },
+  "puzzleSlowMotion": 0.4,
+  "handLimit": 8,
+  "ad": {
+    "generalUpgradePerLevel": 2,
+    "rerollPerLevel": 2,
+    "revivePerLevel": 1,
+    "reviveBaseHp": 2
+  }
+}
