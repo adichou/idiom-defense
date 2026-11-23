@@ -1,9 +1,9 @@
 {
-  "baseHp": 5,
+  "baseHp": 10,
   "stamina": {
     "max": 20,
     "init": 20,
-    "recoverSeconds": 600,
+    "recoverSeconds": 480,
     "costPerLevel": 2
   },
   "starAtk": {
@@ -39,9 +39,8 @@
   "critDamage": 1.5,
   "monster": {
     "eliteHpMul": 3,
-    "bossHpMul": 6,
     "eliteSpeedMul": 0.85,
-    "bossSpeedMul": 0.75
+    "bossSpeedMul": 0.6
   },
   "levelUp": {
     "maxLevel": 3,
@@ -58,40 +57,78 @@
     "critCap": 0.75
   },
   "waves": {
-    "clearGapSec": 4,
-    "forceGapSec": 18,
-    "spawnIntervalSec": 0.8
+    "count": 20,
+    "clearGapSec": 2.5,
+    "forceGapSec": 60,
+    "spawnIntervalBaseSec": 0.9,
+    "spawnIntervalPerLevel": -0.02,
+    "spawnIntervalMinSec": 0.3,
+    "finalWaveSpawnMul": 0.7,
+    "preRefillSpawnMul": 1.15
   },
-  "boss": {
-    "campAttackIntervalSec": 2
+  "refill": {
+    "everyNWaves": 4,
+    "charCount": 10,
+    "pauseSec": 8
   },
   "prep": {
     "countdownSec": 3
   },
-  "openingChars": 10,
-  "openingIdiomCount": [
-    1,
-    2
-  ],
   "drop": {
-    "normalRate": 0.35,
+    "normalRate": 0,
     "eliteCount": 1,
-    "bossCount": 2,
-    "slotCapacity": 12,
-    "guidedBias": 0.7,
+    "slotCapacity": 18,
+    "guidedBias": 0.6,
+    "overflowDropPrev": 2,
+    "guidedMaxMissing": 3,
     "starWeight": {
       "starMax": 2.0,
       "starMaxMinus1": 1.0,
       "lower": 0.5
-    },
-    "guidedMaxMissing": 3
+    }
   },
   "puzzleSlowMotion": 0.4,
   "handLimit": 8,
+  "combo": {
+    "streakToReward": 3,
+    "rewardLevel": 2
+  },
+  "boss": {
+    "entranceSec": 2,
+    "campAttackIntervalSec": 2,
+    "windupSec": 0.5,
+    "skillGapSec": 2,
+    "steal": {
+      "count": 2,
+      "intervalSec": 8
+    },
+    "hex": {
+      "durationSec": 3,
+      "intervalSec": 10
+    },
+    "summon": {
+      "count": 2,
+      "intervalSec": 9
+    },
+    "shield": {
+      "reduce": 0.4,
+      "durationSec": 3,
+      "cdSec": 12
+    }
+  },
+  "stars": {
+    "hpForTwoStars": 5,
+    "timeRatio": 0.85
+  },
   "ad": {
     "generalUpgradePerLevel": 2,
     "rerollPerLevel": 2,
     "revivePerLevel": 1,
-    "reviveBaseHp": 2
+    "reviveBaseHp": 4
+  },
+  "monsterCurve": {
+    "baseHp": 215,
+    "growth": 1.011,
+    "bossGrowth": 1.022
   }
 }

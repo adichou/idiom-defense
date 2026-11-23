@@ -1,6 +1,8 @@
 /**
- * 对局会话（纯 TS 组合根）—— 详细设计 §1.1 桥接层之下。
+ * 对局会话（纯 TS 组合根）—— V2.0。
  * UI 桥接层与蒙特卡洛模拟器通过同一命令/事件接口驱动对局。
+ * 接线：发字事件→字块内核、精英死亡→掉字、Boss 贪腐→偷字、拼词命中→召唤、
+ * 合成确认→战斗实体增删；换字仅在发字暂停期内放行（§4.3.4）。
  */
 import { ConfigService, ResolvedStats } from '../config/ConfigService';
 import { LevelDef } from '../config/types';
@@ -19,23 +21,22 @@ export class GameSession {
   readonly puzzle: PuzzleCore;
   readonly merge: MergeCore;
   readonly levelNo: number;
+  private readonly balance: ConfigService['balance'];
 
   constructor(config: ConfigService, levelNo: number, seed: number, onEvent?: (e: SessionEvent) => void) {
     this.levelNo = levelNo;
     this.level = config.level(levelNo);
     const balance = config.balance;
-    const template = config.template(this.level.mapTemplate);
-    this.track = new PathTrack(template, {
-      pathScale: this.level.pathScale,
-      mirror: this.level.mirror,
-      slotCount: this.level.slots,
-    });
+    this.balance = balance;
+    this.track = new PathTrack(
+      config.template(this.level.pathId),
+      this.level.gridSlots.map((s) => ({ x: s.x, y: s.y })),
+    );
 
     const emit = onEvent ?? (() => undefined);
-    // 三个独立随机流：战斗暴击/掉落判定、拼词掉落、换字抽取，互不干扰且可复现（AD7）
+    // 三个独立随机流：战斗暴击、拼词掉落/换字、杂项，互不干扰且可复现（AD7）
     const rngBattle = new Rng(seed);
     const rngPuzzle = new Rng(seed ^ 0x9e3779b9);
-    const rngMisc = new Rng(seed ^ 0x85ebca6b);
 
     this.merge = new MergeCore({
       slotCount: this.level.slots,
@@ -49,11 +50,10 @@ export class GameSession {
     this.puzzle = new PuzzleCore({
       idiomByWord: config.idiomMap,
       prefixes: config.prefixes,
-      poolIdioms: this.level.idiomPool.map((id) => config.idiom(id)),
       rerollIdioms: this.level.rerollPool.map((id) => config.idiom(id)),
       charPoolWeights: this.level.charPoolWeights,
       drop: balance.drop,
-      openingChars: balance.openingChars,
+      combo: balance.combo,
       starWeightFor: (idiom) => this.starWeightOf(config, idiom),
       isStarMaxIdiom: (idiom) =>
         config.resolveStar(config.general(idiom.generalId), levelNo) === this.level.starMax,
@@ -65,9 +65,10 @@ export class GameSession {
     this.battle = new BattleCore({
       level: this.level,
       balance,
+      boss: config.bossOfLevel(levelNo),
       track: this.track,
       rng: rngBattle,
-      onEvent: (e) => this.onBattleEvent(e, emit, rngMisc),
+      onEvent: (e) => this.onBattleEvent(e, emit),
     });
 
     this.puzzle.initOpening(this.level.openingChars);
@@ -76,14 +77,22 @@ export class GameSession {
 
   // ── 事件路由 ──
 
-  private onBattleEvent(
-    e: BattleEvent,
-    emit: (e: SessionEvent) => void,
-    rngMisc: Rng,
-  ): void {
+  private onBattleEvent(e: BattleEvent, emit: (e: SessionEvent) => void): void {
     emit(e);
-    if (e.type === 'monsterDead' && e.dropChars > 0) {
-      for (let i = 0; i < e.dropChars; i++) this.puzzle.dropOnce();
+    switch (e.type) {
+      case 'issueStart':
+        // 发字：第 refillIndex 批（1..5），溢出 seed = 关卡 seed + 批号（可复现，V2.2 §4.3.3.1）
+        this.puzzle.issueBatch(this.level.refillChars[e.refillIndex - 1], this.level.gridSeed + e.refillIndex);
+        break;
+      case 'monsterDead':
+        // 精英必掉 1 字（普通怪/亲兵 0，§4.3.1）
+        for (let i = 0; i < e.dropChars; i++) this.puzzle.eliteDrop();
+        break;
+      case 'bossSkillCast':
+        if (e.skill === 'steal') this.puzzle.steal(this.balance.boss.steal.count);
+        break;
+      default:
+        break;
     }
   }
 
@@ -92,13 +101,16 @@ export class GameSession {
     if (e.type === 'placed') {
       this.battle.addGeneral(e.card.slotIndex, this.resolveCardStats(e.card));
     } else if (e.type === 'merged') {
-      this.battle.upgradeGeneral(e.card.slotIndex, this.resolveCardStats(e.card));
+      if (e.slotIndex >= 0) {
+        // 场上合成：先清空两个原位，再在新位上架 Lv+1（落位二选一的确认路径）
+        this.battle.upgradeGeneral(e.slotIndex, this.resolveCardStats(e.card));
+      }
+      // slotIndex === -1：手牌间合成，战场无变化
     }
   }
 
   private onPuzzleEvent(e: PuzzleEvent, emit: (e: SessionEvent) => void): void {
     emit(e);
-    // 命中：消耗字块 → 生成武将卡加入手牌（需求 §4.3），难度③直接 lv2（需求 §4.4）
     if (e.type === 'hit') {
       this.merge.gainCard(e.generalId, e.summonLevel);
     }
@@ -108,7 +120,7 @@ export class GameSession {
     return this.merge.statsFor(card);
   }
 
-  /** 引导掉落的星级权重（需求 §4.2.5） */
+  /** 引导掉落的星级权重（沿用 V1.0 §4.2.5） */
   private starWeightOf(config: ConfigService, idiom: { generalId: string }): number {
     const g = config.general(idiom.generalId);
     const star = config.resolveStar(g, this.levelNo);
@@ -118,7 +130,7 @@ export class GameSession {
     return w.lower;
   }
 
-  // ── 命令（需求 §3.2 局内循环）──
+  // ── 命令（§3.2 局内循环）──
 
   start(): void {
     this.battle.start();
@@ -130,6 +142,16 @@ export class GameSession {
 
   step(dt: number): void {
     this.battle.step(dt);
+  }
+
+  /** 发字暂停"继续"（§3.1） */
+  continueIssue(): void {
+    this.battle.continueIssue();
+  }
+
+  /** 跳过 Boss 登场过场 */
+  skipBossIntro(): void {
+    this.battle.skipBossIntro();
   }
 
   pickChar(slotIndex: number) {
@@ -144,22 +166,49 @@ export class GameSession {
     this.puzzle.clearTray();
   }
 
+  discardTile(slotIndex: number): boolean {
+    return this.puzzle.discard(slotIndex);
+  }
+
   dropHandCard(uid: number, slotIndex: number) {
     return this.merge.dropHandCard(uid, slotIndex);
   }
 
-  mergeField(fromSlot: number, toSlot: number) {
-    const result = this.merge.mergeFieldToField(fromSlot, toSlot);
-    if (result.ok) this.battle.removeGeneral(fromSlot);
+  /** 场上→场上合成：挂起落位二选一 */
+  requestFieldMerge(fromSlot: number, toSlot: number) {
+    return this.merge.requestFieldMerge(fromSlot, toSlot);
+  }
+
+  /** 确认落位（'source' | 'target'） */
+  confirmMergeChoice(pick: 'source' | 'target') {
+    const result = this.merge.confirmMergeChoice(pick);
+    if (result.ok) this.syncFieldAfterMerge();
     return result;
   }
 
-  /** 手牌 lv1 广告升级（广告次数与观看由 Meta/AdService 把关，此处只做规则校验） */
+  cancelMergeChoice(): void {
+    this.merge.cancelMergeChoice();
+  }
+
+  /** 合成确认后同步战斗实体：被让出的原位移除、落位原位升级（merged 事件已处理升级） */
+  private syncFieldAfterMerge(): void {
+    for (let i = 0; i < this.merge.field.length; i++) {
+      if (!this.merge.field[i]) this.battle.removeGeneral(i);
+    }
+  }
+
+  mergeHandToHand(uid: number, targetUid: number) {
+    return this.merge.mergeHandToHand(uid, targetUid);
+  }
+
+  /** 手牌 lv1 广告升级（次数与观看由 Meta/AdService 把关，此处只做规则校验） */
   adUpgradeHand(uid: number): boolean {
     return this.merge.adUpgrade(uid);
   }
 
+  /** 换字（仅发字暂停期内放行，§4.3.4） */
   reroll() {
+    if (this.battle.state !== 'issue') return null;
     return this.puzzle.reroll();
   }
 
@@ -169,7 +218,7 @@ export class GameSession {
 
   // ── 状态读取（HUD/结算/模拟器）──
 
-  get state(): 'prep' | 'fight' | 'win' | 'lose' {
+  get state(): 'prep' | 'fight' | 'issue' | 'bossIntro' | 'bossFight' | 'win' | 'lose' {
     return this.battle.state;
   }
 
@@ -187,5 +236,9 @@ export class GameSession {
 
   waveProgress(): { current: number; total: number } {
     return this.battle.waveProgress();
+  }
+
+  wavesToRefill(): number {
+    return this.battle.wavesToRefill();
   }
 }

@@ -1,22 +1,27 @@
 /**
- * 拼词内核（纯 TS）—— 详细设计 §3.3。
- * 三态判定：成词 / 是某词前缀（保留继续拼）/ 都不是（退回）。
- * 掉落偏置与字块槽规则全部读 balance.drop（需求 §4.2）。
+ * 拼词内核（纯 TS）—— V2.0 §4.3 / §4.4。
+ * 三态判定沿用 V1.0：成词 / 是某词前缀（保留继续拼）/ 都不是（退回）。
+ * V2.0 重写字块经济：18 格、generation 两代滚存（§4.3.3.1 统一代际模型）、
+ * 溢出保护（随机删上批 2 字，seed=关卡+批号 可复现）、弃字（§4.3.3）、
+ * 精英掉字标当前代、三连击 combo → 下一次召唤 lv2（§14.1）。
  */
 import type { BalanceDef, IdiomDef } from '../config/types';
 import { Rng } from '../core/rng';
 
 export interface CharTile {
+  uid: number;
   char: string;
+  /** 代际号：定时发字与换字都推进一代（§4.3.3.1） */
+  generation: number;
 }
 
 export interface TrayTile {
-  char: string;
+  tile: CharTile;
   fromSlot: number;
 }
 
 export type PickOutcome =
-  | { type: 'hit'; idiom: IdiomDef; generalId: string; summonLevel: 1 | 2 }
+  | { type: 'hit'; idiom: IdiomDef; generalId: string; summonLevel: 1 | 2; combo: number; comboReward: boolean }
   | { type: 'dup'; idiom: IdiomDef }
   | { type: 'handFull'; idiom: IdiomDef }
   | { type: 'prefix' }
@@ -25,21 +30,19 @@ export type PickOutcome =
   | { type: 'empty' };
 
 export interface PuzzleDeps {
-  /** 全词库 Map<word, IdiomDef>（需求 §4.3 精确字符串匹配） */
+  /** 全词库 Map<word, IdiomDef>（§4.4 精确字符串匹配） */
   idiomByWord: ReadonlyMap<string, IdiomDef>;
-  /** 全词库全部真前缀（支持 5–8 字长短语，需求 §4.3 / 详细设计裁决 #1） */
+  /** 全词库全部真前缀（支持 3–8 字长短语） */
   prefixes: ReadonlySet<string>;
-  /** 本关目标成语集合（idiomPool 烘焙值） */
-  poolIdioms: IdiomDef[];
-  /** 换字可用成语（rerollPool 烘焙值，不限难度） */
+  /** 换字抽取池（本关已解锁、不限难度，levels.rerollPool 烘焙值） */
   rerollIdioms: IdiomDef[];
-  /** 字 → 出现次数（charPoolWeights 烘焙值） */
+  /** 字 → 出现次数（精英掉字加权池，levels.charPoolWeights 烘焙值） */
   charPoolWeights: Record<string, number>;
   drop: BalanceDef['drop'];
-  openingChars: number;
-  /** 引导掉落的星级权重（需求 §4.2.5：starMax×2.0 / starMax−1×1.0 / 更低×0.5） */
+  combo: BalanceDef['combo'];
+  /** 引导掉落的星级权重（沿用 V1.0 §4.2.5） */
   starWeightFor: (idiom: IdiomDef) => number;
-  /** 保底判定：是否当前已解锁最高星级武将的成语（需求 §4.2.1） */
+  /** 换字保底优先组：是否当前已解锁最高星级武将的成语（§4.3.4） */
   isStarMaxIdiom: (idiom: IdiomDef) => boolean;
   isHandFull: () => boolean;
   rng: Rng;
@@ -47,17 +50,32 @@ export interface PuzzleDeps {
 }
 
 export type PuzzleEvent =
+  | {
+      type: 'issued';
+      batchIndex: number;
+      generation: number;
+      isReroll: boolean;
+      chars: string[];
+      /** 到期回收（gen ≤ new−2）与溢出丢弃的字块，表现层播淡出/飘字 */
+      recycled: CharTile[];
+      overflowDropped: CharTile[];
+    }
   | { type: 'dropped'; char: string; slotIndex: number }
+  | { type: 'stolen'; tiles: CharTile[] }
+  | { type: 'discarded'; tile: CharTile }
   | { type: 'slotsFull' }
-  | { type: 'hit'; idiom: IdiomDef; generalId: string; summonLevel: 1 | 2 }
-  | { type: 'rerolled'; discarded: string[]; chars: string[] }
+  | {
+      type: 'hit';
+      idiom: IdiomDef;
+      generalId: string;
+      summonLevel: 1 | 2;
+      combo: number;
+      comboReward: boolean;
+    }
+  | { type: 'comboChanged'; combo: number; rewardArmed: boolean }
   | { type: 'changed' };
 
-export interface Multiset {
-  get(ch: string): number | undefined;
-}
-
-/** 多重集：字块不区分重复字（"人山人海"需要两个"人"，需求 §4.2.4） */
+/** 多重集：字块不区分重复字（"人山人海"需要两个"人"） */
 export function countChars(chars: string[]): Map<string, number> {
   const m = new Map<string, number>();
   for (const c of chars) m.set(c, (m.get(c) ?? 0) + 1);
@@ -74,14 +92,32 @@ export function missingChars(need: string[], have: Map<string, number>): string[
   return result;
 }
 
+export interface IssueResult {
+  batchIndex: number;
+  generation: number;
+  isReroll: boolean;
+  recycled: CharTile[];
+  overflowDropped: CharTile[];
+  placed: CharTile[];
+}
+
 export class PuzzleCore {
   readonly slots: (CharTile | null)[];
   readonly tray: TrayTile[] = [];
   readonly used = new Set<string>();
   readonly idiomsFound: IdiomDef[] = [];
+  /** 当前代际号（开局=1，每发一批 +1） */
+  generation = 0;
+  /** 批次号：开局=1，波次发字 2..6；换字不推进批次（§4.3.4 状态显示） */
+  batchIndex = 0;
+  combo = 0;
+  /** 三连击已触发：下一次命中直接 lv2（§14.1） */
+  rewardArmed = false;
+  lastIssued: IssueResult | null = null;
 
   private readonly deps: PuzzleDeps;
-  /** 拼词槽上限 8 字（需求 §4.3 可变长度 3–8 格） */
+  private uidSeq = 1;
+  /** 拼词槽上限 8 字（§4.4 可变长度 3–8 格） */
   private static readonly TRAY_MAX = 8;
 
   constructor(deps: PuzzleDeps) {
@@ -97,15 +133,213 @@ export class PuzzleCore {
     this.emit({ type: 'changed' });
   }
 
-  /** 开局发字：直接铺烘焙好的 openingChars，运行时零随机（需求 §4.2.1 / Q11） */
-  initOpening(chars: string[]): void {
-    chars.forEach((char, i) => {
-      if (i < this.slots.length) this.slots[i] = { char };
-    });
-    this.touch();
+  private liveTiles(): CharTile[] {
+    return this.slots.filter((t): t is CharTile => t !== null);
   }
 
-  /** 点击字块槽 → 飞入拼词槽并立即做全词库比对（需求 §4.3） */
+  // ── 发字（§4.3.3.1 统一代际模型：gen+1 → 回收 gen≤new−2 → 溢出保护 → 投放）──
+
+  /** 开局发字：铺烘焙好的 openingChars（第 1 批），运行时零随机（§4.2.1 沿用） */
+  initOpening(chars: string[]): IssueResult {
+    this.generation = 1;
+    this.batchIndex = 1;
+    const placed = this.placeBatch(chars, 1);
+    this.lastIssued = {
+      batchIndex: 1,
+      generation: 1,
+      isReroll: false,
+      recycled: [],
+      overflowDropped: [],
+      placed,
+    };
+    this.emit({
+      type: 'issued',
+      batchIndex: 1,
+      generation: 1,
+      isReroll: false,
+      chars,
+      recycled: [],
+      overflowDropped: [],
+    });
+    return this.lastIssued;
+  }
+
+  /**
+   * 波次发字（第 4/8/12/16/20 波清空后）。
+   * seed = 关卡 seed + 批号：溢出丢弃可复现（V2.2 §4.3.3.1）。
+   */
+  issueBatch(chars: string[], seed: number): IssueResult {
+    this.batchIndex++;
+    return this.advanceGeneration(chars, seed, false);
+  }
+
+  /**
+   * 换字（激励视频，仅发字暂停期内由会话放行）：替换当前代 10 字为新一批，
+   * 同样推进一代、保留上批残留（§4.3.4 / §4.3.3.1 统一动作）。
+   */
+  reroll(): IssueResult | null {
+    if (this.deps.rerollIdioms.length === 0) return null;
+    this.clearTray();
+    const rng = this.deps.rng;
+    // 保底：优先 starMax 组中 difficulty 最高（尽量给 lv2 召唤机会，§4.3.4）
+    const starMaxPool = this.deps.rerollIdioms.filter((i) => this.deps.isStarMaxIdiom(i));
+    const pool = starMaxPool.length > 0 ? starMaxPool : this.deps.rerollIdioms;
+    const maxDiff = Math.max(...pool.map((i) => i.difficulty));
+    const chosen = rng.pick(pool.filter((i) => i.difficulty === maxDiff));
+    const chars = [...chosen.chars];
+    // 其余字按已解锁词库字频加权补足 10 字
+    const freq = countChars(this.deps.rerollIdioms.flatMap((i) => i.chars));
+    const keys = [...freq.keys()];
+    while (chars.length < 10) {
+      chars.push(rng.pickWeighted(keys, keys.map((c) => freq.get(c)!)));
+    }
+    return this.advanceGeneration(rng.shuffle(chars), 0, true);
+  }
+
+  /** 统一推进一代并投放新批（定时/换字同一套动作，§4.3.3.1） */
+  private advanceGeneration(chars: string[], seed: number, isReroll: boolean): IssueResult {
+    const newGen = this.generation + 1;
+    // ① 到期回收：gen ≤ new−2（存活窗口 2 代，240ms 淡出由表现层播）
+    const recycled: CharTile[] = [];
+    for (let i = 0; i < this.slots.length; i++) {
+      const t = this.slots[i];
+      if (t && t.generation <= newGen - 2) {
+        recycled.push(t);
+        this.slots[i] = null;
+      }
+    }
+    // ② 溢出保护：现存 + 新批 > 18 → 随机删上批(gen=new−1) 2 字；不足再按废字→最老补足
+    const overflowDropped: CharTile[] = [];
+    const capacity = this.slots.length;
+    if (this.liveTiles().length + chars.length > capacity) {
+      const rngOverflow = new Rng(seed >>> 0);
+      const prev = rngOverflow.shuffle(this.liveTiles().filter((t) => t.generation === newGen - 1));
+      for (let i = 0; i < Math.min(this.deps.drop.overflowDropPrev, prev.length); i++) {
+        this.removeTile(prev[i]);
+        overflowDropped.push(prev[i]);
+      }
+      // 仍超出：按 废字 → 最老字 顺序补足（§4.3.3.1 第 2 步；保底成语字永不在此被删——它们必非废字）
+      while (this.liveTiles().length + chars.length > capacity) {
+        const dead = new Set(this.computeDeadUids());
+        const candidates = this.liveTiles().sort((a, b) => {
+          const da = dead.has(a.uid) ? 0 : 1;
+          const db = dead.has(b.uid) ? 0 : 1;
+          return da - db || a.generation - b.generation || a.uid - b.uid;
+        });
+        const victim = candidates[0];
+        if (!victim) break; // 槽已空（理论不可达：18 槽 ≥ 10 新字）
+        this.removeTile(victim);
+        overflowDropped.push(victim);
+      }
+    }
+    // ③ 投放新批（gen=new）
+    const placed = this.placeBatch(chars, newGen);
+    this.generation = newGen;
+    this.lastIssued = { batchIndex: this.batchIndex, generation: newGen, isReroll, recycled, overflowDropped, placed };
+    this.emit({
+      type: 'issued',
+      batchIndex: this.batchIndex,
+      generation: newGen,
+      isReroll,
+      chars,
+      recycled,
+      overflowDropped,
+    });
+    return this.lastIssued;
+  }
+
+  private placeBatch(chars: string[], generation: number): CharTile[] {
+    const placed: CharTile[] = [];
+    for (const char of chars) {
+      const slotIndex = this.slots.findIndex((s) => s === null);
+      if (slotIndex < 0) {
+        this.emit({ type: 'slotsFull' });
+        break;
+      }
+      const tile: CharTile = { uid: this.uidSeq++, char, generation };
+      this.slots[slotIndex] = tile;
+      placed.push(tile);
+    }
+    this.touch();
+    return placed;
+  }
+
+  private removeTile(tile: CharTile): void {
+    const idx = this.slots.indexOf(tile);
+    if (idx >= 0) this.slots[idx] = null;
+  }
+
+  // ── 精英补给（每波精英怪死亡掉 1 字，标当前代，§4.3.1）──
+
+  eliteDrop(): { placed: boolean; char?: string; slotIndex?: number } {
+    const slotIndex = this.slots.findIndex((s) => s === null);
+    if (slotIndex < 0) {
+      this.emit({ type: 'slotsFull' });
+      return { placed: false };
+    }
+    const char = this.rollChar();
+    const tile: CharTile = { uid: this.uidSeq++, char, generation: this.generation };
+    this.slots[slotIndex] = tile;
+    this.emit({ type: 'dropped', char, slotIndex });
+    this.touch();
+    return { placed: true, char, slotIndex };
+  }
+
+  /** 引导掉字：60% 补齐"差 1–3 字成词"的候选，40% 字池频次加权（§4.3.2 填充口径） */
+  private rollChar(): string {
+    const r = this.deps.rng.next();
+    if (r < this.deps.drop.guidedBias) {
+      const have = this.currentChars();
+      const candidates = this.deps.rerollIdioms.filter((idiom) => {
+        if (this.used.has(idiom.id)) return false;
+        const miss = missingChars(idiom.chars, have).length;
+        return miss >= 1 && miss <= 3;
+      });
+      if (candidates.length > 0) {
+        const weights = candidates.map((idiom) => Math.max(0.0001, this.deps.starWeightFor(idiom)));
+        const chosen = this.deps.rng.pickWeighted(candidates, weights);
+        const miss = missingChars(chosen.chars, this.currentChars());
+        return this.deps.rng.pick(miss.length > 0 ? miss : chosen.chars);
+      }
+    }
+    const chars = Object.keys(this.deps.charPoolWeights);
+    if (chars.length === 0) return '之';
+    return this.deps.rng.pickWeighted(chars, chars.map((ch) => this.deps.charPoolWeights[ch]));
+  }
+
+  // ── Boss 贪腐：偷字（优先废字，§4.7.3）──
+
+  steal(count: number): CharTile[] {
+    const dead = new Set(this.computeDeadUids());
+    const pool = this.deps.rng
+      .shuffle(this.liveTiles())
+      .sort((a, b) => (dead.has(a.uid) ? 0 : 1) - (dead.has(b.uid) ? 0 : 1));
+    const stolen: CharTile[] = [];
+    for (const tile of pool) {
+      if (stolen.length >= count) break;
+      this.removeTile(tile);
+      stolen.push(tile);
+    }
+    if (stolen.length > 0) {
+      this.emit({ type: 'stolen', tiles: stolen });
+      this.touch();
+    }
+    return stolen;
+  }
+
+  // ── 弃字（长按 0.6s，无消耗无次数限制，§4.3.3）──
+
+  discard(slotIndex: number): boolean {
+    const tile = this.slots[slotIndex];
+    if (!tile) return false;
+    this.slots[slotIndex] = null;
+    this.emit({ type: 'discarded', tile });
+    this.touch();
+    return true;
+  }
+
+  // ── 拼词（§4.4：每填一字立即全词库比对；combo §14.1）──
+
   pick(slotIndex: number): PickOutcome {
     if (slotIndex < 0 || slotIndex >= this.slots.length || !this.slots[slotIndex]) {
       return { type: 'empty' };
@@ -114,13 +348,12 @@ export class PuzzleCore {
 
     const tile = this.slots[slotIndex]!;
     this.slots[slotIndex] = null;
-    this.tray.push({ char: tile.char, fromSlot: slotIndex });
+    this.tray.push({ tile, fromSlot: slotIndex });
 
-    const word = this.tray.map((t) => t.char).join('');
+    const word = this.tray.map((t) => t.tile.char).join('');
     const idiom = this.deps.idiomByWord.get(word);
     if (idiom) {
       if (this.used.has(idiom.id)) {
-        // 此计已用：整词退回，给玩家完整反馈
         this.revertAll();
         return { type: 'dup', idiom };
       }
@@ -128,141 +361,115 @@ export class PuzzleCore {
         this.revertAll();
         return { type: 'handFull', idiom };
       }
-      // 命中：消耗已选字块（需求 §4.3）
-      const summonLevel = idiom.difficulty === 3 ? 2 : 1;
+      // 命中：消耗已选字块；连击与"文思泉涌"（§14.1：第 3 连触发，下一次召唤 lv2）
+      let comboReward = false;
+      if (this.rewardArmed) {
+        comboReward = true;
+        this.rewardArmed = false;
+        this.combo = 0;
+      } else {
+        this.combo += 1;
+        if (this.combo >= this.deps.combo.streakToReward) this.rewardArmed = true;
+      }
+      this.emit({ type: 'comboChanged', combo: this.combo, rewardArmed: this.rewardArmed });
+      const summonLevel: 1 | 2 = comboReward || idiom.difficulty === 3 ? 2 : 1;
       this.used.add(idiom.id);
       this.idiomsFound.push(idiom);
       this.tray.length = 0;
       this.touch();
-      const e: PuzzleEvent = { type: 'hit', idiom, generalId: idiom.generalId, summonLevel };
+      const e: PuzzleEvent = {
+        type: 'hit',
+        idiom,
+        generalId: idiom.generalId,
+        summonLevel,
+        combo: this.combo,
+        comboReward,
+      };
       this.emit(e);
-      return { type: 'hit', idiom, generalId: idiom.generalId, summonLevel };
+      return { type: 'hit', idiom, generalId: idiom.generalId, summonLevel, combo: this.combo, comboReward };
     }
     if (this.deps.prefixes.has(word)) {
       this.touch();
       return { type: 'prefix' };
+    }
+    // 未命中：无惩罚退回 + 连击清零（§14.1 中断）
+    if (this.combo !== 0 || this.rewardArmed) {
+      this.combo = 0;
+      this.rewardArmed = false;
+      this.emit({ type: 'comboChanged', combo: 0, rewardArmed: false });
     }
     const to = this.revertLast();
     this.touch();
     return { type: 'reject', char: tile.char, toSlot: to };
   }
 
-  /** 点击拼词槽内字块 → 退回字块槽原位置（需求 §7） */
+  /** 点击拼词槽内字块 → 退回字块槽原位置（§7 交互表） */
   giveBack(trayIndex: number): boolean {
     if (trayIndex < 0 || trayIndex >= this.tray.length) return false;
     const [t] = this.tray.splice(trayIndex, 1);
-    this.slots[t.fromSlot] = { char: t.char };
+    this.restore(t);
     this.touch();
     return true;
   }
 
-  /** 清空所选字块，全部退回（需求 §3.3：清空即恢复时间流速） */
+  /** 清空所选字块，全部退回（§3.3） */
   clearTray(): void {
     while (this.tray.length > 0) this.giveBack(this.tray.length - 1);
   }
 
-  private revertLast(): number {
-    const t = this.tray.pop()!;
-    this.slots[t.fromSlot] = { char: t.char };
-    return t.fromSlot;
+  /** 字块回到原位（原位被占则落第一个空位） */
+  private restore(t: TrayTile): void {
+    const slotIndex =
+      t.fromSlot >= 0 && this.slots[t.fromSlot] === null ? t.fromSlot : this.slots.findIndex((s) => s === null);
+    if (slotIndex >= 0) this.slots[slotIndex] = t.tile;
   }
 
-  /** 整词退回（重复/手牌满时使用，保持"整个提交被拒绝"的语义） */
+  private revertLast(): number {
+    const t = this.tray.pop()!;
+    const slotIndex =
+      t.fromSlot >= 0 && this.slots[t.fromSlot] === null ? t.fromSlot : this.slots.findIndex((s) => s === null);
+    if (slotIndex >= 0) this.slots[slotIndex] = t.tile;
+    return slotIndex;
+  }
+
+  /** 整词退回（重复/手牌满时使用） */
   private revertAll(): void {
     while (this.tray.length > 0) this.revertLast();
   }
 
-  // ── 掉落（需求 §4.2）──
+  // ── 废字判定（§4.3.3 自动保护：无法参与任何未用成语 → 灰显"废"）──
 
-  /** 怪物死亡产出 1 个字块；满槽作废并提示（需求 §4.2.3） */
-  dropOnce(): { placed: boolean; char?: string; slotIndex?: number } {
-    const slotIndex = this.slots.findIndex((s) => s === null);
-    if (slotIndex < 0) {
-      this.emit({ type: 'slotsFull' });
-      return { placed: false };
-    }
-    const char = this.rollChar();
-    this.slots[slotIndex] = { char };
-    this.emit({ type: 'dropped', char, slotIndex });
-    this.touch();
-    return { placed: true, char, slotIndex };
-  }
-
-  private rollChar(): string {
-    const r = this.deps.rng.next();
-    if (r < this.deps.drop.guidedBias) {
-      // 70%：从"差 1–guidedMaxMissing 字即可成词"的候选中抽（软引导保成词率，需求 §4.2.2）
-      const have = this.currentChars();
-      const maxMissing = this.deps.drop.guidedMaxMissing;
-      const candidates = this.deps.poolIdioms.filter((idiom) => {
-        if (this.used.has(idiom.id)) return false;
-        const miss = missingChars(idiom.chars, have).length;
-        return miss >= 1 && miss <= maxMissing;
-      });
-      if (candidates.length > 0) {
-        const weights = candidates.map((idiom) => Math.max(0.0001, this.deps.starWeightFor(idiom)));
-        const chosen = this.deps.rng.pickWeighted(candidates, weights);
-        const miss = missingChars(chosen.chars, this.currentChars());
-        return this.deps.rng.pick(miss);
+  computeDeadUids(): number[] {
+    const have = this.currentChars();
+    const useful = new Map<string, number>();
+    for (const idiom of this.deps.rerollIdioms) {
+      if (this.used.has(idiom.id)) continue;
+      const miss = missingChars(idiom.chars, have);
+      // 已可拼出（miss=0）或差 ≤3 字（软引导区间）的成语：
+      // 其全部字都可能参与——已在槽中的字与缺失字同样有用（如 败走+麦城 差 2 字时 败/走 不是废字）
+      if (miss.length <= 3) {
+        for (const c of idiom.chars) useful.set(c, (useful.get(c) ?? 0) + countChars(idiom.chars).get(c)!);
       }
     }
-    // 30%（或无引导候选）：按字频加权均匀抽取（需求 §4.2.2）
-    const chars = Object.keys(this.deps.charPoolWeights);
-    const weights = chars.map((ch) => this.deps.charPoolWeights[ch]);
-    return this.deps.rng.pickWeighted(chars, weights);
+    const dead: number[] = [];
+    const seen = new Map<string, number>();
+    for (const t of this.liveTiles()) {
+      const usedSoFar = seen.get(t.char) ?? 0;
+      if (usedSoFar >= (useful.get(t.char) ?? 0)) dead.push(t.uid);
+      else seen.set(t.char, usedSoFar + 1);
+    }
+    return dead;
+  }
+
+  /** 字块多重集是否完整覆盖某成语（引导/模拟器用） */
+  canSpell(idiom: IdiomDef): boolean {
+    return missingChars(idiom.chars, this.currentChars()).length === 0;
   }
 
   private currentChars(): Map<string, number> {
     return countChars([
-      ...this.slots.filter((s): s is CharTile => s !== null).map((s) => s.char),
-      ...this.tray.map((t) => t.char),
+      ...this.liveTiles().map((s) => s.char),
+      ...this.tray.map((t) => t.tile.char),
     ]);
-  }
-
-  // ── 换字（需求 §4.2.1，激励视频触发）──
-
-  /**
-   * 丢弃未使用的全部字块，重发 10 字。
-   * 保底：必须含 ≥1 个最高星级武将成语，优先 difficulty 最高（详细设计裁决 #4）。
-   */
-  reroll(): { discarded: string[]; chars: string[] } | null {
-    if (this.deps.rerollIdioms.length === 0) return null;
-    this.clearTray();
-
-    const discarded = this.slots.filter((s): s is CharTile => s !== null).map((s) => s.char);
-    for (let i = 0; i < this.slots.length; i++) this.slots[i] = null;
-
-    // 换字走全库频次（rerollPool 不限难度，与 charPoolWeights 的目标池不同源）
-    const freq = countChars(this.deps.rerollIdioms.flatMap((i) => i.chars));
-
-    // 保底：星级最高组内取 difficulty 最高的成语
-    const starMaxPool = this.deps.rerollIdioms.filter((i) => this.deps.isStarMaxIdiom(i));
-    const placed: string[] = [];
-    if (starMaxPool.length > 0) {
-      const maxDiff = Math.max(...starMaxPool.map((i) => i.difficulty));
-      const top = starMaxPool.filter((i) => i.difficulty === maxDiff);
-      const chosen = this.deps.rng.pick(top);
-      for (const ch of chosen.chars) placed.push(ch);
-    }
-
-    // 其余字从 rerollPool 按字频加权补足（共 10 字，需求 §4.2.1）
-    const chars = Object.keys(freq);
-    const weights = chars.map((ch) => freq.get(ch)!);
-    while (placed.length < this.deps.openingChars) {
-      placed.push(this.deps.rng.pickWeighted(chars, weights));
-    }
-
-    placed.forEach((char, i) => {
-      this.slots[i] = { char };
-    });
-    this.touch();
-    const e: PuzzleEvent = { type: 'rerolled', discarded, chars: placed };
-    this.emit(e);
-    return { discarded, chars: placed };
-  }
-
-  /** 字块多重集是否完整覆盖某成语（模拟器/引导用） */
-  canSpell(idiom: IdiomDef): boolean {
-    return missingChars(idiom.chars, this.currentChars()).length === 0;
   }
 }

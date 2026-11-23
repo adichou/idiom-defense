@@ -7,73 +7,30 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <meta name="theme-color" content="#f5efe0" />
+    <meta name="theme-color" content="#2C4A6E" />
     <meta
       name="description"
-      content="成语合战：提笔成词，落字为兵。国风成语拼词与合成塔防小游戏。"
+      content="成语合战 V2.0：拼成语召唤武将，二十波击退三十名历史反派。国风成语拼词合成塔防。"
     />
     <title>成语合战 · 提笔成词，落字为兵</title>
   </head>
   <body>
-    <div class="desktop-layout">
-      <aside class="brand-rail">
-        <a class="brand-lockup" href="./" aria-label="成语合战首页"
-          ><span class="seal">合<br />战</span
-          ><span>成语合战<small>IDIOM DEFENSE</small></span></a
-        >
-        <div class="rail-main">
-          <span class="eyebrow">一字一计 · 一战一得</span>
-          <h1>胸中有丘壑<br />落字即千军<span>。</span></h1>
-          <p>把熟悉的成语，<br />变成守护阵地的力量。</p>
-          <div class="rail-stroke"></div>
-          <p class="rail-caption">拼词召唤 / 武将合成 / 布阵守关</p>
+    <!-- 舞台恒为 750×1334 设计 px，整体缩放并居中于视口；场景、浮层、提示都在舞台坐标系内 -->
+    <div id="viewport">
+      <div id="stage" aria-label="成语合战游戏">
+        <div id="scene-root">
+          <div class="boot">
+            <span class="seal kai">合<br />战</span>
+            <p>正在铺开战卷…</p>
+          </div>
         </div>
-        <div class="rail-footer">
-          <span class="red-dot"></span> 三十关山 · 静候落笔<small
-            >纯本地存档 · 无需登录</small
-          >
-        </div>
-      </aside>
-      <main id="app" aria-label="成语合战游戏">
-        <div class="boot">
-          <span class="seal">合<br />战</span>
-          <p>正在铺开战卷…</p>
-        </div>
-      </main>
-      <aside class="notes-rail">
-        <span class="eyebrow">兵法小笺</span>
-        <h2>以成语，<br />会群英。</h2>
-        <ol>
-          <li>
-            <b>01</b>
-            <div>
-              <strong>连字成词</strong>
-              <p>依次点选字块，拼出成语，<br />即可召唤与之相关的武将。</p>
-            </div>
-          </li>
-          <li>
-            <b>02</b>
-            <div>
-              <strong>落子布阵</strong>
-              <p>将手牌拖到空阵位，<br />武将会自动守卫路径。</p>
-            </div>
-          </li>
-          <li>
-            <b>03</b>
-            <div>
-              <strong>合二为一</strong>
-              <p>相同武将、相同等级，<br />拖到一起即可合成升级。</p>
-            </div>
-          </li>
-        </ol>
-        <div class="note-card">
-          <span>小提示</span>
-          <p>选中第一个字时，战场会放慢。<br />不妨想清楚，再落下一字。</p>
-          <span class="note-flower">✳</span>
-        </div>
-        <p class="local-status" id="local-status">进度保存在当前设备</p>
-      </aside>
+        <div id="overlay-root"></div>
+        <div id="modal-root"></div>
+        <div id="toast" role="status" aria-live="polite"></div>
+      </div>
     </div>
+    <!-- 拖拽幽灵用视口坐标跟随指针，须留在被缩放的舞台之外 -->
+    <div id="drag-ghost" aria-hidden="true"></div>
     <script type="module" src="/main.ts"></script>
   </body>
 </html>

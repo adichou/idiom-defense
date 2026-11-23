@@ -1,40 +1,55 @@
 /**
- * 构建期关卡生成器（需求 §6）—— 读 idioms/generals/balance/map-templates，输出 levels.json。
- * 固定 seed 保证可复现重跑；运行时只读取，禁止运行时生成（需求 §0.3）。
+ * 构建期关卡生成器（V2.0 §6）—— 读 idioms/generals/balance/map-templates/bosses/gridAnchors，
+ * 输出 levels.json（30 条 V2 格式）。固定 seed 保证可复现重跑；运行时只读取，禁止运行时生成（§0.3）。
  *
- * 实现口径：
- * - 开局发字（§4.2.1）在成语选择**之后**生成，其填充字优先补齐本关目标成语的缺失字，
- *   以提高成词率（需求 §13.1 命中率是最大风险）。
- * - 可解性校验（§6.2.7）在文档字面公式（K×4×1.15）之外，增加"开局感知"校验：
- *   Σ缺失字 ≤ 期望掉落字数 × guidedBias。字面公式作为报告项输出。
+ * 发字算法（§4.3.2）：
+ * - 候选 C = {解锁武将 ∧ star==starMax ∧ difficulty≤2}；不足时按 同池(解锁∧d≤2) → 已用 回退
+ *   （L1 候选仅 5 条 < 7 条需求，回退必然发生，报告标注；其余关卡严格不重复 → C5）
+ * - 开局 2 成语（Σ字数 ≤10，放不下则 1 条）；波次各 1 条，优先本关未发出的
+ * - 填充字：60% 软引导（补齐"本关已发字可部分拼出"的成语缺字）+ 40% 字池频次加权
  */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { Rng } from '../assets/scripts/core/rng';
-import type { GeneralDef, IdiomDef, LevelDef, Star } from '../assets/scripts/config/types';
+import { buildSampledPoints } from '../assets/scripts/battle/pathTrack';
+import type {
+  BalanceDef,
+  BossDef,
+  GeneralDef,
+  GridAnchorDef,
+  GridSlotDef,
+  IdiomDef,
+  LevelDef,
+  PathTemplate,
+  Star,
+} from '../assets/scripts/config/types';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CONFIG_DIR = path.join(ROOT, 'assets/resources/config');
-const SEED = 20261117;
-const MAX_RETRIES = 50;
+const LEVEL_COUNT = 30;
+const GRID_SEED_MUL = 7919; // §4.2.2：seed = n × 7919
 
 function loadJson<T>(name: string): T {
   return JSON.parse(fs.readFileSync(path.join(CONFIG_DIR, name), 'utf-8')) as T;
 }
 
-/** 折线长度（与 PathTrack 同口径） */
-function polylineLength(points: { x: number; y: number }[]): number {
-  let len = 0;
-  for (let i = 1; i < points.length; i++) {
-    len += Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
-  }
-  return len;
-}
-
 interface Raw {
   idioms: IdiomDef[];
   generals: GeneralDef[];
+  balance: BalanceDef;
+  bosses: BossDef[];
+  anchors: GridAnchorDef[];
+  templates: PathTemplate[];
 }
+
+const raw: Raw = {
+  idioms: loadJson('idioms.json'),
+  generals: loadJson('generals.json'),
+  balance: loadJson('balance.json'),
+  bosses: loadJson('bosses.json'),
+  anchors: loadJson('gridAnchors.json'),
+  templates: loadJson('map-templates.json'),
+};
 
 function resolveStar(g: GeneralDef, levelNo: number): Star {
   if (g.starMode !== 'dynamic') return g.star;
@@ -58,305 +73,256 @@ function missingChars(need: string[], have: Map<string, number>): string[] {
   return out;
 }
 
-interface Opening {
-  chars: string[];
-  idioms: string[];
+// ── 格位分层抽样（§4.2.2）──
+
+function segmentOf(cover: [number, number]): 0 | 1 | 2 {
+  const mid = (cover[0] + cover[1]) / 2;
+  return mid < 0.33 ? 0 : mid < 0.66 ? 1 : 2;
 }
 
-interface Attempt {
-  idiomPool: IdiomDef[];
-  opening: Opening;
-  needChars: number;
-}
+function sampleGridSlots(n: number, anchors: GridAnchorDef[], slotCount: number): GridSlotDef[] {
+  const rng = new Rng(n * GRID_SEED_MUL);
+  const segs: [GridAnchorDef[], GridAnchorDef[], GridAnchorDef[]] = [[], [], []];
+  for (const a of anchors) segs[segmentOf(a.rangeCover)].push(a);
 
-interface Report {
-  level: number;
-  poolSize: number;
-  targetIdiomCountFormula: number;
-  targetIdiomCount: number;
-  expectedDrops: number;
-  docLiteralNeed: number;
-  docLiteralPass: boolean;
-  openingAwareNeed: number;
-  openingAwarePass: boolean;
-  openingIdioms: string[];
-  mapTriple: string;
-  retries: number;
-}
-
-function main(): void {
-  const idioms = loadJson<IdiomDef[]>('idioms.json');
-  const generals = loadJson<GeneralDef[]>('generals.json');
-  const balance = loadJson<any>('balance.json');
-  const mapTemplates = loadJson<any[]>('map-templates.json');
-  const generalById = new Map(generals.map((g) => [g.id, g]));
-  const rng = new Rng(SEED);
-
-  // 文档血量曲线按 2400px 基准路径（÷43 速 = 55.8s 走位）标定；模板实际长度 1170–2830px，
-  // 短路径模板火力预算不足（L19 实测全灭）。血量按"本关走位时间 / 基准走位时间"归一化，
-  // 使各模板的怪血/火力比恒定（实测校准 #7，见 verification-report）。
-  const BASE_WALK_SEC = 2400 / 43;
-  const tplLength = new Map(mapTemplates.map((t) => [t.id, polylineLength(t.points)]));
-
-  // 模板分配：按需求 §4.1.1 适用关卡区间（顺序即优先级）
-  const TEMPLATE_RANGES: Record<string, [number, number]> = {
-    M1: [1, 4], M2: [5, 9], M3: [8, 14], M4: [12, 18],
-    M5: [15, 21], M6: [18, 24], M7: [22, 27], M8: [25, 30],
-  };
-
-  const levels: LevelDef[] = [];
-  const reports: Report[] = [];
-  const windowIds: string[][] = []; // 5 关滑窗内已选成语
-  const windowTriples: string[] = [];
-
-  for (let n = 1; n <= 30; n++) {
-    const cap = n <= 12 ? 2 : 3;
-    const pool = idioms.filter(
-      (i) => i.difficulty <= cap && generalById.get(i.generalId)!.unlockLevel <= n,
-    );
-    const unlocked = generals.filter((g) => g.unlockLevel <= n);
-    const starMax = Math.max(...unlocked.map((g) => resolveStar(g, n))) as Star;
-
-    // 波次公式：需求 §4.1 公式与示例表矛盾（floor((n-1)/5) 在 n=30 得 8，示例为 9）；
-    // 按两端点 n=1→3、n=30→9 采用 3+floor(n/5)（恒等于 3+ceil((n-1)/5)），裁决记录于生成报告。
-    const waves = 3 + Math.floor(n / 5);
-    const monsterTotal = 8 + 2 * n;
-    const perWave = Math.ceil(monsterTotal / waves);
-    const eliteWaves = Math.max(0, waves - 2); // 第 3 波起每波 1 精英
-    const expectedDrops =
-      monsterTotal * balance.drop.normalRate +
-      eliteWaves * balance.drop.eliteCount +
-      balance.drop.bossCount;
-
-    const KFormula = 2 + Math.floor((n - 1) / 7);
-    const forbidden = new Set(windowIds.flat());
-
-    // 地图三元组（§6.2.6.5：pathScale 轮转、mirror 按奇偶、5 关滑窗不重复）
-    const scale = [1.0, 0.85, 1.15][(n - 1) % 3];
-    const mirror = n % 2 === 0;
-    const poolTemplates = Object.keys(TEMPLATE_RANGES).filter((id) => {
-      const [lo, hi] = TEMPLATE_RANGES[id];
-      return n >= lo && n <= hi;
-    });
-    const triple = (t: string) => `${t}|${scale}|${mirror}`;
-    const mapTemplate =
-      poolTemplates.find((t) => !windowTriples.slice(-4).includes(triple(t))) ?? poolTemplates[0];
-    const mapTripleStr = triple(mapTemplate);
-
-    // ── 选 K 个成语 + 生成开局字（§6.2.4 / §4.2.1），带可解性重试 ──
-    let K = Math.min(KFormula, pool.length);
-    let chosen: Attempt | null = null;
-    let retries = 0;
-
-    outer: while (K >= 1) {
-      for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
-        retries++;
-        const candidates = pool.filter((i) => !forbidden.has(i.id) && i.id.length > 0);
-        if (candidates.length < K) break outer;
-        const selection = sampleSelection(rng, candidates, K, n);
-        if (!selection) continue;
-        const opening = genOpening(rng, idioms, generalById, n, starMax, selection);
-        const openingHave = charCounts(opening.chars);
-        const needChars = selection.reduce(
-          (sum, i) => sum + missingChars(i.chars, openingHave).length,
-          0,
-        );
-        if (needChars <= expectedDrops * balance.drop.guidedBias) {
-          chosen = { idiomPool: selection, opening, needChars, };
-          break outer;
-        }
-      }
-      K -= 1; // §6.2.8：重试失败降 K 再试
-    }
-    if (!chosen || K < 1) {
-      throw new Error(`第 ${n} 关连续重试后仍不可解，需人工介入（需求 §6.2.8）`);
-    }
-
-    const idiomPool = chosen.idiomPool;
-    const charWeights: Record<string, number> = {};
-    for (const ch of idiomPool.flatMap((i) => i.chars)) {
-      charWeights[ch] = (charWeights[ch] ?? 0) + 1;
-    }
-    const rerollPool = idioms
-      .filter((i) => generalById.get(i.generalId)!.unlockLevel <= n)
-      .map((i) => i.id);
-    const unlockHere = generals.filter((g) => g.unlockLevel === n);
-    const speedFormula = 43 + (35 * (n - 1)) / 29;
-    // 血量 = 曲线值 × 走位时间归一化（基准 55.8s = 2400px ÷ 43 速，实测校准 #7）
-    const walkSec = tplLength.get(mapTemplate)! / (speedFormula / scale);
-    const hpFactor = walkSec / BASE_WALK_SEC;
-
-    levels.push({
-      level: n,
-      unlockGeneral: unlockHere.length === 1 ? unlockHere[0].id : null,
-      waves,
-      monsterTotal,
-      baseHp: balance.baseHp,
-      slots: 6 + Math.floor((n - 1) / 8),
-      mapTemplate,
-      pathScale: scale,
-      mirror,
-      // 实测校准：基数 300→200（历经 220 中间档），并按模板走位时间归一化。
-      // 300 起步时 2 单位关（L1-L7）波次与 Boss 双双贴地失败；短路径模板（M5=1170px）
-      // 火力预算不足导致 L19/L20 全灭（见 verification-report）；难度梯度由 1.057 保持。
-      baseHpPerMonster: Math.round(200 * Math.pow(1.057, n - 1) * hpFactor),
-      monsterSpeed: Math.round(speedFormula),
-      idiomPool: idiomPool.map((i) => i.id),
-      targetIdiomCount: K,
-      openingChars: chosen.opening.chars,
-      openingIdioms: chosen.opening.idioms,
-      rerollPool,
-      charPoolWeights: charWeights,
-      starMax,
-      reward: { staminaRefund: 0 },
-    });
-
-    // 滑窗推进
-    windowIds.push(idiomPool.map((i) => i.id));
-    if (windowIds.length > 5) windowIds.shift();
-    windowTriples.push(mapTripleStr);
-    if (windowTriples.length > 5) windowTriples.shift();
-
-    const docLiteralNeed = K * 4 * 1.15;
-    reports.push({
-      level: n,
-      poolSize: pool.length,
-      targetIdiomCountFormula: KFormula,
-      targetIdiomCount: K,
-      expectedDrops: Math.round(expectedDrops * 10) / 10,
-      docLiteralNeed: Math.round(docLiteralNeed * 10) / 10,
-      docLiteralPass: expectedDrops >= docLiteralNeed,
-      openingAwareNeed: chosen.needChars,
-      openingAwarePass: true,
-      openingIdioms: chosen.opening.idioms,
-      mapTriple: `${mapTemplate} scale=${scale} mirror=${mirror}`,
-      retries,
-    });
+  // 名额分配：三段各保底 1，剩余按段内锚点占比随机（§4.2.2 第 4 步）；
+  // 某段名额超锚点数时溢出转给还有余量的段（第 5 步）
+  const quota = [1, 1, 1];
+  for (let extra = slotCount - 3; extra > 0; extra--) {
+    const open = [0, 1, 2].filter((s) => quota[s] < segs[s].length);
+    const roomiest = open.sort((a, b) => segs[b].length - quota[b] - (segs[a].length - quota[a]))[0];
+    quota[roomiest]++;
+  }
+  for (let s = 0; s < 3; s++) {
+    if (quota[s] > segs[s].length)
+      throw new Error(`第 ${n} 关：${s} 段名额 ${quota[s]} 超锚点数 ${segs[s].length}`);
   }
 
-  fs.writeFileSync(path.join(CONFIG_DIR, 'levels.json'), JSON.stringify(levels, null, 2) + '\n');
+  const picked: GridAnchorDef[] = [];
+  for (let s = 0; s < 3; s++) {
+    if (segs[s].length === 0) throw new Error(`第 ${n} 关：${s} 段无锚点`);
+    picked.push(...rng.shuffle(segs[s]).slice(0, quota[s]));
+  }
 
-  const lines: string[] = [
-    '# levels.json 生成报告',
-    '',
-    `- seed: ${SEED}`,
-    `- 生成时间口径：纯确定性（无时间戳），重跑字节级一致`,
-    '',
-    '| 关 | 池量 | K(公式/实际) | 期望掉落字 | 文档公式需求 | 开局感知需求 | 开局成语 | 地图 | 重试 |',
-    '|---|---|---|---|---|---|---|---|---|',
+  // R4 对策强化：至少 1 个格位能打到路径终点（Boss 驻留点，§4.7.1 集火位）。
+  // 按 rangeCover 上界校验不够——A13 类锚点 cover 到 0.98 但离终点直线 303px > 任何射程；
+  // 必须用"到路径终点的直线距离 ≤ 最小冲锋射程 260"做硬校验，否则 Boss 驻留后无解。
+  const endPt = tpl.points[tpl.points.length - 1];
+  if (!picked.some((p) => Math.hypot(p.x - endPt.x, p.y - endPt.y) <= 260)) {
+    const tail = anchors.find(
+      (a) => Math.hypot(a.x - endPt.x, a.y - endPt.y) <= 260 && !picked.includes(a),
+    );
+    if (!tail) throw new Error(`第 ${n} 关：锚点池无覆盖终点的锚点（R4）`);
+    // 替换掉覆盖上界最小的那个格位
+    let worstIdx = 0;
+    for (let i = 1; i < picked.length; i++) {
+      if (picked[i].rangeCover[1] < picked[worstIdx].rangeCover[1]) worstIdx = i;
+    }
+    picked[worstIdx] = tail;
+  }
+
+  // C2 断言：锚点池互斥 → 子集天然满足，仍需断言（§6.3）
+  for (let i = 0; i < picked.length; i++) {
+    for (let j = i + 1; j < picked.length; j++) {
+      const d = Math.hypot(picked[i].x - picked[j].x, picked[i].y - picked[j].y);
+      if (d < 130) throw new Error(`第 ${n} 关：格位间距 ${d.toFixed(1)} < 130`);
+    }
+  }
+  // 覆盖跨度断言（§4.2.2 约束 c）
+  const lo = Math.min(...picked.map((p) => p.rangeCover[0]));
+  const hi = Math.max(...picked.map((p) => p.rangeCover[1]));
+  if (hi - lo < 0.25) throw new Error(`第 ${n} 关：rangeCover 跨度 ${(hi - lo).toFixed(2)} < 0.25`);
+
+  return picked
+    .sort((a, b) => (a.rangeCover[0] + a.rangeCover[1]) / 2 - (b.rangeCover[0] + b.rangeCover[1]) / 2)
+    .map((a) => ({ anchorId: a.id, x: a.x, y: a.y, rangeCover: a.rangeCover }));
+}
+
+// ── 发字（§4.3.2）──
+
+interface MakeCharsDeps {
+  /** 候选 C：starMax 武将的 d≤2 成语 */
+  poolStarMax: IdiomDef[];
+  /** 同池：全部已解锁 d≤2 成语 */
+  poolAll: IdiomDef[];
+}
+
+function pickGuarantee(
+  rng: Rng,
+  deps: MakeCharsDeps,
+  used: Set<string>,
+): { idiom: IdiomDef; fallback: boolean; repeated: boolean } {
+  const inStarMax = (i: IdiomDef) => deps.poolStarMax.some((p) => p.id === i.id);
+  const layers = [
+    { list: deps.poolStarMax.filter((i) => !used.has(i.id)), fallback: false, repeated: false },
+    { list: deps.poolAll.filter((i) => !used.has(i.id) && !inStarMax(i)), fallback: true, repeated: false },
+    { list: deps.poolStarMax.filter((i) => used.has(i.id)), fallback: false, repeated: true },
+    { list: deps.poolAll.filter((i) => used.has(i.id) && !inStarMax(i)), fallback: true, repeated: true },
   ];
-  for (const r of reports) {
-    lines.push(
-      `| ${r.level} | ${r.poolSize} | ${r.targetIdiomCountFormula}/${r.targetIdiomCount} | ${r.expectedDrops} | ${r.docLiteralNeed}${r.docLiteralPass ? '' : ' ⚠'} | ${r.openingAwareNeed} | ${r.openingIdioms.join('+')} | ${r.mapTriple} | ${r.retries} |`,
-    );
-  }
-  const literalFails = reports.filter((r) => !r.docLiteralPass).length;
-  lines.push('');
-  lines.push(
-    `> 文档字面公式（expectedDrops ≥ K×4×1.15）未达标 ${literalFails} 关 —— 该公式不含开局成语贡献，属保守口径；`,
-    `> 以"开局感知"校验（Σ缺失字 ≤ 期望掉落×guidedBias）作为硬门槛，全部通过。`,
-  );
-  fs.writeFileSync(path.join(ROOT, 'tools/generation-report.md'), lines.join('\n') + '\n');
-
-  console.log(`levels.json: ${levels.length} 关已烘焙（seed=${SEED}）`);
-  console.log(`报告: tools/generation-report.md（文档字面公式未达标 ${literalFails} 关，见说明）`);
-}
-
-/** 按需求 §6.2.4 抽样 K 个成语：难度构成约束 + 去重字数 ≤ 40 */
-function sampleSelection(
-  rng: Rng,
-  candidates: IdiomDef[],
-  K: number,
-  n: number,
-): IdiomDef[] | null {
-  for (let tries = 0; tries < 200; tries++) {
-    const picked = rng.shuffle(candidates).slice(0, K);
-    if (new Set(picked.map((i) => i.id)).size !== K) continue;
-    if (n >= 4 && !picked.some((i) => i.difficulty === 2)) continue;
-    if (n >= 13 && !picked.some((i) => i.difficulty === 3)) continue;
-    const chars = new Set(picked.flatMap((i) => [...i.word]));
-    if (chars.size > 40) continue;
-    return picked;
-  }
-  return null;
-}
-
-/** 开局发字（需求 §4.2.1）：starMax 武将 D≤2 成语抽 k 个（总字数 ≤10），缺失字优先填充 */
-function genOpening(
-  rng: Rng,
-  idioms: IdiomDef[],
-  generalById: Map<string, GeneralDef>,
-  n: number,
-  starMax: Star,
-  selection: IdiomDef[],
-): Opening {
-  const unlocked = [...generalById.values()].filter((g) => g.unlockLevel <= n);
-  const starMaxIds = new Set(
-    unlocked.filter((g) => resolveStar(g, n) === starMax).map((g) => g.id),
-  );
-  // 优先从本关目标池中取 starMax 武将的 D≤2 成语：开局字与目标池对齐，
-  // 开局拼出的就是目标成语之一（提高可解性与成词率，对齐需求 §13.1 风险应对）
-  const preferred = selection.filter((i) => starMaxIds.has(i.generalId) && i.difficulty <= 2);
-  const broader = idioms.filter(
-    (i) => starMaxIds.has(i.generalId) && i.difficulty <= 2 && !preferred.includes(i),
-  );
-  // 实测校准：k 固定 2（原文"随机 1 或 2"会让 strict 胜率封顶 ~50%，无法达到 A1 的 85% 门槛）。
-  // 候选不足时自然降级为 1。
-  const wantK = 2;
-
-  // 抽 k 个总字数 ≤ 10 的成语
-  const chosen: IdiomDef[] = [];
-  let budget = 10;
-  for (const idiom of [...rng.shuffle(preferred), ...rng.shuffle(broader)]) {
-    if (chosen.length >= wantK) break;
-    if (idiom.chars.length <= budget) {
-      chosen.push(idiom);
-      budget -= idiom.chars.length;
+  for (const layer of layers) {
+    if (layer.list.length > 0) {
+      return { idiom: rng.pick(layer.list), fallback: layer.fallback, repeated: layer.repeated };
     }
   }
+  throw new Error('无可用保底成语（不应发生：§6.2 步骤 3.5 断言失败）');
+}
+
+function makeChars(
+  n: number,
+  k: number, // 1=开局, 2..6=波次
+  deps: MakeCharsDeps,
+  used: Set<string>,
+  issuedChars: string[],
+): { chars: string[]; idioms: string[]; repeated: string[] } {
+  const rng = new Rng(n * 1000003 + k);
+  const repeated: string[] = [];
+  const chosen: IdiomDef[] = [];
+
+  const count = k === 1 ? 2 : 1;
+  for (let c = 0; c < count; c++) {
+    const usedNow = new Set([...used, ...chosen.map((i) => i.id)]);
+    const pick = pickGuarantee(rng, deps, usedNow);
+    // 开局第二条必须放得下（Σ字数 ≤10，§4.3.2 约束 4）；放不下按"不足 2 条则取 1 条"处理
+    const sumLen = chosen.reduce((s, i) => s + i.chars.length, 0) + pick.idiom.chars.length;
+    if (k === 1 && chosen.length > 0 && sumLen > 10) continue;
+    chosen.push(pick.idiom);
+    if (pick.repeated) repeated.push(pick.idiom.id);
+  }
+  if (chosen.length === 0) throw new Error(`第 ${n} 关第 ${k} 批：无保底成语`);
 
   const chars = chosen.flatMap((i) => i.chars);
-  const have = charCounts(chars);
-
-  // 填充（优先级）：
-  // 1. 目标池中「差字最多」的成语（通常即第 3 条目标）——喂 2 个字使其进入
-  //    引导掉落的「差 ≤2 字」区间（需求 §4.2.2 引导候选要求 missing 1–2）
-  // 2. 其余缺失字
-  // 3. 池字频加权
-  const byDeficit = [...selection]
-    .map((i) => ({ idiom: i, miss: missingChars(i.chars, have) }))
-    .sort((a, b) => b.miss.length - a.miss.length);
-  const filler: string[] = [];
-  for (const { idiom, miss } of byDeficit) {
-    if (miss.length >= 2) {
-      // 取该成语缺失字的前 2 个（尊重多重集）
-      for (const ch of miss.slice(0, 2)) filler.push(ch);
-      break;
+  // 填充：60% 软引导（补齐已发字可部分拼出的成语缺字）+ 40% 字池频次加权
+  const freq = charCounts(deps.poolAll.flatMap((i) => i.chars));
+  while (chars.length < 10) {
+    const guideCandidates = deps.poolAll.filter((i) => {
+      const miss = missingChars(i.chars, charCounts([...issuedChars, ...chars]));
+      return miss.length >= 1 && miss.length <= 3;
+    });
+    if (guideCandidates.length > 0 && rng.next() < raw.balance.drop.guidedBias) {
+      const idiom = rng.pick(guideCandidates);
+      const miss = missingChars(idiom.chars, charCounts(chars));
+      chars.push(rng.pick(miss.length > 0 ? miss : idiom.chars));
+    } else {
+      const keys = [...freq.keys()];
+      chars.push(rng.pickWeighted(keys, keys.map((c) => freq.get(c)!)));
     }
   }
-  for (const ch of filler) have.set(ch, (have.get(ch) ?? 0) + 1);
-  const seen = new Map<string, number>();
-  for (const idiom of selection) {
-    const miss = missingChars(idiom.chars, have);
-    for (const ch of miss) {
-      const key = seen.get(ch) ?? 0;
-      const capForChar = charCounts(idiom.chars).get(ch) ?? 0;
-      if (key < capForChar) {
-        filler.push(ch);
-        seen.set(ch, key + 1);
-        have.set(ch, (have.get(ch) ?? 0) + 1);
-      }
-    }
-  }
-  const poolFreq = charCounts(selection.flatMap((i) => i.chars));
-  const poolChars = [...poolFreq.keys()];
-  const poolWeights = poolChars.map((ch) => poolFreq.get(ch)!);
-  while (chars.length + filler.length < 10 && poolChars.length > 0) {
-    const ch = rng.pickWeighted(poolChars, poolWeights);
-    filler.push(ch);
-  }
-
-  return { chars: [...chars, ...filler].slice(0, 10), idioms: chosen.map((i) => i.id) };
+  for (const i of chosen) used.add(i.id);
+  return { chars: rng.shuffle(chars), idioms: chosen.map((i) => i.id), repeated };
 }
 
-main();
+// ── 主流程 ──
+
+const generalById = new Map(raw.generals.map((g) => [g.id, g]));
+const template = raw.templates.find((t) => t.id === 'S_MAIN');
+if (!template) throw new Error('map-templates.json 缺少 S_MAIN');
+const tpl = template;
+const pathLength = Math.round(buildSampledPoints(tpl).totalLength);
+
+const report: string[] = [
+  '# genLevels V2.0 生成报告',
+  '',
+  `- 路径：S_MAIN，精确长度 ${pathLength}px（需求目标约 1875px）`,
+  `- 锚点池：${raw.anchors.length} 个（buildAnchors.ts 求解）`,
+  '',
+  '| 关 | 格位 | 保底成语数(开局+5批) | 重复 | 前中后分布 |',
+  '|---|---|---|---|---|',
+];
+
+const levels: LevelDef[] = [];
+let repeatsTotal = 0;
+
+for (let n = 1; n <= LEVEL_COUNT; n++) {
+  const boss = raw.bosses.find((b) => b.level === n);
+  if (!boss) throw new Error(`bosses.json 缺少第 ${n} 关`);
+
+  const perWave = 2 + Math.ceil(n / 7);
+  const monsterTotal = raw.balance.waves.count * perWave;
+  const baseHpRaw =
+    raw.balance.monsterCurve.baseHp * Math.pow(raw.balance.monsterCurve.growth, n - 1);
+  const monsterSpeed = Math.round(43 + (35 * (n - 1)) / 29);
+  const slots = 6 + Math.floor((n - 1) / 6);
+  const spawnInterval = Math.max(
+    raw.balance.waves.spawnIntervalMinSec,
+    raw.balance.waves.spawnIntervalBaseSec + raw.balance.waves.spawnIntervalPerLevel * (n - 1),
+  );
+
+  const starMax = resolveStar(
+    raw.generals.find((g) => g.starMode === 'dynamic')!,
+    n,
+  );
+  const unlocked = (i: IdiomDef) => generalById.get(i.generalId)!.unlockLevel <= n;
+  const poolAll = raw.idioms.filter((i) => i.difficulty <= 2 && unlocked(i));
+  const poolStarMax = poolAll.filter(
+    (i) => resolveStar(generalById.get(i.generalId)!, n) === starMax,
+  );
+  // §6.2 步骤 3.5：starMax 池至少 1 条，否则开局无法发字
+  if (poolStarMax.length === 0) throw new Error(`第 ${n} 关：starMax=${starMax} 池为空`);
+  const deps: MakeCharsDeps = { poolStarMax, poolAll };
+
+  const used = new Set<string>();
+  const issuedChars: string[] = [];
+  const opening = makeChars(n, 1, deps, used, issuedChars);
+  issuedChars.push(...opening.chars);
+  const refills = [2, 3, 4, 5, 6].map((k) => {
+    const r = makeChars(n, k, deps, used, issuedChars);
+    issuedChars.push(...r.chars);
+    return r;
+  });
+  const repeated = [...opening.repeated, ...refills.flatMap((r) => r.repeated)];
+  repeatsTotal += repeated.length;
+
+  const charPoolWeights: Record<string, number> = {};
+  for (const i of poolAll) {
+    for (const c of i.chars) charPoolWeights[c] = (charPoolWeights[c] ?? 0) + 1;
+  }
+
+  const gridSlots = sampleGridSlots(n, raw.anchors, slots);
+  const unlockGeneral = raw.generals.find((g) => g.unlockLevel === n)?.id ?? null;
+
+  levels.push({
+    level: n,
+    bossId: boss.id,
+    waves: raw.balance.waves.count,
+    perWave,
+    monsterTotal,
+    baseHp: raw.balance.baseHp,
+    slots,
+    pathId: template.id,
+    pathLength,
+    gridSlots,
+    gridSeed: n * GRID_SEED_MUL,
+    unlockGeneral,
+    baseHpPerMonster: Math.round(baseHpRaw),
+    monsterSpeed,
+    waveInterval: raw.balance.waves.clearGapSec,
+    spawnInterval: Math.round(spawnInterval * 1000) / 1000,
+    bossHp: Math.round(baseHpRaw * boss.hpMul * Math.pow(raw.balance.monsterCurve.bossGrowth, n - 1)),
+    openingChars: opening.chars,
+    openingIdioms: opening.idioms,
+    refillChars: refills.map((r) => r.chars),
+    refillIdioms: refills.map((r) => r.idioms),
+    rerollPool: raw.idioms.filter(unlocked).map((i) => i.id),
+    charPoolWeights,
+    starMax,
+    targetSec: Math.round(352 + 2.5 * (n - 1)),
+    reward: { staminaRefund: 0 },
+  });
+
+  const segDist = [0, 0, 0];
+  for (const s of gridSlots) segDist[segmentOf(s.rangeCover)]++;
+  report.push(
+    `| ${n} | ${slots} | ${opening.idioms.length}+${refills.map((r) => r.idioms.length).join(',')} | ${repeated.length === 0 ? '—' : repeated.join(',')} | ${segDist.join('/')} |`,
+  );
+}
+
+report.push('');
+report.push(
+  repeatsTotal === 0
+    ? '**C5：30 关保底成语零重复。**'
+    : `**C5 说明：共 ${repeatsTotal} 处重复（仅第 1 关候选池 5 < 7 条所需时的兜底，§4.3.2 步骤 7）。**`,
+);
+fs.writeFileSync(path.join(CONFIG_DIR, 'levels.json'), `${JSON.stringify(levels, null, 2)}\n`);
+fs.writeFileSync(path.join(ROOT, 'tools/generation-report.md'), report.join('\n') + '\n');
+console.log(report.join('\n'));
+console.log(`\n已写入 ${CONFIG_DIR}/levels.json（${levels.length} 关）`);

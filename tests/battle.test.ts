@@ -5,7 +5,7 @@ import * as path from 'node:path';
 import { ConfigService } from '../assets/scripts/config/ConfigService';
 import { BattleCore, BattleEvent } from '../assets/scripts/battle/BattleCore';
 import { PathTrack } from '../assets/scripts/battle/pathTrack';
-import { GameSession } from '../assets/scripts/battle/GameSession';
+import { GameSession, SessionEvent } from '../assets/scripts/battle/GameSession';
 import type { LevelDef } from '../assets/scripts/config/types';
 import { Rng } from '../assets/scripts/core/rng';
 
@@ -18,6 +18,8 @@ const config = new ConfigService({
   balance: load('balance.json'),
   levels: load('levels.json'),
   mapTemplates: load('map-templates.json'),
+  bosses: load('bosses.json'),
+  gridAnchors: load('gridAnchors.json'),
 });
 
 const OPENER = { generalId: 'TEST', name: '测试', level: 1, atk: 999999, critRate: 0, atkSpeed: 10, range: 9999, projectileType: 'melee' as const };
@@ -26,78 +28,147 @@ function drive(session: GameSession, maxSec: number, dt = 0.1): string {
   session.start();
   for (let t = 0; t < maxSec; t += dt) {
     if (session.state === 'win' || session.state === 'lose') return session.state;
+    if (session.state === 'bossIntro') session.skipBossIntro();
+    if (session.state === 'issue') session.continueIssue();
     session.step(dt);
   }
   return session.state;
 }
 
-test('M1 轨道：总长与槽位变换（镜像 + pathScale 走位等效）', () => {
-  const t1 = new PathTrack(config.template('M1'), { pathScale: 1, mirror: false, slotCount: 6 });
-  assert.equal(t1.slots.length, 6);
-  assert.ok(t1.totalLength > 1500 && t1.totalLength < 2000, `M1 长度 ${t1.totalLength}`);
-  const t2 = new PathTrack(config.template('M1'), { pathScale: 1.15, mirror: true, slotCount: 9 });
-  assert.equal(t2.slots.length, 9);
-  // pathScale 以怪物速度等效实现（裁决 #13），几何长度不变
-  assert.ok(Math.abs(t2.totalLength / t1.totalLength - 1) < 0.001);
-  // 镜像后 x 关于中心翻转
-  const m = new PathTrack(config.template('M1'), { pathScale: 1, mirror: true, slotCount: 6 });
-  assert.ok(Math.abs(m.points[0].x + t1.points[0].x - 750) < 0.01);
+test('M1 轨道：S_MAIN 等距采样与烘焙格位（V2.0 §4.2.1）', () => {
+  const level = config.level(1);
+  const track = new PathTrack(
+    config.template(level.pathId),
+    level.gridSlots.map((s) => ({ x: s.x, y: s.y })),
+  );
+  assert.equal(track.slots.length, level.slots);
+  // 精确长度 ≈1875（文档口径），12px 等距采样
+  assert.ok(track.totalLength > 1800 && track.totalLength < 1950, `长度 ${track.totalLength}`);
+  assert.ok(Math.abs(track.points.length - track.totalLength / 12) <= 2, '约每 12px 一个采样点');
+  // O(1) 取点：起点/终点/中点单调推进
+  const p0 = track.posAt(0);
+  const pMid = track.posAt(track.totalLength / 2);
+  const pEnd = track.posAt(track.totalLength);
+  assert.ok(p0.y < pMid.y && pMid.y < pEnd.y, 'y-down 坐标沿路径推进');
+  assert.ok(Math.hypot(pEnd.x - 620, pEnd.y - 745) < 2, '终点即出口 (620,745)');
 });
 
-test('第 1 关：满配武将全歼 → 胜利，Boss 掉 2 字块', () => {
-  const session = new GameSession(config, 1, 1000);
+test('第 1 关：满配武将全歼 20 波 + 击退 Boss → 胜利（A1）', () => {
+  const events: SessionEvent[] = [];
+  const session = new GameSession(config, 1, 1000, (e) => events.push(e));
   assert.ok(session.battle.addGeneral(0, OPENER));
-  session.start();
-  const end = drive(session, 200);
+  const end = drive(session, 600);
   assert.equal(end, 'win');
-  assert.equal(session.baseHp, 5, '满配防守不应漏怪');
-  assert.ok(session.battleTime > 5, `通关耗时 ${session.battleTime}s 应覆盖 3 波`);
+  assert.equal(session.baseHp, config.balance.baseHp, '满配防守不应漏怪');
+  assert.ok(session.battleTime > 60, `通关耗时 ${session.battleTime}s 应覆盖 20 波`);
+  // 发字事件恰好在 4/8/12/16/20 波清空后触发（A2）
+  const issues = events.filter(
+    (e): e is Extract<SessionEvent, { type: 'issueStart' }> => e.type === 'issueStart',
+  );
+  assert.deepEqual(issues.map((e) => e.wave), [4, 8, 12, 16, 20]);
+  assert.equal(session.puzzle.batchIndex, 6, '开局 + 5 次波次发字');
+  assert.ok(events.some((e) => e.type === 'bossRepelled'), '击退事件');
 });
 
-test('第 1 关：不设防 → 漏怪扣血至失败（基地 5 点）', () => {
+test('第 1 关：不设防 → 漏怪扣血至失败', () => {
   const session = new GameSession(config, 1, 2000);
-  session.start();
-  const end = drive(session, 400);
+  const end = drive(session, 900);
   assert.equal(end, 'lose');
   assert.equal(session.baseHp, 0);
-  // 10 只怪全漏（5 普通波 + 波次推进），但失败在扣满 5 点即发生
-  assert.ok(session.battleTime > 30);
 });
 
-test('Boss 驻留：到终点不消失，每 2 秒扣 1 点直至失败（需求 §4.6）', () => {
+test('Boss 驻留：到终点不消失，每 2 秒扣 1 点直至失败（§4.6）', () => {
   const level: LevelDef = {
     ...config.level(1),
-    waves: 1,
-    monsterTotal: 1,
+    perWave: 1,
+    baseHpPerMonster: 1,
+    bossHp: 10_000_000, // 弱武将打不动 → 必驻留
   };
-  const track = new PathTrack(config.template(level.mapTemplate), {
-    pathScale: level.pathScale, mirror: level.mirror, slotCount: level.slots,
-  });
+  const track = new PathTrack(
+    config.template(level.pathId),
+    level.gridSlots.map((s) => ({ x: s.x, y: s.y })),
+  );
   const events: BattleEvent[] = [];
-  const battle = new BattleCore({ level, balance: config.balance, track, rng: new Rng(7), onEvent: (e) => events.push(e) });
+  const weak = { ...OPENER, atk: 1, atkSpeed: 5, range: 9999 };
+  const battle = new BattleCore({
+    level,
+    balance: config.balance,
+    boss: config.bossOfLevel(1),
+    track,
+    rng: new Rng(7),
+    onEvent: (e) => events.push(e),
+  });
   battle.start();
   battle.skipPrep();
-  for (let t = 0; t < 300 && battle.state !== 'lose'; t += 0.05) battle.step(0.05);
+  battle.addGeneral(0, weak);
+  for (let t = 0; t < 1200 && battle.state !== 'lose'; t += 0.1) {
+    if (battle.state === 'issue') battle.continueIssue();
+    if (battle.state === 'bossIntro') battle.skipBossIntro();
+    battle.step(0.1);
+  }
   assert.equal(battle.state, 'lose');
   const camps = events.filter((e) => e.type === 'bossCamp');
   assert.equal(camps.length, 1, 'Boss 恰好驻留一次');
   const campAt = events.findIndex((e) => e.type === 'bossCamp');
   const drains = events.slice(campAt).filter((e) => e.type === 'baseHpChanged');
-  assert.equal(drains.length, 5, 'Boss 驻留恰好扣完 5 点基地生命');
+  assert.equal(drains.length, config.balance.baseHp, 'Boss 驻留恰好扣满基地生命');
 });
 
-test('复活：基地恢复 2 点、怪物清空、继续当前波次（需求 §4.6）', () => {
+test('复活：基地恢复 4 点、小怪清空、Boss 血量保留（§4.6）', () => {
   const session = new GameSession(config, 1, 3000);
-  session.start();
-  // 跑到失败（不设防）
-  const end = drive(session, 400);
+  const end = drive(session, 900);
   assert.equal(end, 'lose');
   assert.ok(session.revive());
   assert.equal(session.state, 'fight');
-  assert.equal(session.baseHp, 2);
-  assert.equal(session.battle.monstersView().length, 0, '场上怪物全部清除');
-  // 已复活后再次调用应失败
-  assert.equal(session.revive(), false);
+  assert.equal(session.baseHp, config.balance.ad.reviveBaseHp);
+  assert.equal(session.battle.monstersView().every((m) => m.kind === 'boss'), true, '场上小怪全部清除');
+  assert.equal(session.revive(), false, '复活仅一次由调用方把关');
+});
+
+test('Boss 技能：贪腐偷字 / 蛊惑停攻 / 召唤亲兵 / 护盾减伤（§4.7.3）', () => {
+  const stealSession = new GameSession(config, 7, 42); // 李林甫 steal
+  stealSession.start();
+  stealSession.skipPrep();
+  const tilesBefore = stealSession.puzzle.slots.filter(Boolean).length;
+  // 直接驱动 Boss 技能：手动调用 cast 通道（战斗时序由 verifyLevels 覆盖）
+  const stolen = stealSession.puzzle.steal(config.balance.boss.steal.count);
+  assert.equal(stolen.length, Math.min(2, tilesBefore), '贪腐偷走 2 个字块');
+
+  const hexBattle = new BattleCore({
+    level: config.level(13),
+    balance: config.balance,
+    boss: config.bossOfLevel(13), // 张让 hex
+    track: new PathTrack(config.template('S_MAIN'), config.level(13).gridSlots.map((s) => ({ x: s.x, y: s.y }))),
+    rng: new Rng(1),
+  });
+  hexBattle.start();
+  hexBattle.skipPrep();
+  hexBattle.addGeneral(0, OPENER);
+  hexBattle['spawnBoss']();
+  hexBattle.addGeneral(0, OPENER);
+  hexBattle['castSkill']('hex');
+  assert.equal(hexBattle.generalsView()[0].stunned, true, '蛊惑使武将停攻');
+  for (let t = 0; t < config.balance.boss.hex.durationSec + 0.1; t += 0.05) hexBattle.step(0.05);
+  assert.equal(hexBattle.generalsView()[0].stunned, false, '眩晕到期恢复');
+
+  const summonSession = new GameSession(config, 19, 42); // 高俅 summon
+  summonSession.start();
+  summonSession.skipPrep();
+  const summonBattle = summonSession.battle;
+  summonBattle['spawnBoss']();
+  const before = summonBattle.monstersView().length;
+  summonBattle['castSkill']('summon');
+  assert.equal(summonBattle.monstersView().length - before, config.balance.boss.summon.count, '召唤 2 只亲兵');
+  const summoned = summonBattle.monstersView().filter((m) => m.summoned);
+  assert.ok(summoned.every((m) => m.kind === 'elite'), '亲兵为精英');
+
+  const shieldSession = new GameSession(config, 25, 42); // 来俊臣 shield
+  shieldSession.start();
+  shieldSession.skipPrep();
+  const shieldBattle = shieldSession.battle;
+  shieldBattle['spawnBoss']();
+  shieldBattle['castSkill']('shield');
+  assert.equal(shieldBattle.monstersView().some((m) => m.kind === 'boss' && m.shielded), true, '护盾激活');
 });
 
 test('上阵位占用：同槽拒绝重复上阵', () => {
@@ -105,4 +176,51 @@ test('上阵位占用：同槽拒绝重复上阵', () => {
   assert.ok(session.battle.addGeneral(0, OPENER));
   assert.equal(session.battle.addGeneral(0, OPENER), false);
   assert.equal(session.battle.addGeneral(99, OPENER), false, '越界槽位拒绝');
+});
+
+test('发字暂停：timeScale=0 战斗时间冻结，8 秒或手动恢复（§3.1）', () => {
+  const session = new GameSession(config, 1, 5000);
+  session.start();
+  session.skipPrep();
+  session.battle.addGeneral(0, OPENER);
+  // 推进到第一次发字
+  for (let t = 0; t < 300 && session.state !== 'issue'; t += 0.1) {
+    if (session.state === 'win') break;
+    session.step(0.1);
+  }
+  if (session.state === 'issue') {
+    const frozen = session.battleTime;
+    for (let t = 0; t < 3; t += 0.1) session.step(0.1);
+    assert.ok(Math.abs(session.battleTime - frozen) < 0.001, '暂停期战斗时间冻结');
+    assert.ok(session.battle.issueLeft > config.balance.refill.pauseSec - 3.2, '倒计时走真实时间');
+    session.continueIssue();
+    assert.equal(session.state, 'fight', '手动继续恢复战斗');
+  }
+});
+
+test('HUD 距发字波数：发字波当波为 0，其余按下一个 4 的倍数计算（§7 波次条副标）', () => {
+  const level = config.level(1);
+  const battle = new BattleCore({
+    level,
+    balance: config.balance,
+    boss: config.bossOfLevel(1),
+    track: new PathTrack(
+      config.template(level.pathId),
+      level.gridSlots.map((s) => ({ x: s.x, y: s.y })),
+    ),
+    rng: new Rng(11),
+  });
+  battle.start();
+  battle.skipPrep();
+  const atWave = (wave1: number): number => {
+    battle['beginWave'](wave1 - 1);
+    return battle.wavesToRefill();
+  };
+  assert.equal(atWave(1), 3, '第 1 波：2/3/4 之后发字');
+  assert.equal(atWave(4), 0, '第 4 波：本波清空后发字');
+  assert.equal(atWave(5), 3);
+  assert.equal(atWave(7), 1, '第 7 波：还差 1 波');
+  assert.equal(atWave(8), 0, '第 8 波不应显示"还差 4 波"');
+  assert.equal(atWave(19), 1);
+  assert.equal(atWave(20), 0);
 });

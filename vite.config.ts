@@ -12,7 +12,7 @@ export default defineConfig({
         server.middlewares.use("/assets/resources", async (req, res, next) => {
           const { readFile } = await import("node:fs/promises");
           const path = (req.url ?? "").split("?")[0];
-          if (!/^\/(config|ui)\/[a-z-]+\.json$/.test(path)) return next();
+          if (!/^\/(config|ui)\/[a-zA-Z-]+\.json$/.test(path)) return next();
           try {
             const data = await readFile(
               fileURLToPath(

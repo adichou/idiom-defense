@@ -40,7 +40,7 @@ interface Hit {
   w: number;
   h: number;
   action: () => void;
-  card?: { source: "hand" | "field"; id: number; name: string };
+  card?: { source: "hand" | "field"; id: number; name: string; fromSlot?: number };
 }
 interface WechatStorage {
   getStorageSync(key: string): unknown;
@@ -512,14 +512,13 @@ export class IdiomGame extends Component {
     s.track.slots.forEach((p, i) => {
       const pos = this.point(p),
         card = s.merge.field[i];
-      const selected =
-        c.selection?.source === "field" && c.selection.slot === i;
+      // V2.2：上阵即锁定，场上卡不可作为拖动源（仅合成目标）；点击=手牌选中时上阵
       this.box(
         pos.x - 40,
         pos.y - 39,
         80,
         78,
-        selected ? "#F4E4BC" : C.paper,
+        C.paper,
         card ? C.green : "#ACB59B",
         10,
       );
@@ -539,8 +538,12 @@ export class IdiomGame extends Component {
         y: pos.y,
         w: 88,
         h: 88,
-        action: () => c.slot(i),
-        card: card ? { source: "field", id: i, name: card.name } : undefined,
+        action: () => {
+          if (c.selection) c.dropHandToSlot(i);
+        },
+        card: card
+          ? { source: "field", id: i, name: card.name, fromSlot: i }
+          : undefined,
       });
     });
     if (s.state === "prep")
@@ -625,7 +628,7 @@ export class IdiomGame extends Component {
       width = Math.min(88, 690 / count);
     for (let i = 0; i < count; i++)
       this.button(
-        s.puzzle.tray[i]?.char ?? "·",
+        s.puzzle.tray[i]?.tile.char ?? "·",
         375 - (count * width) / 2 + i * width + 3,
         822,
         width - 6,
@@ -940,11 +943,9 @@ export class IdiomGame extends Component {
     if (Math.hypot(p.x - this.drag.start.x, p.y - this.drag.start.y) < 12)
       return;
     this.drag.moved = true;
-    const card = this.drag.hit.card;
-    this.controller.selection =
-      card.source === "hand"
-        ? { source: "hand", uid: card.id }
-        : { source: "field", slot: card.id };
+    // V2.2：仅手牌卡可拖起；场上武将锁定（编译参考组件以点击目标位方式触发合成）
+    if (this.drag.hit.card.source === "hand")
+      this.controller.selection = { source: "hand", uid: this.drag.hit.card.id };
     this.dirty = true;
   }
   private touchEnd(event: EventTouch): void {
@@ -958,8 +959,18 @@ export class IdiomGame extends Component {
         const t = this.point(pos);
         return Math.abs(t.x - p.x) < 44 && Math.abs(t.y - p.y) < 44;
       });
-      if (index >= 0) c.slot(index);
-      else {
+      if (index >= 0 && drag.hit.card?.source === "hand") {
+        c.dropHandToSlot(index);
+      } else if (
+        index >= 0 &&
+        drag.hit.card?.source === "field" &&
+        drag.hit.card.fromSlot !== undefined &&
+        drag.hit.card.fromSlot !== index
+      ) {
+        // 场上→场上：请求合成并默认落目标位（本组件为编译参考，完整落位二选一 UI 见 preview）
+        c.requestFieldMerge(drag.hit.card.fromSlot, index);
+        if (c.session?.merge.pendingMerge) c.pickMergePosition("target");
+      } else {
         c.selection = null;
         c.notify();
       }

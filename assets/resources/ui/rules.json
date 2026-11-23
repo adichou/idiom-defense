@@ -6,7 +6,9 @@
   "meaningSeconds": 0.8,
   "tileFlySeconds": 0.15,
   "toastSeconds": 2.4,
-  "speedUnlockLevel": 5,
+  "mergePickDefaultMs": 300,
+  "discardLongPressMs": 600,
+  "speedUnlockLevel": 1,
   "speeds": [1, 2],
   "stages": [
     { "name": "初出茅庐", "subtitle": "提笔成词，落字为兵", "from": 1, "to": 4 },

@@ -1,11 +1,13 @@
 /**
- * 战斗内核（纯 TS，零引擎依赖）—— 详细设计 AD2 / §3.2。
- * 输入：LevelDef + balance + 轨道 + seed；输出：事件流。
- * 表现层（Cocos）与蒙特卡洛模拟器（tools/verifyLevels）消费同一份事件。
+ * 战斗内核（纯 TS，零引擎依赖）—— V2.0 §3.1 / §4.1 / §4.6 / §4.7。
+ * 状态机：prep → fight(波 1–20) → issue(4/8/12/16/20 波清空后，8s 暂停) →
+ *         bossIntro → bossFight → win / lose。
+ * Boss：30 名历史人物（bosses.json 驱动），四技能状态机（steal/hex/summon/shield），
+ * CD 从入场起算、0.5s 前摇、多技能错开 ≥2s、不吃控制；到终点驻留每 2s 扣 1（§4.7.3）。
  */
-import type { BalanceDef, LevelDef, MonsterKind, ProjectileType } from '../config/types';
+import type { BalanceDef, BossDef, BossSkillId, LevelDef, MonsterKind, ProjectileType } from '../config/types';
 import { Rng } from '../core/rng';
-import { PathTrack, TrackPoint } from './pathTrack';
+import { PathTrack, type TrackPoint } from './pathTrack';
 
 export interface GeneralStats {
   generalId: string;
@@ -27,12 +29,24 @@ interface MonsterEnt {
   dist: number;
   state: 'walk' | 'camp';
   campTick: number;
+  /** Boss 召唤的亲兵：不掉字（掉字仅属"每波 1 只"的波次精英，§4.3.1/§4.7.3 的解读） */
+  summoned?: boolean;
+  /** 由哪个 Boss 技能召唤（表现层溯源） */
+  summoner?: number;
 }
 
 interface GeneralEnt {
   slotIndex: number;
   stats: GeneralStats;
   cooldown: number;
+  /** 蛊惑眩晕剩余秒数：期间不攻击且冷却不恢复（§4.7.3 hex） */
+  stunLeft: number;
+}
+
+interface BossSkillState {
+  id: BossSkillId;
+  timer: number;
+  windupLeft: number;
 }
 
 export interface MonsterView {
@@ -44,6 +58,9 @@ export interface MonsterView {
   y: number;
   angle: number;
   state: 'walk' | 'camp';
+  summoned: boolean;
+  shielded: boolean;
+  casting: BossSkillId | null;
 }
 
 export interface GeneralView {
@@ -51,47 +68,73 @@ export interface GeneralView {
   stats: GeneralStats;
   x: number;
   y: number;
+  stunned: boolean;
 }
 
 export type BattleEvent =
   | { type: 'prepStart'; seconds: number }
   | { type: 'waveStart'; index: number; total: number }
-  | { type: 'monsterSpawn'; id: number; kind: MonsterKind }
+  | { type: 'waveCleared'; index: number; total: number }
+  | { type: 'monsterSpawn'; id: number; kind: MonsterKind; summoned: boolean }
   | { type: 'monsterDead'; id: number; kind: MonsterKind; dropChars: number }
   | { type: 'monsterLeak'; id: number; kind: MonsterKind }
+  | { type: 'issueStart'; refillIndex: number; wave: number; countdownSec: number }
+  | { type: 'issueEnd'; refillIndex: number }
+  | { type: 'bossIntro'; bossId: string; seconds: number }
+  | { type: 'bossEntrance'; bossId: string; id: number }
   | { type: 'bossCamp'; id: number }
+  | { type: 'bossSkillWindup'; id: number; skill: BossSkillId }
+  | { type: 'bossSkillCast'; id: number; skill: BossSkillId }
+  | { type: 'bossShieldUp'; id: number }
+  | { type: 'bossShieldDown'; id: number }
+  | { type: 'generalHexed'; slotIndex: number; durationSec: number }
   | { type: 'baseHpChanged'; hp: number; delta: number }
-  | { type: 'generalAttack'; slotIndex: number; monsterId: number; dmg: number; crit: boolean; projectileType: ProjectileType }
+  | {
+      type: 'generalAttack';
+      slotIndex: number;
+      monsterId: number;
+      dmg: number;
+      crit: boolean;
+      projectileType: ProjectileType;
+      /** Boss 护盾期间伤害灰显（§4.7.3 shield） */
+      grey: boolean;
+    }
   | { type: 'generalPlaced'; slotIndex: number; generalId: string }
   | { type: 'generalUpgraded'; slotIndex: number; level: number }
+  | { type: 'bossRepelled'; id: number; bossId: string }
   | { type: 'win'; durationSec: number }
   | { type: 'lose'; durationSec: number };
 
 export interface BattleCoreOptions {
   level: LevelDef;
   balance: BalanceDef;
+  boss: BossDef;
   track: PathTrack;
   rng: Rng;
   onEvent?: (e: BattleEvent) => void;
 }
 
-const HP_MUL: Record<MonsterKind, keyof BalanceDef['monster']> = {
-  normal: 'eliteHpMul', // 占位，normal 在下方特判 ×1
-  elite: 'eliteHpMul',
-  boss: 'bossHpMul',
-};
-const SPEED_MUL: Record<MonsterKind, keyof BalanceDef['monster']> = {
-  normal: 'eliteSpeedMul',
-  elite: 'eliteSpeedMul',
-  boss: 'bossSpeedMul',
-};
+export type BattleState =
+  | 'prep'
+  | 'fight'
+  | 'issue'
+  | 'bossIntro'
+  | 'bossFight'
+  | 'win'
+  | 'lose';
 
 export class BattleCore {
   readonly track: PathTrack;
+  readonly boss: BossDef;
   baseHp: number;
-  state: 'prep' | 'fight' | 'win' | 'lose' = 'prep';
-  /** 战斗时间（不含准备阶段），已由外部 dt 缩放（TimeService/模拟步长） */
+  state: BattleState = 'prep';
+  /** 战斗时间（不含准备/发字暂停/登场过场；受外部 timeScale 缩放） */
   time = 0;
+  /** 发字暂停剩余秒（真实时间，倍速无效，§4.6） */
+  issueLeft = 0;
+  issueIndex = 0;
+  /** Boss 登场过场剩余秒（真实时间） */
+  introLeft = 0;
 
   private readonly level: LevelDef;
   private readonly balance: BalanceDef;
@@ -99,7 +142,7 @@ export class BattleCore {
   private readonly onEvent: (e: BattleEvent) => void;
   private readonly monsters: MonsterEnt[] = [];
   private readonly generals = new Map<number, GeneralEnt>();
-  private spawnQueue: { kind: MonsterKind; at: number }[] = [];
+  private spawnQueue: { kind: MonsterKind; at: number; summoned: boolean }[] = [];
 
   private prepLeft: number;
   private waveIdx = -1;
@@ -107,15 +150,35 @@ export class BattleCore {
   private nextWaveAt: number | null = null;
   private aliveCount = 0;
   private monsterSeq = 1;
+  private bossEnt: MonsterEnt | null = null;
+  private bossShieldLeft = 0;
+  private readonly skills: BossSkillState[] = [];
+  private windupSkill: BossSkillState | null = null;
+  private lastCastAt = -Infinity;
 
   constructor(opts: BattleCoreOptions) {
     this.level = opts.level;
     this.balance = opts.balance;
+    this.boss = opts.boss;
     this.track = opts.track;
     this.rng = opts.rng;
     this.onEvent = opts.onEvent ?? (() => undefined);
     this.baseHp = opts.level.baseHp;
     this.prepLeft = opts.balance.prep.countdownSec;
+    // 技能 CD 从入场时开始计时：timer 初值 = intervalSec（§4.7.3 通用约束）
+    const cfg = opts.balance.boss;
+    for (const id of opts.boss.skills) {
+      if (id === 'none') continue;
+      const interval =
+        id === 'steal'
+          ? cfg.steal.intervalSec
+          : id === 'hex'
+            ? cfg.hex.intervalSec
+            : id === 'summon'
+              ? cfg.summon.intervalSec
+              : cfg.shield.cdSec;
+      this.skills.push({ id, timer: interval, windupLeft: 0 });
+    }
   }
 
   private emit(e: BattleEvent): void {
@@ -127,7 +190,7 @@ export class BattleCore {
     this.emit({ type: 'prepStart', seconds: this.balance.prep.countdownSec });
   }
 
-  /** 准备阶段可点击"开始"提前进入（需求 §3.2） */
+  /** 准备阶段可点击"开始"提前进入（§3.1） */
   skipPrep(): void {
     if (this.state === 'prep') this.beginFight();
   }
@@ -137,8 +200,18 @@ export class BattleCore {
     this.beginWave(0);
   }
 
+  // ── 波次调度（§4.1：固定 20 波；每波最后一只精英；间隔公式烘焙在 level）──
+
   private waveCount(): number {
     return this.level.waves;
+  }
+
+  /** 发字点前 2 波出怪频率降低 15%（§14.7 呼吸设计） */
+  private isPreRefillWave(waveIdx0: number): boolean {
+    const everyN = this.balance.refill.everyNWaves;
+    const wave1 = waveIdx0 + 1;
+    const nextRefill = Math.ceil(wave1 / everyN) * everyN;
+    return nextRefill - wave1 === 1 || nextRefill - wave1 === 2;
   }
 
   private beginWave(index: number): void {
@@ -146,21 +219,18 @@ export class BattleCore {
     this.waveStartAt = this.time;
     this.nextWaveAt = null;
     const total = this.waveCount();
-    const perWave = Math.ceil(this.level.monsterTotal / total);
-    const isLast = index === total - 1;
-    const size = isLast ? this.level.monsterTotal - perWave * (total - 1) : perWave;
+    const size = this.level.perWave;
+    const isFinal = index === total - 1;
 
-    // 波次构成：普通怪；第 3 波（index≥2）起每波 1 精英；最后一波含 Boss（需求 §4.1）
+    // 每波最后一只为精英（§4.1 怪物类型表）
     const kinds: MonsterKind[] = [];
-    const eliteCount = index >= 2 ? Math.min(this.balance.drop.eliteCount, size) : 0;
-    const bossCount = isLast ? 1 : 0;
-    for (let i = 0; i < eliteCount; i++) kinds.push('elite');
-    for (let i = 0; i < bossCount; i++) kinds.push('boss');
-    for (let i = kinds.length; i < size; i++) kinds.push('normal');
-    const ordered = this.rng.shuffle(kinds);
+    for (let i = 0; i < size - 1; i++) kinds.push('normal');
+    kinds.push('elite');
 
-    const interval = this.balance.waves.spawnIntervalSec;
-    this.spawnQueue = ordered.map((kind, j) => ({ kind, at: this.time + j * interval }));
+    let interval = this.level.spawnInterval;
+    if (isFinal) interval *= this.balance.waves.finalWaveSpawnMul; // 第 20 波间隔 −30%
+    else if (this.isPreRefillWave(index)) interval *= this.balance.waves.preRefillSpawnMul;
+    this.spawnQueue = kinds.map((kind, j) => ({ kind, at: this.time + j * interval, summoned: false }));
     this.emit({ type: 'waveStart', index, total });
   }
 
@@ -171,40 +241,55 @@ export class BattleCore {
       if (this.prepLeft <= 0) this.beginFight();
       return;
     }
+    if (this.state === 'issue') {
+      // 发字暂停：timeScale=0，倒计时走真实时间（§3.1 关键规则）
+      this.issueLeft -= dt;
+      if (this.issueLeft <= 0) this.endIssue();
+      return;
+    }
+    if (this.state === 'bossIntro') {
+      this.introLeft -= dt;
+      if (this.introLeft <= 0) this.spawnBoss();
+      return;
+    }
 
     this.time += dt;
     this.updateSpawns();
     this.updateMonsters(dt);
     this.updateGenerals(dt);
-    this.updateWaves();
+    if (this.state === 'fight') this.updateWaves();
+    if (this.state === 'bossFight') this.updateBossSkills(dt);
     this.checkEnd();
   }
 
   private updateSpawns(): void {
     while (this.spawnQueue.length > 0 && this.spawnQueue[0].at <= this.time) {
-      const { kind } = this.spawnQueue.shift()!;
-      this.spawnMonster(kind);
+      const { kind, summoned } = this.spawnQueue.shift()!;
+      this.spawnMonster(kind, summoned);
     }
   }
 
-  private spawnMonster(kind: MonsterKind): void {
+  private spawnMonster(kind: MonsterKind, summoned = false, atDist = 0): MonsterEnt {
     const m = this.balance.monster;
-    const hpMul = kind === 'normal' ? 1 : m[HP_MUL[kind]];
-    const speedMul = kind === 'normal' ? 1 : m[SPEED_MUL[kind]];
+    const hpMul = kind === 'normal' ? 1 : kind === 'elite' ? m.eliteHpMul : 1;
+    const speedMul = kind === 'normal' ? 1 : kind === 'elite' ? m.eliteSpeedMul : this.boss.speedMul;
+    const hp = kind === 'boss' ? this.level.bossHp : this.level.baseHpPerMonster * hpMul;
     const ent: MonsterEnt = {
       id: this.monsterSeq++,
       kind,
-      hp: this.level.baseHpPerMonster * hpMul,
-      maxHp: this.level.baseHpPerMonster * hpMul,
-      // pathScale 以走位时间等效实现：几何不动（保槽位覆盖），速度反比缩放（详细设计裁决 #13）
-      speed: (this.level.monsterSpeed * speedMul) / this.level.pathScale,
-      dist: 0,
+      hp,
+      maxHp: hp,
+      speed: this.level.monsterSpeed * speedMul,
+      dist: atDist,
       state: 'walk',
       campTick: 0,
+      summoned,
     };
     this.monsters.push(ent);
     this.aliveCount++;
-    this.emit({ type: 'monsterSpawn', id: ent.id, kind });
+    if (kind === 'boss') this.bossEnt = ent;
+    this.emit({ type: 'monsterSpawn', id: ent.id, kind, summoned });
+    return ent;
   }
 
   private updateMonsters(dt: number): void {
@@ -213,7 +298,7 @@ export class BattleCore {
         ent.dist += ent.speed * dt;
         if (ent.dist >= this.track.totalLength) {
           if (ent.kind === 'boss') {
-            // Boss 特殊规则：到终点不消失，驻留每 2s 扣 1 点（需求 §4.6）
+            // Boss 到终点驻留，每 2s 扣 1（§4.6）
             ent.state = 'camp';
             ent.campTick = 0;
             ent.dist = this.track.totalLength;
@@ -230,7 +315,6 @@ export class BattleCore {
         }
       }
     }
-    // 清理本步死亡（被击杀/漏怪）的实体
     for (let i = this.monsters.length - 1; i >= 0; i--) {
       if (this.monsters[i].hp <= 0) this.monsters.splice(i, 1);
     }
@@ -244,13 +328,18 @@ export class BattleCore {
   }
 
   private damageBase(delta: number): void {
-    if (this.state === 'lose') return;
+    if (this.state === 'lose' || this.state === 'win') return;
     this.baseHp -= delta;
     this.emit({ type: 'baseHpChanged', hp: this.baseHp, delta: -delta });
   }
 
   private updateGenerals(dt: number): void {
     for (const g of this.generals.values()) {
+      if (g.stunLeft > 0) {
+        // 蛊惑：停攻期间不重置/恢复攻击冷却（§4.7.3 hex）
+        g.stunLeft -= dt;
+        continue;
+      }
       g.cooldown -= dt;
       if (g.cooldown > 0) continue;
       const target = this.pickTarget(g);
@@ -259,7 +348,9 @@ export class BattleCore {
         continue;
       }
       const crit = this.rng.next() < g.stats.critRate;
-      const dmg = g.stats.atk * (crit ? this.balance.critDamage : 1);
+      let dmg = g.stats.atk * (crit ? this.balance.critDamage : 1);
+      const grey = target === this.bossEnt && this.bossShieldLeft > 0;
+      if (grey) dmg *= 1 - this.balance.boss.shield.reduce; // 护盾受伤 −40%（§4.7.3）
       target.hp -= dmg;
       this.emit({
         type: 'generalAttack',
@@ -268,13 +359,14 @@ export class BattleCore {
         dmg,
         crit,
         projectileType: g.stats.projectileType,
+        grey,
       });
       if (target.hp <= 0) this.killMonster(target);
       g.cooldown += 1 / g.stats.atkSpeed;
     }
   }
 
-  /** 选敌策略：射程内路径最靠前（pathDist 最大）的怪（需求 §5.2 targeting） */
+  /** 选敌策略：射程内路径最靠前的怪（沿用 V1.0 §5.2 targeting） */
   private pickTarget(g: GeneralEnt): MonsterEnt | null {
     const pos = this.track.slots[g.slotIndex];
     let best: MonsterEnt | null = null;
@@ -290,45 +382,172 @@ export class BattleCore {
   private killMonster(ent: MonsterEnt): void {
     ent.hp = 0;
     this.aliveCount--;
+    // 掉字：仅波次精英 1 字（普通怪 0、Boss 亲兵 0，§4.3.1）
     const drop =
-      ent.kind === 'normal'
-        ? this.rng.next() < this.balance.drop.normalRate
-          ? 1
-          : 0
-        : ent.kind === 'elite'
-          ? this.balance.drop.eliteCount
-          : this.balance.drop.bossCount;
+      ent.kind === 'elite' && !ent.summoned ? this.balance.drop.eliteCount : 0;
     this.emit({ type: 'monsterDead', id: ent.id, kind: ent.kind, dropChars: drop });
   }
 
   private updateWaves(): void {
     const total = this.waveCount();
-    if (this.waveIdx >= total - 1) return;
     const allSpawned = this.spawnQueue.length === 0;
-    if (allSpawned && this.aliveCount === 0 && this.nextWaveAt === null) {
-      this.nextWaveAt = this.time + this.balance.waves.clearGapSec;
+    if (allSpawned && this.aliveCount === 0 && this.nextWaveAt === null && this.state === 'fight') {
+      const wave1 = this.waveIdx + 1;
+      this.emit({ type: 'waveCleared', index: this.waveIdx, total });
+      if (wave1 % this.balance.refill.everyNWaves === 0) {
+        // 发字事件：第 4/8/12/16/20 波清空后（§3.1）；第 20 波清空后为 Boss 战补给
+        this.enterIssue();
+        return;
+      }
+      if (this.waveIdx < total - 1) this.nextWaveAt = this.time + this.level.waveInterval;
+      return;
     }
-    const forced = allSpawned && this.aliveCount > 0 && this.time - this.waveStartAt >= this.balance.waves.forceGapSec;
+    // 时间轴强制刷新（波开始后最多等这么久，§4.1；末波不再刷新新波）
+    const forced =
+      this.waveIdx < total - 1 &&
+      allSpawned &&
+      this.aliveCount > 0 &&
+      this.time - this.waveStartAt >= this.balance.waves.forceGapSec;
     if ((this.nextWaveAt !== null && this.time >= this.nextWaveAt) || forced) {
       this.beginWave(this.waveIdx + 1);
     }
   }
 
+  // ── 发字暂停（§3.1：timeScale=0，8s 自动恢复或手动继续）──
+
+  private enterIssue(): void {
+    this.state = 'issue';
+    this.issueIndex++;
+    this.issueLeft = this.balance.refill.pauseSec;
+    this.emit({
+      type: 'issueStart',
+      refillIndex: this.issueIndex,
+      wave: this.waveIdx + 1,
+      countdownSec: this.balance.refill.pauseSec,
+    });
+  }
+
+  /** 玩家点击"继续"提前结束发字暂停 */
+  continueIssue(): void {
+    if (this.state === 'issue') this.endIssue();
+  }
+
+  private endIssue(): void {
+    const idx = this.issueIndex;
+    this.emit({ type: 'issueEnd', refillIndex: idx });
+    if (idx >= this.refillCount()) {
+      // 第 5 次发字（第 20 波清空）结束后 → Boss 登场过场（§3.1 / §4.7.1）
+      this.state = 'bossIntro';
+      this.introLeft = this.balance.boss.entranceSec;
+      this.emit({ type: 'bossIntro', bossId: this.boss.id, seconds: this.balance.boss.entranceSec });
+      return;
+    }
+    this.state = 'fight';
+    this.beginWave(this.waveIdx + 1);
+  }
+
+  private refillCount(): number {
+    return this.level.waves / this.balance.refill.everyNWaves; // 20 / 4 = 5
+  }
+
+  // ── Boss（§4.7）──
+
+  skipBossIntro(): void {
+    if (this.state === 'bossIntro') this.spawnBoss();
+  }
+
+  private spawnBoss(): void {
+    this.state = 'bossFight';
+    const ent = this.spawnMonster('boss');
+    this.emit({ type: 'bossEntrance', bossId: this.boss.id, id: ent.id });
+  }
+
+  private updateBossSkills(dt: number): void {
+    const boss = this.bossEnt;
+    if (!boss || boss.hp <= 0) return;
+    if (this.bossShieldLeft > 0) {
+      this.bossShieldLeft -= dt;
+      if (this.bossShieldLeft <= 0) this.emit({ type: 'bossShieldDown', id: boss.id });
+    }
+    // 前摇进行中
+    if (this.windupSkill) {
+      this.windupSkill.windupLeft -= dt;
+      if (this.windupSkill.windupLeft <= 0) {
+        this.castSkill(this.windupSkill.id);
+        this.windupSkill = null;
+      }
+      return;
+    }
+    for (const s of this.skills) {
+      s.timer -= dt;
+      if (s.timer > 0) continue;
+      // 多技能不得同时释放，错开 ≥2s（§4.7.3）
+      if (this.time - this.lastCastAt < this.balance.boss.skillGapSec) continue;
+      // 0.5s 前摇（Boss 变红/举手）
+      s.windupLeft = this.balance.boss.windupSec;
+      this.windupSkill = s;
+      this.emit({ type: 'bossSkillWindup', id: boss.id, skill: s.id });
+      break;
+    }
+  }
+
+  private castSkill(skill: BossSkillId): void {
+    const boss = this.bossEnt;
+    if (!boss) return;
+    const cfg = this.balance.boss;
+    switch (skill) {
+      case 'steal':
+        this.emit({ type: 'bossSkillCast', id: boss.id, skill });
+        break; // 会话路由到 PuzzleCore.steal（§4.7.3）
+      case 'hex': {
+        const active = [...this.generals.values()].filter((g) => g.stunLeft <= 0);
+        if (active.length > 0) {
+          const victim = active[Math.floor(this.rng.next() * active.length)];
+          victim.stunLeft = cfg.hex.durationSec;
+          this.emit({ type: 'generalHexed', slotIndex: victim.slotIndex, durationSec: cfg.hex.durationSec });
+        }
+        this.emit({ type: 'bossSkillCast', id: boss.id, skill });
+        break;
+      }
+      case 'summon': {
+        for (let i = 0; i < cfg.summon.count; i++) {
+          const ent = this.spawnMonster('elite', true, Math.max(0, boss.dist - 6 - i * 12));
+          ent.summoner = boss.id;
+        }
+        this.emit({ type: 'bossSkillCast', id: boss.id, skill });
+        break;
+      }
+      case 'shield':
+        this.bossShieldLeft = cfg.shield.durationSec;
+        this.emit({ type: 'bossShieldUp', id: boss.id });
+        this.emit({ type: 'bossSkillCast', id: boss.id, skill });
+        break;
+      default:
+        break;
+    }
+    const interval =
+      skill === 'steal'
+        ? cfg.steal.intervalSec
+        : skill === 'hex'
+          ? cfg.hex.intervalSec
+          : skill === 'summon'
+            ? cfg.summon.intervalSec
+            : cfg.shield.cdSec;
+    const state = this.skills.find((s) => s.id === skill);
+    if (state) state.timer = interval;
+    this.lastCastAt = this.time;
+  }
+
   private checkEnd(): void {
-    if (this.state !== 'fight') return;
+    if (this.state !== 'fight' && this.state !== 'bossFight') return;
     if (this.baseHp <= 0) {
       this.state = 'lose';
       this.emit({ type: 'lose', durationSec: this.time });
       return;
     }
-    const total = this.waveCount();
-    if (
-      this.waveIdx === total - 1 &&
-      this.spawnQueue.length === 0 &&
-      this.aliveCount === 0 &&
-      this.monsters.every((m) => m.hp <= 0)
-    ) {
+    if (this.state === 'bossFight' && this.bossEnt && this.bossEnt.hp <= 0) {
       this.state = 'win';
+      this.emit({ type: 'bossRepelled', id: this.bossEnt.id, bossId: this.boss.id });
       this.emit({ type: 'win', durationSec: this.time });
     }
   }
@@ -339,7 +558,7 @@ export class BattleCore {
     if (this.state === 'win' || this.state === 'lose') return false;
     if (slotIndex < 0 || slotIndex >= this.track.slots.length) return false;
     if (this.generals.has(slotIndex)) return false;
-    this.generals.set(slotIndex, { slotIndex, stats, cooldown: 0 });
+    this.generals.set(slotIndex, { slotIndex, stats, cooldown: 0, stunLeft: 0 });
     this.emit({ type: 'generalPlaced', slotIndex, generalId: stats.generalId });
     return true;
   }
@@ -352,19 +571,25 @@ export class BattleCore {
     return true;
   }
 
-  /** 场上合成后，移除已被消耗阵位的攻击实体。 */
+  /** 场上合成确认后，移除被让出阵位的攻击实体 */
   removeGeneral(slotIndex: number): void {
     this.generals.delete(slotIndex);
   }
 
-  /** 复活（需求 §4.6）：基地恢复至 2 点、场上怪物全清（不掉字）、保留武将与波次进度 */
+  /** 复活（§4.6）：基地恢复至 4 点、清除小怪（Boss 血量保留）、保留武将与进度 */
   revive(): boolean {
     if (this.state !== 'lose') return false;
     this.baseHp = this.balance.ad.reviveBaseHp;
     this.aliveCount = 0;
-    this.monsters.length = 0;
+    for (let i = this.monsters.length - 1; i >= 0; i--) {
+      if (this.monsters[i].kind !== 'boss') this.monsters.splice(i, 1);
+    }
+    for (const m of this.monsters) {
+      m.hp = Math.max(m.hp, 1);
+      this.aliveCount++;
+    }
     this.emit({ type: 'baseHpChanged', hp: this.baseHp, delta: this.baseHp });
-    this.state = 'fight';
+    this.state = this.bossEnt && this.bossEnt.hp > 0 ? 'bossFight' : 'fight';
     return true;
   }
 
@@ -375,18 +600,40 @@ export class BattleCore {
       .filter((m) => m.hp > 0)
       .map((m) => {
         const p: TrackPoint = this.track.posAt(m.dist);
-        return { id: m.id, kind: m.kind, hp: m.hp, maxHp: m.maxHp, x: p.x, y: p.y, angle: p.angle, state: m.state };
+        return {
+          id: m.id,
+          kind: m.kind,
+          hp: m.hp,
+          maxHp: m.maxHp,
+          x: p.x,
+          y: p.y,
+          angle: p.angle,
+          state: m.state,
+          summoned: !!m.summoned,
+          shielded: m === this.bossEnt && this.bossShieldLeft > 0,
+          casting: this.windupSkill && m === this.bossEnt ? this.windupSkill.id : null,
+        };
       });
   }
 
   generalsView(): GeneralView[] {
     return [...this.generals.values()].map((g) => {
       const p = this.track.slots[g.slotIndex];
-      return { slotIndex: g.slotIndex, stats: g.stats, x: p.x, y: p.y };
+      return { slotIndex: g.slotIndex, stats: g.stats, x: p.x, y: p.y, stunned: g.stunLeft > 0 };
     });
   }
 
   waveProgress(): { current: number; total: number } {
-    return { current: this.waveIdx + 1, total: this.waveCount() };
+    return { current: Math.min(this.waveIdx + 1, this.waveCount()), total: this.waveCount() };
+  }
+
+  /** 距下一次发字还差几波（HUD 波次条副标，§7）：当前波即发字波时为 0（"本波清空后发字"） */
+  wavesToRefill(): number {
+    if (this.state === 'bossIntro' || this.state === 'bossFight' || this.state === 'win' || this.state === 'lose')
+      return 0;
+    const everyN = this.balance.refill.everyNWaves;
+    const wave1 = Math.max(1, this.waveIdx + 1);
+    if (wave1 % everyN === 0) return 0;
+    return Math.min(everyN * Math.floor(this.waveCount() / everyN), Math.ceil((wave1 + 1) / everyN) * everyN) - wave1;
   }
 }

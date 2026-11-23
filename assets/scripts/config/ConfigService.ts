@@ -1,13 +1,15 @@
 /**
- * 配置服务（纯 TS，零引擎依赖）—— 详细设计 AD3。
+ * 配置服务（纯 TS，零引擎依赖）—— 详细设计 AD3，V2.0 数据视图。
  * 运行时（Cocos 资源加载）与构建期工具（Node）共用同一份数据视图与派生逻辑。
  */
 import type {
   BalanceDef,
+  BossDef,
   GeneralDef,
+  GridAnchorDef,
   IdiomDef,
   LevelDef,
-  MapTemplate,
+  PathTemplate,
   Star,
   StarKey,
 } from './types';
@@ -17,7 +19,9 @@ export interface ConfigRaw {
   generals: GeneralDef[];
   balance: BalanceDef;
   levels: LevelDef[];
-  mapTemplates: MapTemplate[];
+  mapTemplates: PathTemplate[];
+  bosses: BossDef[];
+  gridAnchors: GridAnchorDef[];
 }
 
 export interface ResolvedStats {
@@ -37,7 +41,9 @@ export class ConfigService {
   readonly generals: GeneralDef[];
   readonly balance: BalanceDef;
   readonly levels: LevelDef[];
-  readonly mapTemplates: MapTemplate[];
+  readonly mapTemplates: PathTemplate[];
+  readonly bosses: BossDef[];
+  readonly gridAnchors: GridAnchorDef[];
 
   private readonly idiomById = new Map<string, IdiomDef>();
   private readonly idiomByWord = new Map<string, IdiomDef>();
@@ -45,7 +51,9 @@ export class ConfigService {
   private readonly prefixSet = new Set<string>();
   private readonly generalById = new Map<string, GeneralDef>();
   private readonly levelByNo = new Map<number, LevelDef>();
-  private readonly templateById = new Map<string, MapTemplate>();
+  private readonly templateById = new Map<string, PathTemplate>();
+  private readonly bossById = new Map<string, BossDef>();
+  private readonly bossByLevel = new Map<number, BossDef>();
 
   constructor(raw: ConfigRaw) {
     this.idioms = raw.idioms;
@@ -53,10 +61,16 @@ export class ConfigService {
     this.balance = raw.balance;
     this.levels = raw.levels;
     this.mapTemplates = raw.mapTemplates;
+    this.bosses = raw.bosses;
+    this.gridAnchors = raw.gridAnchors;
 
     for (const g of raw.generals) this.generalById.set(g.id, g);
     for (const t of raw.mapTemplates) this.templateById.set(t.id, t);
     for (const l of raw.levels) this.levelByNo.set(l.level, l);
+    for (const boss of raw.bosses) {
+      this.bossById.set(boss.id, boss);
+      this.bossByLevel.set(boss.level, boss);
+    }
     for (const i of raw.idioms) {
       this.idiomById.set(i.id, i);
       this.idiomByWord.set(i.word, i);
@@ -65,14 +79,6 @@ export class ConfigService {
         this.prefixSet.add(i.word.slice(0, len));
       }
     }
-  }
-
-  static buildPrefixSet(words: string[]): Set<string> {
-    const set = new Set<string>();
-    for (const w of words) {
-      for (let len = 1; len < w.length; len++) set.add(w.slice(0, len));
-    }
-    return set;
   }
 
   get idiomMap(): ReadonlyMap<string, IdiomDef> {
@@ -101,13 +107,25 @@ export class ConfigService {
     return l;
   }
 
-  template(id: string): MapTemplate {
+  template(id: string): PathTemplate {
     const t = this.templateById.get(id);
     if (!t) throw new Error(`map template not found: ${id}`);
     return t;
   }
 
-  /** 关羽动态星级查表（需求 §15.1.1：星级只在关卡开始时确定，本关内不变） */
+  boss(id: string): BossDef {
+    const b = this.bossById.get(id);
+    if (!b) throw new Error(`boss not found: ${id}`);
+    return b;
+  }
+
+  bossOfLevel(n: number): BossDef {
+    const b = this.bossByLevel.get(n);
+    if (!b) throw new Error(`boss of level not found: ${n}`);
+    return b;
+  }
+
+  /** 关羽动态星级查表（沿用 V1.0 §15.1.1：星级只在关卡开始时确定，本关内不变） */
   resolveStar(g: GeneralDef, levelNo: number): Star {
     if (g.starMode !== 'dynamic') return g.star;
     const curve = g.starCurve;
@@ -142,26 +160,18 @@ export class ConfigService {
     return stats;
   }
 
-  /** 第 n 关可用武将（unlockLevel ≤ n，需求 §5.2） */
+  /** 第 n 关可用武将（unlockLevel ≤ n，沿用 V1.0 §5.2） */
   unlockedGenerals(n: number): GeneralDef[] {
     return this.generals.filter((g) => g.unlockLevel <= n);
   }
 
-  /** 允许难度上限：n≤12 → 2，n≥13 → 3（需求 §6.2.1） */
-  difficultyCap(n: number): 2 | 3 {
-    return n <= 12 ? 2 : 3;
-  }
-
-  /** 第 n 关可用成语池（双重过滤：武将解锁 + 难度上限，需求 §6.2.2） */
+  /** 第 n 关可用成语池（武将解锁过滤；V2.0 发字难度过滤由各调用方按场景处理） */
   availableIdioms(n: number): IdiomDef[] {
-    const cap = this.difficultyCap(n);
-    return this.idioms.filter(
-      (i) => i.difficulty <= cap && this.general(i.generalId).unlockLevel <= n,
-    );
+    return this.idioms.filter((i) => this.general(i.generalId).unlockLevel <= n);
   }
 }
 
-/** 升阶成长（需求 §4.5：相对上一级乘算 + 暴击百分点累加，上限截断） */
+/** 升阶成长（V2.0 §4.5：相对上一级乘算 + 暴击百分点累加，上限截断） */
 export function applyLevelUp(
   stats: ResolvedStats,
   levelUp: BalanceDef['levelUp'],

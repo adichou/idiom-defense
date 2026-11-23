@@ -10,3 +10,6 @@ library/
 temp/
 local/
 build/
+
+# ZCode 本地会话文件
+.zcode/
