@@ -586,7 +586,7 @@ async function boot(): Promise<void> {
           html: `<div class="result-hd"><span class="eyebrow">第 ${pad(r.levelNo)} 关 · ${r.win ? "落字有声，寸土不让" : "胜负之间，再谋一计"}</span><h2 class="kai">${r.win ? "守城成功" : "再接再厉"}</h2><div class="stars">${r.win ? "★".repeat(r.stars) + "☆".repeat(3 - r.stars) : "☆☆☆"}</div></div>
           <div class="result-body"><div class="res-stats"><div><b>${clock(r.durationSec)}</b><span>用时</span></div><div><b>${r.idioms.length}</b><span>拼出成语</span></div><div><b>${r.baseHpLeft}<small> / ${r.baseHpMax}</small></b><span>剩余生命</span></div></div>
           <div class="res-title">本局成语回顾</div><div class="idiom-list">${chips || `<p>还没有拼出成语——先从开局的字块试试。</p>`}</div>
-          <div class="narr">${r.win ? `本局小结：你拼出了 <b>${r.idioms.length} 个成语</b>，其中 <b>${first.size} 个是首次</b>；击退了「${r.bossName}」，警世录收录 <b>${r.bossIdiom}</b>。` : `本局小结：虽未守住，你仍拼出了 <b>${r.idioms.length} 个成语</b>，其中 <b>${first.size} 个是首次</b>。把学到的组合再用一次，定能击退「${r.bossName}」。`}</div>
+          <div class="narr">${r.win ? `本局小结：你拼出了 <b>${r.idioms.length} 个成语</b>，其中 <b>${first.size} 个是首次</b>；击退了「${r.bossName}」，警世录收录 <b>${r.bossIdiom}</b>。` : `本局小结：虽未守住，你仍拼出了 <b>${r.idioms.length} 个成语</b>，其中 <b>${first.size} 个是首次</b>。已返还 ${config.balance.stamina.costPerLevel} 点体力，把学到的组合再用一次，定能击退「${r.bossName}」。`}</div>
           <div class="res-title">三星条件</div><div class="cond">★ 通关${mark(r.starConditions.cleared)}<br />★★ 剩余生命 ≥ ${config.balance.stars.hpForTwoStars}${mark(r.starConditions.hpTwo)}<br />★★★ 用时 ≤ ${timeTarget} 秒${mark(r.starConditions.timeThree)}</div></div>
           <div class="result-btns">${button("retry", "再战此关", "btn ghost")}${r.win && r.levelNo < config.levels.length ? button("next", `下一关${icon("arrow", 22)}`, "btn primary") : ""}${revive ? button("revive", `看广告继续（剩 ${game.revivesLeft} 次）`, "btn ad") : ""}${button("leave", "返回战卷", "btn text")}</div>`,
         };
@@ -848,6 +848,14 @@ async function boot(): Promise<void> {
         break;
       case "slot":
         if (game.selection) game.dropHandToSlot(n);
+        break;
+      case "return":
+        // 点击拼词槽内字块：退回字块槽（§7 交互表）
+        game.giveBack(n);
+        break;
+      case "clear":
+        // 清空拼词槽：全部退回候选区
+        game.giveBack();
         break;
       case "speed":
         game.cycleSpeed();

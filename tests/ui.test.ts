@@ -274,7 +274,7 @@ test("通过界面命令完成首关：结算解锁、图鉴收录、三星记�
   );
 });
 
-test("失败不返还，复活广告中途关闭后仍能放弃返回", () => {
+test("失败返还体力（2026-11-24 测试反馈），复活广告中途关闭后仍能放弃返回", () => {
   const { game, save } = setup();
   save.data.maxUnlockedLevel = 2;
   game.enterLevel(2);
@@ -282,6 +282,11 @@ test("失败不返还，复活广告中途关闭后仍能放弃返回", () => {
   game.session!.skipPrep();
   for (let t = 0; t < 900 && game.session!.state !== "lose"; t += 0.5) tick(game, 0.5);
   assert.equal(game.session!.state, "lose");
+  assert.equal(
+    save.data.stamina,
+    config.balance.stamina.init,
+    "失败结算即返还预扣的体力",
+  );
   game.requestAd({ kind: "revive" });
   game.completeMockAd(false);
   assert.equal(game.modal, "result");
@@ -289,8 +294,55 @@ test("失败不返还，复活广告中途关闭后仍能放弃返回", () => {
   game.leave();
   assert.equal(
     save.data.stamina,
-    config.balance.stamina.init - config.balance.stamina.costPerLevel,
+    config.balance.stamina.init,
+    "放弃返回不重复追加返还",
   );
+});
+
+test("失败返还每关一次：复活后再败不重复返还", () => {
+  const { game, save } = setup();
+  save.data.maxUnlockedLevel = 2;
+  game.enterLevel(2);
+  game.session!.skipPrep();
+  for (let t = 0; t < 900 && game.session!.state !== "lose"; t += 0.5) tick(game, 0.5);
+  assert.equal(game.session!.state, "lose");
+  game.requestAd({ kind: "revive" });
+  game.completeMockAd(true);
+  assert.equal(game.revivesLeft, config.balance.ad.revivePerLevel - 1);
+  assert.notEqual(game.session!.state, "lose", "复活后继续战斗");
+  for (let t = 0; t < 900 && game.session!.state !== "lose"; t += 0.5) tick(game, 0.5);
+  assert.equal(game.session!.state, "lose");
+  assert.equal(
+    save.data.stamina,
+    config.balance.stamina.init,
+    "复活后再次失败不重复返还",
+  );
+});
+
+test("拼词槽退回与清空：字块回到候选区（2026-11-24 测试反馈：清空按钮无响应）", () => {
+  const { game } = setup();
+  game.enterLevel();
+  const s = game.session!;
+  const live = () => s.puzzle.slots.filter(Boolean).length;
+  const before = live();
+  const peach = s.puzzle.slots.findIndex((t) => t?.char === "桃");
+  assert.ok(peach >= 0, "开局批应含「桃」");
+  game.pick(peach);
+  assert.equal(s.puzzle.tray.length, 1, "字已选入拼词槽");
+  assert.equal(live(), before - 1);
+  game.giveBack(0);
+  assert.equal(s.puzzle.tray.length, 0, "单字退回");
+  assert.equal(live(), before);
+  game.pick(s.puzzle.slots.findIndex((t) => t?.char === "桃"));
+  game.giveBack();
+  assert.equal(s.puzzle.tray.length, 0, "清空全部退回");
+  assert.equal(live(), before);
+});
+
+test("预览层动作分发已接线清空/退回（回归守护：预览层无 DOM 测试，做源码断言）", () => {
+  const src = readFileSync(new URL("../preview/main.ts", import.meta.url), "utf8");
+  assert.match(src, /case "return":\s*\/\/[^\n]*\n\s*game\.giveBack\(n\);/);
+  assert.match(src, /case "clear":\s*\/\/[^\n]*\n\s*game\.giveBack\(\);/);
 });
 
 test("图鉴：警世录 30 卡按档分组，未解锁灰显（§14.2）", () => {

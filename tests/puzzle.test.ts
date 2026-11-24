@@ -238,3 +238,54 @@ test('第 1 关会话：开局字可完整拼出 openingIdioms（构建期硬保
     assert.ok(hit, `开局成语 ${idiom.word} 应命中`);
   }
 });
+
+test('废字替换：已拼出成语的专属字不再重复投放，换为未用成语缺失字（2026-11-24 测试反馈）', () => {
+  const p = makePuzzle();
+  p.initOpening(['桃', '园', '结', '义', '火', '烧', '连', '营', '甲', '乙']);
+  spell(p, '桃园结义', [0, 1, 2, 3]);
+  const r = p.issueBatch(['桃', '园', '结', '义', '甲', '乙', '丙', '丁', '戊', '己'], 11);
+  const chars = r.placed.map((t) => t.char);
+  assert.equal(chars.length, 10, '投放字数不变');
+  for (const c of '桃园结义') {
+    assert.ok(!chars.includes(c), `已用成语专属字「${c}」不应再次投放`);
+  }
+  for (const c of '刮骨疗毒') {
+    assert.ok(chars.includes(c), `未用成语缺失字「${c}」应补入本批`);
+  }
+});
+
+test('废字替换：无可换字（成语全部拼出）时保留原字', () => {
+  const p = makePuzzle({ rerollIdioms: [config.idiom('GY01')] });
+  p.initOpening(['桃', '园', '结', '义', '火', '烧', '连', '营', '甲', '乙']);
+  spell(p, '桃园结义', [0, 1, 2, 3]);
+  const r = p.issueBatch(['桃', '园', '结', '义', '水', '淹', '七', '军', '刀', '赴'], 12);
+  assert.deepEqual(
+    r.placed.map((t) => t.char),
+    ['桃', '园', '结', '义', '水', '淹', '七', '军', '刀', '赴'],
+    '无未用成语时批内字保持不变',
+  );
+});
+
+test('废字替换：批内保底成语缺字时自动补齐（§4.3.2 硬保证的运行时落点）', () => {
+  const p = makePuzzle();
+  p.initOpening(['火', '烧', '连', '营', '甲', '乙', '丙', '丁', '戊', '己']);
+  const r = p.issueBatch(['桃', '园', '甲', '乙', '丙', '丁', '戊', '己', '庚', '辛'], 13);
+  const chars = r.placed.map((t) => t.char);
+  for (const c of '桃园结义') {
+    assert.ok(chars.includes(c), `保底成语字「${c}」应完整投放`);
+  }
+});
+
+test('精英掉字：只从"未使用成语所需"的字中抽取（2026-11-24 测试反馈）', () => {
+  const p = makePuzzle({
+    charPoolWeights: { 桃: 4, 园: 4, 结: 4, 义: 4, 刮: 1, 骨: 1, 疗: 1, 毒: 1 },
+  });
+  p.initOpening(['桃', '园', '结', '义', '火', '烧', '连', '营', '甲', '乙']);
+  spell(p, '桃园结义', [0, 1, 2, 3]);
+  // 剩余 6 格全部用于掉字，验证掉的字始终属于未使用成语（GY06 刮骨疗毒）
+  for (let i = 0; i < 6; i++) {
+    const drop = p.eliteDrop();
+    assert.ok(drop.placed, '槽位未满时应可掉字');
+    assert.ok('刮骨疗毒'.includes(drop.char!), `掉字「${drop.char}」应属于未使用成语`);
+  }
+});

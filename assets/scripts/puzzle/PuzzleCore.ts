@@ -232,8 +232,11 @@ export class PuzzleCore {
         overflowDropped.push(victim);
       }
     }
-    // ③ 投放新批（gen=new）
-    const placed = this.placeBatch(chars, newGen);
+    // ③ 废字替换（§4.3.2 填充字"保证不浪费"）：已拼出成语的专属字不再重复投放，
+    //    就地换成未使用成语缺失的字（优先补最接近成词者），无可换时保留原字
+    const effective = this.replacePureDeadChars(chars);
+    // ④ 投放新批（gen=new）
+    const placed = this.placeBatch(effective, newGen);
     this.generation = newGen;
     this.lastIssued = { batchIndex: this.batchIndex, generation: newGen, isReroll, recycled, overflowDropped, placed };
     this.emit({
@@ -241,11 +244,70 @@ export class PuzzleCore {
       batchIndex: this.batchIndex,
       generation: newGen,
       isReroll,
-      chars,
+      chars: effective,
       recycled,
       overflowDropped,
     });
     return this.lastIssued;
+  }
+
+  /**
+   * 未使用成语的字 → 需求总配额（废字替换与精英掉字共用，§4.3.2）。
+   * 只统计未拼出（used 之外）的成语；配额为 0 的字在本关内不可能再有用。
+   */
+  private unusedCharNeeds(): Map<string, number> {
+    const need = new Map<string, number>();
+    for (const idiom of this.deps.rerollIdioms) {
+      if (this.used.has(idiom.id)) continue;
+      for (const [c, n] of countChars(idiom.chars)) need.set(c, (need.get(c) ?? 0) + n);
+    }
+    return need;
+  }
+
+  /**
+   * 发字前就地替换"纯废字"：不属于任何未使用成语的字（本关内永远无用，
+   * 即 §4.3.2"已拼出成语不重复作为保底"的运行时落点）。换成未使用成语的
+   * 缺失字，优先补齐最接近成词（缺失最少）的成语；无可换字时保留原字。
+   * 槽内已有的超额字不在此替换：它们仍可能随软引导区间（miss≤3）重新变有用。
+   */
+  private replacePureDeadChars(chars: string[]): string[] {
+    const need = this.unusedCharNeeds();
+    if (need.size === 0) return chars;
+    const out = [...chars];
+    const have = countChars([
+      ...this.liveTiles().map((t) => t.char),
+      ...this.tray.map((t) => t.tile.char),
+      ...out,
+    ]);
+    for (let i = 0; i < out.length; i++) {
+      if ((need.get(out[i]) ?? 0) > 0) continue;
+      const missing = this.nearestMissingChar(have);
+      if (!missing) break;
+      out[i] = missing;
+      have.set(missing, (have.get(missing) ?? 0) + 1);
+    }
+    return out;
+  }
+
+  /** 未使用成语中"缺失字"的选取：缺失最少的成语优先（最接近成词），随机打破平局 */
+  private nearestMissingChar(have: Map<string, number>): string | null {
+    let best: { idiom: IdiomDef; miss: string[] } | null = null;
+    const ties: { idiom: IdiomDef; miss: string[] }[] = [];
+    for (const idiom of this.deps.rerollIdioms) {
+      if (this.used.has(idiom.id)) continue;
+      const miss = missingChars(idiom.chars, have);
+      if (miss.length === 0) continue;
+      if (!best || miss.length < best.miss.length) {
+        best = { idiom, miss };
+        ties.length = 0;
+        ties.push(best);
+      } else if (miss.length === best.miss.length) {
+        ties.push({ idiom, miss });
+      }
+    }
+    if (!best) return null;
+    const chosen = this.deps.rng.pick(ties);
+    return this.deps.rng.pick(chosen.miss);
   }
 
   private placeBatch(chars: string[], generation: number): CharTile[] {
@@ -304,7 +366,12 @@ export class PuzzleCore {
     }
     const chars = Object.keys(this.deps.charPoolWeights);
     if (chars.length === 0) return '之';
-    return this.deps.rng.pickWeighted(chars, chars.map((ch) => this.deps.charPoolWeights[ch]));
+    // 优先从"未使用成语所需"的字中按频次加权（§4.3.2 保证不浪费，不再掉已用成语的专属字）；
+    // 全部无用（成语拼完）时退回原池
+    const need = this.unusedCharNeeds();
+    const alive = chars.filter((ch) => (need.get(ch) ?? 0) > 0);
+    const pool = alive.length > 0 ? alive : chars;
+    return this.deps.rng.pickWeighted(pool, pool.map((ch) => this.deps.charPoolWeights[ch]));
   }
 
   // ── Boss 贪腐：偷字（优先废字，§4.7.3）──
