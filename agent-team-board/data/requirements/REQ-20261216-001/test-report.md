@@ -125,8 +125,75 @@ ok 4 - 后台挂起：suspend 冻结时钟，回到前台仍需手动继续
 
 ## 合回后复验
 
-依赖安装尚未运行。
+- 2026-12-16T15:38:38.637Z · /Users/adichou/Documents/src/idiom-defense · 46db695061e8d7eac64222b60a50e77bf2f4973c · `npm install` · 通过（退出码 0）
 
-关联用例尚未运行。
+- 2026-12-16T15:38:39.720Z · /Users/adichou/Documents/src/idiom-defense · 46db695061e8d7eac64222b60a50e77bf2f4973c · `node --test --test-name-pattern ^(?:npm test 发现配置覆盖全部测试文件且无失效通配|UI 迁移用例文件已就位|export 分区只保留内核与数据守护入口|测试运行时放行 serve-preview 的 TypeScript bin shebang)$ tests/config/package.test.mjs` · 通过（退出码 0）
+
+````text
+ok 1 - npm test 发现配置覆盖全部测试文件且无失效通配
+ok 2 - export 分区只保留内核与数据守护入口
+ok 3 - UI 迁移用例文件已就位
+ok 4 - 测试运行时放行 serve-preview 的 TypeScript bin shebang
+````
+
+- 2026-12-16T15:38:39.863Z · /Users/adichou/Documents/src/idiom-defense · 46db695061e8d7eac64222b60a50e77bf2f4973c · `node --import tsx --test --test --test-name-pattern ^(?:战斗控制面：发字暂停冻结波次，换字广告放行，暂停弹窗与倍速，退出返还体力（§3\.1/§4\.3\.4）|失败与复活：失败结算即返还体力，复活广告看完恢复续战，再败不重复返还（§4\.6）|首关通关持久化：引导开战、Boss 过场与守城结算、解锁图鉴与家长模式（A1/§14\.2）)$ tests/ui/battle.test.ts` · 通过（退出码 0）
+
+````text
+ok 1 - 战斗控制面：发字暂停冻结波次，换字广告放行，暂停弹窗与倍速，退出返还体力（§3.1/§4.3.4）
+ok 2 - 失败与复活：失败结算即返还体力，复活广告看完恢复续战，再败不重复返还（§4.6）
+ok 3 - 首关通关持久化：引导开战、Boss 过场与守城结算、解锁图鉴与家长模式（A1/§14.2）
+````
+
+- 2026-12-16T15:39:03.547Z · /Users/adichou/Documents/src/idiom-defense · 46db695061e8d7eac64222b60a50e77bf2f4973c · `node --import tsx --test --test --test-name-pattern ^(?:拼词三分支与退字清空：命中、前缀、拒绝退回，长按弃字（§4\.2/§4\.3\.3）|批次经济：连击文思泉涌、已拼成语字不再投放、两代回收与换字保底（§4\.3/§14\.1）)$ tests/ui/puzzle.test.ts` · 通过（退出码 0）
+
+````text
+ok 1 - 拼词三分支与退字清空：命中、前缀、拒绝退回，长按弃字（§4.2/§4.3.3）
+ok 2 - 批次经济：连击文思泉涌、已拼成语字不再投放、两代回收与换字保底（§4.3/§14.1）
+````
+
+- 2026-12-16T15:39:11.008Z · /Users/adichou/Documents/src/idiom-defense · 46db695061e8d7eac64222b60a50e77bf2f4973c · `node --import tsx --test --test --test-name-pattern ^(?:上阵与手牌合成：点选上阵锁定，异级拒绝提示，手牌间升阶（§4\.4/§4\.5）|场上合成：落位二选一，留 A/留 B 各自落位（V2\.2 §4\.2\.3）|广告升级：仅 lv1 手牌可升，中途关闭不发奖，家长模式隐藏入口（§4\.8）)$ tests/ui/merge.test.ts` · 通过（退出码 0）
+
+````text
+ok 1 - 上阵与手牌合成：点选上阵锁定，异级拒绝提示，手牌间升阶（§4.4/§4.5）
+ok 2 - 场上合成：落位二选一，留 A/留 B 各自落位（V2.2 §4.2.3）
+ok 3 - 广告升级：仅 lv1 手牌可升，中途关闭不发奖，家长模式隐藏入口（§4.8）
+````
+
+- 2026-12-16T15:39:32.287Z · /Users/adichou/Documents/src/idiom-defense · 46db695061e8d7eac64222b60a50e77bf2f4973c · `node --import tsx --test --test --test-name-pattern ^(?:M1 轨道：S_MAIN 等距采样与烘焙格位（V2\.0 §4\.2\.1）|Boss 驻留：到终点不消失，每 2 秒扣 1 点直至失败（§4\.6）|Boss 技能内核时序：召唤亲兵 / 护盾减伤（§4\.7\.3）|上阵位契约：越界槽位拒绝)$ tests/export/battlecore.test.ts` · 通过（退出码 0）
+
+````text
+ok 1 - M1 轨道：S_MAIN 等距采样与烘焙格位（V2.0 §4.2.1）
+ok 2 - Boss 驻留：到终点不消失，每 2 秒扣 1 点直至失败（§4.6）
+ok 3 - Boss 技能内核时序：召唤亲兵 / 护盾减伤（§4.7.3）
+ok 4 - 上阵位契约：越界槽位拒绝
+````
+
+- 2026-12-16T15:39:32.455Z · /Users/adichou/Documents/src/idiom-defense · 46db695061e8d7eac64222b60a50e77bf2f4973c · `node --import tsx --test --test --test-name-pattern ^(?:手牌上限 8 张（§4\.4）|场上→场上合成：取消复位与挂起重复请求拒绝（V2\.2 §4\.2\.3）)$ tests/export/mergecore.test.ts` · 通过（退出码 0）
+
+````text
+ok 1 - 手牌上限 8 张（§4.4）
+ok 2 - 场上→场上合成：取消复位与挂起重复请求拒绝（V2.2 §4.2.3）
+````
+
+- 2026-12-16T15:39:32.611Z · /Users/adichou/Documents/src/idiom-defense · 46db695061e8d7eac64222b60a50e77bf2f4973c · `node --import tsx --test --test --test-name-pattern ^(?:6 字长短语：过五关斩六将 → 难度③直接 lv2（§4\.5）|溢出保护：>18 时随机删上批 2 字，seed 可复现（V2\.2 §4\.3\.3\.1）|Boss 贪腐：优先偷废字（§4\.7\.3）|废字替换：无可换字（成语全部拼出）时保留原字|精英掉字：只从"未使用成语所需"的字中抽取（2026-11-24 测试反馈）|精英掉字：满 18 格作废（§4\.3\.1）)$ tests/export/puzzlecore.test.ts` · 通过（退出码 0）
+
+````text
+ok 1 - 6 字长短语：过五关斩六将 → 难度③直接 lv2（§4.5）
+ok 2 - 溢出保护：>18 时随机删上批 2 字，seed 可复现（V2.2 §4.3.3.1）
+ok 3 - Boss 贪腐：优先偷废字（§4.7.3）
+ok 4 - 废字替换：无可换字（成语全部拼出）时保留原字
+ok 5 - 精英掉字：只从"未使用成语所需"的字中抽取（2026-11-24 测试反馈）
+ok 6 - 精英掉字：满 18 格作废（§4.3.1）
+````
+
+- 2026-12-16T15:39:32.768Z · /Users/adichou/Documents/src/idiom-defense · 46db695061e8d7eac64222b60a50e77bf2f4973c · `node --import tsx --test --test --test-name-pattern ^(?:v1 存档迁移：保留进度与体力，清空图鉴（§4\.9）|离线恢复按整周期累积，满体力与时间回拨重置计时|存储被禁用或损坏时可进入游戏，写入失败不崩溃|后台挂起：suspend 冻结时钟，回到前台仍需手动继续)$ tests/export/controller.test.ts` · 通过（退出码 0）
+
+````text
+ok 1 - v1 存档迁移：保留进度与体力，清空图鉴（§4.9）
+ok 2 - 离线恢复按整周期累积，满体力与时间回拨重置计时
+ok 3 - 存储被禁用或损坏时可进入游戏，写入失败不崩溃
+ok 4 - 后台挂起：suspend 冻结时钟，回到前台仍需手动继续
+````
+
 
 完整命令和日志保存在 `/Users/adichou/Documents/src/idiom-defense/agent-team-board/runtime/commits/verification/REQ-20261216-001/1797435464861-343957e6`。
