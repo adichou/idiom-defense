@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUG-20261217-001 · 观察快照与种子固定 · 交互演示</title>
+<style>
+  :root { --ink:#2b2a26; --paper:#f6f2e9; --line:#d8cfba; --gold:#b8860b; --ok:#2e7d32; --bad:#b3402a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--paper); }
+  header { padding:16px 20px; border-bottom:2px solid var(--line); }
+  header h1 { font-size:18px; margin:0 0 4px; }
+  header p { font-size:13px; margin:0; color:#6b6355; }
+  main { max-width:960px; margin:0 auto; padding:16px 20px 40px; display:grid; grid-template-columns:1fr 320px; gap:16px; }
+  @media (max-width:860px){ main { grid-template-columns:1fr; } }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  h2 { font-size:15px; margin:0 0 10px; color:var(--gold); }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+  field { font-size:13px; }
+  #seed { width:110px; padding:4px 8px; border:1px solid var(--line); border-radius:6px; font:inherit; }
+  button { font:inherit; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button:hover { border-color:var(--gold); }
+  button.primary { background:var(--gold); color:#fff; border-color:var(--gold); }
+  #board { display:flex; gap:12px; justify-content:center; min-height:150px; align-items:center; padding:16px;
+           background:repeating-linear-gradient(45deg,#fbf8f0 0 12px,#f4efe2 12px 24px); border:1px dashed var(--line); border-radius:8px; }
+  .card { width:96px; height:130px; border-radius:10px; border:2px solid #8c1f28; background:linear-gradient(160deg,#fdf6ec,#f3e2c7);
+          display:flex; flex-direction:column; align-items:center; justify-content:center; cursor:grab; user-select:none; }
+  .card .name { font-size:16px; font-weight:700; }
+  .card .lv { font-size:12px; color:#8c1f28; margin-top:4px; }
+  .card .atk { font-size:12px; color:#6b6355; margin-top:2px; }
+  .card.dragging { opacity:.6; }
+  #toast { min-height:20px; font-size:13px; color:var(--bad); margin-top:8px; }
+  #snapshot { font-family:ui-monospace,Menlo,monospace; font-size:12px; white-space:pre-wrap; background:#2b2a26; color:#d9e6c3;
+              border-radius:8px; padding:10px; min-height:180px; }
+  .pick { position:fixed; inset:0; background:rgba(0,0,0,.35); display:none; align-items:center; justify-content:center; }
+  .pick.show { display:flex; }
+  .pick .panel { background:#fff; border-radius:10px; padding:18px 20px; text-align:center; }
+  .pick .panel p { margin:0 0 12px; font-size:14px; }
+  .log { margin:8px 0 0; font-size:13px; color:#6b6355; }
+</style>
+</head>
+<body>
+<header>
+  <h1>测试构建双入口 · 交互演示（SPEC-1 / SPEC-2）</h1>
+  <p>模拟游戏页：设置固定种子 → 开局（牌面由种子决定）→ 拖拽武将合成 → 在「观察快照」面板读回本局种子、有限 RNG 记录与格位武将实际攻击力。异常路径：清空种子、拖到空处取消。</p>
+</header>
+<main>
+  <section>
+    <h2>战场（可拖拽合成）</h2>
+    <div class="row">
+      <label for="seed">固定种子（SPEC-2）：<input id="seed" type="number" value="20261217"></label>
+      <button id="start" class="primary">开局</button>
+      <button id="clearSeed">清空种子（恢复 Date.now）</button>
+    </div>
+    <div id="board"></div>
+    <div id="toast"></div>
+    <p class="log" id="runLog"></p>
+    <div class="pick" id="pick">
+      <div class="panel">
+        <p>合成落位 · 二选一</p>
+        <button id="pickA">留 A 位</button> <button id="pickB" class="primary">留 B 位 ✓</button>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h2>观察快照（SPEC-1，只读）</h2>
+    <div id="snapshot">尚未开局。点击「开局」后，此处显示页面全局 __idiomObservation 的当前内容：
+seed / rngLog（有界 ≤8 条演示）/ slot(index)。</div>
+    <p class="log">演示口径：rngLog 记录本局真实采样原始返回值；slot(index) 返回格位武将的 generalId / level / star / atk，均来自实际游戏状态。</p>
+  </section>
+</main>
+<script>
+  // mulberry32：与项目 Rng 同算法，仅用于演示牌面/抽卡的种子效果
+  function mulberry32(seed) {
+    let s = seed >>> 0;
+    return function () {
+      s |= 0; s = (s + 0x6D2B79F5) | 0;
+      let t = Math.imul(s ^ (s >>> 15), 1 | s);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  const LV_ATK = { 1: 40, 2: 56, 3: 89.6 }; // 2★ 关羽升阶演示值（真实游戏经 levelUp 倍率计算）
+  let slots = [null, null];                 // 演示仅两格
+  let rngLog = [];
+  let rng = null;
+  let seedUsed = null;
+  let drag = null;
+
+  const board = document.getElementById('board');
+  const toast = document.getElementById('toast');
+  const snap = document.getElementById('snapshot');
+  const pick = document.getElementById('pick');
+  const runLog = document.getElementById('runLog');
+
+  function render() {
+    board.innerHTML = '';
+    slots.forEach((unit, index) => {
+      const el = document.createElement('div');
+      if (!unit) {
+        el.className = 'card';
+        el.style.borderStyle = 'dashed';
+        el.style.background = 'transparent';
+        el.innerHTML = '<div class="lv">空格位</div>';
+        el.addEventListener('dragover', e => e.preventDefault());
+        el.addEventListener('drop', () => onDrop(index));
+        board.appendChild(el);
+        return;
+      }
+      el.className = 'card';
+      el.draggable = true;
+      el.innerHTML = `<div class="name">关羽</div><div class="lv">Lv${unit.level}</div><div class="atk">攻 ${unit.atk}</div>`;
+      el.addEventListener('dragstart', () => { drag = index; el.classList.add('dragging'); });
+      el.addEventListener('dragend', () => el.classList.remove('dragging'));
+      el.addEventListener('dragover', e => e.preventDefault());
+      el.addEventListener('drop', () => onDrop(index));
+      board.appendChild(el);
+    });
+    const obs = window.__idiomObservation;
+    snap.textContent = obs ? JSON.stringify({
+      seed: obs.seed,
+      rngLog: obs.rngLog,
+      slot0: obs.slot(0),
+      slot1: obs.slot(1),
+    }, null, 2) : '尚未开局。';
+  }
+
+  // 演示用只读快照：数据全部来自上方实际对局状态，测试/页面只读
+  window.__idiomObservation = null;
+
+  function start() {
+    const raw = document.getElementById('seed').value.trim();
+    seedUsed = raw === '' ? (Date.now() >>> 0) : Number(raw) >>> 0;
+    rng = mulberry32(seedUsed);
+    rngLog = [];
+    // 开局牌面与初始武将都来自种子流（演示：首两采样决定两个初始武将阶数）
+    slots = [draw(), draw()];
+    window.__idiomObservation = {
+      seed: seedUsed,
+      rngLog,
+      slot: index => slots[index]
+        ? { generalId: 'G_GUANYU', level: slots[index].level, star: 2, atk: slots[index].atk }
+        : null,
+    };
+    runLog.textContent = `本局种子：${seedUsed}${raw === '' ? '（未固定，取 Date.now）' : '（__idiomSeedOverride 固定）'}`;
+    toast.textContent = '';
+    render();
+  }
+
+  function draw() {
+    const v = rng();
+    rngLog.push(v);
+    const level = v < 0.7 ? 1 : 2; // 演示：采样落在前 70% 为 Lv1，否则直接 Lv2
+    return { level, atk: LV_ATK[level] };
+  }
+
+  function onDrop(target) {
+    if (drag === null) return;
+    const from = drag; drag = null;
+    if (from === target) { render(); return; }
+    if (!slots[from]) { toast.textContent = '来源格为空'; render(); return; }
+    if (!slots[target]) { toast.textContent = '拖到空格位：上阵后位置锁定，只能与相同武将合成（演示拒绝）'; render(); return; }
+    if (slots[from].level !== slots[target].level) { toast.textContent = '相同等级才能合成'; render(); return; }
+    if (slots[from].level >= 3) { toast.textContent = '已达满级 3 阶'; render(); return; }
+    pending = { from, target };
+    pick.classList.add('show');
+  }
+
+  function settle(keep) {
+    const { from, target } = pending;
+    const level = Math.min(3, slots[from].level + 1);
+    slots[keep] = { level, atk: LV_ATK[level] };
+    slots[keep === 'A' ? from : target] = null;
+    // 合成操作本身不采种子；下一次抽卡/发字才会追加 rngLog
+    pick.classList.remove('show');
+    toast.textContent = '';
+    render();
+  }
+  let pending = null;
+  document.getElementById('pickA').addEventListener('click', () => settle('A'));
+  document.getElementById('pickB').addEventListener('click', () => settle('B'));
+
+  document.getElementById('start').addEventListener('click', start);
+  document.getElementById('clearSeed').addEventListener('click', () => {
+    document.getElementById('seed').value = '';
+    toast.textContent = '已清空固定种子：下局恢复 Date.now，牌面不可复现（异常路径演示）';
+  });
+
+  start();
+</script>
+</body>
+</html>
