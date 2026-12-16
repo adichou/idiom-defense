@@ -32,8 +32,14 @@ ok 2 - 样板二红灯基线：固定种子后两次开局牌面与 RNG 记录�
 
 ## 合回后复验
 
-依赖安装尚未运行。
+依赖清单和锁文件无变更，无需安装。
 
-关联用例尚未运行。
+- 2026-12-16T23:06:38.847Z · /Users/adichou/Documents/src/idiom-defense · e6f52d85d4feec2b8a6e4b59834c377c6debd844 · `node --test --test-name-pattern ^(?:样板一红灯基线：拖拽合成满级关羽并从观察快照读攻击力 40 → 56 → 89\.6|样板二红灯基线：固定种子后两次开局牌面与 RNG 记录一致，快照回传本局种子)$ tests/ui/migration-red.test.mjs` · 通过（退出码 0）
+
+````text
+ok 1 - 样板一红灯基线：拖拽合成满级关羽并从观察快照读攻击力 40 → 56 → 89.6
+ok 2 - 样板二红灯基线：固定种子后两次开局牌面与 RNG 记录一致，快照回传本局种子
+````
+
 
 完整命令和日志保存在 `/Users/adichou/Documents/src/idiom-defense/agent-team-board/runtime/commits/verification/BUG-20261217-001/1797462388338-0930b67b`。
