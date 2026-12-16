@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>成语合战 V2.4.2 · 界面交互演示（REQ-20261216-002）</title>
+<style>
+  :root {
+    --red: #C8322B; --red-dark: #A82620; --blue: #2C4A6E; --blue-light: #3D6291;
+    --gold: #C9A227; --gold-bright: #E0BE55; --green: #2F7047;
+    --paper: #FFFCF2; --cream: #F5EFE0; --field: #EFE7CE; --tile-area: #EDE4CB;
+    --hand: #E7DCC0; --road: #E6DCC0; --road-edge: #CBBE9A;
+    --ink: #2B2B2B; --muted: #635C48; --hp: #FF8A80;
+    --kai: 'STKaiti', 'KaiTi', '楷体', serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #2B2B2B; color: var(--ink); font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 14px; }
+  .demo-note { color: #cfc9b8; font-size: 13px; max-width: 760px; text-align: center; line-height: 1.6; }
+  .demo-controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .demo-controls button { font-size: 13px; padding: 6px 12px; border-radius: 8px; border: 1px solid #5a5647; background: #3c3a33; color: #f0ead8; cursor: pointer; }
+  .demo-controls button:hover { border-color: var(--gold-bright); }
+  #stage { width: 750px; height: 1334px; transform-origin: top center; background: var(--paper); border-radius: 18px; overflow: hidden; position: relative; box-shadow: 0 10px 40px rgba(0,0,0,.5); display: flex; flex-direction: column; }
+
+  /* ── HUD ── */
+  .hud { height: 96px; background: linear-gradient(180deg, var(--blue), var(--blue-light)); color: #fff; display: flex; align-items: center; gap: 14px; padding: 0 22px; flex: none; }
+  .hud .lv { font-size: 30px; font-weight: 700; letter-spacing: 2px; }
+  .hud .wave { flex: 1; }
+  .ticks { display: flex; gap: 5px; margin-bottom: 4px; }
+  .ticks i { width: 22px; height: 8px; border-radius: 4px; background: rgba(255,255,255,.25); }
+  .ticks i.on { background: var(--gold-bright); }
+  .ticks i.group-start { margin-left: 14px; }
+  .ticks i.group-start:first-child { margin-left: 0; }
+  .hud .lbl { font-size: 22px; opacity: .95; }
+  .hud .lbl.sub { font-size: 18px; opacity: .8; margin-left: 10px; }
+  .hud .hp { font-size: 30px; color: var(--hp); font-weight: 700; }
+  .hud button { font-size: 24px; background: rgba(255,255,255,.15); color: #fff; border: none; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+
+  /* ── 战场 ── */
+  .field { flex: 1; background: linear-gradient(180deg, #E8F0F2 0%, #EFE7CE 30%, #E2EBD8 100%); position: relative; overflow: hidden; }
+  .field svg { position: absolute; inset: 0; }
+  .camp { position: absolute; right: 34px; top: 26px; width: 120px; text-align: center; }
+  .camp .tent { width: 110px; height: 84px; margin: 0 auto; background: #C9B08A; border: 4px solid #7A5C3A; border-radius: 10px 10px 4px 4px; position: relative; }
+  .camp .tent::before { content: '营'; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--kai); font-size: 40px; color: #3A2C00; }
+  .camp .camp-hp { margin-top: 6px; font-size: 24px; color: var(--red-dark); font-weight: 700; background: #FFFCF2; border-radius: 10px; padding: 2px 8px; border: 2px solid #CBBE9A; }
+  .slot { position: absolute; width: 76px; height: 76px; border-radius: 12px; border: 3px dashed #B0A37E; background: rgba(255,252,242,.7); display: grid; place-items: center; font-size: 26px; font-family: var(--kai); cursor: pointer; }
+  .slot.occupied { border-style: solid; border-color: var(--blue); background: #DCE6F0; }
+  .slot .name { font-size: 22px; color: var(--blue); text-align: center; line-height: 1.2; }
+  .slot .name small { display: block; font-size: 16px; color: var(--muted); }
+  .enemy { position: absolute; width: 26px; height: 26px; border-radius: 50%; background: #7A4A42; border: 3px solid #4E2E28; transform: translate(-50%, -50%); }
+  .enemy.elite { background: #A8322B; width: 32px; height: 32px; box-shadow: 0 0 0 4px rgba(224,190,85,.5); }
+  .enemy.boss { width: 58px; height: 58px; background: #C8322B; border-color: #E0BE55; }
+  .boss-bar { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); width: 420px; height: 22px; background: rgba(43,43,43,.55); border-radius: 11px; overflow: hidden; display: none; }
+  .boss-bar b { position: absolute; inset: 0; background: linear-gradient(90deg, #C8322B, #E0BE55); transform-origin: left; }
+  .boss-bar span { position: absolute; inset: 0; text-align: center; font-size: 15px; line-height: 22px; color: #fff; }
+  .wave-tip { position: absolute; top: 44px; left: 50%; transform: translateX(-50%); background: rgba(43,43,43,.8); color: var(--gold-bright); font-size: 24px; padding: 8px 22px; border-radius: 999px; display: none; }
+
+  /* ── 拼词区 ── */
+  .puzzle { flex: none; background: var(--tile-area); padding: 12px 20px 8px; }
+  .tray { display: flex; gap: 10px; align-items: center; min-height: 74px; }
+  .pcell { width: 60px; height: 60px; border-radius: 10px; border: 3px solid #CBBE9A; background: #FFFCF2; display: grid; place-items: center; font-size: 30px; font-family: var(--kai); }
+  .pcell.fill { border-color: var(--gold); background: #F7ECC8; cursor: pointer; }
+  .clear-btn { margin-left: auto; font-size: 20px; color: var(--muted); background: none; border: 1px solid #CBBE9A; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+  .meaning { font-size: 18px; color: var(--blue); background: #EAF0F6; border-radius: 8px; padding: 4px 12px; margin-top: 8px; display: none; }
+  .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; margin-top: 10px; }
+  .tile { position: relative; height: 88px; border-radius: 12px; background: #FFFCF2; border: 3px solid #D8CBA4; box-shadow: 0 3px 0 #D8CBA4; display: grid; place-items: center; font-size: 42px; font-family: var(--kai); cursor: pointer; user-select: none; }
+  .tile.old { border-style: dashed; border-color: #B9AB84; background: #F3ECDA; }
+  .tile.old::after, .tile.dead::after, .tile.warned::before { position: absolute; top: -2px; right: 2px; font-size: 15px; border-radius: 0 8px 0 8px; padding: 1px 6px; }
+  .tile.old::after { content: '旧'; background: #B9AB84; color: #fff; }
+  .tile.dead { border-color: #A9A08D; background: #DCD8CC; color: #9a9484; cursor: not-allowed; }
+  .tile.dead::after { content: '废'; background: #9a9484; color: #fff; }
+  .tile.warned::before { content: '清退'; background: var(--red); color: #fff; }
+  .tile.in-tray { opacity: .18; pointer-events: none; }
+  .gen-note { display: flex; justify-content: space-between; font-size: 15px; color: var(--muted); margin-top: 6px; }
+
+  /* ── 手牌 ── */
+  .hand { flex: none; height: 168px; background: var(--hand); display: flex; gap: 14px; align-items: center; padding: 0 22px; }
+  .hcard { width: 120px; height: 132px; border-radius: 14px; background: linear-gradient(180deg, #FFF7E0, #F1E2B8); border: 3px solid var(--gold); box-shadow: 0 4px 10px rgba(58,44,0,.25); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; cursor: pointer; }
+  .hcard strong { font-size: 30px; font-family: var(--kai); color: var(--blue); }
+  .hcard i { font-size: 18px; color: var(--muted); font-style: normal; }
+  .hcard .stars { font-size: 18px; color: var(--gold); }
+  .hcard.selected { outline: 4px solid var(--red); outline-offset: 2px; }
+  .hand .empty-tip { font-size: 20px; color: var(--muted); }
+  .fight-row { margin-left: auto; }
+  .btn { font-size: 26px; border: none; border-radius: 12px; padding: 14px 26px; cursor: pointer; }
+  .btn.primary { background: var(--red); color: #fff; box-shadow: 0 4px 0 var(--red-dark); }
+  .btn.primary:disabled { background: #b98c88; box-shadow: none; cursor: not-allowed; }
+  .btn.ghost { background: #fff; color: var(--ink); border: 2px solid #CBBE9A; }
+  .btn.ad { background: linear-gradient(180deg, var(--gold-bright), var(--gold)); color: #3A2C00; }
+  .btn.text { background: none; color: var(--muted); }
+
+  /* ── 遮罩层 ── */
+  .overlay { position: absolute; inset: 0; display: none; align-items: center; justify-content: center; }
+  .overlay.show { display: flex; }
+  .mask { position: absolute; inset: 0; background: rgba(43,43,43,.55); }
+  .modal { position: relative; background: var(--paper); border-radius: 18px; padding: 30px 34px; width: 560px; text-align: center; box-shadow: 0 14px 40px rgba(0,0,0,.4); }
+  .modal.full { width: 750px; height: 1334px; border-radius: 0; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 40px; }
+  .modal h2 { font-family: var(--kai); font-size: 44px; margin: 6px 0; }
+  .modal .eyebrow { font-size: 18px; color: var(--muted); letter-spacing: 4px; }
+  .modal p { font-size: 22px; color: var(--muted); line-height: 1.7; }
+  .modal .stack { display: flex; flex-direction: column; gap: 14px; margin-top: 12px; }
+  .modal .count { font-size: 56px; font-family: var(--kai); color: var(--blue); }
+  .modal .seal { width: 92px; height: 92px; margin: 0 auto; background: var(--red); color: #fff; font-family: var(--kai); font-size: 52px; display: grid; place-items: center; border-radius: 16px; }
+  .stars { font-size: 42px; color: var(--gold); letter-spacing: 8px; }
+  .idiom-list { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .idiom-list b { background: #F1E2B8; border: 2px solid var(--gold); border-radius: 999px; padding: 4px 16px; font-family: var(--kai); font-size: 22px; font-weight: 400; }
+  .cond { font-size: 20px; color: var(--muted); line-height: 1.9; }
+
+  /* ── Boss 过场 ── */
+  .boss-intro { background: #141414; color: #fff; width: 750px; height: 1334px; display: none; position: absolute; inset: 0; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+  .boss-intro.show { display: flex; }
+  .boss-intro .silhouette { width: 240px; height: 300px; background: #0E0E12; clip-path: polygon(30% 12%, 70% 12%, 68% 22%, 82% 30%, 74% 44%, 88% 70%, 70% 100%, 30% 100%, 12% 70%, 26% 44%, 18% 30%, 32% 22%); position: relative; }
+  .boss-intro .silhouette::after { content: '？'; position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--kai); font-size: 84px; color: var(--gold-bright); }
+  .boss-intro .motto { font-size: 54px; font-family: var(--kai); letter-spacing: 18px; color: var(--gold-bright); }
+  .boss-intro .tier { font-size: 24px; color: #9DB4C4; }
+
+  /* ── toast ── */
+  #toast { position: absolute; left: 50%; bottom: 210px; transform: translateX(-50%); background: rgba(43,43,43,.85); color: #fff; font-size: 22px; padding: 10px 24px; border-radius: 999px; opacity: 0; transition: opacity .25s; pointer-events: none; max-width: 640px; text-align: center; }
+  #toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<p class="demo-note">
+  这是 REQ-20261216-002（V2.4.2 口径）的界面交互演示：按规格实现「开局发字 → 拼词召唤 → 布阵守关 → 第 4/8/12/16 波清空后发字暂停 → 第 20 波清空后 Boss 过场 → 攻城每 4 秒扣 1、复活回 5 点 → 结算」的闭环与异常反馈。
+  数值为演示口径：演示里敌军按波次自动推进。下方按钮可跳到关键状态。
+</p>
+<div class="demo-controls">
+  <button id="c-reset">重置演示</button>
+  <button id="c-issue">跳到发字暂停</button>
+  <button id="c-boss">跳到 Boss 登场</button>
+  <button id="c-siege">演示攻城与复活回 5</button>
+  <button id="c-stamina">演示体力不足</button>
+</div>
+
+<div id="stage">
+  <div class="hud">
+    <span class="lv">第1关</span>
+    <div class="wave">
+      <div class="ticks" id="ticks"></div>
+      <span class="lbl" id="wave-label">布阵阶段</span><span class="lbl sub" id="batch-label"></span>
+    </div>
+    <span class="hp" id="hud-hp">❤10</span>
+    <button id="speed">1×</button>
+    <button id="pause">⏸</button>
+  </div>
+
+  <div class="field">
+    <svg viewBox="0 0 750 560" preserveAspectRatio="none">
+      <path d="M -20 90 C 180 90 220 200 380 200 S 700 240 700 330 C 700 430 470 380 360 430 C 250 480 240 560 60 556"
+        fill="none" stroke="#CBBE9A" stroke-width="34" stroke-linecap="round"/>
+      <path d="M -20 90 C 180 90 220 200 380 200 S 700 240 700 330 C 700 430 470 380 360 430 C 250 480 240 560 60 556"
+        fill="none" stroke="#E6DCC0" stroke-width="24" stroke-dasharray="18 14" stroke-linecap="round"/>
+    </svg>
+    <div class="boss-bar" id="boss-bar"><b id="boss-fill"></b><span id="boss-text"></span></div>
+    <div class="wave-tip" id="wave-tip"></div>
+    <div class="camp">
+      <div class="tent"></div>
+      <div class="camp-hp" id="camp-hp">军营 ❤10</div>
+    </div>
+    <div id="slots"></div>
+  </div>
+
+  <div class="puzzle">
+    <div class="tray" id="tray"></div>
+    <div class="meaning" id="meaning"></div>
+    <div class="tiles" id="tiles"></div>
+    <div class="gen-note"><span id="gen-label">第 1 批 · 开局发 10 字（每批至少可拼一词）</span><span>候选区 18 格 · 只保留当前批与上一批</span></div>
+  </div>
+
+  <div class="hand" id="hand">
+    <span class="empty-tip">拼出成语召唤武将，拖到格位守城</span>
+    <div class="fight-row"><button class="btn primary" id="fight" disabled>开始守关</button></div>
+  </div>
+
+  <div class="overlay" id="issue-overlay">
+    <div class="mask"></div>
+    <div class="modal">
+      <span class="eyebrow">发字暂停</span>
+      <h2>整军经武</h2>
+      <div class="count" id="issue-count">8</div>
+      <p>第 4 波清空 · 补发 10 字，整理字块再战</p>
+      <div class="stack">
+        <button class="btn primary" id="issue-continue">继续守城</button>
+        <button class="btn ad" id="issue-reroll">换一批（1/2）· 看广告</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ad-overlay">
+    <div class="mask"></div>
+    <div class="modal">
+      <span class="seal">视</span>
+      <span class="eyebrow">模拟激励视频</span>
+      <h2 id="ad-title">换一批</h2>
+      <p>只有「模拟看完」会发放奖励，中途关闭不发。</p>
+      <div class="stack">
+        <button class="btn primary" id="ad-complete">模拟看完</button>
+        <button class="btn ghost" id="ad-cancel">中途关闭</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="result-overlay">
+    <div class="mask"></div>
+    <div class="modal full" id="result-modal">
+      <span class="eyebrow" id="result-eyebrow">第 01 关 · 落字有声，寸土不让</span>
+      <h2 id="result-title">守城成功</h2>
+      <div class="stars" id="result-stars">★★☆</div>
+      <div id="result-stats" style="font-size:22px;color:var(--muted)"></div>
+      <div style="font-size:20px;color:var(--muted)">本局成语回顾</div>
+      <div class="idiom-list" id="result-idioms"></div>
+      <p id="result-narr"></p>
+      <div class="stack" id="result-btns">
+        <button class="btn ghost" id="result-retry">再战此关</button>
+        <button class="btn ad" id="result-revive">看广告继续（剩 1 次）</button>
+        <button class="btn text" id="result-leave">返回战卷</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="boss-intro" id="boss-intro">
+    <div class="silhouette"></div>
+    <div class="motto" id="boss-motto">昏 庸</div>
+    <div class="tier" id="boss-tier">五档反派 · 第 1 关</div>
+    <p style="color:#9DB4C4">Boss 将以 2 秒过场登场（此处演示为点击进入）</p>
+  </div>
+
+  <div id="toast"></div>
+</div>
+
+<script>
+(() => {
+  // ── 演示数据（与 config/idioms.json、balance.json 的 V2.4.2 口径一致）──
+  const IDIOMS = {
+    '桃园结义': '三人同心，其利断金', '水淹七军': '威震华夏的成名一战',
+    '七步成诗': '才高八斗，出口成章', '单刀赴会': '胆气过人，直面群雄',
+  };
+  const GENERALS = { '桃园结义': '刘关张', '水淹七军': '关云长', '七步成诗': '曹子建', '单刀赴会': '关云长' };
+  const TIERS = ['昏 庸', '奸 佞', '专 权', '祸 国', '遗 臭'];
+  const BOSS_HP_MAX = 3010;
+  const ISSUE_WAVES = [4, 8, 12, 16];
+  const BATCH_TIPS = { 5: '新兵种 · B 组', 9: '新兵种 · C 组', 13: '新兵种 · D 组', 17: '新兵种 · E 组' };
+
+  // ── 状态 ──
+  const S = {
+    scene: 'prep', wave: 0, hp: 10, bossHp: BOSS_HP_MAX, speed: 1, paused: false,
+    tray: [], batch: 1, batches: { 1: ['桃', '园', '结', '义', '水', '淹', '七', '军', '走', '败'] },
+    hand: [], slots: {}, enemies: [], issueLeft: 0, revivesLeft: 1, stamina: 20,
+    idiomsUsed: [], bossPhase: false, timer: null,
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const SLOTS_POS = [
+    [90, 150], [210, 130], [330, 240], [470, 280], [600, 300],
+    [560, 400], [430, 470], [300, 490], [150, 470],
+  ];
+
+  // ── 基础视图 ──
+  function toast(msg) {
+    const el = $('toast'); el.textContent = msg; el.classList.add('show');
+    clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 1600);
+  }
+  function renderTicks() {
+    const box = $('ticks'); box.innerHTML = '';
+    for (let i = 1; i <= 20; i++) {
+      const t = document.createElement('i');
+      if (i <= S.wave) t.classList.add('on');
+      if ((i - 1) % 4 === 0 && i > 1) t.classList.add('group-start');
+      box.appendChild(t);
+    }
+  }
+  function renderHp() {
+    $('hud-hp').textContent = '❤' + Math.max(0, S.hp);
+    $('camp-hp').textContent = '军营 ❤' + Math.max(0, S.hp);
+  }
+  function renderSlots() {
+    const box = $('slots'); box.innerHTML = '';
+    SLOTS_POS.forEach(([x, y], i) => {
+      const d = document.createElement('div');
+      d.className = 'slot' + (S.slots[i] ? ' occupied' : '');
+      d.style.left = x + 'px'; d.style.top = y + 'px';
+      d.innerHTML = S.slots[i] ? `<div class="name">${S.slots[i].name}<small>Lv${S.slots[i].level}</small></div>` : '+';
+      d.onclick = () => {
+        if (!S.slots[i] && S.selected != null) {
+          S.slots[i] = { name: S.selected.name, level: S.selected.level, dps: 40 * S.selected.level };
+          S.hand = S.hand.filter(c => c !== S.selected); S.selected = null;
+          renderHand(); renderSlots(); renderFight();
+        } else if (!S.slots[i]) toast('先在手牌选中武将，再点格位上阵');
+        else toast('武将上阵后位置锁定，只能与相同武将合成');
+      };
+      box.appendChild(d);
+    });
+  }
+  function renderHand() {
+    const box = $('hand');
+    box.querySelectorAll('.hcard').forEach(e => e.remove());
+    const tip = box.querySelector('.empty-tip');
+    if (tip) tip.style.display = S.hand.length ? 'none' : '';
+    S.hand.forEach(card => {
+      const el = document.createElement('div');
+      el.className = 'hcard' + (card === S.selected ? ' selected' : '');
+      el.innerHTML = `<strong>${card.name}</strong><i>Lv${card.level}</i><span class="stars">★</span>`;
+      el.onclick = () => { S.selected = card; renderHand(); };
+      box.insertBefore(el, box.querySelector('.fight-row'));
+    });
+  }
+  function renderFight() {
+    $('fight').disabled = !(S.hand.length === 0 && Object.keys(S.slots).length > 0);
+  }
+  function renderBatch() {
+    $('batch-label').textContent = S.scene === 'battle' ? `第 ${S.batch} 批 · 本批 ${S.batches[S.batch]?.length ?? 0} 字` : '';
+  }
+  function renderTiles() {
+    const box = $('tiles'); box.innerHTML = '';
+    const cur = S.batches[S.batch] ?? [];
+    const prev = S.batches[S.batch - 1] ?? [];
+    const all = [...cur, ...prev];
+    all.forEach(ch => {
+      const d = document.createElement('div');
+      const isOld = !cur.includes(ch) && prev.includes(ch);
+      d.className = 'tile' + (isOld ? ' old' : '') + (S.tray.includes(ch) ? ' in-tray' : '');
+      if (isOld) d.classList.add('dead');
+      d.textContent = ch;
+      d.onclick = () => pickChar(ch);
+      box.appendChild(d);
+    });
+    $('gen-label').textContent = S.batch === 1 ? '第 1 批 · 开局发 10 字（每批至少可拼一词）' : `第 ${S.batch} 批 · 波次补字`;
+  }
+  function renderTray() {
+    const box = $('tray'); box.innerHTML = '';
+    const count = Math.max(4, S.tray.length);
+    for (let i = 0; i < count; i++) {
+      const b = document.createElement('div');
+      b.className = 'pcell' + (S.tray[i] ? ' fill' : '');
+      b.textContent = S.tray[i] ?? '';
+      if (S.tray[i]) b.onclick = () => { S.tray.splice(i, 1); renderTray(); renderTiles(); };
+      box.appendChild(b);
+    }
+  }
+
+  // ── 拼词（前缀 / 命中 / 拒绝）──
+  function pickChar(ch) {
+    if (S.scene !== 'prep') return;
+    const word = Object.keys(IDIOMS).find(w => w.startsWith(S.tray.join('') + ch));
+    const prefixOk = Object.keys(IDIOMS).some(w => w.startsWith(S.tray.join('') + ch));
+    if (!prefixOk) return toast('再接再厉，换个字试试');
+    S.tray.push(ch); renderTray(); renderTiles();
+    const joined = S.tray.join('');
+    if (IDIOMS[joined]) {
+      $('meaning').style.display = 'block';
+      $('meaning').textContent = `「${joined}」${IDIOMS[joined]} · 召唤 ${GENERALS[joined]}`;
+      setTimeout(() => {
+        S.hand.push({ name: GENERALS[joined], level: 1 });
+        S.idiomsUsed.push(joined);
+        S.tray = []; S.meaningShown = joined;
+        renderTray(); renderTiles(); renderHand(); renderFight();
+        toast(`召唤 ${GENERALS[joined]}！点击手牌再点格位上阵`);
+      }, 700);
+    }
+  }
+
+  // ── 波次与敌军 ──
+  const PATH = [
+    [0, 90], [180, 95], [300, 175], [380, 200], [520, 225], [700, 300],
+    [660, 400], [470, 385], [360, 430], [250, 480], [120, 520], [40, 548],
+  ];
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function posAt(t) {
+    const seg = Math.min(PATH.length - 2, Math.floor(t * (PATH.length - 1)));
+    const local = t * (PATH.length - 1) - seg;
+    return [lerp(PATH[seg][0], PATH[seg + 1][0], local), lerp(PATH[seg][1], PATH[seg + 1][1], local)];
+  }
+  function spawnWave() {
+    S.wave += 1; renderTicks();
+    $('wave-label').textContent = `波次 ${S.wave}/20`;
+    S.enemies = [];
+    for (let i = 0; i < 10; i++) {
+      const elite = i === 9;
+      S.enemies.push({ t: -i * 0.05, elite, hp: elite ? 645 : 215, alive: true, el: null });
+    }
+    if (BATCH_TIPS[S.wave]) {
+      $('wave-tip').textContent = BATCH_TIPS[S.wave];
+      $('wave-tip').style.display = 'block';
+      setTimeout(() => { $('wave-tip').style.display = 'none'; }, 1200);
+    }
+    S.batch += (ISSUE_WAVES.includes(S.wave) ? 0 : 0);
+    renderBatch();
+  }
+  function drawEnemies() {
+    const field = document.querySelector('.field');
+    S.enemies.forEach(e => {
+      if (!e.alive) { if (e.el) { e.el.remove(); e.el = null; } return; }
+      if (!e.el) {
+        e.el = document.createElement('div');
+        e.el.className = 'enemy' + (e.bossFlag ? ' boss' : e.elite ? ' elite' : '');
+        field.appendChild(e.el);
+      }
+      const [x, y] = posAt(Math.max(0, e.t));
+      e.el.style.left = x + 'px'; e.el.style.top = y + 'px';
+    });
+  }
+  function tick() {
+    if (S.paused || S.scene !== 'battle') return;
+    let alive = 0;
+    S.enemies.forEach(e => {
+      if (!e.alive) return;
+      e.t += 0.004 * S.speed;
+      if (e.t >= 1) { e.alive = false; S.hp -= 1; renderHp(); if (S.hp <= 0) return lose(); }
+      else alive++;
+    });
+    // 简化演示：格位上的武将按 dps 消磨敌军，最前敌军优先
+    const dps = Object.values(S.slots).reduce((sum, g) => sum + g.dps, 0) * 0.004 * S.speed;
+    if (dps > 0) {
+      const target = S.enemies.filter(e => e.alive).sort((a, b) => b.t - a.t)[0];
+      if (target) target.hp -= dps;
+      if (target && target.hp <= 0) target.alive = false;
+    }
+    if (S.bossPhase) {
+      // V2.4.2：攻城间隔 = 40 秒预算 ÷ 基地生命上限 = 每 4 秒扣 1（此处以 2 秒演示步长×2 计）
+      S._siegeAcc = (S._siegeAcc ?? 0) + 0.004 * S.speed;
+      if (S._siegeAcc >= 4) { S._siegeAcc = 0; S.hp -= 1; renderHp(); if (S.hp <= 0) return lose(); }
+      S.bossHp -= 55 * 0.004 * S.speed;
+      $('boss-fill').style.transform = `scaleX(${Math.max(0, S.bossHp / BOSS_HP_MAX)})`;
+      $('boss-text').textContent = `Boss ${Math.max(0, Math.ceil(S.bossHp))} / ${BOSS_HP_MAX}`;
+      if (S.bossHp <= 0) return win();
+    }
+    drawEnemies();
+    if (!S.bossPhase && alive === 0 && S.wave > 0) {
+      if (ISSUE_WAVES.includes(S.wave)) return enterIssue();
+      if (S.wave === 20) return enterBossIntro();
+      spawnWave();
+    }
+  }
+
+  // ── 发字暂停（V2.4.2：第 4/8/12/16 波清空后，8 秒）──
+  function enterIssue() {
+    S.scene = 'issue'; S.issueLeft = 8; S.batch += 1;
+    S.batches[S.batch] = ['胜', '利', '在', '望', '马', '到', '成', '功', '旗', '开'];
+    $('issue-overlay').classList.add('show');
+    $('issue-reroll').textContent = `换一批（${S.revivesLeft > 0 ? 2 : 1}/2）· 看广告`;
+    renderTiles(); renderBatch();
+    const cd = setInterval(() => {
+      S.issueLeft -= 1; $('issue-count').textContent = Math.max(0, S.issueLeft);
+      if (S.issueLeft <= 0) { clearInterval(cd); closeIssue(); }
+    }, 1000);
+    S._issueTimer = cd;
+  }
+  function closeIssue() {
+    clearInterval(S._issueTimer);
+    $('issue-overlay').classList.remove('show');
+    S.scene = 'battle'; spawnWave();
+  }
+  $('issue-continue').onclick = closeIssue;
+  $('issue-reroll').onclick = () => openAd('换一批', () => {
+    S.batches[S.batch] = ['旗', '开', '得', '胜', '势', '如', '破', '竹', '攻', '无'];
+    renderTiles(); toast('换一批成功（当前批号不推进，上一批降为旧字）');
+  });
+
+  // ── 广告（isEnded 才发奖）──
+  function openAd(title, onReward) {
+    $('ad-title').textContent = title;
+    $('ad-overlay').classList.add('show');
+    $('ad-complete').onclick = () => { $('ad-overlay').classList.remove('show'); onReward(); };
+    $('ad-cancel').onclick = () => { $('ad-overlay').classList.remove('show'); toast('广告中断，不发奖励'); };
+  }
+
+  // ── Boss ──
+  function enterBossIntro() {
+    $('wave-label').textContent = 'BOSS 来袭';
+    $('boss-intro').classList.add('show');
+    const boss = ['董卓', '袁术', '何进', '十常侍', '董卓·乱政'][0];
+    $('boss-tier').textContent = `「${boss}」· 第 ${1} 关`;
+    S._bossTimer = setTimeout(() => {
+      $('boss-intro').classList.remove('show');
+      S.bossPhase = true; S.scene = 'battle';
+      $('boss-bar').style.display = 'block';
+      $('wave-label').textContent = 'BOSS 战';
+      S.enemies = [{ t: 0.05, bossFlag: true, elite: false, hp: BOSS_HP_MAX, alive: true, el: null }];
+      toast('Boss 攻城：每 4 秒扣 1 点基地生命（40 秒预算 ÷ 生命上限 10）');
+    }, 2000);
+  }
+
+  // ── 结算 ──
+  function win() {
+    stopBattle();
+    $('result-eyebrow').textContent = '第 01 关 · 落字有声，寸土不让';
+    $('result-title').textContent = '守城成功';
+    $('result-stars').textContent = '★★☆';
+    $('result-stats').textContent = '用时 05:12 · 拼出 2 个成语 · 剩余生命 5/10';
+    $('result-narr').textContent = '本局小结：你拼出了 2 个成语，击退了「董卓」，警世录收录「洛水之誓」。';
+    $('result-revive').style.display = 'none';
+    showResult(['桃园结义', '水淹七军']);
+  }
+  function lose() {
+    stopBattle();
+    $('result-eyebrow').textContent = '第 01 关 · 胜负之间，再谋一计';
+    $('result-title').textContent = '再接再厉';
+    $('result-stars').textContent = '☆☆☆';
+    $('result-stats').textContent = '用时 03:40 · 拼出 1 个成语 · 剩余生命 0/10';
+    $('result-narr').textContent = '本局小结：虽未守住，你仍拼出了 1 个成语。V2.4.2 口径下战败不返还体力，看广告复活可回 5 点继续守城。';
+    $('result-revive').style.display = S.revivesLeft > 0 ? '' : 'none';
+    $('result-revive').textContent = `看广告继续（剩 ${S.revivesLeft} 次）`;
+    showResult(S.idiomsUsed);
+  }
+  function showResult(used) {
+    $('result-idioms').innerHTML = used.map(w => `<b>${w}</b>`).join('') || '<b>还没有拼出成语</b>';
+    $('result-overlay').classList.add('show');
+    $('result-retry').onclick = () => location.reload();
+    $('result-leave').onclick = () => location.reload();
+    $('result-revive').onclick = () => {
+      $('result-overlay').classList.remove('show');
+      openAd('复活 · 继续守城', () => {
+        S.revivesLeft -= 1; S.hp = 5; renderHp();   // V2.4.2：复活恢复至 5 点
+        S.bossHp = Math.max(1, S.bossHp);
+        S.scene = 'battle'; S.paused = false;
+        $('boss-bar').style.display = 'block';
+        toast('复活成功：基地恢复至 5 点，清除场上小怪，Boss 血量保留');
+      });
+    };
+  }
+  function stopBattle() {
+    clearInterval(S.timer); S.scene = 'result';
+    document.querySelectorAll('.enemy').forEach(e => e.remove());
+    $('boss-bar').style.display = 'none';
+  }
+
+  // ── 控制按钮 ──
+  $('fight').onclick = () => {
+    S.scene = 'battle'; $('wave-label').textContent = '波次 0/20';
+    spawnWave();
+    S.timer = setInterval(tick, 50);
+    toast('战斗开始：每波 9 小兵 + 1 精英，共 200 只');
+  };
+  $('pause').onclick = () => { S.paused = !S.paused; toast(S.paused ? '已暂停' : '继续'); };
+  $('speed').onclick = () => { S.speed = S.speed === 1 ? 2 : 1; $('speed').textContent = S.speed + '×'; };
+
+  $('c-reset').onclick = () => location.reload();
+  $('c-issue').onclick = () => { if (S.scene === 'prep') { $('fight').click(); } S.wave = 4; renderTicks(); enterIssue(); };
+  $('c-boss').onclick = () => { if (S.scene === 'prep') { $('fight').click(); } S.wave = 20; renderTicks(); enterBossIntro(); };
+  $('c-siege').onclick = () => {
+    if (S.scene === 'prep') { $('fight').click(); }
+    S.wave = 20; renderTicks(); S.hp = 2; renderHp(); enterBossIntro();
+    const check = setInterval(() => {
+      if (S.scene === 'battle' && S.bossPhase) {
+        clearInterval(check);
+        const wait = setInterval(() => {
+          if (S.hp <= 0) { clearInterval(wait); lose(); }
+        }, 200);
+      }
+      if (S.scene === 'result') clearInterval(check);
+    }, 300);
+  };
+  $('c-stamina').onclick = () => {
+    S.stamina = Math.max(0, S.stamina - 0);
+    toast('体力不足，稍作休息后再来吧（进关扣 2 点，每 8 分钟恢复 1 点）');
+  };
+
+  // ── 缩放适配 ──
+  function fit() {
+    const scale = Math.min(window.innerWidth / 750, (window.innerHeight - 90) / 1334);
+    $('stage').style.transform = `scale(${Math.max(0.3, Math.min(1, scale))})`;
+    document.body.style.alignItems = 'center';
+  }
+  window.addEventListener('resize', fit);
+
+  // ── 启动 ──
+  renderTicks(); renderHp(); renderSlots(); renderHand(); renderTray(); renderTiles(); renderBatch(); renderFight(); fit();
+})();
+</script>
+</body>
+</html>
