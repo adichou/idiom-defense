@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>REQ-20261216-001 迁移覆盖地图 · 成语合战</title>
+<style>
+  :root { --ink:#26221c; --paper:#f6f1e6; --seal:#b3392e; --gold:#8a6d2f; --line:#d8cdb4; --ok:#3c7a46; --keep:#5b5b6e; }
+  * { box-sizing:border-box; margin:0; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif; background:var(--paper); color:var(--ink); padding:24px; }
+  header { display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:6px; }
+  .seal { background:var(--seal); color:#fff; padding:4px 10px; border-radius:6px; font-weight:700; }
+  h1 { font-size:22px; }
+  .sub { color:#6d6353; font-size:13px; margin-bottom:16px; }
+  .tabs { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:14px; }
+  .tabs button { border:1px solid var(--line); background:#fff; padding:8px 14px; border-radius:8px; cursor:pointer; font-size:14px; }
+  .tabs button[aria-selected="true"] { background:var(--seal); color:#fff; border-color:var(--seal); }
+  .layout { display:grid; grid-template-columns:minmax(300px,420px) minmax(280px,1fr); gap:18px; align-items:start; }
+  @media (max-width:760px){ .layout{ grid-template-columns:1fr; } }
+  .stage { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .screen-name { font-size:13px; color:var(--gold); margin-bottom:10px; }
+  .wire { border:1px dashed var(--line); border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:8px; min-height:380px; }
+  .zone { border:1px solid var(--line); border-radius:6px; padding:8px; background:#fbf8f0; }
+  .zone h4 { font-size:12px; color:#8b8171; margin-bottom:6px; font-weight:600; }
+  .hot { display:inline-block; margin:3px 4px 0 0; border:1px solid var(--gold); color:var(--gold); background:#fff; border-radius:14px; padding:3px 10px; font-size:13px; cursor:pointer; }
+  .hot:hover { background:#f3ead2; }
+  .hot.on { background:var(--gold); color:#fff; }
+  .detail { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px; min-height:380px; }
+  .detail h3 { font-size:16px; margin-bottom:4px; }
+  .detail .origin { font-size:12px; color:var(--keep); margin-bottom:10px; }
+  .kv { margin:8px 0; font-size:14px; line-height:1.7; }
+  .kv b { color:var(--seal); }
+  .tag { display:inline-block; font-size:12px; border-radius:4px; padding:2px 8px; margin-right:6px; }
+  .tag.ui { background:#e8f2e9; color:var(--ok); border:1px solid #bcd9c0; }
+  .tag.keep { background:#ececf2; color:var(--keep); border:1px solid #c9c9d6; }
+  .tag.drop { background:#f7e8e6; color:var(--seal); border:1px solid #e3b8b3; }
+  footer { margin-top:18px; font-size:13px; color:#6d6353; line-height:1.8; }
+  .legend span { margin-right:14px; }
+</style>
+</head>
+<body>
+<header>
+  <span class="seal">合</span>
+  <h1>迁移覆盖地图 — REQ-20261216-001</h1>
+</header>
+<p class="sub">点击页签切换界面，再点控件热点查看：玩家操作、预期页面反馈、承接用例（tests/ui 迁移）与原内核用例去向（tests/export 保留）。本演示不改游戏界面，只对准「用例如何压住界面」。</p>
+
+<div class="tabs" role="tablist" aria-label="界面页签">
+  <button role="tab" aria-selected="true" data-s="home">首页</button>
+  <button role="tab" aria-selected="false" data-s="battle">战斗</button>
+  <button role="tab" aria-selected="false" data-s="puzzle">拼词</button>
+  <button role="tab" aria-selected="false" data-s="merge">合成</button>
+  <button role="tab" aria-selected="false" data-s="result">结算与界面状态</button>
+</div>
+
+<div class="layout">
+  <div class="stage">
+    <div class="screen-name" id="screen-name"></div>
+    <div class="wire" id="wire"></div>
+  </div>
+  <div class="detail" id="detail"></div>
+</div>
+
+<footer>
+  <div class="legend">
+    <span><span class="tag ui">迁移</span>tests/ui/battle · puzzle · merge.test.ts（新增真实浏览器用例）</span>
+    <span><span class="tag keep">保留</span>tests/export/{battlecore,mergecore,puzzlecore,controller,genLevels,levelCurve,rng}.test.ts</span>
+    <span><span class="tag drop">淘汰</span>预览层源码断言由真实点击取代（对照表留痕）</span>
+  </div>
+  <p>装配口径：全部 UI 用例经 i_startPreview 在虚拟 Node 中执行 idiom-defense serve，lite-server 取端口，lite-browser 无头 Chromium 打开首页，统一时钟入口推进对局；交互只用真实点击与拖拽。30 关主流程复用现有 campaign.test.ts 逐关验证第 1→20 波并击退 Boss。</p>
+</footer>
+
+<script>
+const DATA = {
+  home: {
+    name: "首页（选关 · scene-home）",
+    zones: [
+      { t: "顶栏", items: ["体力显示", "设置按钮", "警世录/名将册入口"] },
+      { t: "山河战卷", items: ["阶段页签（一~四卷）", "关卡节点（可挑战/已通关/未解锁）"] },
+      { t: "关卡面板", items: ["开始守关按钮"] },
+    ],
+    spots: {
+      "体力显示": { op: "进入关卡消耗 1 点，退出返还；首页每 30 秒整周期恢复", feed: "顶栏「叶 n / max」数值变化；时间回拨重置基准", to: "UI battle（退出返还）", from: "ui.test › LeaveRefundsStaminaOnce / OfflineStaminaRecovery", k: "ui|keep" },
+      "设置按钮": { op: "打开游戏设置，切换背景音乐/音效/家长模式", feed: "开关 aria-checked 变化并写入存档；家长模式隐藏广告入口", to: "UI merge（家长模式）", from: "ui.test › MockAdCancelAndParentMode", k: "ui" },
+      "警世录/名将册入口": { op: "打开图鉴，切页签，关闭返回", feed: "警世录 30 卡按五档分组、未解锁灰显「？」；关闭回主页", to: "UI battle（周边界面组）", from: "ui.test › CodexBossesGroupedAndLocked", k: "ui" },
+      "阶段页签（一~四卷）": { op: "切换阶段卷，过滤关卡列表", feed: "aria-selected 与关卡节点集合刷新", to: "campaign.test.ts 复用", from: "ui.test（既有）", k: "ui" },
+      "关卡节点（可挑战/已通关/未解锁）": { op: "点选关卡；未解锁不可进", feed: "「第N关，可挑战/已通关/未解锁」aria-label；选中高亮", to: "campaign.test.ts 复用", from: "ui.test › LeaveRefunds…（进入校验）", k: "ui" },
+      "开始守关按钮": { op: "进入当前选中关卡，预扣体力", feed: "进入战斗场景；未解锁关 toast「先完成前一关」", to: "home/campaign 复用 + UI battle", from: "home.test（既有）", k: "ui" },
+    },
+  },
+  battle: {
+    name: "战斗（HUD · 战场 · 手牌）",
+    zones: [
+      { t: "HUD", items: ["波次条 20 刻度", "波次标签 + 距发字副标", "❤ 基地生命", "开始守关/暂停/倍速"] },
+      { t: "战场", items: ["S 形道路 canvas", "格位（空/占位/合成目标高亮）"] },
+      { t: "引导条", items: ["首关引导文案"] },
+    ],
+    spots: {
+      "波次条 20 刻度": { op: "打完每波点亮刻度；胜利时 20 个全亮", feed: "#wave-ticks .on 数量随波次增长", to: "campaign.test.ts 复用", from: "campaign.test（既有）", k: "ui" },
+      "波次标签 + 距发字副标": { op: "第 1/4/5/7/8/19/20 波观察副标", feed: "「距发字还差 N 波/本波清空后发字/发字暂停中」；发字期战斗时间冻结", to: "UI battle", from: "battle.test › WavesToRefillFormula / IssuePauseFreezes", k: "ui" },
+      "❤ 基地生命": { op: "不设防漏怪、Boss 驻留观察扣血", feed: "❤ 递减至 0 → 「再接再厉」失败结算", to: "UI battle", from: "battle.test › NoDefenseLoses / BossCampDrains", k: "ui" },
+      "开始守关/暂停/倍速": { op: "未上阵时开战禁用；暂停弹窗冻结；倍速 1×/2×", feed: "引导条要求先拼词上阵；暂停期波次标签冻结；倍速 aria-label 变化", to: "UI battle", from: "ui.test › Tutorial… / PauseAndSuspend（暂停半）", k: "ui" },
+      "S 形道路 canvas": { op: "怪物推进与武将攻击为画布渲染", feed: "数量/护盾等画布内容不做 DOM 断言", to: "保留 battlecore", from: "battle.test › M1TrackSampling / BossSkills(召唤·护盾)", k: "keep" },
+      "格位（空/占位/合成目标高亮）": { op: "上阵锁定；选中/拖拽时高亮可落位与合成目标", feed: ".grid-slot.occupied / .valid-target / .merge-target 类切换", to: "UI merge", from: "merge.test › Deploy… / MaxLevel…", k: "ui" },
+      "引导条": { op: "首关按引导拼词上阵", feed: "文案随 game.guide 更新", to: "UI battle", from: "ui.test › TutorialBlocksStartBeforeDeploy", k: "ui" },
+    },
+  },
+  puzzle: {
+    name: "拼词（拼词槽 · 字块槽）",
+    zones: [
+      { t: "拼词槽", items: ["已选字（点击退回）", "清空按钮"] },
+      { t: "字块槽 18 格", items: ["本批字（实线）", "上批字（虚线·旧）", "废字（灰显）"] },
+      { t: "发字面板（浮层）", items: ["倒计时", "换一批（广告）", "继续"] },
+    ],
+    spots: {
+      "已选字（点击退回）": { op: "点击拼词槽内字退回候选区", feed: "字块回到原槽、拼词槽减一", to: "UI puzzle", from: "ui.test › GiveBackAndClearReturnTiles", k: "ui" },
+      "清空按钮": { op: "一键清空拼词槽", feed: "全部字块回候选区（真实点击取代旧源码断言）", to: "UI puzzle（淘汰源码断言）", from: "ui.test › PreviewActionsWiredToGiveBack", k: "drop" },
+      "本批字（实线）": { op: "点选拼词；成词命中/前缀/非法序列", feed: "命中→释义卡+手牌；前缀保留；非法退回原槽", to: "UI puzzle", from: "puzzle.test › ThreeStatePickOutcome / OpeningIssue…", k: "ui" },
+      "上批字（虚线·旧）": { op: "两批间观察新旧代；第三批后旧字回收", feed: "「上一批」标记；批次标签「上批 N（旧）」；回收 toast", to: "UI puzzle", from: "puzzle.test › TwoGenerationCarryover", k: "ui" },
+      "废字（灰显）": { op: "观察无法参与成语的字；Boss 偷字偏好", feed: "「无法参与成语」标记；偷字 toast「偷走了 N 个字块」", to: "UI puzzle（标记）+ 保留 puzzlecore（偏好逻辑）", from: "puzzle.test › BossStealPrefersDeadTiles", k: "ui|keep" },
+      "倒计时": { op: "发字暂停期观察战斗冻结", feed: "#issue-countdown 走动而波次标签冻结；「继续」恢复", to: "UI battle", from: "battle.test › IssuePauseFreezesBattleTime", k: "ui" },
+      "换一批（广告）": { op: "发字期换字；非发字期请求被拒", feed: "新批含保底成语字、批次推进；非发字期 toast「仅发字暂停期内可换字」；看完才扣次数", to: "UI puzzle + UI battle", from: "puzzle.test › RerollAdvances… / ui.test › RerollAdOnlyDuringIssuePause", k: "ui" },
+      "继续": { op: "结束发字暂停恢复战斗", feed: "面板关闭、战斗时间恢复推进", to: "UI battle", from: "battle.test › IssuePauseFreezesBattleTime", k: "ui" },
+    },
+  },
+  merge: {
+    name: "合成（手牌 · 场上拖拽 · 二选一）",
+    zones: [
+      { t: "手牌（8 格上限）", items: ["点选/拖拽", "升级按钮（lv1 限定）"] },
+      { t: "场上合成", items: ["拖拽请求", "落位二选一光环", "留 A / 留 B"] },
+    ],
+    spots: {
+      "点选/拖拽": { op: "点选上阵空位；拖到同将同级合成；拖到异将/异级被拒；手牌间拖拽合成", feed: "上阵锁定；直接升阶不弹选择器；toast「相同武将/等级才能合成」；B 格升阶", to: "UI merge", from: "merge.test › Deploy / HandToField / RejectBranches / HandToHand", k: "ui" },
+      "升级按钮（lv1 限定）": { op: "看模拟广告升级；中途关闭不发奖", feed: "仅 lv1 且次数>0 显示；看完升 lv2 扣次数（每关 2 次）；家长模式隐藏", to: "UI merge", from: "merge.test › AdUpgradeConstraints / ui.test › MockAdCancel…", k: "ui" },
+      "拖拽请求": { op: "场上同将同级拖到另一张", feed: "出现二选一光环与面板；lv3 无合成目标高亮 + toast「已达到最高等级」", to: "UI merge", from: "merge.test › FieldMergeChoiceFlow / MaxLevelMergeRejected", k: "ui" },
+      "落位二选一光环": { op: "确认前两卡都在场", feed: "source/target 光环带 Lv 徽标，默认 B 位", to: "UI merge", from: "merge.test › FieldMergeChoiceFlow", k: "ui" },
+      "留 A / 留 B": { op: "点选落位；确认后另一原位清空", feed: "结果位 Lv+1、战场实体与阵位一致；取消路径页面不可达", to: "UI merge（确认）+ 保留 mergecore（取消/挂起）", from: "merge.test › FieldMergeDefaultAndCancel / ui.test › FieldMergeBattleEntity", k: "ui|keep" },
+    },
+  },
+  result: {
+    name: "结算与界面状态（结果弹窗 · Boss 过场 · 复活）",
+    zones: [
+      { t: "胜利/失败结算", items: ["星级与三星条件", "成语回顾", "再战/下一关/返回"] },
+      { t: "Boss 登场过场", items: ["档次题词", "名讳与成语", "迎战 ▷"] },
+      { t: "复活入口", items: ["看广告继续（每关 1 次）"] },
+    ],
+    spots: {
+      "星级与三星条件": { op: "通关后核对星级与条件勾选", feed: "★☆ 与 ✓ 标记；用时/剩余生命统计", to: "UI battle", from: "battle.test › Level1FullConfigWins（合并）", k: "ui" },
+      "成语回顾": { op: "查看本局拼出的成语与新收录标记", feed: "idiom-chip 列表，首次收录带 new 标", to: "UI battle", from: "ui.test › WinLevel1ViaUiCommands", k: "ui" },
+      "再战/下一关/返回": { op: "再战此关、进下一关、返回战卷", feed: "下一关需已解锁；体力按次预扣；存档重读一致", to: "UI battle（持久化场景）", from: "ui.test › WinLevel1ViaUiCommands", k: "ui" },
+      "档次题词": { op: "Boss 登场观察名讳/朝代/成语典故", feed: "过场文案与「迎战 ▷」按钮；点击任意处即迎战", to: "campaign.test.ts 复用 + UI battle", from: "campaign.test（既有）", k: "ui" },
+      "看广告继续（每关 1 次）": { op: "失败后复活；中途关闭可放弃", feed: "看完 ❤ 恢复、战斗继续；取消不扣次数、放弃不重复返还", to: "UI battle", from: "battle.test › Revive… / ui.test › LoseRefund… / RefundOnce…", k: "ui" },
+      "存档迁移/存储兜底": { op: "v1 存档升级、存储禁用/损坏兜底、后台挂起冻结", feed: "页面不可稳定构造，内核用例承接", to: "保留 controller", from: "ui.test › V1SaveMigration / BrokenStorage / PauseAndSuspend（挂起半）", k: "keep" },
+    },
+  },
+};
+
+let current = "home";
+let currentSpot = null;
+const wire = document.getElementById("wire");
+const detail = document.getElementById("detail");
+const screenName = document.getElementById("screen-name");
+
+function renderTabs() {
+  document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.s === current)));
+}
+function renderDetail(key) {
+  const d = DATA[current].spots[key];
+  if (!d) return;
+  currentSpot = key;
+  const kinds = d.k.split("|");
+  const tags = kinds.map((k) => `<span class="tag ${k}">${k === "ui" ? "迁移" : k === "keep" ? "保留" : "淘汰"}</span>`).join("");
+  detail.innerHTML = `<h3>${key}</h3><div class="origin">${tags}</div>
+    <div class="kv"><b>玩家操作：</b>${d.op}</div>
+    <div class="kv"><b>预期页面反馈：</b>${d.feed}</div>
+    <div class="kv"><b>承接用例：</b>${d.to}</div>
+    <div class="kv"><b>原内核用例：</b>${d.from}</div>`;
+  document.querySelectorAll(".hot").forEach((h) => h.classList.toggle("on", h.textContent === key));
+}
+function renderScreen() {
+  const s = DATA[current];
+  screenName.textContent = s.name;
+  wire.innerHTML = s.zones.map((z) => `<div class="zone"><h4>${z.t}</h4>${z.items.map((i) => `<button type="button" class="hot">${i}</button>`).join("")}</div>`).join("");
+  wire.querySelectorAll(".hot").forEach((h) => h.addEventListener("click", () => renderDetail(h.textContent)));
+  detail.innerHTML = `<h3>点左侧控件热点</h3><div class="kv">查看玩家操作、预期页面反馈与用例承接关系。</div>`;
+  renderTabs();
+}
+document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => { current = b.dataset.s; renderScreen(); }));
+renderScreen();
+</script>
+</body>
+</html>
