@@ -1,10 +1,12 @@
 /**
- * 构建期关卡生成器（V2.0 §6）—— 读 idioms/generals/balance/map-templates/bosses/gridAnchors，
+ * 构建期关卡生成器（V2.4.2 §6）—— 读 idioms/generals/balance/map-templates/bosses/gridAnchors，
  * 输出 levels.json（30 条 V2 格式）。固定 seed 保证可复现重跑；运行时只读取，禁止运行时生成（§0.3）。
  *
- * 发字算法（§4.3.2）：
+ * V2.4 编成：每波恒 9 小兵 + 1 精英共 10 只、单关 200 只（C9）；出怪间隔 max(0.32, 0.55−0.008×(n−1))（C10）。
+ * 发字算法（§4.3.2）：开局 + 第 4/8/12/16 波各 10 字批（refillChars 恒 4 批，C11）；
+ * 其余 15 波清空补 1 字由运行时按 7 级放宽表取字（C12/C13），单关正常发放总量 10+40+15=65 字。
  * - 候选 C = {解锁武将 ∧ star==starMax ∧ difficulty≤2}；不足时按 同池(解锁∧d≤2) → 已用 回退
- *   （L1 候选仅 5 条 < 7 条需求，回退必然发生，报告标注；其余关卡严格不重复 → C5）
+ *   （L1 候选仅 5 条 < 6 条需求，回退必然发生，报告标注；C5 自 V2.3 起允许跨批重复，仅软优选）
  * - 开局 2 成语（Σ字数 ≤10，放不下则 1 条）；波次各 1 条，优先本关未发出的
  * - 填充字：60% 软引导（补齐"本关已发字可部分拼出"的成语缺字）+ 40% 字池频次加权
  */
@@ -169,7 +171,7 @@ function f_pickGuarantee(
 
 function f_makeChars(
   n: number,
-  k: number, // 1=开局, 2..6=波次
+  k: number, // 1=开局, 2..5=波次（第 4/8/12/16 波）
   deps: MakeCharsDeps,
   used: Set<string>,
   issuedChars: string[],
@@ -220,12 +222,13 @@ const tpl = template;
 const pathLength = Math.round(i_buildSampledPoints(tpl).totalLength);
 
 const report: string[] = [
-  '# genLevels V2.0 生成报告',
+  '# genLevels V2.4.2 生成报告',
   '',
   `- 路径：S_MAIN，精确长度 ${pathLength}px（需求目标约 1875px）`,
   `- 锚点池：${raw.anchors.length} 个（buildAnchors.ts 求解）`,
+  '- 编成（V2.4）：每波 9 小兵 + 1 精英共 10 只，单关 200 只（C9）；兵种倍率唯一数据源 config/units.json',
   '',
-  '| 关 | 格位 | 保底成语数(开局+5批) | 重复 | 前中后分布 |',
+  '| 关 | 格位 | 保底成语数(开局+4批) | 重复 | 前中后分布 |',
   '|---|---|---|---|---|',
 ];
 
@@ -236,7 +239,8 @@ for (let n = 1; n <= LEVEL_COUNT; n++) {
   const boss = raw.bosses.find((b) => b.level === n);
   if (!boss) throw new Error(`bosses.json 缺少第 ${n} 关`);
 
-  const perWave = 2 + Math.ceil(n / 7);
+  // V2.4：每波恒 9 小兵 + 1 精英共 10 只，与关卡号无关（C9）
+  const perWave = 10;
   const monsterTotal = raw.balance.waves.count * perWave;
   const baseHpRaw =
     raw.balance.monsterCurve.baseHp * Math.pow(raw.balance.monsterCurve.growth, n - 1);
@@ -264,7 +268,8 @@ for (let n = 1; n <= LEVEL_COUNT; n++) {
   const issuedChars: string[] = [];
   const opening = f_makeChars(n, 1, deps, used, issuedChars);
   issuedChars.push(...opening.chars);
-  const refills = [2, 3, 4, 5, 6].map((k) => {
+  // V2.4.2：发字批恒 4 批（第 4/8/12/16 波清空后，C11）；第 20 波清空发 0 字直接进 Boss 过场
+  const refills = [2, 3, 4, 5].map((k) => {
     const r = f_makeChars(n, k, deps, used, issuedChars);
     issuedChars.push(...r.chars);
     return r;
@@ -279,6 +284,11 @@ for (let n = 1; n <= LEVEL_COUNT; n++) {
 
   const gridSlots = f_sampleGridSlots(n, raw.anchors, slots);
   const unlockGeneral = raw.generals.find((g) => g.unlockLevel === n)?.id ?? null;
+
+  // Boss 血量：冻结基准解耦（V2.4 §4.7.4）——bossRefHp = round(300×1.045^(n−1))，与波次血量无关
+  const bossRefHp = Math.round(
+    raw.balance.bossCurve.refBaseHp * Math.pow(raw.balance.bossCurve.refGrowth, n - 1),
+  );
 
   levels.push({
     level: n,
@@ -296,8 +306,8 @@ for (let n = 1; n <= LEVEL_COUNT; n++) {
     baseHpPerMonster: Math.round(baseHpRaw),
     monsterSpeed,
     waveInterval: raw.balance.waves.clearGapSec,
-    spawnInterval: Math.round(spawnInterval * 1000) / 1000,
-    bossHp: Math.round(baseHpRaw * boss.hpMul * Math.pow(raw.balance.monsterCurve.bossGrowth, n - 1)),
+    spawnInterval: Math.round(spawnInterval * 100) / 100,
+    bossHp: Math.round(bossRefHp * boss.hpMul * Math.pow(raw.balance.bossCurve.growth, n - 1)),
     openingChars: opening.chars,
     openingIdioms: opening.idioms,
     refillChars: refills.map((r) => r.chars),
@@ -320,7 +330,7 @@ report.push('');
 report.push(
   repeatsTotal === 0
     ? '**C5：30 关保底成语零重复。**'
-    : `**C5 说明：共 ${repeatsTotal} 处重复（仅第 1 关候选池 5 < 7 条所需时的兜底，§4.3.2 步骤 7）。**`,
+    : `**C5 说明：共 ${repeatsTotal} 处重复（V2.3 起允许跨批重复仅做软优选；第 1 关候选池 5 < 6 条所需时为兜底，§4.3.2 步骤 7）。**`,
 );
 fs.writeFileSync(join(CONFIG_DIR, 'levels.json'), `${JSON.stringify(levels, null, 2)}\n`);
 fs.writeFileSync(join(ROOT, 'tools/generation-report.md'), report.join('\n') + '\n');

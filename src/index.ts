@@ -17,6 +17,10 @@ import type {
   IdiomDef,
   LevelDef,
   PathTemplate,
+  UnitDef,
+  UnitGroupId,
+  UnitsDef,
+  WavePlanGroup,
 } from '../assets/scripts/config/types';
 import { i_BattleCore, BattleEvent } from '../assets/scripts/battle/BattleCore';
 import { i_PathTrack } from '../assets/scripts/battle/pathTrack';
@@ -56,4 +60,8 @@ export type {
   BattleEvent,
   SessionEvent,
   UiRules,
+  UnitDef,
+  UnitGroupId,
+  UnitsDef,
+  WavePlanGroup,
 };

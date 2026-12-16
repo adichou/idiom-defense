@@ -10,6 +10,38 @@ export type Star = 2 | 3 | 4 | 5;
 export type StarKey = '5' | '4' | '3' | '2';
 export type MonsterKind = 'normal' | 'elite' | 'boss';
 export type BossSkillId = 'none' | 'steal' | 'hex' | 'summon' | 'shield';
+/** 兵种分组（V2.4.2：小兵与精英各 5 种，按固定顺序每四波换组 A–E） */
+export type UnitGroupId = 'A' | 'B' | 'C' | 'D' | 'E';
+
+/** 兵种定义（V2.4.2：唯一数据源 config/units.json，业务代码不得出现兵种数值字面量，C19） */
+export interface UnitDef {
+  id: string;
+  name: string;
+  /** 血量倍率：unitHp = round(关卡基准血量 × hpMul) */
+  hpMul: number;
+  /** 速度倍率：unitSpeed = round(monsterSpeed × speedMul, 1) */
+  speedMul: number;
+  /** 素材标识（浏览器预览按此绘制剪影；微信真机对应 PNG 素材名） */
+  art: string;
+  /** 体型倍率（精英 ×1.3，E05 ×1.8；小兵 ×1.0） */
+  scale: number;
+}
+
+/** 波次编成组（V2.4.2：连续覆盖 1–20 波且无重叠，每波唯一 smallId + eliteId，C17） */
+export interface WavePlanGroup {
+  group: UnitGroupId;
+  from: number;
+  to: number;
+  smallId: string;
+  eliteId: string;
+}
+
+/** config/units.json 数据契约（V2.4.2 新增，C16–C18） */
+export interface UnitsDef {
+  smallUnits: UnitDef[];
+  eliteUnits: UnitDef[];
+  wavePlan: WavePlanGroup[];
+}
 
 export interface IdiomDef {
   id: string;
@@ -103,7 +135,7 @@ export interface BossDef {
   /** Boss 血量倍率：一档 18.0，每档 +1.0（五档 22.0），配合 bossHp 公式 */
   hpMul: number;
   speedMul: number;
-  /** 到达终点后每秒扣基地生命（0.5 = 每 2 秒 1 点） */
+  /** 到达终点后每秒扣基地生命（恒 0.25 = 每 4 秒 1 点；= 守城预算 40s ÷ 生命上限 10，§4.6.1；运行时攻城间隔以 balance.siegeBudgetSec 推导为准） */
   baseHpPerSec: number;
   art: string;
 }
@@ -114,9 +146,11 @@ export interface LevelDef {
   bossId: string;
   /** 恒为 20（V2.0 §4.1） */
   waves: number;
+  /** 恒为 10（V2.4：9 小兵 + 1 精英，与关卡号无关，C9） */
   perWave: number;
+  /** 恒为 200 = waves × perWave（V2.4，C9） */
   monsterTotal: number;
-  /** 基地生命 8（V2.0 §4.1） */
+  /** 基地生命 10（V2.4.1 由 8 上调） */
   baseHp: number;
   /** 格位数 6–10：slots(n) = 6 + floor((n−1)/6) */
   slots: number;
@@ -130,20 +164,20 @@ export interface LevelDef {
   gridSeed: number;
   /** 本关通关解锁的武将 id；空窗关为 null（沿用 V1.0 供 UI 展示） */
   unlockGeneral: string | null;
-  /** round(300 × 1.045^(n−1)) 烘焙（V2.0 §4.1） */
+  /** round(monsterCurve.baseHp × monsterCurve.growth^(n−1)) 烘焙（V2.4 §4.1 公式结构，§6.4 校准取值） */
   baseHpPerMonster: number;
   /** round(43 + 35×(n−1)/29) 烘焙（V2.0 §4.1） */
   monsterSpeed: number;
   /** 上一波清空后到下一波刷新的间隔（V2.0 §4.1：2.5 秒） */
   waveInterval: number;
-  /** 波内出怪间隔 0.9 − 0.02×(n−1)，下限 0.3（V2.0 §4.1） */
+  /** 波内出怪间隔 max(0.32, 0.55 − 0.008×(n−1))，保留 2 位小数（V2.4 §4.1，C10） */
   spawnInterval: number;
-  /** round(300×1.045^(n−1) × hpMul(tier) × 1.03^(n−1)) 烘焙（V2.0 §4.7.4） */
+  /** round(bossRefHp(n) × hpMul(tier) × bossCurve.growth^(n−1)) 烘焙（V2.4 §4.7.4，Boss 冻结基准） */
   bossHp: number;
   /** 开局 10 字（保底 2 个成语的全部字，V2.0 §4.3.2） */
   openingChars: string[];
   openingIdioms: string[];
-  /** 5 次波次发字，各 10 字（第 4/8/12/16/20 波清空后） */
+  /** 4 次波次发字，各 10 字（第 4/8/12/16 波清空后；第 20 波发 0 字直接进 Boss 过场，C11） */
   refillChars: string[][];
   refillIdioms: string[][];
   /** 换字可用成语（不限难度，仅 unlockLevel ≤ n；运行时换字抽取池） */
@@ -158,13 +192,16 @@ export interface LevelDef {
 }
 
 export interface BalanceDef {
-  /** 基地生命 8（V2.0 §4.1） */
+  /** 基地生命 10（V2.4.1 由 8 上调） */
   baseHp: number;
   /**
-   * 怪物血量曲线系数（V2.0 §4.1 公式 round(baseHp × growth^(n−1)) 的两个系数；
-   * 文档自评数值可信度 5/10，允许按 §6.4 校准系数、不改公式结构——见 tools/verification-report.md）。
+   * 小兵/精英基准血量曲线系数（V2.4 §4.1 公式结构 round(baseHp × growth^(n−1))，
+   * 按 200 只/关守恒换算 + §6.4 蒙特卡洛校准取值——见 tools/verification-report.md）。
    */
-  monsterCurve: { baseHp: number; growth: number; bossGrowth: number };
+  monsterCurve: { baseHp: number; growth: number };
+  /** Boss 血量冻结基准（V2.4 §4.7.4：bossRefHp = round(refBaseHp × refGrowth^(n−1))，与波次血量解耦；
+   *  系数沿用 §6.4 已通关校准值，文档推导值在武将数值沿用 V1.0 前提下不可通关） */
+  bossCurve: { refBaseHp: number; refGrowth: number; growth: number };
   stamina: { max: number; init: number; recoverSeconds: number; costPerLevel: number };
   starAtk: Record<StarKey, number>;
   starCrit: Record<StarKey, number>;
@@ -172,10 +209,8 @@ export interface BalanceDef {
   starRangeCharge: Record<StarKey, number>;
   starRangeSpell: Record<StarKey, number>;
   critDamage: number;
-  /** 怪物类型倍率（V2.0 §4.1：精英 ×3 / ×0.85，Boss ×0.6；Boss 血量走 levels.bossHp 烘焙值） */
+  /** Boss 速度倍率 ×0.6（兵种倍率唯一数据源为 config/units.json，V2.4.2 C19） */
   monster: {
-    eliteHpMul: number;
-    eliteSpeedMul: number;
     bossSpeedMul: number;
   };
   levelUp: {
@@ -184,9 +219,13 @@ export interface BalanceDef {
     lv2to3: { atkMul: number; critAdd: number; speedMul: number };
     critCap: number;
   };
-  /** 20 波节奏（V2.0 §4.1 + §14.7 呼吸设计） */
+  /** 20 波节奏（V2.4 §4.1：每波 9 小兵 + 1 精英 + §14.7 呼吸设计） */
   waves: {
     count: number;
+    /** 发 10 字批的波次白名单（V2.4：恒 [4,8,12,16]，C11） */
+    batchWaves: number[];
+    /** 清空补给 1 字的波次白名单（V2.4.1：15 波，不含 4/8/12/16/20；用白名单不用取余，C12） */
+    waveDropWaves: number[];
     clearGapSec: number;
     /** 按时间轴强制刷新：波开始后最多等这么久（TBD: 需求未定） */
     forceGapSec: number;
@@ -203,9 +242,10 @@ export interface BalanceDef {
   /** 准备阶段倒计时（V2.0 §3.1：3 秒） */
   prep: { countdownSec: number };
   drop: {
-    /** V2.0 取消普通怪掉字：恒 0，切勿误开（需求 §5.3 注） */
+    /** V2.0 取消普通怪掉字：恒 0，切勿误开（需求 §5.3 注）；V2.4 精英同样不再掉字 */
     normalRate: number;
-    eliteCount: number;
+    /** 波次清空补给字数（V2.4：恒 1；4/8/12/16 波只发 10 字批、第 20 波发 0 字，§4.3.1） */
+    waveDropCount: number;
     slotCapacity: number;
     guidedBias: number;
     /** 溢出保护：随机丢弃上一批的字数（V2.2 §4.3.3.1） */
@@ -222,8 +262,10 @@ export interface BalanceDef {
   boss: {
     /** 登场过场秒数。需求 §4.7.1 写 10 秒、UI 规格 §6.7 写 2000ms；取 UI 规格默认 2s 可调（UI 可点击跳过） */
     entranceSec: number;
-    /** 到达终点后驻留攻击基地的间隔（§4.6：每 2 秒扣 1 点） */
-    campAttackIntervalSec: number;
+    /** 单条命的守城预算秒数（V2.4.1 §4.6.1）；攻城间隔 = siegeBudgetSec / baseHp 推导，不独立配置（C14） */
+    siegeBudgetSec: number;
+    /** Boss 残血减速开关（V2.4.1 需求方确认默认关闭；开启后须重跑 §4.7.4 校验） */
+    siegeSlowOnLowHp: boolean;
     /** 技能前摇（§4.7.3：0.5 秒） */
     windupSec: number;
     /** 同一 Boss 多技能错开的最小间隔（§4.7.3：≥2 秒） */
@@ -239,7 +281,7 @@ export interface BalanceDef {
     generalUpgradePerLevel: number;
     rerollPerLevel: number;
     revivePerLevel: number;
-    /** 复活恢复至 4 点（V2.0 §4.6） */
+    /** 复活恢复至 5 点（V2.4.1：半血，与上限 10 成比例） */
     reviveBaseHp: number;
   };
 }

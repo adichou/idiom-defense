@@ -206,11 +206,12 @@ button:focus-visible { outline: 4px solid var(--c-gold-bright); outline-offset: 
   position: absolute; left: 16px; bottom: 8px; z-index: 12;
   display: flex; gap: 8px; align-items: center; max-width: 486px; pointer-events: none;
 }
-.combo-badge, .slow-tag { display: none; padding: 6px 16px; border-radius: 12px; font-size: var(--fs-xs); white-space: nowrap; }
+.combo-badge, .slow-tag, .unit-notice { display: none; padding: 6px 16px; border-radius: 12px; font-size: var(--fs-xs); white-space: nowrap; }
 .combo-badge { border: 2px solid var(--c-gold); background: var(--c-paper); color: var(--c-on-gold); font-weight: 800; }
 .combo-badge.armed { border-color: var(--c-red); color: var(--c-red); animation: goldBreath 0.8s ease-in-out infinite alternate; }
 .slow-tag { background: var(--c-paper); color: var(--c-blue); }
-.combo-badge.visible, .slow-tag.visible { display: inline-flex; }
+.unit-notice { border: 2px solid var(--c-blue); background: var(--c-paper); color: var(--c-blue); font-weight: 700; }
+.combo-badge.visible, .slow-tag.visible, .unit-notice.visible { display: inline-flex; }
 
 /* 格位：60 圆台 + 88 命中区；上阵后显示武将卡（60×80 内含 Lv 角标） */
 .grid-slot {

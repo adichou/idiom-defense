@@ -1,9 +1,11 @@
 /**
- * 拼词内核（纯 TS）—— V2.0 §4.3 / §4.4。
+ * 拼词内核（纯 TS）—— V2.4.2 §4.3 / §4.4。
  * 三态判定沿用 V1.0：成词 / 是某词前缀（保留继续拼）/ 都不是（退回）。
  * V2.0 重写字块经济：18 格、generation 两代滚存（§4.3.3.1 统一代际模型）、
  * 溢出保护（随机删上批 2 字，seed=关卡+批号 可复现）、弃字（§4.3.3）、
- * 精英掉字标当前代、三连击 combo → 下一次召唤 lv2（§14.1）。
+ * 三连击 combo → 下一次召唤 lv2（§14.1）。
+ * V2.4：死亡掉字全部取消，字块只来自"发字批 + 波次清空补给 1 字"
+ * （7 级放宽表取字，永不空发，seed = 关卡 seed × 31 + 波号 可复现，§4.3.2）。
  */
 import type { BalanceDef, IdiomDef } from '../config/types';
 import { i_Rng } from '../core/rng';
@@ -34,14 +36,12 @@ export interface PuzzleDeps {
   idiomByWord: ReadonlyMap<string, IdiomDef>;
   /** 全词库全部真前缀（支持 3–8 字长短语） */
   prefixes: ReadonlySet<string>;
-  /** 换字抽取池（本关已解锁、不限难度，levels.rerollPool 烘焙值） */
+  /** 换字抽取池（本关已解锁、不限难度，levels.rerollPool 烘焙值）；波次补给取字同用本池 */
   rerollIdioms: IdiomDef[];
-  /** 字 → 出现次数（精英掉字加权池，levels.charPoolWeights 烘焙值） */
+  /** 字 → 出现次数（波次补给与换字填充的加权池，levels.charPoolWeights 烘焙值） */
   charPoolWeights: Record<string, number>;
   drop: BalanceDef['drop'];
   combo: BalanceDef['combo'];
-  /** 引导掉落的星级权重（沿用 V1.0 §4.2.5） */
-  starWeightFor: (idiom: IdiomDef) => number;
   /** 换字保底优先组：是否当前已解锁最高星级武将的成语（§4.3.4） */
   isStarMaxIdiom: (idiom: IdiomDef) => boolean;
   isHandFull: () => boolean;
@@ -92,6 +92,16 @@ export function i_missingChars(need: string[], have: Map<string, number>): strin
   return result;
 }
 
+/** 从候选池取通过校验的字（频次加权随机；无候选时返回 null，由放宽表下一级接管） */
+function f_pickValid(
+  pool: string[],
+  ok: (ch: string) => boolean,
+  weighted: (pool: string[]) => string,
+): string | null {
+  const valid = pool.filter(ok);
+  return valid.length > 0 ? weighted(valid) : null;
+}
+
 interface IssueResult {
   batchIndex: number;
   generation: number;
@@ -108,7 +118,7 @@ export class i_PuzzleCore {
   readonly idiomsFound: IdiomDef[] = [];
   /** 当前代际号（开局=1，每发一批 +1） */
   generation = 0;
-  /** 批次号：开局=1，波次发字 2..6；换字不推进批次（§4.3.4 状态显示） */
+  /** 批次号：开局=1，波次发字 2..5；换字不推进批次（§4.3.4 状态显示） */
   batchIndex = 0;
   combo = 0;
   /** 三连击已触发：下一次命中直接 lv2（§14.1） */
@@ -117,6 +127,9 @@ export class i_PuzzleCore {
 
   private readonly deps: PuzzleDeps;
   private uidSeq = 1;
+  /** 波次补给"连续同字"计数：按实际发出的字逐次比较，发字批打断不清零（V2.4 §4.3.2） */
+  private waveDropStreakChar: string | null = null;
+  private waveDropStreak = 0;
   /** 拼词槽上限 8 字（§4.4 可变长度 3–8 格） */
   private static readonly TRAY_MAX = 8;
 
@@ -165,7 +178,7 @@ export class i_PuzzleCore {
   }
 
   /**
-   * 波次发字（第 4/8/12/16/20 波清空后）。
+   * 波次发字批（第 4/8/12/16 波清空后；第 20 波清空发 0 字直接进 Boss 过场，V2.4.1）。
    * seed = 关卡 seed + 批号：溢出丢弃可复现（V2.2 §4.3.3.1）。
    */
   issueBatch(chars: string[], seed: number): IssueResult {
@@ -331,47 +344,69 @@ export class i_PuzzleCore {
     if (idx >= 0) this.slots[idx] = null;
   }
 
-  // ── 精英补给（每波精英怪死亡掉 1 字，标当前代，§4.3.1）──
+  // ── 波次清空补给（V2.4.1：白名单内非批波清空时补 1 字，标当前代，§4.3.1/§4.3.2）──
 
-  eliteDrop(): { placed: boolean; char?: string; slotIndex?: number } {
+  /**
+   * 波次清空补给 1 字。取字按"补缺 → 起头 → 字频随机"优先级，冲突时按 7 级放宽表
+   * 逐级放宽（保证永不空发，C13：每关可用字池 ≥ 10 个不同字，构建期断言兜底）。
+   * 硬约束：① 不得连续 3 次给同一个字（按实际发出的字逐次比较，批间不清零）；
+   * ② 不得给槽内已有 ≥3 个的字。seed = 关卡 seed × 31 + 波号，同一关同一波结果固定。
+   */
+  waveDrop(wave1: number, seed: number): { placed: boolean; char?: string; slotIndex?: number } {
     const slotIndex = this.slots.findIndex((s) => s === null);
     if (slotIndex < 0) {
       this.emit({ type: 'slotsFull' });
       return { placed: false };
     }
-    const char = this.rollChar();
+    const rng = new i_Rng((seed >>> 0) + wave1);
+    const char = this.pickWaveDropChar(rng);
     const tile: CharTile = { uid: this.uidSeq++, char, generation: this.generation };
     this.slots[slotIndex] = tile;
+    if (this.waveDropStreakChar === char) this.waveDropStreak++;
+    else {
+      this.waveDropStreakChar = char;
+      this.waveDropStreak = 1;
+    }
     this.emit({ type: 'dropped', char, slotIndex });
     this.touch();
     return { placed: true, char, slotIndex };
   }
 
-  /** 引导掉字：60% 补齐"差 1–3 字成词"的候选，40% 字池频次加权（§4.3.2 填充口径） */
-  private rollChar(): string {
-    const r = this.deps.rng.next();
-    if (r < this.deps.drop.guidedBias) {
-      const have = this.currentChars();
-      const candidates = this.deps.rerollIdioms.filter((idiom) => {
-        if (this.used.has(idiom.id)) return false;
-        const miss = i_missingChars(idiom.chars, have).length;
-        return miss >= 1 && miss <= 3;
-      });
-      if (candidates.length > 0) {
-        const weights = candidates.map((idiom) => Math.max(0.0001, this.deps.starWeightFor(idiom)));
-        const chosen = this.deps.rng.pickWeighted(candidates, weights);
-        const miss = i_missingChars(chosen.chars, this.currentChars());
-        return this.deps.rng.pick(miss.length > 0 ? miss : chosen.chars);
-      }
+  /** 7 级放宽表取字（V2.4 §4.3.2 冲突消解顺序）：约束①连字 ②槽内 ≥3，逐级放宽，永不空发 */
+  private pickWaveDropChar(rng: i_Rng): string {
+    const have = this.currentChars();
+    const freqPool = Object.keys(this.deps.charPoolWeights);
+    const gapPool: string[] = [];
+    const leadingPool: string[] = [];
+    for (const idiom of this.deps.rerollIdioms) {
+      if (this.used.has(idiom.id)) continue;
+      // 补缺：槽内已有字 + 1 个字能凑成该成语（缺失恰 1 字）→ 直接给那个缺字
+      const miss = i_missingChars(idiom.chars, have);
+      if (miss.length === 1) gapPool.push(miss[0]);
+      // 起头：本关可用词池成语的首字，作下一轮拼词引子
+      leadingPool.push(idiom.chars[0]);
     }
-    const chars = Object.keys(this.deps.charPoolWeights);
-    if (chars.length === 0) return '之';
-    // 优先从"未使用成语所需"的字中按频次加权（§4.3.2 保证不浪费，不再掉已用成语的专属字）；
-    // 全部无用（成语拼完）时退回原池
-    const need = this.unusedCharNeeds();
-    const alive = chars.filter((ch) => (need.get(ch) ?? 0) > 0);
-    const pool = alive.length > 0 ? alive : chars;
-    return this.deps.rng.pickWeighted(pool, pool.map((ch) => this.deps.charPoolWeights[ch]));
+    const weighted = (pool: string[]): string =>
+      rng.pickWeighted(pool, pool.map((ch) => this.deps.charPoolWeights[ch] ?? 1));
+    const streakBan = (ch: string): boolean => this.waveDropStreak >= 2 && this.waveDropStreakChar === ch;
+    const overSlot = (ch: string): boolean => (have.get(ch) ?? 0) >= 3;
+    // 尝试序列：1–3 全约束；4–5 放宽②；6 全放宽；7 兜底（排除槽内 ≥5，防极端刷屏）
+    const attempts: (() => string | null)[] = [
+      () => f_pickValid(gapPool, (ch) => !streakBan(ch) && !overSlot(ch), weighted),
+      () => f_pickValid(leadingPool, (ch) => !streakBan(ch) && !overSlot(ch), weighted),
+      () => f_pickValid(freqPool, (ch) => !streakBan(ch) && !overSlot(ch), weighted),
+      () => f_pickValid(gapPool, (ch) => !streakBan(ch), weighted),
+      () => f_pickValid(leadingPool, (ch) => !streakBan(ch), weighted),
+      () => f_pickValid(freqPool, (ch) => !streakBan(ch), weighted),
+      () => f_pickValid(freqPool, (ch) => (have.get(ch) ?? 0) < 5, weighted),
+    ];
+    for (const attempt of attempts) {
+      const char = attempt();
+      if (char !== null) return char;
+    }
+    // 第 7 级兜底必然存在解（C13 构建期断言：每关可用字池 ≥ 10 个不同字）；此处仅为防御
+    if (freqPool.length === 0) throw new Error('波次补给无字可发：字池为空（C13 断言失效）');
+    return weighted(freqPool);
   }
 
   // ── Boss 贪腐：偷字（优先废字，§4.7.3）──

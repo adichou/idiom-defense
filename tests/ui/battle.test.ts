@@ -98,7 +98,8 @@ async function f_runFor(page: Page, ms: number): Promise<void> {
 }
 
 // 推进战斗直到发字面板出现（只等待、不点掉面板；跨过发字暂停由调用方显式点「继续」），并守卫不战败。
-async function f_reachIssue(page: Page, maxTurns = 160): Promise<void> {
+// V2.4.2 每波 10 只、清波耗时更长，默认推进预算同步放宽（模拟内核实测第 4/8/12 波发字约在 470/980/1430 模拟秒）。
+async function f_reachIssue(page: Page, maxTurns = 400): Promise<void> {
   const panel = page.locator('[aria-label="发字面板"]');
   const defeat = page.getByRole('heading', { name: '再接再厉' });
   for (let turn = 0; turn < maxTurns && !(await panel.isVisible()); turn++) {
@@ -111,13 +112,18 @@ async function f_reachIssue(page: Page, maxTurns = 160): Promise<void> {
   await panel.waitFor({ state: 'visible', timeout: 5000 });
 }
 
-// 打开首页并进入第 1 关，拼出开局成语、上阵指定格位后开战。
-async function f_enterLevel1(page: Page, port: number, slotIndex: number): Promise<void> {
+// 打开首页并进入第 1 关，拼出开局成语、上阵指定格位后开战；secondSlot 提供时再拼水淹七军
+// 上阵第二人（V2.4.2 每波 10 只，单人防守清不到第 4 波发字）。
+async function f_enterLevel1(page: Page, port: number, slotIndex: number, secondSlot?: number): Promise<void> {
   await i_installClock(page);
   await page.goto(`http://127.0.0.1:${port}/`);
   await page.getByRole('button', { name: /开始守关/ }).click();
   await f_spell(page, '桃园结义');
   await f_deployTo(page, 0, slotIndex);
+  if (secondSlot !== undefined) {
+    await f_spell(page, '水淹七军');
+    await f_deployTo(page, 0, secondSlot);
+  }
   await page.locator('[data-action="fight"]').click();
   await page.clock.runFor(20);
 }
@@ -127,13 +133,14 @@ async function f_readSave(page: Page): Promise<f_SaveData | null> {
   return await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null') as f_SaveData | null, 'idiom-defense.save.v2');
 }
 
-// SC-22：发字暂停冻结波次、换字广告放行且看完才扣次数、暂停弹窗冻结、倍速切换、退出返还体力。
-test('战斗控制面：发字暂停冻结波次，换字广告放行，暂停弹窗与倍速，退出返还体力（§3.1/§4.3.4）', { timeout: 300_000 }, async function testBattleControlsAndExitRefund(t) {
+// SC-22：发字暂停冻结波次、换字广告放行且看完才扣次数、暂停弹窗冻结、倍速切换、
+// 退出只保留进关扣减不返还体力（V2.4.2）。
+test('战斗控制面：发字暂停冻结波次，换字广告放行，暂停弹窗与倍速，退出不返还体力（V2.4.2 §3.1/§4.3.4）', { timeout: 300_000 }, async function testBattleControlsAndExitRefund(t) {
   const port = await i_startPreview(t);
   await browser.t_open({ headless: true });
   try {
     const page = browser.t_page();
-    await f_enterLevel1(page, port, 4);
+    await f_enterLevel1(page, port, 4, 3);
     // 第 4 波清空后进入发字暂停（全程 1× 推进，倍速切换留到下方专项断言）
     await f_reachIssue(page);
     const panel = page.locator('[aria-label="发字面板"]');
@@ -182,24 +189,25 @@ test('战斗控制面：发字暂停冻结波次，换字广告放行，暂停�
     await speed.click();
     await page.clock.runFor(20);
     assert.equal(await speed.textContent(), '1×', '再次点击切回 1 倍速');
-    // 退出确认返还一次预扣体力
+    // 退出确认：只保留进关扣减，不返还体力（V2.4.2）
     await page.locator('[aria-label="暂停战局"]').click();
     await pauseModal.waitFor({ state: 'visible', timeout: 3000 });
     await pauseModal.getByRole('button', { name: '退出本关' }).click();
     const exitModal = page.locator('[aria-label="退出确认"]');
     await exitModal.waitFor({ state: 'visible', timeout: 3000 });
-    await exitModal.getByRole('button', { name: '确认退出 · 返还体力' }).click();
+    assert.match((await exitModal.textContent()) ?? '', /主动退出不返还本局体力/, '退出确认应说明不返还本局体力（V2.4.2）');
+    await exitModal.getByRole('button', { name: '确认退出' }).click();
     await page.clock.runFor(20);
     await page.getByRole('button', { name: /开始守关/ }).waitFor({ state: 'visible', timeout: 5000 });
-    assert.ok((await page.locator('.stamina').textContent())?.includes('20'), '进关预扣 2 点、退出返还 2 点后应回到 20');
+    assert.ok((await page.locator('.stamina').textContent())?.includes('18'), '进关预扣 2 点后应保留 18（退出不返还，V2.4.2）');
   } finally {
     await browser.t_close();
   }
 });
 
-// SC-23：不设防漏怪 HUD ❤ 持续扣减至失败结算即返还体力；复活广告中途关闭不扣次数、看完恢复 4 点续战；
-// 复活后再败无复活入口且不重复返还。
-test('失败与复活：失败结算即返还体力，复活广告看完恢复续战，再败不重复返还（§4.6）', { timeout: 300_000 }, async function testLoseRefundAndReviveAds(t) {
+// SC-23：不设防漏怪 HUD ❤ 持续扣减至失败结算（V2.4.2 战败不返还体力）；
+// 复活广告中途关闭不扣次数、看完恢复 5 点续战；复活后再败无复活入口且体力仍只保留进关扣减。
+test('失败与复活：战败不返还体力，复活广告看完恢复 5 点续战（V2.4.2 §4.6）', { timeout: 300_000 }, async function testLoseRefundAndReviveAds(t) {
   const port = await i_startPreview(t);
   await browser.t_open({ headless: true });
   try {
@@ -221,8 +229,8 @@ test('失败与复活：失败结算即返还体力，复活广告看完恢复�
     assert.ok(await result.getByRole('heading', { name: '再接再厉' }).isVisible(), '失败应弹出再接再厉结算');
     assert.ok(hpSeen.size >= 2, `HUD ❤ 应持续扣减（观察到 ${[...hpSeen].join('、')}）`);
     assert.ok((await hpLabel.textContent())?.includes('❤0'), '战败时基地生命应耗尽');
-    assert.match((await result.locator('.narr').textContent()) ?? '', /已返还/, '失败叙事应说明返还体力');
-    assert.equal((await f_readSave(page))?.stamina, 20, '失败结算应立即返还预扣体力');
+    assert.doesNotMatch((await result.locator('.narr').textContent()) ?? '', /返还/, '败局叙事不应出现返还体力文案（V2.4.2）');
+    assert.equal((await f_readSave(page))?.stamina, 18, '战败只保留进关扣减，存档体力应为 18（V2.4.2）');
     // 复活广告中途关闭：回结算、不扣复活次数
     const reviveBtn = result.getByRole('button', { name: /看广告继续/ });
     assert.match((await reviveBtn.textContent()) ?? '', /剩 1 次/, '复活入口应显示剩余 1 次');
@@ -233,12 +241,12 @@ test('失败与复活：失败结算即返还体力，复活广告看完恢复�
     await page.clock.runFor(20);
     assert.ok(await result.getByRole('heading', { name: '再接再厉' }).isVisible(), '广告取消后应回结算');
     assert.match((await result.getByRole('button', { name: /看广告继续/ }).textContent()) ?? '', /剩 1 次/, '取消广告不扣复活次数');
-    // 放弃返回：不重复追加返还
+    // 放弃返回：体力不变（仍只保留进关扣减）
     await result.getByRole('button', { name: '返回战卷' }).click();
     await page.clock.runFor(20);
     await page.getByRole('button', { name: /开始守关/ }).waitFor({ state: 'visible', timeout: 5000 });
-    assert.ok((await page.locator('.stamina').textContent())?.includes('20'), '放弃返回不应重复返还体力');
-    // 第二局：先败后看复活广告 → ❤ 恢复 4 点续战
+    assert.ok((await page.locator('.stamina').textContent())?.includes('18'), '放弃复活返回后体力应保持 18（不返还）');
+    // 第二局：先败后看复活广告 → ❤ 恢复 5 点续战
     await page.getByRole('button', { name: /开始守关/ }).click();
     await f_spell(page, '桃园结义');
     await f_deployTo(page, 0, 0);
@@ -255,7 +263,7 @@ test('失败与复活：失败结算即返还体力，复活广告看完恢复�
     await ad.getByRole('button', { name: '模拟看完' }).click();
     await page.clock.runFor(20);
     assert.equal(await result.count(), 0, '复活后应关闭结算继续战斗');
-    assert.equal(await hpLabel.textContent(), '❤4', '复活应恢复配置的 4 点基地生命');
+    assert.equal(await hpLabel.textContent(), '❤5', '复活应恢复配置的 5 点基地生命（V2.4.2）');
     assert.ok(await page.locator('#wave-label').isVisible(), '复活后战斗界面应继续');
     // 复活后再败：无复活入口，返回后不重复返还
     for (let turn = 0; turn < 120 && !(await result.isVisible()); turn++) {
@@ -267,7 +275,7 @@ test('失败与复活：失败结算即返还体力，复活广告看完恢复�
     await result.getByRole('button', { name: '返回战卷' }).click();
     await page.clock.runFor(20);
     await page.getByRole('button', { name: /开始守关/ }).waitFor({ state: 'visible', timeout: 5000 });
-    assert.ok((await page.locator('.stamina').textContent())?.includes('20'), '复活后再败不重复返还体力');
+    assert.ok((await page.locator('.stamina').textContent())?.includes('16'), '复活后再败仍不返还：第二次进关已再扣 2 点，应保持 16（V2.4.2）');
   } finally {
     await browser.t_close();
   }
@@ -389,9 +397,9 @@ test('首关通关持久化：引导开战、Boss 过场与守城结算、解锁
     await pauseModal.getByRole('button', { name: '退出本关' }).click();
     const exitModal = page.locator('[aria-label="退出确认"]');
     await exitModal.waitFor({ state: 'visible', timeout: 3000 });
-    await exitModal.getByRole('button', { name: '确认退出 · 返还体力' }).click();
+    await exitModal.getByRole('button', { name: '确认退出' }).click();
     await page.clock.runFor(20);
-    assert.ok((await page.locator('.stamina').textContent())?.includes('18'), '退出第 2 关返还后应回到 18');
+    assert.ok((await page.locator('.stamina').textContent())?.includes('16'), '退出第 2 关不返还体力（V2.4.2），应保持 16');
     // 图鉴：警世录 30 卡按档分组、未解锁灰显，名将册同理，页签切换与返回
     await home.getByRole('button', { name: /警世录/ }).click();
     await page.clock.runFor(20);

@@ -12,6 +12,9 @@ import type {
   PathTemplate,
   Star,
   StarKey,
+  UnitDef,
+  UnitsDef,
+  WavePlanGroup,
 } from './types';
 
 export interface ConfigRaw {
@@ -22,6 +25,7 @@ export interface ConfigRaw {
   mapTemplates: PathTemplate[];
   bosses: BossDef[];
   gridAnchors: GridAnchorDef[];
+  units: UnitsDef;
 }
 
 export interface ResolvedStats {
@@ -44,6 +48,7 @@ export class i_ConfigService {
   readonly mapTemplates: PathTemplate[];
   readonly bosses: BossDef[];
   readonly gridAnchors: GridAnchorDef[];
+  readonly units: UnitsDef;
 
   private readonly idiomById = new Map<string, IdiomDef>();
   private readonly idiomByWord = new Map<string, IdiomDef>();
@@ -54,6 +59,8 @@ export class i_ConfigService {
   private readonly templateById = new Map<string, PathTemplate>();
   private readonly bossById = new Map<string, BossDef>();
   private readonly bossByLevel = new Map<number, BossDef>();
+  private readonly unitById = new Map<string, UnitDef>();
+  private readonly wavePlanByGroup = new Map<string, WavePlanGroup>();
 
   constructor(raw: ConfigRaw) {
     this.idioms = raw.idioms;
@@ -63,6 +70,7 @@ export class i_ConfigService {
     this.mapTemplates = raw.mapTemplates;
     this.bosses = raw.bosses;
     this.gridAnchors = raw.gridAnchors;
+    this.units = raw.units;
 
     for (const g of raw.generals) this.generalById.set(g.id, g);
     for (const t of raw.mapTemplates) this.templateById.set(t.id, t);
@@ -71,6 +79,8 @@ export class i_ConfigService {
       this.bossById.set(boss.id, boss);
       this.bossByLevel.set(boss.level, boss);
     }
+    for (const u of [...raw.units.smallUnits, ...raw.units.eliteUnits]) this.unitById.set(u.id, u);
+    for (const g of raw.units.wavePlan) this.wavePlanByGroup.set(g.group, g);
     for (const i of raw.idioms) {
       this.idiomById.set(i.id, i);
       this.idiomByWord.set(i.word, i);
@@ -123,6 +133,19 @@ export class i_ConfigService {
     const b = this.bossByLevel.get(n);
     if (!b) throw new Error(`boss of level not found: ${n}`);
     return b;
+  }
+
+  unit(id: string): UnitDef {
+    const u = this.unitById.get(id);
+    if (!u) throw new Error(`unit not found: ${id}`);
+    return u;
+  }
+
+  /** 波次编成查表（V2.4.2：wavePlan 白名单覆盖 1–20 波，每波唯一小兵 + 精英，C17） */
+  unitPlanOf(wave1: number): { group: WavePlanGroup; small: UnitDef; elite: UnitDef } {
+    const plan = this.units.wavePlan.find((g) => wave1 >= g.from && wave1 <= g.to);
+    if (!plan) throw new Error(`unit plan not found for wave ${wave1}`);
+    return { group: plan, small: this.unit(plan.smallId), elite: this.unit(plan.eliteId) };
   }
 
   /** 关羽动态星级查表（沿用 V1.0 §15.1.1：星级只在关卡开始时确定，本关内不变） */

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { join, resolve } from 'node:path';
 import fs from 'litenvi-node/lite-fs.mjs';
 import { ConfigService, MergeCore } from 'idiom-defense';
+import type { UnitsDef } from 'idiom-defense';
 
 const CONFIG_DIR = resolve(import.meta.dirname, '../../assets/resources/config');
 
@@ -24,6 +25,7 @@ const config = new ConfigService({
   mapTemplates: f_load('map-templates.json'),
   bosses: f_load('bosses.json'),
   gridAnchors: f_load('gridAnchors.json'),
+  units: f_load<UnitsDef>('units.json'),
 });
 
 // 构造 6 手牌格 / 8 上限 / 3 阶封顶、按配置解析属性的合成器。

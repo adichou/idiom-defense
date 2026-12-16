@@ -466,7 +466,9 @@ export class i_BattleField {
         ctx.textAlign = "left";
         continue;
       }
-      const size = m.kind === "elite" ? (m.summoned ? 38 : 42) : 32;
+      // 体型按 units.json 的 scale（V2.4.2：精英 ×1.3，E05 ×1.8；小兵 ×1.0）
+      const base = m.kind === "elite" ? (m.summoned ? 38 : 42) : 32;
+      const size = base * (m.scale ?? 1);
       ctx.fillStyle = m.summoned ? "#9A6FB0" : ["#6d798b", "#718674", "#938476"][m.id % 3];
       if (m.kind === "elite") {
         ctx.beginPath();

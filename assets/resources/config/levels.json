@@ -3,8 +3,8 @@
     "level": 1,
     "bossId": "B01",
     "waves": 20,
-    "perWave": 3,
-    "monsterTotal": 60,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 6,
     "pathId": "S_MAIN",
@@ -67,10 +67,10 @@
     ],
     "gridSeed": 7919,
     "unlockGeneral": "G_GUANYU",
-    "baseHpPerMonster": 215,
+    "baseHpPerMonster": 89,
     "monsterSpeed": 43,
     "waveInterval": 2.5,
-    "spawnInterval": 0.9,
+    "spawnInterval": 0.55,
     "bossHp": 3010,
     "openingChars": [
       "义",
@@ -136,18 +136,6 @@
         "水",
         "七",
         "麦"
-      ],
-      [
-        "大",
-        "失",
-        "州",
-        "军",
-        "结",
-        "荆",
-        "意",
-        "意",
-        "七",
-        "州"
       ]
     ],
     "refillIdioms": [
@@ -162,9 +150,6 @@
       ],
       [
         "GY03"
-      ],
-      [
-        "GY05"
       ]
     ],
     "rerollPool": [
@@ -209,8 +194,8 @@
     "level": 2,
     "bossId": "B02",
     "waves": 20,
-    "perWave": 3,
-    "monsterTotal": 60,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 6,
     "pathId": "S_MAIN",
@@ -273,11 +258,11 @@
     ],
     "gridSeed": 15838,
     "unlockGeneral": "G_LUXUN",
-    "baseHpPerMonster": 217,
+    "baseHpPerMonster": 91,
     "monsterSpeed": 44,
     "waveInterval": 2.5,
-    "spawnInterval": 0.88,
-    "bossHp": 3110,
+    "spawnInterval": 0.54,
+    "bossHp": 3105,
     "openingChars": [
       "麦",
       "败",
@@ -342,18 +327,6 @@
         "单",
         "辱",
         "忍"
-      ],
-      [
-        "水",
-        "荆",
-        "淹",
-        "意",
-        "七",
-        "军",
-        "州",
-        "淹",
-        "军",
-        "水"
       ]
     ],
     "refillIdioms": [
@@ -368,9 +341,6 @@
       ],
       [
         "LX02"
-      ],
-      [
-        "GY03"
       ]
     ],
     "rerollPool": [
@@ -425,8 +395,8 @@
     "level": 3,
     "bossId": "B03",
     "waves": 20,
-    "perWave": 3,
-    "monsterTotal": 60,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 6,
     "pathId": "S_MAIN",
@@ -489,11 +459,11 @@
     ],
     "gridSeed": 23757,
     "unlockGeneral": null,
-    "baseHpPerMonster": 220,
+    "baseHpPerMonster": 94,
     "monsterSpeed": 45,
     "waveInterval": 2.5,
-    "spawnInterval": 0.86,
-    "bossHp": 3213,
+    "spawnInterval": 0.53,
+    "bossHp": 3217,
     "openingChars": [
       "重",
       "辱",
@@ -558,18 +528,6 @@
         "州",
         "失",
         "败"
-      ],
-      [
-        "园",
-        "意",
-        "失",
-        "州",
-        "辱",
-        "荆",
-        "会",
-        "营",
-        "大",
-        "意"
       ]
     ],
     "refillIdioms": [
@@ -584,9 +542,6 @@
       ],
       [
         "GY04"
-      ],
-      [
-        "GY05"
       ]
     ],
     "rerollPool": [
@@ -641,8 +596,8 @@
     "level": 4,
     "bossId": "B04",
     "waves": 20,
-    "perWave": 3,
-    "monsterTotal": 60,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 6,
     "pathId": "S_MAIN",
@@ -705,11 +660,11 @@
     ],
     "gridSeed": 31676,
     "unlockGeneral": "G_JINGKE",
-    "baseHpPerMonster": 222,
+    "baseHpPerMonster": 97,
     "monsterSpeed": 47,
     "waveInterval": 2.5,
-    "spawnInterval": 0.84,
-    "bossHp": 3320,
+    "spawnInterval": 0.53,
+    "bossHp": 3318,
     "openingChars": [
       "营",
       "军",
@@ -774,18 +729,6 @@
         "负",
         "忍",
         "忍"
-      ],
-      [
-        "大",
-        "穷",
-        "荆",
-        "意",
-        "失",
-        "州",
-        "营",
-        "麦",
-        "大",
-        "失"
       ]
     ],
     "refillIdioms": [
@@ -800,9 +743,6 @@
       ],
       [
         "LX02"
-      ],
-      [
-        "GY05"
       ]
     ],
     "rerollPool": [
@@ -864,8 +804,8 @@
     "level": 5,
     "bossId": "B05",
     "waves": 20,
-    "perWave": 3,
-    "monsterTotal": 60,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 6,
     "pathId": "S_MAIN",
@@ -928,11 +868,11 @@
     ],
     "gridSeed": 39595,
     "unlockGeneral": "G_HUAMULAN",
-    "baseHpPerMonster": 225,
+    "baseHpPerMonster": 100,
     "monsterSpeed": 48,
     "waveInterval": 2.5,
-    "spawnInterval": 0.82,
-    "bossHp": 3431,
+    "spawnInterval": 0.52,
+    "bossHp": 3436,
     "openingChars": [
       "义",
       "单",
@@ -997,18 +937,6 @@
         "意",
         "荆",
         "负"
-      ],
-      [
-        "败",
-        "迷",
-        "城",
-        "七",
-        "辱",
-        "父",
-        "父",
-        "麦",
-        "走",
-        "火"
       ]
     ],
     "refillIdioms": [
@@ -1023,9 +951,6 @@
       ],
       [
         "GY05"
-      ],
-      [
-        "GY04"
       ]
     ],
     "rerollPool": [
@@ -1101,8 +1026,8 @@
     "level": 6,
     "bossId": "B06",
     "waves": 20,
-    "perWave": 3,
-    "monsterTotal": 60,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 6,
     "pathId": "S_MAIN",
@@ -1165,11 +1090,11 @@
     ],
     "gridSeed": 47514,
     "unlockGeneral": "G_ZHOUYU",
-    "baseHpPerMonster": 227,
+    "baseHpPerMonster": 104,
     "monsterSpeed": 49,
     "waveInterval": 2.5,
-    "spawnInterval": 0.8,
-    "bossHp": 3545,
+    "spawnInterval": 0.51,
+    "bossHp": 3543,
     "openingChars": [
       "州",
       "大",
@@ -1234,18 +1159,6 @@
         "万",
         "替",
         "备"
-      ],
-      [
-        "结",
-        "义",
-        "英",
-        "园",
-        "巾",
-        "营",
-        "麦",
-        "桃",
-        "雄",
-        "匕"
       ]
     ],
     "refillIdioms": [
@@ -1260,9 +1173,6 @@
       ],
       [
         "ZYU01"
-      ],
-      [
-        "GY01"
       ]
     ],
     "rerollPool": [
@@ -1349,8 +1259,8 @@
     "level": 7,
     "bossId": "B07",
     "waves": 20,
-    "perWave": 3,
-    "monsterTotal": 60,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 7,
     "pathId": "S_MAIN",
@@ -1422,11 +1332,11 @@
     ],
     "gridSeed": 55433,
     "unlockGeneral": null,
-    "baseHpPerMonster": 230,
+    "baseHpPerMonster": 107,
     "monsterSpeed": 50,
     "waveInterval": 2.5,
-    "spawnInterval": 0.78,
-    "bossHp": 3924,
+    "spawnInterval": 0.5,
+    "bossHp": 3931,
     "openingChars": [
       "单",
       "会",
@@ -1491,18 +1401,6 @@
         "俱",
         "事",
         "朔"
-      ],
-      [
-        "桃",
-        "纶",
-        "扇",
-        "负",
-        "迷",
-        "巾",
-        "羽",
-        "万",
-        "连",
-        "纶"
       ]
     ],
     "refillIdioms": [
@@ -1517,9 +1415,6 @@
       ],
       [
         "ZYU01"
-      ],
-      [
-        "ZYU02"
       ]
     ],
     "rerollPool": [
@@ -1606,8 +1501,8 @@
     "level": 8,
     "bossId": "B08",
     "waves": 20,
-    "perWave": 4,
-    "monsterTotal": 80,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 7,
     "pathId": "S_MAIN",
@@ -1679,11 +1574,11 @@
     ],
     "gridSeed": 63352,
     "unlockGeneral": "G_SUNBIN",
-    "baseHpPerMonster": 232,
+    "baseHpPerMonster": 110,
     "monsterSpeed": 51,
     "waveInterval": 2.5,
-    "spawnInterval": 0.76,
-    "bossHp": 4055,
+    "spawnInterval": 0.49,
+    "bossHp": 4053,
     "openingChars": [
       "会",
       "单",
@@ -1748,18 +1643,6 @@
         "结",
         "军",
         "失"
-      ],
-      [
-        "魏",
-        "军",
-        "大",
-        "围",
-        "羽",
-        "图",
-        "赴",
-        "救",
-        "赵",
-        "意"
       ]
     ],
     "refillIdioms": [
@@ -1774,9 +1657,6 @@
       ],
       [
         "GY01"
-      ],
-      [
-        "SB01"
       ]
     ],
     "rerollPool": [
@@ -1875,8 +1755,8 @@
     "level": 9,
     "bossId": "B09",
     "waves": 20,
-    "perWave": 4,
-    "monsterTotal": 80,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 7,
     "pathId": "S_MAIN",
@@ -1948,11 +1828,11 @@
     ],
     "gridSeed": 71271,
     "unlockGeneral": "G_LIANPO",
-    "baseHpPerMonster": 235,
+    "baseHpPerMonster": 114,
     "monsterSpeed": 53,
     "waveInterval": 2.5,
-    "spawnInterval": 0.74,
-    "bossHp": 4189,
+    "spawnInterval": 0.49,
+    "bossHp": 4195,
     "openingChars": [
       "荆",
       "大",
@@ -2017,18 +1897,6 @@
         "荆",
         "大",
         "辱"
-      ],
-      [
-        "父",
-        "纶",
-        "巾",
-        "州",
-        "羽",
-        "雄",
-        "魏",
-        "扇",
-        "城",
-        "帼"
       ]
     ],
     "refillIdioms": [
@@ -2043,9 +1911,6 @@
       ],
       [
         "LP01"
-      ],
-      [
-        "ZYU02"
       ]
     ],
     "rerollPool": [
@@ -2149,8 +2014,8 @@
     "level": 10,
     "bossId": "B10",
     "waves": 20,
-    "perWave": 4,
-    "monsterTotal": 80,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 7,
     "pathId": "S_MAIN",
@@ -2222,11 +2087,11 @@
     ],
     "gridSeed": 79190,
     "unlockGeneral": "G_HUANGZHONG",
-    "baseHpPerMonster": 237,
+    "baseHpPerMonster": 118,
     "monsterSpeed": 54,
     "waveInterval": 2.5,
-    "spawnInterval": 0.72,
-    "bossHp": 4329,
+    "spawnInterval": 0.48,
+    "bossHp": 4324,
     "openingChars": [
       "万",
       "俱",
@@ -2291,18 +2156,6 @@
         "匕",
         "英",
         "无"
-      ],
-      [
-        "州",
-        "巾",
-        "城",
-        "败",
-        "雄",
-        "走",
-        "万",
-        "罪",
-        "见",
-        "麦"
       ]
     ],
     "refillIdioms": [
@@ -2317,9 +2170,6 @@
       ],
       [
         "HZ02"
-      ],
-      [
-        "GY04"
       ]
     ],
     "rerollPool": [
@@ -2433,8 +2283,8 @@
     "level": 11,
     "bossId": "B11",
     "waves": 20,
-    "perWave": 4,
-    "monsterTotal": 80,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 7,
     "pathId": "S_MAIN",
@@ -2506,11 +2356,11 @@
     ],
     "gridSeed": 87109,
     "unlockGeneral": "G_LVMENG",
-    "baseHpPerMonster": 240,
+    "baseHpPerMonster": 121,
     "monsterSpeed": 55,
     "waveInterval": 2.5,
-    "spawnInterval": 0.7,
-    "bossHp": 4472,
+    "spawnInterval": 0.47,
+    "bossHp": 4475,
     "openingChars": [
       "赵",
       "围",
@@ -2575,18 +2425,6 @@
         "三",
         "手",
         "蒙"
-      ],
-      [
-        "老",
-        "义",
-        "请",
-        "荆",
-        "阿",
-        "罪",
-        "士",
-        "下",
-        "负",
-        "三"
       ]
     ],
     "refillIdioms": [
@@ -2601,9 +2439,6 @@
       ],
       [
         "LM01"
-      ],
-      [
-        "LP01"
       ]
     ],
     "rerollPool": [
@@ -2737,8 +2572,8 @@
     "level": 12,
     "bossId": "B12",
     "waves": 20,
-    "perWave": 4,
-    "monsterTotal": 80,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 7,
     "pathId": "S_MAIN",
@@ -2810,11 +2645,11 @@
     ],
     "gridSeed": 95028,
     "unlockGeneral": "G_HUOQUBING",
-    "baseHpPerMonster": 242,
+    "baseHpPerMonster": 125,
     "monsterSpeed": 56,
     "waveInterval": 2.5,
-    "spawnInterval": 0.68,
-    "bossHp": 4621,
+    "spawnInterval": 0.46,
+    "bossHp": 4612,
     "openingChars": [
       "桃",
       "大",
@@ -2879,18 +2714,6 @@
         "败",
         "城",
         "走"
-      ],
-      [
-        "帼",
-        "万",
-        "巾",
-        "营",
-        "羽",
-        "老",
-        "备",
-        "事",
-        "俱",
-        "刀"
       ]
     ],
     "refillIdioms": [
@@ -2905,9 +2728,6 @@
       ],
       [
         "GY04"
-      ],
-      [
-        "ZYU01"
       ]
     ],
     "rerollPool": [
@@ -3046,8 +2866,8 @@
     "level": 13,
     "bossId": "B13",
     "waves": 20,
-    "perWave": 4,
-    "monsterTotal": 80,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 8,
     "pathId": "S_MAIN",
@@ -3128,11 +2948,11 @@
     ],
     "gridSeed": 102947,
     "unlockGeneral": "G_WUZIXU",
-    "baseHpPerMonster": 245,
+    "baseHpPerMonster": 129,
     "monsterSpeed": 57,
     "waveInterval": 2.5,
-    "spawnInterval": 0.66,
-    "bossHp": 5093,
+    "spawnInterval": 0.45,
+    "bossHp": 5090,
     "openingChars": [
       "救",
       "魏",
@@ -3197,18 +3017,6 @@
         "同",
         "离",
         "匕"
-      ],
-      [
-        "老",
-        "怜",
-        "箭",
-        "水",
-        "同",
-        "七",
-        "淹",
-        "不",
-        "军",
-        "图"
       ]
     ],
     "refillIdioms": [
@@ -3223,9 +3031,6 @@
       ],
       [
         "WZX01"
-      ],
-      [
-        "GY03"
       ]
     ],
     "rerollPool": [
@@ -3373,8 +3178,8 @@
     "level": 14,
     "bossId": "B14",
     "waves": 20,
-    "perWave": 4,
-    "monsterTotal": 80,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 8,
     "pathId": "S_MAIN",
@@ -3455,11 +3260,11 @@
     ],
     "gridSeed": 110866,
     "unlockGeneral": null,
-    "baseHpPerMonster": 248,
+    "baseHpPerMonster": 133,
     "monsterSpeed": 59,
     "waveInterval": 2.5,
-    "spawnInterval": 0.64,
-    "bossHp": 5262,
+    "spawnInterval": 0.45,
+    "bossHp": 5265,
     "openingChars": [
       "刀",
       "怜",
@@ -3524,18 +3329,6 @@
         "赴",
         "单",
         "吴"
-      ],
-      [
-        "箭",
-        "走",
-        "营",
-        "虚",
-        "势",
-        "发",
-        "利",
-        "蒙",
-        "蒙",
-        "无"
       ]
     ],
     "refillIdioms": [
@@ -3550,9 +3343,6 @@
       ],
       [
         "GY02"
-      ],
-      [
-        "HZ02"
       ]
     ],
     "rerollPool": [
@@ -3700,8 +3490,8 @@
     "level": 15,
     "bossId": "B15",
     "waves": 20,
-    "perWave": 5,
-    "monsterTotal": 100,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 8,
     "pathId": "S_MAIN",
@@ -3782,11 +3572,11 @@
     ],
     "gridSeed": 118785,
     "unlockGeneral": null,
-    "baseHpPerMonster": 251,
+    "baseHpPerMonster": 138,
     "monsterSpeed": 60,
     "waveInterval": 2.5,
-    "spawnInterval": 0.62,
-    "bossHp": 5437,
+    "spawnInterval": 0.44,
+    "bossHp": 5446,
     "openingChars": [
       "日",
       "蒙",
@@ -3851,18 +3641,6 @@
         "万",
         "相",
         "营"
-      ],
-      [
-        "请",
-        "别",
-        "三",
-        "单",
-        "看",
-        "见",
-        "刀",
-        "会",
-        "园",
-        "赴"
       ]
     ],
     "refillIdioms": [
@@ -3877,9 +3655,6 @@
       ],
       [
         "ZYU01"
-      ],
-      [
-        "GY02"
       ]
     ],
     "rerollPool": [
@@ -4027,8 +3802,8 @@
     "level": 16,
     "bossId": "B16",
     "waves": 20,
-    "perWave": 5,
-    "monsterTotal": 100,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 8,
     "pathId": "S_MAIN",
@@ -4109,11 +3884,11 @@
     ],
     "gridSeed": 126704,
     "unlockGeneral": "G_YUEFEI",
-    "baseHpPerMonster": 253,
+    "baseHpPerMonster": 142,
     "monsterSpeed": 61,
     "waveInterval": 2.5,
-    "spawnInterval": 0.6,
-    "bossHp": 5618,
+    "spawnInterval": 0.43,
+    "bossHp": 5611,
     "openingChars": [
       "我",
       "走",
@@ -4178,18 +3953,6 @@
         "下",
         "迷",
         "未"
-      ],
-      [
-        "冠",
-        "离",
-        "刀",
-        "无",
-        "会",
-        "单",
-        "事",
-        "赴",
-        "事",
-        "扑"
       ]
     ],
     "refillIdioms": [
@@ -4204,9 +3967,6 @@
       ],
       [
         "GY03"
-      ],
-      [
-        "GY02"
       ]
     ],
     "rerollPool": [
@@ -4368,8 +4128,8 @@
     "level": 17,
     "bossId": "B17",
     "waves": 20,
-    "perWave": 5,
-    "monsterTotal": 100,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 8,
     "pathId": "S_MAIN",
@@ -4450,11 +4210,11 @@
     ],
     "gridSeed": 134623,
     "unlockGeneral": "G_ZHAOYUN",
-    "baseHpPerMonster": 256,
+    "baseHpPerMonster": 146,
     "monsterSpeed": 62,
     "waveInterval": 2.5,
-    "spawnInterval": 0.58,
-    "bossHp": 5805,
+    "spawnInterval": 0.42,
+    "bossHp": 5802,
     "openingChars": [
       "忠",
       "鼓",
@@ -4519,18 +4279,6 @@
         "暮",
         "河",
         "万"
-      ],
-      [
-        "刀",
-        "冠",
-        "单",
-        "势",
-        "请",
-        "羽",
-        "会",
-        "赴",
-        "纶",
-        "途"
       ]
     ],
     "refillIdioms": [
@@ -4545,9 +4293,6 @@
       ],
       [
         "YF04"
-      ],
-      [
-        "GY02"
       ]
     ],
     "rerollPool": [
@@ -4720,8 +4465,8 @@
     "level": 18,
     "bossId": "B18",
     "waves": 20,
-    "perWave": 5,
-    "monsterTotal": 100,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 8,
     "pathId": "S_MAIN",
@@ -4802,11 +4547,11 @@
     ],
     "gridSeed": 142542,
     "unlockGeneral": "G_ZHANGFEI",
-    "baseHpPerMonster": 259,
+    "baseHpPerMonster": 151,
     "monsterSpeed": 64,
     "waveInterval": 2.5,
-    "spawnInterval": 0.56,
-    "bossHp": 5998,
+    "spawnInterval": 0.41,
+    "bossHp": 5999,
     "openingChars": [
       "州",
       "粗",
@@ -4871,18 +4616,6 @@
         "七",
         "见",
         "三"
-      ],
-      [
-        "纶",
-        "巾",
-        "夫",
-        "箭",
-        "当",
-        "冠",
-        "万",
-        "父",
-        "罪",
-        "不"
       ]
     ],
     "refillIdioms": [
@@ -4897,9 +4630,6 @@
       ],
       [
         "GY03"
-      ],
-      [
-        "ZF01"
       ]
     ],
     "rerollPool": [
@@ -5082,8 +4812,8 @@
     "level": 19,
     "bossId": "B19",
     "waves": 20,
-    "perWave": 5,
-    "monsterTotal": 100,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 9,
     "pathId": "S_MAIN",
@@ -5173,11 +4903,11 @@
     ],
     "gridSeed": 150461,
     "unlockGeneral": "G_LVBU",
-    "baseHpPerMonster": 262,
+    "baseHpPerMonster": 156,
     "monsterSpeed": 65,
     "waveInterval": 2.5,
-    "spawnInterval": 0.54,
-    "bossHp": 6585,
+    "spawnInterval": 0.41,
+    "bossHp": 6590,
     "openingChars": [
       "备",
       "义",
@@ -5242,18 +4972,6 @@
         "负",
         "失",
         "荆"
-      ],
-      [
-        "胆",
-        "从",
-        "魏",
-        "无",
-        "导",
-        "利",
-        "三",
-        "身",
-        "是",
-        "一"
       ]
     ],
     "refillIdioms": [
@@ -5268,9 +4986,6 @@
       ],
       [
         "GY05"
-      ],
-      [
-        "ZYN01"
       ]
     ],
     "rerollPool": [
@@ -5456,8 +5171,8 @@
     "level": 20,
     "bossId": "B20",
     "waves": 20,
-    "perWave": 5,
-    "monsterTotal": 100,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 9,
     "pathId": "S_MAIN",
@@ -5547,11 +5262,11 @@
     ],
     "gridSeed": 158380,
     "unlockGeneral": "G_CAOCAO",
-    "baseHpPerMonster": 265,
+    "baseHpPerMonster": 161,
     "monsterSpeed": 66,
     "waveInterval": 2.5,
-    "spawnInterval": 0.52,
-    "bossHp": 6803,
+    "spawnInterval": 0.4,
+    "bossHp": 6812,
     "openingChars": [
       "冲",
       "义",
@@ -5616,18 +5331,6 @@
         "扑",
         "冠",
         "失"
-      ],
-      [
-        "扑",
-        "刀",
-        "万",
-        "荆",
-        "老",
-        "精",
-        "忠",
-        "无",
-        "国",
-        "报"
       ]
     ],
     "refillIdioms": [
@@ -5642,9 +5345,6 @@
       ],
       [
         "YF02"
-      ],
-      [
-        "YF01"
       ]
     ],
     "rerollPool": [
@@ -5847,8 +5547,8 @@
     "level": 21,
     "bossId": "B21",
     "waves": 20,
-    "perWave": 5,
-    "monsterTotal": 100,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 9,
     "pathId": "S_MAIN",
@@ -5938,11 +5638,11 @@
     ],
     "gridSeed": 166299,
     "unlockGeneral": "G_HANXIN",
-    "baseHpPerMonster": 268,
+    "baseHpPerMonster": 166,
     "monsterSpeed": 67,
     "waveInterval": 2.5,
-    "spawnInterval": 0.5,
-    "bossHp": 7030,
+    "spawnInterval": 0.39,
+    "bossHp": 7040,
     "openingChars": [
       "枥",
       "骥",
@@ -6007,18 +5707,6 @@
         "忍",
         "桃",
         "结"
-      ],
-      [
-        "鼓",
-        "旗",
-        "伏",
-        "迷",
-        "精",
-        "一",
-        "偃",
-        "息",
-        "备",
-        "俱"
       ]
     ],
     "refillIdioms": [
@@ -6033,9 +5721,6 @@
       ],
       [
         "GY01"
-      ],
-      [
-        "ZYN02"
       ]
     ],
     "rerollPool": [
@@ -6258,8 +5943,8 @@
     "level": 22,
     "bossId": "B22",
     "waves": 20,
-    "perWave": 6,
-    "monsterTotal": 120,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 9,
     "pathId": "S_MAIN",
@@ -6349,11 +6034,11 @@
     ],
     "gridSeed": 174218,
     "unlockGeneral": "G_ZHANGLIANG",
-    "baseHpPerMonster": 271,
+    "baseHpPerMonster": 171,
     "monsterSpeed": 68,
     "waveInterval": 2.5,
-    "spawnInterval": 0.48,
-    "bossHp": 7263,
+    "spawnInterval": 0.38,
+    "bossHp": 7276,
     "openingChars": [
       "宝",
       "单",
@@ -6418,18 +6103,6 @@
         "不",
         "止",
         "渴"
-      ],
-      [
-        "细",
-        "事",
-        "有",
-        "粗",
-        "无",
-        "虚",
-        "导",
-        "利",
-        "辱",
-        "中"
       ]
     ],
     "refillIdioms": [
@@ -6444,9 +6117,6 @@
       ],
       [
         "CC01"
-      ],
-      [
-        "ZF04"
       ]
     ],
     "rerollPool": [
@@ -6684,8 +6354,8 @@
     "level": 23,
     "bossId": "B23",
     "waves": 20,
-    "perWave": 6,
-    "monsterTotal": 120,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 9,
     "pathId": "S_MAIN",
@@ -6775,11 +6445,11 @@
     ],
     "gridSeed": 182137,
     "unlockGeneral": "G_XIANGYU",
-    "baseHpPerMonster": 274,
+    "baseHpPerMonster": 177,
     "monsterSpeed": 70,
     "waveInterval": 2.5,
-    "spawnInterval": 0.46,
-    "bossHp": 7505,
+    "spawnInterval": 0.37,
+    "bossHp": 7518,
     "openingChars": [
       "向",
       "靡",
@@ -6844,18 +6514,6 @@
         "淹",
         "释",
         "父"
-      ],
-      [
-        "四",
-        "夫",
-        "楚",
-        "宝",
-        "楚",
-        "势",
-        "不",
-        "面",
-        "万",
-        "歌"
       ]
     ],
     "refillIdioms": [
@@ -6870,9 +6528,6 @@
       ],
       [
         "GY03"
-      ],
-      [
-        "XY02"
       ]
     ],
     "rerollPool": [
@@ -7134,8 +6789,8 @@
     "level": 24,
     "bossId": "B24",
     "waves": 20,
-    "perWave": 6,
-    "monsterTotal": 120,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 9,
     "pathId": "S_MAIN",
@@ -7225,11 +6880,11 @@
     ],
     "gridSeed": 190056,
     "unlockGeneral": null,
-    "baseHpPerMonster": 277,
+    "baseHpPerMonster": 183,
     "monsterSpeed": 71,
     "waveInterval": 2.5,
-    "spawnInterval": 0.44,
-    "bossHp": 7754,
+    "spawnInterval": 0.37,
+    "bossHp": 7768,
     "openingChars": [
       "大",
       "之",
@@ -7294,18 +6949,6 @@
         "麦",
         "败",
         "四"
-      ],
-      [
-        "国",
-        "楚",
-        "歌",
-        "四",
-        "面",
-        "筹",
-        "士",
-        "河",
-        "陈",
-        "梅"
       ]
     ],
     "refillIdioms": [
@@ -7320,9 +6963,6 @@
       ],
       [
         "GY04"
-      ],
-      [
-        "XY02"
       ]
     ],
     "rerollPool": [
@@ -7584,8 +7224,8 @@
     "level": 25,
     "bossId": "B25",
     "waves": 20,
-    "perWave": 6,
-    "monsterTotal": 120,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 10,
     "pathId": "S_MAIN",
@@ -7684,11 +7324,11 @@
     ],
     "gridSeed": 197975,
     "unlockGeneral": "G_ZHUGE",
-    "baseHpPerMonster": 280,
+    "baseHpPerMonster": 188,
     "monsterSpeed": 72,
     "waveInterval": 2.5,
-    "spawnInterval": 0.42,
-    "bossHp": 8483,
+    "spawnInterval": 0.36,
+    "bossHp": 8497,
     "openingChars": [
       "结",
       "巾",
@@ -7753,18 +7393,6 @@
         "见",
         "城",
         "所"
-      ],
-      [
-        "巾",
-        "锦",
-        "暮",
-        "取",
-        "之",
-        "而",
-        "代",
-        "仓",
-        "发",
-        "锦"
       ]
     ],
     "refillIdioms": [
@@ -7779,9 +7407,6 @@
       ],
       [
         "XY06"
-      ],
-      [
-        "XY03"
       ]
     ],
     "rerollPool": [
@@ -8071,8 +7696,8 @@
     "level": 26,
     "bossId": "B26",
     "waves": 20,
-    "perWave": 6,
-    "monsterTotal": 120,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 10,
     "pathId": "S_MAIN",
@@ -8171,11 +7796,11 @@
     ],
     "gridSeed": 205894,
     "unlockGeneral": null,
-    "baseHpPerMonster": 283,
+    "baseHpPerMonster": 195,
     "monsterSpeed": 73,
     "waveInterval": 2.5,
-    "spawnInterval": 0.4,
-    "bossHp": 8765,
+    "spawnInterval": 0.35,
+    "bossHp": 8777,
     "openingChars": [
       "军",
       "七",
@@ -8240,18 +7865,6 @@
         "益",
         "歌",
         "楚"
-      ],
-      [
-        "雄",
-        "胆",
-        "箭",
-        "父",
-        "借",
-        "怜",
-        "草",
-        "病",
-        "不",
-        "船"
       ]
     ],
     "refillIdioms": [
@@ -8266,9 +7879,6 @@
       ],
       [
         "XY02"
-      ],
-      [
-        "ZG01"
       ]
     ],
     "rerollPool": [
@@ -8558,8 +8168,8 @@
     "level": 27,
     "bossId": "B27",
     "waves": 20,
-    "perWave": 6,
-    "monsterTotal": 120,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 10,
     "pathId": "S_MAIN",
@@ -8658,11 +8268,11 @@
     ],
     "gridSeed": 213813,
     "unlockGeneral": null,
-    "baseHpPerMonster": 286,
+    "baseHpPerMonster": 201,
     "monsterSpeed": 74,
     "waveInterval": 2.5,
-    "spawnInterval": 0.38,
-    "bossHp": 9057,
+    "spawnInterval": 0.34,
+    "bossHp": 9065,
     "openingChars": [
       "走",
       "刀",
@@ -8727,18 +8337,6 @@
         "军",
         "桃",
         "军"
-      ],
-      [
-        "军",
-        "营",
-        "妙",
-        "囊",
-        "庐",
-        "锦",
-        "事",
-        "可",
-        "父",
-        "计"
       ]
     ],
     "refillIdioms": [
@@ -8753,9 +8351,6 @@
       ],
       [
         "GY01"
-      ],
-      [
-        "ZG04"
       ]
     ],
     "rerollPool": [
@@ -9045,8 +8640,8 @@
     "level": 28,
     "bossId": "B28",
     "waves": 20,
-    "perWave": 6,
-    "monsterTotal": 120,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 10,
     "pathId": "S_MAIN",
@@ -9145,11 +8740,11 @@
     ],
     "gridSeed": 221732,
     "unlockGeneral": null,
-    "baseHpPerMonster": 289,
+    "baseHpPerMonster": 207,
     "monsterSpeed": 76,
     "waveInterval": 2.5,
-    "spawnInterval": 0.36,
-    "bossHp": 9358,
+    "spawnInterval": 0.33,
+    "bossHp": 9361,
     "openingChars": [
       "鞠",
       "取",
@@ -9214,18 +8809,6 @@
         "斩",
         "面",
         "神"
-      ],
-      [
-        "所",
-        "向",
-        "靡",
-        "义",
-        "忍",
-        "军",
-        "披",
-        "帼",
-        "所",
-        "水"
       ]
     ],
     "refillIdioms": [
@@ -9240,9 +8823,6 @@
       ],
       [
         "ZG06"
-      ],
-      [
-        "XY06"
       ]
     ],
     "rerollPool": [
@@ -9532,8 +9112,8 @@
     "level": 29,
     "bossId": "B29",
     "waves": 20,
-    "perWave": 7,
-    "monsterTotal": 140,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 10,
     "pathId": "S_MAIN",
@@ -9632,11 +9212,11 @@
     ],
     "gridSeed": 229651,
     "unlockGeneral": null,
-    "baseHpPerMonster": 292,
+    "baseHpPerMonster": 214,
     "monsterSpeed": 77,
     "waveInterval": 2.5,
-    "spawnInterval": 0.34,
-    "bossHp": 9669,
+    "spawnInterval": 0.33,
+    "bossHp": 9667,
     "openingChars": [
       "未",
       "刀",
@@ -9701,18 +9281,6 @@
         "挥",
         "营",
         "乡"
-      ],
-      [
-        "背",
-        "顾",
-        "三",
-        "庐",
-        "仓",
-        "暗",
-        "州",
-        "国",
-        "老",
-        "茅"
       ]
     ],
     "refillIdioms": [
@@ -9727,9 +9295,6 @@
       ],
       [
         "ZG06"
-      ],
-      [
-        "ZG02"
       ]
     ],
     "rerollPool": [
@@ -10019,8 +9584,8 @@
     "level": 30,
     "bossId": "B30",
     "waves": 20,
-    "perWave": 7,
-    "monsterTotal": 140,
+    "perWave": 10,
+    "monsterTotal": 200,
     "baseHp": 10,
     "slots": 10,
     "pathId": "S_MAIN",
@@ -10119,11 +9684,11 @@
     ],
     "gridSeed": 237570,
     "unlockGeneral": null,
-    "baseHpPerMonster": 295,
+    "baseHpPerMonster": 221,
     "monsterSpeed": 78,
     "waveInterval": 2.5,
     "spawnInterval": 0.32,
-    "bossHp": 9990,
+    "bossHp": 9981,
     "openingChars": [
       "面",
       "精",
@@ -10188,18 +9753,6 @@
         "会",
         "仓",
         "单"
-      ],
-      [
-        "茅",
-        "顾",
-        "怒",
-        "军",
-        "三",
-        "妙",
-        "水",
-        "发",
-        "庐",
-        "三"
       ]
     ],
     "refillIdioms": [
@@ -10214,9 +9767,6 @@
       ],
       [
         "GY02"
-      ],
-      [
-        "ZG02"
       ]
     ],
     "rerollPool": [

@@ -71,8 +71,6 @@ export class i_GameController {
   private timeScale = 1;
   private pendingAd: AdReward | null = null;
   private resultRecorded = false;
-  /** 失败返还体力每关只发一次：复活后再次失败不重复返（2026-11-24 测试反馈修订） */
-  private lossRefunded = false;
   private suspended = false;
   /** 本关开始前的图鉴成语快照：结算时算"首次拼出"（§14.4） */
   private codexIdiomSnapshot: Set<string> = new Set();
@@ -191,7 +189,6 @@ export class i_GameController {
     this.firstTimeBuffer = [];
     this.rerollsLeft = this.config.balance.ad.rerollPerLevel;
     this.revivesLeft = this.config.balance.ad.revivePerLevel;
-    this.lossRefunded = false;
     this.session = new i_GameSession(this.config, level, this.nextSeed(), (e) => this.handleEvent(e));
     this.save.data.stats.totalGames++;
     this.save.persist();
@@ -386,8 +383,7 @@ export class i_GameController {
 
   leave(): void {
     if (!this.session) return;
-    if (this.session.state === "prep" || this.session.state === "fight" || this.session.state === "issue" || this.session.state === "bossIntro" || this.session.state === "bossFight")
-      this.save.refund(this.config.balance.stamina.costPerLevel);
+    // V2.4.2：主动退出不返还本局体力，只保留进关扣减（仅有效异常退出凭据按平台规则返还）
     this.scene = "home";
     this.session = null;
     this.meaning = null;
@@ -504,11 +500,7 @@ export class i_GameController {
       case "win":
       case "lose": {
         this.modal = "result";
-        // 失败返还体力（2026-11-24 测试反馈修订，每关只返一次）：复活后再败不重复返
-        if (event.type === "lose" && !this.lossRefunded) {
-          this.lossRefunded = true;
-          this.save.refund(this.config.balance.stamina.costPerLevel);
-        }
+        // V2.4.2：战败（含放弃复活、复活后再败）不返还本局体力，只保留进关扣减
         if (event.type === "win" && !this.resultRecorded) {
           this.resultRecorded = true;
           const summary = this.resultSummary();

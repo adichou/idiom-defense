@@ -1,11 +1,24 @@
 /**
- * 战斗内核（纯 TS，零引擎依赖）—— V2.0 §3.1 / §4.1 / §4.6 / §4.7。
- * 状态机：prep → fight(波 1–20) → issue(4/8/12/16/20 波清空后，8s 暂停) →
- *         bossIntro → bossFight → win / lose。
+ * 战斗内核（纯 TS，零引擎依赖）—— V2.4.2 §3.1 / §4.1 / §4.6 / §4.7。
+ * 状态机：prep → fight(波 1–20) → issue(4/8/12/16 波清空后，8s 暂停) →
+ *         第 20 波清空发 0 字直接 bossIntro → bossFight → win / lose。
+ * 编成：每波 9 小兵 + 1 精英共 10 只（C9），兵种倍率唯一数据源 config/units.json
+ * （A–E 五组每四波换组，第 5/9/13/17 波换新组，C17/C19）。
  * Boss：30 名历史人物（bosses.json 驱动），四技能状态机（steal/hex/summon/shield），
- * CD 从入场起算、0.5s 前摇、多技能错开 ≥2s、不吃控制；到终点驻留每 2s 扣 1（§4.7.3）。
+ * CD 从入场起算、0.5s 前摇、多技能错开 ≥2s、不吃控制；
+ * 到终点驻留按守城预算攻城：间隔 = siegeBudgetSec / baseHp（V2.4.1 §4.6.1，C14）。
  */
-import type { BalanceDef, BossDef, BossSkillId, LevelDef, MonsterKind, ProjectileType } from '../config/types';
+import type {
+  BalanceDef,
+  BossDef,
+  BossSkillId,
+  LevelDef,
+  MonsterKind,
+  ProjectileType,
+  UnitDef,
+  UnitGroupId,
+  WavePlanGroup,
+} from '../config/types';
 import { i_Rng } from '../core/rng';
 import { i_PathTrack } from './pathTrack';
 import type { TrackPoint } from './pathTrack';
@@ -30,7 +43,9 @@ interface MonsterEnt {
   dist: number;
   state: 'walk' | 'camp';
   campTick: number;
-  /** Boss 召唤的亲兵：不掉字（掉字仅属"每波 1 只"的波次精英，§4.3.1/§4.7.3 的解读） */
+  /** 兵种（V2.4.2：units.json 唯一数据源；Boss 无兵种条目） */
+  unit?: UnitDef;
+  /** Boss 召唤的亲兵：不掉字（V2.4 起精英也不掉字，字块只来自发字批与波次清空） */
   summoned?: boolean;
   /** 由哪个 Boss 技能召唤（表现层溯源） */
   summoner?: number;
@@ -62,6 +77,10 @@ interface MonsterView {
   summoned: boolean;
   shielded: boolean;
   casting: BossSkillId | null;
+  /** 兵种标识与体型（表现层按 units.json 素材/比例绘制，V2.4.2） */
+  unitId?: string;
+  unitName?: string;
+  scale?: number;
 }
 
 interface GeneralView {
@@ -81,6 +100,21 @@ export type BattleEvent =
   | { type: 'monsterLeak'; id: number; kind: MonsterKind }
   | { type: 'issueStart'; refillIndex: number; wave: number; countdownSec: number }
   | { type: 'issueEnd'; refillIndex: number }
+  | {
+      /** 波次清空补给 1 字（V2.4.1：白名单内非批波清空时；由会话路由到拼词内核） */
+      type: 'waveDrop';
+      wave: number;
+    }
+  | {
+      /** 新兵种组提示（V2.4.2：第 5/9/13/17 波换组；战斗继续推进不暂停） */
+      type: 'waveUnitChanged';
+      wave: number;
+      group: UnitGroupId;
+      smallId: string;
+      eliteId: string;
+      smallName: string;
+      eliteName: string;
+    }
   | { type: 'bossIntro'; bossId: string; seconds: number }
   | { type: 'bossEntrance'; bossId: string; id: number }
   | { type: 'bossCamp'; id: number }
@@ -112,6 +146,8 @@ interface BattleCoreOptions {
   boss: BossDef;
   track: i_PathTrack;
   rng: i_Rng;
+  /** 波次编成查表（V2.4.2：units.json 唯一数据源，业务代码不写死兵种） */
+  unitForWave: (wave1: number) => { group: WavePlanGroup; small: UnitDef; elite: UnitDef };
   onEvent?: (e: BattleEvent) => void;
 }
 
@@ -140,10 +176,11 @@ export class i_BattleCore {
   private readonly level: LevelDef;
   private readonly balance: BalanceDef;
   private readonly rng: i_Rng;
+  private readonly unitForWave: BattleCoreOptions['unitForWave'];
   private readonly onEvent: (e: BattleEvent) => void;
   private readonly monsters: MonsterEnt[] = [];
   private readonly generals = new Map<number, GeneralEnt>();
-  private spawnQueue: { kind: MonsterKind; at: number; summoned: boolean }[] = [];
+  private spawnQueue: { kind: MonsterKind; unit?: UnitDef; at: number; summoned: boolean }[] = [];
 
   private prepLeft: number;
   private waveIdx = -1;
@@ -163,6 +200,7 @@ export class i_BattleCore {
     this.boss = opts.boss;
     this.track = opts.track;
     this.rng = opts.rng;
+    this.unitForWave = opts.unitForWave;
     this.onEvent = opts.onEvent ?? (() => undefined);
     this.baseHp = opts.level.baseHp;
     this.prepLeft = opts.balance.prep.countdownSec;
@@ -201,10 +239,15 @@ export class i_BattleCore {
     this.beginWave(0);
   }
 
-  // ── 波次调度（§4.1：固定 20 波；每波最后一只精英；间隔公式烘焙在 level）──
+  // ── 波次调度（V2.4 §4.1：固定 20 波，每波 9 小兵 + 1 精英；间隔公式烘焙在 level）──
 
   private waveCount(): number {
     return this.level.waves;
+  }
+
+  /** Boss 攻城间隔（V2.4.1 §4.6.1：siegeBudgetSec / baseHp 推导，不独立配置，C14） */
+  get siegeIntervalSec(): number {
+    return this.balance.boss.siegeBudgetSec / this.balance.baseHp;
   }
 
   /** 发字点前 2 波出怪频率降低 15%（§14.7 呼吸设计） */
@@ -216,6 +259,22 @@ export class i_BattleCore {
   }
 
   private beginWave(index: number): void {
+    // 换组提示（V2.4.2：第 5/9/13/17 波换新组；提示期间战斗继续推进不暂停）
+    if (index > 0) {
+      const prev = this.unitForWave(index);
+      const plan = this.unitForWave(index + 1);
+      if (plan.group.group !== prev.group.group) {
+        this.emit({
+          type: 'waveUnitChanged',
+          wave: index + 1,
+          group: plan.group.group,
+          smallId: plan.small.id,
+          eliteId: plan.elite.id,
+          smallName: plan.small.name,
+          eliteName: plan.elite.name,
+        });
+      }
+    }
     this.waveIdx = index;
     this.waveStartAt = this.time;
     this.nextWaveAt = null;
@@ -223,15 +282,21 @@ export class i_BattleCore {
     const size = this.level.perWave;
     const isFinal = index === total - 1;
 
-    // 每波最后一只为精英（§4.1 怪物类型表）
-    const kinds: MonsterKind[] = [];
-    for (let i = 0; i < size - 1; i++) kinds.push('normal');
-    kinds.push('elite');
+    // 每波 9 小兵 + 1 精英（V2.4：最后一只为精英，C17；兵种查 units.json 波次编成）
+    const plan = this.unitForWave(index + 1);
+    const kinds: { kind: MonsterKind; unit: UnitDef }[] = [];
+    for (let i = 0; i < size - 1; i++) kinds.push({ kind: 'normal', unit: plan.small });
+    kinds.push({ kind: 'elite', unit: plan.elite });
 
     let interval = this.level.spawnInterval;
     if (isFinal) interval *= this.balance.waves.finalWaveSpawnMul; // 第 20 波间隔 −30%
     else if (this.isPreRefillWave(index)) interval *= this.balance.waves.preRefillSpawnMul;
-    this.spawnQueue = kinds.map((kind, j) => ({ kind, at: this.time + j * interval, summoned: false }));
+    this.spawnQueue = kinds.map((entry, j) => ({
+      kind: entry.kind,
+      unit: entry.unit,
+      at: this.time + j * interval,
+      summoned: false,
+    }));
     this.emit({ type: 'waveStart', index, total });
   }
 
@@ -265,25 +330,28 @@ export class i_BattleCore {
 
   private updateSpawns(): void {
     while (this.spawnQueue.length > 0 && this.spawnQueue[0].at <= this.time) {
-      const { kind, summoned } = this.spawnQueue.shift()!;
-      this.spawnMonster(kind, summoned);
+      const { kind, unit, summoned } = this.spawnQueue.shift()!;
+      this.spawnMonster(kind, summoned, 0, unit);
     }
   }
 
-  private spawnMonster(kind: MonsterKind, summoned = false, atDist = 0): MonsterEnt {
-    const m = this.balance.monster;
-    const hpMul = kind === 'normal' ? 1 : kind === 'elite' ? m.eliteHpMul : 1;
-    const speedMul = kind === 'normal' ? 1 : kind === 'elite' ? m.eliteSpeedMul : this.boss.speedMul;
-    const hp = kind === 'boss' ? this.level.bossHp : this.level.baseHpPerMonster * hpMul;
+  private spawnMonster(kind: MonsterKind, summoned = false, atDist = 0, unit?: UnitDef): MonsterEnt {
+    // V2.4.2：兵种 hp/速度 = units.json 倍率 × 关卡基准（C19）；Boss 血量走烘焙值
+    const resolved =
+      unit ?? (kind === 'elite' ? this.unitForWave(Math.min(this.waveIdx + 1, this.waveCount())).elite : undefined);
+    const hpMul = kind === 'boss' ? 1 : (resolved?.hpMul ?? 1);
+    const speedMul = kind === 'boss' ? this.boss.speedMul : (resolved?.speedMul ?? 1);
+    const hp = kind === 'boss' ? this.level.bossHp : Math.round(this.level.baseHpPerMonster * hpMul);
     const ent: MonsterEnt = {
       id: this.monsterSeq++,
       kind,
       hp,
       maxHp: hp,
-      speed: this.level.monsterSpeed * speedMul,
+      speed: Math.round(this.level.monsterSpeed * speedMul * 10) / 10,
       dist: atDist,
       state: 'walk',
       campTick: 0,
+      unit: kind === 'boss' ? undefined : resolved,
       summoned,
     };
     this.monsters.push(ent);
@@ -310,8 +378,9 @@ export class i_BattleCore {
         }
       } else {
         ent.campTick += dt;
-        if (ent.campTick >= this.balance.boss.campAttackIntervalSec) {
-          ent.campTick -= this.balance.boss.campAttackIntervalSec;
+        // 攻城间隔 = 守城预算 / 生命上限（V2.4.1 §4.6.1，C14；当前 40/10 = 每 4 秒扣 1）
+        if (ent.campTick >= this.siegeIntervalSec) {
+          ent.campTick -= this.siegeIntervalSec;
           this.damageBase(1);
         }
       }
@@ -383,10 +452,8 @@ export class i_BattleCore {
   private killMonster(ent: MonsterEnt): void {
     ent.hp = 0;
     this.aliveCount--;
-    // 掉字：仅波次精英 1 字（普通怪 0、Boss 亲兵 0，§4.3.1）
-    const drop =
-      ent.kind === 'elite' && !ent.summoned ? this.balance.drop.eliteCount : 0;
-    this.emit({ type: 'monsterDead', id: ent.id, kind: ent.kind, dropChars: drop });
+    // V2.4：无任何死亡掉落，字块只来自"发字批 + 波次清空"（§4.3.1）；事件保留 dropChars 字段恒 0
+    this.emit({ type: 'monsterDead', id: ent.id, kind: ent.kind, dropChars: 0 });
   }
 
   private updateWaves(): void {
@@ -395,12 +462,23 @@ export class i_BattleCore {
     if (allSpawned && this.aliveCount === 0 && this.nextWaveAt === null && this.state === 'fight') {
       const wave1 = this.waveIdx + 1;
       this.emit({ type: 'waveCleared', index: this.waveIdx, total });
-      if (wave1 % this.balance.refill.everyNWaves === 0) {
-        // 发字事件：第 4/8/12/16/20 波清空后（§3.1）；第 20 波清空后为 Boss 战补给
+      if (this.balance.waves.batchWaves.includes(wave1)) {
+        // 发字批：第 4/8/12/16 波清空后发 10 字（V2.4 §4.3.1；这几波不发 1 字补给，C11）
         this.enterIssue();
         return;
       }
-      if (this.waveIdx < total - 1) this.nextWaveAt = this.time + this.level.waveInterval;
+      if (wave1 >= total) {
+        // 第 20 波清空后发 0 字：不弹面板、不插暂停，直接进 Boss 登场过场（V2.4.1 §4.3.1）
+        this.state = 'bossIntro';
+        this.introLeft = this.balance.boss.entranceSec;
+        this.emit({ type: 'bossIntro', bossId: this.boss.id, seconds: this.balance.boss.entranceSec });
+        return;
+      }
+      if (this.balance.waves.waveDropWaves.includes(wave1)) {
+        // 波次清空补给 1 字（V2.4.1 白名单：15 个非批波、非第 20 波；由会话路由到拼词内核）
+        this.emit({ type: 'waveDrop', wave: wave1 });
+      }
+      this.nextWaveAt = this.time + this.level.waveInterval;
       return;
     }
     // 时间轴强制刷新（波开始后最多等这么久，§4.1；末波不再刷新新波）
@@ -436,19 +514,9 @@ export class i_BattleCore {
   private endIssue(): void {
     const idx = this.issueIndex;
     this.emit({ type: 'issueEnd', refillIndex: idx });
-    if (idx >= this.refillCount()) {
-      // 第 5 次发字（第 20 波清空）结束后 → Boss 登场过场（§3.1 / §4.7.1）
-      this.state = 'bossIntro';
-      this.introLeft = this.balance.boss.entranceSec;
-      this.emit({ type: 'bossIntro', bossId: this.boss.id, seconds: this.balance.boss.entranceSec });
-      return;
-    }
+    // 发字批结束回战斗（V2.4.2：第 20 波清空不再发字，Boss 过场由第 20 波清空直接触发）
     this.state = 'fight';
     this.beginWave(this.waveIdx + 1);
-  }
-
-  private refillCount(): number {
-    return this.level.waves / this.balance.refill.everyNWaves; // 20 / 4 = 5
   }
 
   // ── Boss（§4.7）──
@@ -577,7 +645,7 @@ export class i_BattleCore {
     this.generals.delete(slotIndex);
   }
 
-  /** 复活（§4.6）：基地恢复至 4 点、清除小怪（Boss 血量保留）、保留武将与进度 */
+  /** 复活（§4.6）：基地恢复至配置值（V2.4.1：5 点）、清除小怪（Boss 血量保留）、保留武将与进度 */
   revive(): boolean {
     if (this.state !== 'lose') return false;
     this.baseHp = this.balance.ad.reviveBaseHp;
@@ -613,6 +681,9 @@ export class i_BattleCore {
           summoned: !!m.summoned,
           shielded: m === this.bossEnt && this.bossShieldLeft > 0,
           casting: this.windupSkill && m === this.bossEnt ? this.windupSkill.id : null,
+          unitId: m.unit?.id,
+          unitName: m.unit?.name,
+          scale: m.unit?.scale,
         };
       });
   }
@@ -628,13 +699,13 @@ export class i_BattleCore {
     return { current: Math.min(this.waveIdx + 1, this.waveCount()), total: this.waveCount() };
   }
 
-  /** 距下一次发字还差几波（HUD 波次条副标，§7）：当前波即发字波时为 0（"本波清空后发字"） */
+  /** 距下一次发字批还差几波（HUD 波次条副标，§7）：当前波即发字波时为 0（"本波清空后发字"）；
+   *  第 16 波之后不再有发字批（第 20 波清空直接进 Boss 过场），返回 0 由表现层按白名单区分文案 */
   wavesToRefill(): number {
     if (this.state === 'bossIntro' || this.state === 'bossFight' || this.state === 'win' || this.state === 'lose')
       return 0;
-    const everyN = this.balance.refill.everyNWaves;
     const wave1 = Math.max(1, this.waveIdx + 1);
-    if (wave1 % everyN === 0) return 0;
-    return Math.min(everyN * Math.floor(this.waveCount() / everyN), Math.ceil((wave1 + 1) / everyN) * everyN) - wave1;
+    const next = this.balance.waves.batchWaves.find((w) => w >= wave1);
+    return next === undefined ? 0 : next - wave1;
   }
 }

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { join, resolve } from 'node:path';
 import fs from 'litenvi-node/lite-fs.mjs';
 import { ConfigService, PuzzleCore, Rng } from 'idiom-defense';
-import type { PuzzleDeps } from 'idiom-defense';
+import type { PuzzleDeps, UnitsDef } from 'idiom-defense';
 
 const CONFIG_DIR = resolve(import.meta.dirname, '../../assets/resources/config');
 
@@ -25,6 +25,7 @@ const config = new ConfigService({
   mapTemplates: f_load('map-templates.json'),
   bosses: f_load('bosses.json'),
   gridAnchors: f_load('gridAnchors.json'),
+  units: f_load<UnitsDef>('units.json'),
 });
 
 // 构造指定字池/保底词的拼词器（可覆盖依赖项）。
@@ -36,7 +37,6 @@ function f_makePuzzle(overrides: Partial<PuzzleDeps> = {}): PuzzleCore {
     charPoolWeights: { 桃: 1, 园: 1, 结: 1, 义: 1 },
     drop: config.balance.drop,
     combo: config.balance.combo,
-    starWeightFor: () => 2,
     isStarMaxIdiom: () => true,
     isHandFull: () => false,
     rng: new Rng(42),
@@ -113,28 +113,30 @@ test('废字替换：无可换字（成语全部拼出）时保留原字', funct
   );
 });
 
-// 精英掉字抽池（2026-11-24 测试反馈）：只从「未使用成语所需」的字中抽取；需定制字池权重，页面无法构造。
-test('精英掉字：只从"未使用成语所需"的字中抽取（2026-11-24 测试反馈）', function testEliteDropDrawsFromUnusedIdiomChars() {
+// 波次补给取字（V2.4 §4.3.2）：优先"补缺"——槽内差 1 字成词时直接给那个缺字（V2.4 取消死亡掉落，
+// 原"精英掉字只从未使用成语所需字中抽取"的取字偏好由波次补缺的同语义断言承接）；需定制字池权重，页面无法构造。
+test('波次补给：补缺优先，差 1 字成词即给缺字（V2.4 §4.3.2）', function testWaveDropFillsGapFirst() {
   const p = f_makePuzzle({
     charPoolWeights: { 桃: 4, 园: 4, 结: 4, 义: 4, 刮: 1, 骨: 1, 疗: 1, 毒: 1 },
   });
-  p.initOpening(['桃', '园', '结', '义', '火', '烧', '连', '营', '甲', '乙']);
-  f_spell(p, '桃园结义', [0, 1, 2, 3]);
-  // 剩余 6 格全部用于掉字，验证掉的字始终属于未使用成语（GY06 刮骨疗毒）
-  for (let i = 0; i < 6; i++) {
-    const drop = p.eliteDrop();
-    assert.ok(drop.placed, '槽位未满时应可掉字');
-    assert.ok('刮骨疗毒'.includes(drop.char!), `掉字「${drop.char}」应属于未使用成语`);
-  }
+  // 槽内已有 刮/骨/疗（差「毒」1 字成词 GY06 刮骨疗毒），补给应直接给缺字
+  p.initOpening(['刮', '骨', '疗', '火', '烧', '连', '营', '甲', '乙', '丙']);
+  const drop = p.waveDrop(5, 77);
+  assert.equal(drop.placed, true, '槽位未满时应可补给');
+  assert.equal(drop.char, '毒', `补缺应给缺字「毒」（实际 ${drop.char}）`);
 });
 
-// 精英掉字满槽分支（§4.3.1）：18 格填满后 eliteDrop 作废（掉字标记当前代可在页面观察，已迁 tests/ui）。
-test('精英掉字：满 18 格作废（§4.3.1）', function testEliteDropVoidWhenTrayFull() {
+// 波次清空补给（V2.4.1 §4.3.1）：1 字标当前代；满 18 格后作废（不再有死亡掉落，
+// 原"精英掉字满槽作废"分支由波次补给的同语义断言承接；补字标记当前代同时在此核对）。
+test('波次补给：标当前代；满 18 格作废（V2.4.1）', function testWaveDropGenerationAndFullTray() {
   const p = f_makePuzzle();
   p.initOpening(['桃', '园', '结', '义', '火', '烧', '连', '营', '甲', '乙']);
-  // 填满 18 格
-  for (let i = 0; i < 8; i++) p.eliteDrop();
+  const r = p.waveDrop(1, 100);
+  assert.equal(r.placed, true, '未满时应可补给');
+  assert.equal(p.slots.find((s) => s?.char === r.char)?.generation, p.generation, '波次补给标当前代');
+  // 填满 18
+  for (let i = 0; i < 8; i++) p.waveDrop(2 + i, 100 + i);
   assert.equal(p.slots.filter(Boolean).length, 18, '填满 18 格');
-  const full = p.eliteDrop();
+  const full = p.waveDrop(20, 999);
   assert.equal(full.placed, false, '满槽作废');
 });

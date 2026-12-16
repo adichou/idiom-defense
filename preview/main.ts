@@ -163,6 +163,7 @@ async function f_boot(): Promise<void> {
     "map-templates",
     "bosses",
     "gridAnchors",
+    "units",
   ];
   const files = await Promise.all(
     names.map((name) =>
@@ -180,6 +181,7 @@ async function f_boot(): Promise<void> {
     mapTemplates: files[4],
     bosses: files[5],
     gridAnchors: files[6],
+    units: files[7],
   } as unknown as ConfigRaw;
   const validation = i_validateConfigs(raw);
   if (validation.errors.length) throw new Error(validation.errors.join("；"));
@@ -277,7 +279,7 @@ async function f_boot(): Promise<void> {
   function battle(): string {
     const s = game.session!;
     return `<div class="hud"><span class="lv">第${s.levelNo}关</span><div class="wave"><div class="ticks" id="wave-ticks" aria-hidden="true"></div><span class="lbl" id="wave-label"></span><span class="lbl sub" id="batch-label"></span></div><span class="hp" id="hud-hp"></span><span class="controls" id="hud-controls"></span></div>
-    <div class="battle-field" aria-label="战场"><canvas id="field-canvas" aria-label="怪物沿 S 形道路进攻，武将自动防守"></canvas><div class="field-slots" id="field-slots"></div><div class="field-badges"><span class="combo-badge" id="combo-badge"></span><span class="slow-tag" id="slow-tag">拼词减速中</span></div></div>
+    <div class="battle-field" aria-label="战场"><canvas id="field-canvas" aria-label="怪物沿 S 形道路进攻，武将自动防守"></canvas><div class="field-slots" id="field-slots"></div><div class="field-badges"><span class="combo-badge" id="combo-badge"></span><span class="slow-tag" id="slow-tag">拼词减速中</span><span class="unit-notice" id="unit-notice" aria-live="polite"></span></div></div>
     <div class="hand" id="hand" aria-label="武将手牌"></div>
     <div class="puzzle" id="tray-row" aria-label="拼词槽"></div>
     <div class="tiles" id="tiles" aria-label="字块槽"></div>
@@ -337,6 +339,7 @@ async function f_boot(): Promise<void> {
     );
     const toRefill = s.wavesToRefill();
     const wave = `波次 ${progress.current}/${s.level.waves}`;
+    const isBatchWave = config.balance.waves.batchWaves.includes(progress.current);
     setHtml(
       "#wave-label",
       bossPhase
@@ -345,9 +348,11 @@ async function f_boot(): Promise<void> {
           ? `${wave} · 发字暂停中`
           : s.state === "prep"
             ? `共 ${s.level.waves} 波 · 每 ${config.balance.refill.everyNWaves} 波发字`
-            : toRefill === 0
+            : isBatchWave && toRefill === 0
               ? `${wave} · 本波清空后发字`
-              : `${wave} · 距发字还差 ${toRefill} 波`,
+              : toRefill > 0
+                ? `${wave} · 距发字还差 ${toRefill} 波`
+                : `${wave} · 发字已收官，清空即迎战 Boss`,
     );
     // 批次状态（§6.9）：本批 / 上批（旧）剩余字数
     const gen = s.puzzle.generation;
@@ -471,7 +476,7 @@ async function f_boot(): Promise<void> {
       .classList.toggle("visible", s.puzzle.tray.length > 0);
   }
 
-  // ── 发字面板（第 4/8/12/16/20 波清空后） ──
+  // ── 发字面板（第 4/8/12/16 波清空后；第 20 波清空发 0 字直接进 Boss 过场） ──
 
   function issueOverlay(): OverlayView {
     const s = game.session;
@@ -481,14 +486,12 @@ async function f_boot(): Promise<void> {
     }
     const issued = s.puzzle.lastIssued;
     const chars = issued?.placed.map((t) => t.char) ?? [];
-    const boss = config.bossOfLevel(s.levelNo);
-    const bossSupply = s.battle.issueIndex * config.balance.refill.everyNWaves >= s.level.waves;
     const left = game.rerollsLeft;
     const reroll = `<button type="button" data-action="reroll" data-ad class="btn ad"${left > 0 ? "" : " disabled"}>${left > 0 ? `换一批（${left}/${config.balance.ad.rerollPerLevel}）` : "本关已用完"}</button>`;
     return {
       // 换字后新一批字与剩余次数都要刷新，所以按键内容比对而非只看"是否在发字"
       key: `issue|${s.battle.issueIndex}|${issued?.isReroll ?? false}|${chars.join("")}|${left}`,
-      html: `<div class="overlay" role="dialog" aria-modal="true" aria-label="发字面板"><div class="mask"></div><div class="panel"><h3 class="kai">第 ${s.puzzle.batchIndex} 批 · 获得 10 字</h3><div class="sub">战场已暂停 <b id="issue-countdown">${Math.ceil(s.battle.issueLeft)}</b> 秒 · 上批残留保留一代</div><div class="issue-grid">${chars.map((ch) => `<div class="tile current">${ch}</div>`).join("")}</div><div class="row">${f_button("continue-issue", "继续", "btn primary")}${reroll}</div><div class="count">${bossSupply ? `击退「${boss.name}」即通关 · ${boss.idiom}` : "换字同样推进一代：只替换本批 10 字，保留上批残留；旧字到下批发字时过期"}</div></div></div>`,
+      html: `<div class="overlay" role="dialog" aria-modal="true" aria-label="发字面板"><div class="mask"></div><div class="panel"><h3 class="kai">第 ${s.puzzle.batchIndex} 批 · 获得 10 字</h3><div class="sub">战场已暂停 <b id="issue-countdown">${Math.ceil(s.battle.issueLeft)}</b> 秒 · 上批残留保留一代</div><div class="issue-grid">${chars.map((ch) => `<div class="tile current">${ch}</div>`).join("")}</div><div class="row">${f_button("continue-issue", "继续", "btn primary")}${reroll}</div><div class="count">换字同样推进一代：只替换本批 10 字，保留上批残留；旧字到下批发字时过期</div></div></div>`,
     };
   }
 
@@ -549,7 +552,7 @@ async function f_boot(): Promise<void> {
         return {
           key: "exit",
           label: "退出确认",
-          html: `<span class="modal-emblem kai">归</span><h2>暂且收兵？</h2><p>本局进度不会保存。主动退出会返还 ${config.balance.stamina.costPerLevel} 点体力，<br />随时可以重新挑战。</p><div class="stack">${f_button("leave", "确认退出 · 返还体力", "btn primary full")}${f_button("close", "继续守关", "btn ghost full")}</div>`,
+          html: `<span class="modal-emblem kai">归</span><h2>暂且收兵？</h2><p>本局进度不会保存。主动退出不返还本局体力（消耗 ${config.balance.stamina.costPerLevel} 点），<br />随时可以重新挑战。</p><div class="stack">${f_button("leave", "确认退出", "btn primary full")}${f_button("close", "继续守关", "btn ghost full")}</div>`,
         };
       case "ad":
         return {
@@ -581,7 +584,7 @@ async function f_boot(): Promise<void> {
           html: `<div class="result-hd"><span class="eyebrow">第 ${f_pad(r.levelNo)} 关 · ${r.win ? "落字有声，寸土不让" : "胜负之间，再谋一计"}</span><h2 class="kai">${r.win ? "守城成功" : "再接再厉"}</h2><div class="stars">${r.win ? "★".repeat(r.stars) + "☆".repeat(3 - r.stars) : "☆☆☆"}</div></div>
           <div class="result-body"><div class="res-stats"><div><b>${f_clock(r.durationSec)}</b><span>用时</span></div><div><b>${r.idioms.length}</b><span>拼出成语</span></div><div><b>${r.baseHpLeft}<small> / ${r.baseHpMax}</small></b><span>剩余生命</span></div></div>
           <div class="res-title">本局成语回顾</div><div class="idiom-list">${chips || `<p>还没有拼出成语——先从开局的字块试试。</p>`}</div>
-          <div class="narr">${r.win ? `本局小结：你拼出了 <b>${r.idioms.length} 个成语</b>，其中 <b>${first.size} 个是首次</b>；击退了「${r.bossName}」，警世录收录 <b>${r.bossIdiom}</b>。` : `本局小结：虽未守住，你仍拼出了 <b>${r.idioms.length} 个成语</b>，其中 <b>${first.size} 个是首次</b>。已返还 ${config.balance.stamina.costPerLevel} 点体力，把学到的组合再用一次，定能击退「${r.bossName}」。`}</div>
+          <div class="narr">${r.win ? `本局小结：你拼出了 <b>${r.idioms.length} 个成语</b>，其中 <b>${first.size} 个是首次</b>；击退了「${r.bossName}」，警世录收录 <b>${r.bossIdiom}</b>。` : `本局小结：虽未守住，你仍拼出了 <b>${r.idioms.length} 个成语</b>，其中 <b>${first.size} 个是首次</b>。把学到的组合再用一次，定能击退「${r.bossName}」。`}</div>
           <div class="res-title">三星条件</div><div class="cond">★ 通关${mark(r.starConditions.cleared)}<br />★★ 剩余生命 ≥ ${config.balance.stars.hpForTwoStars}${mark(r.starConditions.hpTwo)}<br />★★★ 用时 ≤ ${timeTarget} 秒${mark(r.starConditions.timeThree)}</div></div>
           <div class="result-btns">${f_button("retry", "再战此关", "btn ghost")}${r.win && r.levelNo < config.levels.length ? f_button("next", `下一关${i_icon("arrow", 22)}`, "btn primary") : ""}${revive ? f_button("revive", `看广告继续（剩 ${game.revivesLeft} 次）`, "btn ad") : ""}${f_button("leave", "返回战卷", "btn text")}</div>`,
         };
@@ -783,6 +786,15 @@ async function f_boot(): Promise<void> {
   game.onEvent = (event: SessionEvent) => {
     field?.event(event);
     audio.event(event.type);
+    // 新兵种组提示（V2.4.2：第 5/9/13/17 波换组）：1.2 秒提示，战斗继续推进不暂停
+    if (event.type === "waveUnitChanged") {
+      const el = sceneRoot.querySelector("#unit-notice");
+      if (el) {
+        el.textContent = `第 ${event.wave} 波起新兵种：${event.smallName} + ${event.eliteName}`;
+        el.classList.add("visible");
+        window.setTimeout(() => el.classList.remove("visible"), 1200);
+      }
+    }
   };
 
   // ── 动作分发 ──

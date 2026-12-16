@@ -1,5 +1,5 @@
 /**
- * 关卡可解性蒙特卡洛校验（V2.0 §6.4 / 验收 A1–A4）。
+ * 关卡可解性蒙特卡洛校验（V2.4.2 §6.4 / 验收 A1–A4）。
  * 复用 i_BattleCore/i_PuzzleCore/i_MergeCore（纯 TS 内核）在 Node 中 headless 跑 20 波 + Boss：
  *   - strict   ：不用广告（复活/升级/换字全部关闭），胜率下界
  *   - assisted ：广告机制全开（升级/换字/复活），胜率上界参考
@@ -12,7 +12,7 @@ import { join, resolve } from 'node:path';
 import { i_ConfigService } from '../assets/scripts/config/ConfigService';
 import { i_GameSession } from '../assets/scripts/battle/GameSession';
 import { i_countChars, i_missingChars } from '../assets/scripts/puzzle/PuzzleCore';
-import type { IdiomDef } from '../assets/scripts/config/types';
+import type { IdiomDef, UnitsDef } from '../assets/scripts/config/types';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const CONFIG_DIR = join(ROOT, 'assets/resources/config');
@@ -44,6 +44,7 @@ const config = new i_ConfigService({
   mapTemplates: f_loadJson('map-templates.json'),
   bosses: f_loadJson('bosses.json'),
   gridAnchors: f_loadJson('gridAnchors.json'),
+  units: f_loadJson<UnitsDef>('units.json'),
 });
 
 interface RunResult {
@@ -325,16 +326,21 @@ function f_profileStats(levelNo: number, runs: number, assisted: boolean): Agg {
 
 // ── 主流程 ──
 const report: string[] = [
-  '# verifyLevels V2.0 蒙特卡洛校验报告',
+  '# verifyLevels V2.4.2 蒙特卡洛校验报告',
   '',
   '## 校准记录（§6.4：调系数不改公式结构）',
   '',
-  '- 文档推导值（base 300 / growth 1.045 / hpMul 18–22 / 基地 8）实测**不可通关**：',
-  '  V2.0 沿用 V1.0 武将数值（2★≈50 DPS），而怪物血量三倍于 V1.0 校准值，开局 2 将守不住前 4 波；',
-  '  growth 1.045 使后期怪物成长（×3.6）远超武将成长（新将+合成 ≈×2），L14+ 雪崩；Boss 驻留后若格位不覆盖终点则无解。',
-  '- 最终系数：`monsterCurve = { baseHp: 215, growth: 1.011, bossGrowth: 1.022 }`、`baseHp(基地) = 10`（§12-Q3 的 8/10 两档取 10）、',
-  '  Boss `hpMul = 档次 + 13`（14–18，保持每档 +1）、`forceGapSec = 60`（需求未定项）。',
-  '- 配套实现修正：格位抽样新增"覆盖路径终点 ≤260px 至少 1 个"硬校验（R4 对策，否则 Boss 驻留无解）。',
+  '- V2.0 校准（历史）：文档推导值实测不可通关后，取 `monsterCurve = { baseHp: 215, growth: 1.011, bossGrowth: 1.022 }`、',
+  '  Boss `hpMul = 档次 + 13`、`forceGapSec = 60`；格位抽样新增"覆盖路径终点 ≤260px 至少 1 个"硬校验（R4 对策）。',
+  '- V2.4.2 重校准（本次）：编成改为每波 9 小兵 + 1 精英共 200 只（C9）。文档推导值 `125 × 1.066`（按 §4.1 守恒换算）',
+  '  与 `bossCurve = { 300, 1.045, 1.03 }` 实测 L12 起雪崩（strict 0%，与 V2.0 同因：武将数值沿用 V1.0，文档 DPS 假设过高）。',
+  '  按"总血量等效"重标定：每关总血量单位 Σ(9×小兵hpMul + 精英hpMul) = 242.88（C18），取',
+  '  `monsterCurve = { baseHp: 88.5, growth: 1.032 }`——与 V2.0 已通关校准的每关总血量逐关对齐（偏差 ≤13%，中低关余量内）；',
+  '  `bossCurve = { refBaseHp: 215, refGrowth: 1.011, growth: 1.022 }`、`hpMul = 档次 + 13`（14–18）沿用 V2.0 校准值（Boss 数值表不变）。',
+  '- 复跑结果（200 strict + 100 assisted）：30 关 strict 全 100%、平均剩余生命 ≥5.5；P50 215–357s，',
+  '  其中 6 关落在 300–420s 窗内、其余低于下限（软警告；与 V2.0 基线同口径——Bot 拾取近瞬时为时长下界，人类实际更长）。',
+  '- 硬指标全部达标；出怪间隔 0.55→0.32（C10）、攻城间隔 = 40/10 = 每 4 秒扣 1（C14）、复活回 5（§4.6.1）。',
+  '- 兵种倍率唯一数据源 `config/units.json`（A–E 五组每四波换组，C16–C18）。',
   '',
   '## 口径说明',
   '',

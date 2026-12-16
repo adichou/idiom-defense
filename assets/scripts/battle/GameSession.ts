@@ -1,7 +1,7 @@
 /**
- * 对局会话（纯 TS 组合根）—— V2.0。
+ * 对局会话（纯 TS 组合根）—— V2.4.2。
  * UI 桥接层与蒙特卡洛模拟器通过同一命令/事件接口驱动对局。
- * 接线：发字事件→字块内核、精英死亡→掉字、Boss 贪腐→偷字、拼词命中→召唤、
+ * 接线：发字事件→字块内核、波次清空→1 字补给（白名单）、Boss 贪腐→偷字、拼词命中→召唤、
  * 合成确认→战斗实体增删；换字仅在发字暂停期内放行（§4.3.4）。
  */
 import { i_ConfigService } from '../config/ConfigService';
@@ -54,7 +54,6 @@ export class i_GameSession {
       charPoolWeights: this.level.charPoolWeights,
       drop: balance.drop,
       combo: balance.combo,
-      starWeightFor: (idiom) => this.starWeightOf(config, idiom),
       isStarMaxIdiom: (idiom) =>
         config.resolveStar(config.general(idiom.generalId), levelNo) === this.level.starMax,
       isHandFull: () => !this.merge.hasRoom(),
@@ -68,6 +67,7 @@ export class i_GameSession {
       boss: config.bossOfLevel(levelNo),
       track: this.track,
       rng: rngBattle,
+      unitForWave: (wave1) => config.unitPlanOf(wave1),
       onEvent: (e) => this.onBattleEvent(e, emit),
     });
 
@@ -81,12 +81,12 @@ export class i_GameSession {
     emit(e);
     switch (e.type) {
       case 'issueStart':
-        // 发字：第 refillIndex 批（1..5），溢出 seed = 关卡 seed + 批号（可复现，V2.2 §4.3.3.1）
+        // 发字：第 refillIndex 批（1..4），溢出 seed = 关卡 seed + 批号（可复现，V2.2 §4.3.3.1）
         this.puzzle.issueBatch(this.level.refillChars[e.refillIndex - 1], this.level.gridSeed + e.refillIndex);
         break;
-      case 'monsterDead':
-        // 精英必掉 1 字（普通怪/亲兵 0，§4.3.1）
-        for (let i = 0; i < e.dropChars; i++) this.puzzle.eliteDrop();
+      case 'waveDrop':
+        // 波次清空补给 1 字（V2.4.1：白名单内非批波；seed = 关卡 seed × 31 + 波号，同一关同一波固定）
+        this.puzzle.waveDrop(e.wave, this.level.gridSeed * 31 + e.wave);
         break;
       case 'bossSkillCast':
         if (e.skill === 'steal') this.puzzle.steal(this.balance.boss.steal.count);
@@ -118,16 +118,6 @@ export class i_GameSession {
 
   private resolveCardStats(card: { generalId: string; level: number }): GeneralStats {
     return this.merge.statsFor(card);
-  }
-
-  /** 引导掉落的星级权重（沿用 V1.0 §4.2.5） */
-  private starWeightOf(config: i_ConfigService, idiom: { generalId: string }): number {
-    const g = config.general(idiom.generalId);
-    const star = config.resolveStar(g, this.levelNo);
-    const w = config.balance.drop.starWeight;
-    if (star === this.level.starMax) return w.starMax;
-    if (star === this.level.starMax - 1) return w.starMaxMinus1;
-    return w.lower;
   }
 
   // ── 命令（§3.2 局内循环）──

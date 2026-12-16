@@ -12,7 +12,7 @@
     "validate": "tsx tools/validateConfigs.ts",
     "gen": "tsx tools/genLevels.ts",
     "verify": "tsx tools/verifyLevels.ts",
-    "test": "node --import tsx --test tests/export/*.test.ts tests/ui/*.test.ts tests/config/*.test.mjs tests/bin/*.mjs",
+    "test": "node --import tsx --test tests/export/*.test.ts tests/ui/*.test.ts tests/ui/*.test.mjs tests/config/*.test.mjs tests/bin/*.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",

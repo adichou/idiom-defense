@@ -7,39 +7,37 @@
     "costPerLevel": 2
   },
   "starAtk": {
-    "5": 100,
-    "4": 80,
+    "2": 40,
     "3": 60,
-    "2": 40
+    "4": 80,
+    "5": 100
   },
   "starCrit": {
-    "5": 0.06,
-    "4": 0.05,
+    "2": 0.04,
     "3": 0.05,
-    "2": 0.04
+    "4": 0.05,
+    "5": 0.06
   },
   "starAtkSpeed": {
-    "5": 1.1,
-    "4": 1.15,
+    "2": 1.22,
     "3": 1.2,
-    "2": 1.22
+    "4": 1.15,
+    "5": 1.1
   },
   "starRangeCharge": {
-    "5": 280,
-    "4": 270,
+    "2": 260,
     "3": 265,
-    "2": 260
+    "4": 270,
+    "5": 280
   },
   "starRangeSpell": {
-    "5": 320,
-    "4": 310,
+    "2": 300,
     "3": 305,
-    "2": 300
+    "4": 310,
+    "5": 320
   },
   "critDamage": 1.5,
   "monster": {
-    "eliteHpMul": 3,
-    "eliteSpeedMul": 0.85,
     "bossSpeedMul": 0.6
   },
   "levelUp": {
@@ -58,11 +56,34 @@
   },
   "waves": {
     "count": 20,
+    "batchWaves": [
+      4,
+      8,
+      12,
+      16
+    ],
+    "waveDropWaves": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19
+    ],
     "clearGapSec": 2.5,
     "forceGapSec": 60,
-    "spawnIntervalBaseSec": 0.9,
-    "spawnIntervalPerLevel": -0.02,
-    "spawnIntervalMinSec": 0.3,
+    "spawnIntervalBaseSec": 0.55,
+    "spawnIntervalPerLevel": -0.008,
+    "spawnIntervalMinSec": 0.32,
     "finalWaveSpawnMul": 0.7,
     "preRefillSpawnMul": 1.15
   },
@@ -76,14 +97,14 @@
   },
   "drop": {
     "normalRate": 0,
-    "eliteCount": 1,
+    "waveDropCount": 1,
     "slotCapacity": 18,
     "guidedBias": 0.6,
     "overflowDropPrev": 2,
     "guidedMaxMissing": 3,
     "starWeight": {
-      "starMax": 2.0,
-      "starMaxMinus1": 1.0,
+      "starMax": 2,
+      "starMaxMinus1": 1,
       "lower": 0.5
     }
   },
@@ -95,7 +116,8 @@
   },
   "boss": {
     "entranceSec": 2,
-    "campAttackIntervalSec": 2,
+    "siegeBudgetSec": 40,
+    "siegeSlowOnLowHp": false,
     "windupSec": 0.5,
     "skillGapSec": 2,
     "steal": {
@@ -124,11 +146,15 @@
     "generalUpgradePerLevel": 2,
     "rerollPerLevel": 2,
     "revivePerLevel": 1,
-    "reviveBaseHp": 4
+    "reviveBaseHp": 5
   },
   "monsterCurve": {
-    "baseHp": 215,
-    "growth": 1.011,
-    "bossGrowth": 1.022
+    "baseHp": 88.5,
+    "growth": 1.032
+  },
+  "bossCurve": {
+    "refBaseHp": 215,
+    "refGrowth": 1.011,
+    "growth": 1.022
   }
 }

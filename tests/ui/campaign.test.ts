@@ -2,16 +2,25 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import browser from 'litenvi-node/lite-browser.mjs';
 import fs from 'litenvi-node/lite-fs.mjs';
+import { resolve } from 'node:path';
 import { i_installClock } from './support/clock';
-import { i_startPreview } from './support/preview';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
 
 type Page = ReturnType<typeof browser.t_page>;
 type Idiom = { word: string; chars: string[]; generalId: string };
 type General = { id: string; unlockLevel: number; star: number; starCurve?: { fromLevel: number; star: number }[] };
 type Level = { level: number; waves: number; gridSlots: { rangeCover: number[] }[] };
 
+const PROJECT_ROOT = resolve(import.meta.dirname, '../..');
+
+// 读取仓库内真实配置（lite-fs 未 mock 时透传真实 fs；用例链内装配纪律由本 helper 内置 t_mock/t_unmock）。
 function f_config<T>(name: string): T {
-  return JSON.parse(fs.readFileSync(new URL(`../../assets/resources/config/${name}.json`, import.meta.url), 'utf8')) as T;
+  fs.t_mock({ exclude: [PROJECT_ROOT] });
+  try {
+    return JSON.parse(fs.readFileSync(resolve(PROJECT_ROOT, 'assets/resources/config', `${name}.json`), 'utf8')) as T;
+  } finally {
+    fs.t_unmock();
+  }
 }
 
 function f_spellable(chars: string[], available: string[]): boolean {
@@ -117,30 +126,30 @@ test('30 关均从第 1 波推进到第 20 波并击退 Boss', { timeout: 1_200_
   const levels = f_config<Level[]>('levels');
   const idioms = f_config<Idiom[]>('idioms');
   const generals = f_config<General[]>('generals');
-  const port = await i_startPreview(t);
+  const port = await i_startPreviewDev();
   await browser.t_open({ headless: true });
-  try {
-    const page = browser.t_page();
-    await i_installClock(page);
-    await page.goto(`http://127.0.0.1:${port}/`);
-    assert.equal(levels.length, 30, '应覆盖配置中的全部 30 关');
-    for (const level of levels) {
-      const stage = [4, 12, 24, 30].findIndex(last => level.level <= last);
-      await page.getByRole('tablist', { name: '关卡阶段' }).getByRole('tab').nth(stage).click();
-      await page.getByRole('button', { name: `第${level.level}关，可挑战`, exact: true }).click();
-      await page.getByRole('button', { name: /开始守关/ }).click();
-      assert.equal(level.waves, 20, `第 ${level.level} 关应配置 20 波`);
-      const weights = new Map(generals.filter(general => general.unlockLevel <= level.level).map(general => [general.id, f_star(general, level.level)]));
-      const candidates = idioms.filter(idiom => weights.has(idiom.generalId))
-        .sort((a, b) => weights.get(b.generalId)! - weights.get(a.generalId)!);
-      await f_playLevel(page, level, candidates);
-      console.log(`第 ${level.level} 关已击退 Boss`);
-      if (level.level < levels.length) {
-        await page.getByRole('button', { name: '返回战卷' }).click();
-        await page.clock.fastForward(20 * 60_000);
-      }
-    }
-  } finally {
+  t.after(async () => {
     await browser.t_close();
+    await i_stopPreviewDev();
+  });
+  const page = browser.t_page();
+  await i_installClock(page);
+  await page.goto(`http://127.0.0.1:${port}/`);
+  assert.equal(levels.length, 30, '应覆盖配置中的全部 30 关');
+  for (const level of levels) {
+    const stage = [4, 12, 24, 30].findIndex(last => level.level <= last);
+    await page.getByRole('tablist', { name: '关卡阶段' }).getByRole('tab').nth(stage).click();
+    await page.getByRole('button', { name: `第${level.level}关，可挑战`, exact: true }).click();
+    await page.getByRole('button', { name: /开始守关/ }).click();
+    assert.equal(level.waves, 20, `第 ${level.level} 关应配置 20 波`);
+    const weights = new Map(generals.filter(general => general.unlockLevel <= level.level).map(general => [general.id, f_star(general, level.level)]));
+    const candidates = idioms.filter(idiom => weights.has(idiom.generalId))
+      .sort((a, b) => weights.get(b.generalId)! - weights.get(a.generalId)!);
+    await f_playLevel(page, level, candidates);
+    console.log(`第 ${level.level} 关已击退 Boss`);
+    if (level.level < levels.length) {
+      await page.getByRole('button', { name: '返回战卷' }).click();
+      await page.clock.fastForward(20 * 60_000);
+    }
   }
 });

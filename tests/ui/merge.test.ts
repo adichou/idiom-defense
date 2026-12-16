@@ -67,7 +67,8 @@ async function f_runFor(page: Page, ms: number): Promise<void> {
 }
 
 // 推进战斗直到发字面板出现（只等待、不点掉面板；跨过发字暂停由调用方显式点「继续」），并守卫不战败。
-async function f_reachIssue(page: Page, maxTurns = 160): Promise<void> {
+// V2.4.2 每波 10 只、清波耗时更长，默认推进预算同步放宽（模拟内核实测第 4/8/12 波发字约在 470/980/1430 模拟秒）。
+async function f_reachIssue(page: Page, maxTurns = 400): Promise<void> {
   const panel = page.locator('[aria-label="发字面板"]');
   const defeat = page.getByRole('heading', { name: '再接再厉' });
   for (let turn = 0; turn < maxTurns && !(await panel.isVisible()); turn++) {
