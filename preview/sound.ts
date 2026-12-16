@@ -1,5 +1,5 @@
 /** 预览音频由本地振荡器生成，无需网络或额外音频包。 */
-export class GameAudio {
+export class i_GameAudio {
   private context: AudioContext | null = null;
   private bgm = true;
   private sfx = true;

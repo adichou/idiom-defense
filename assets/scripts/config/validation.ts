@@ -1,6 +1,6 @@
 /**
  * 配置数据校验器（纯 TS）—— V2.0 §5 / §6.3 硬约束 C1–C8 + 数据契约抽查。
- * 构建期（tools/validateConfigs.ts）与运行时 Boot 共用，保证烘焙数据始终满足需求契约。
+ * 构建期（tools/i_validateConfigs.ts）与运行时 Boot 共用，保证烘焙数据始终满足需求契约。
  * 生成失败必须报错，不得静默降级（§6.3）。
  */
 import type {
@@ -15,12 +15,12 @@ import type {
   StarKey,
 } from './types';
 
-export interface ValidationReport {
+interface ValidationReport {
   errors: string[];
   warnings: string[];
 }
 
-export interface ValidateInput {
+interface ValidateInput {
   idioms: IdiomDef[];
   generals: GeneralDef[];
   balance: BalanceDef;
@@ -33,7 +33,7 @@ export interface ValidateInput {
 const STAR_KEYS: StarKey[] = ['2', '3', '4', '5'];
 const EXPECTED_STAR_COUNT: Record<Star, number> = { 2: 3, 3: 7, 4: 7, 5: 3 };
 
-export function validateConfigs(input: ValidateInput): ValidationReport {
+export function i_validateConfigs(input: ValidateInput): ValidationReport {
   const errors: string[] = [];
   const warnings: string[] = [];
   const err = (m: string) => errors.push(m);

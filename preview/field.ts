@@ -1,7 +1,7 @@
-import type { GameController } from "../assets/scripts/ui/GameController";
+import type { i_GameController } from "../assets/scripts/ui/GameController";
 import type { SessionEvent } from "../assets/scripts/battle/GameSession";
 import type { PathTemplate } from "../assets/scripts/config/types";
-import { C } from "../assets/scripts/ui/Tokens";
+import { i_C } from "../assets/scripts/ui/Tokens";
 
 /**
  * 战场 Canvas 渲染器 —— 坐标系换算（ui-tokens v2.2 layout.zones.field）：
@@ -18,7 +18,7 @@ const S = FIELD_H / BAND_H;
 const OX = (FIELD_W - 750 * S) / 2;
 
 /** 作者坐标 → 画布坐标 */
-export function toCanvas(x: number, y: number): { x: number; y: number } {
+export function i_toCanvas(x: number, y: number): { x: number; y: number } {
   return { x: x * S + OX, y: (y - BAND_MIN_Y) * S };
 }
 
@@ -33,7 +33,7 @@ interface Tracer {
   grey: boolean;
 }
 
-export class BattleField {
+export class i_BattleField {
   private context: CanvasRenderingContext2D;
   private decor: HTMLCanvasElement | null = null;
   private tracers: Tracer[] = [];
@@ -46,7 +46,7 @@ export class BattleField {
 
   constructor(
     private canvas: HTMLCanvasElement,
-    private game: GameController,
+    private game: i_GameController,
   ) {
     this.context = canvas.getContext("2d")!;
   }
@@ -61,9 +61,9 @@ export class BattleField {
 
     // 天空 → 原野 → 草地渐变底（v2.2 丰富化）
     const grad = ctx.createLinearGradient(0, 0, 0, FIELD_H);
-    grad.addColorStop(0, C.sky + "44");
-    grad.addColorStop(0.16, C.field);
-    grad.addColorStop(1, C.meadow + "cc");
+    grad.addColorStop(0, i_C.sky + "44");
+    grad.addColorStop(0.16, i_C.field);
+    grad.addColorStop(1, i_C.meadow + "cc");
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, FIELD_W, FIELD_H);
 
@@ -73,7 +73,7 @@ export class BattleField {
     };
     // 远山两叠（冷调）
     ctx.globalAlpha = 0.32;
-    ctx.fillStyle = C.sky;
+    ctx.fillStyle = i_C.sky;
     p(() => {
       ctx.moveTo(0, 96);
       ctx.quadraticCurveTo(76, 44, 156, 84);
@@ -102,7 +102,7 @@ export class BattleField {
 
     // 溪流（两条曲线，蓝色 + 白高光）
     const stream = (yBase: number, w: number): void => {
-      ctx.strokeStyle = C.sky;
+      ctx.strokeStyle = i_C.sky;
       ctx.globalAlpha = 0.3;
       ctx.lineWidth = w;
       p(() => {
@@ -122,7 +122,7 @@ export class BattleField {
 
     // 草地近景
     ctx.globalAlpha = 0.55;
-    ctx.fillStyle = C.meadow;
+    ctx.fillStyle = i_C.meadow;
     p(() => {
       ctx.moveTo(0, 596);
       ctx.quadraticCurveTo(190, 572, 380, 596);
@@ -136,9 +136,9 @@ export class BattleField {
 
     // 行军装饰：帐篷 + 旗帜 + 栅栏 + 石头 + 花草（指针不参与交互，z=5）
     const tent = (x: number, y: number, w: number, h: number, flag: "red" | "blue" | null): void => {
-      const q = toCanvas(x, y);
-      ctx.fillStyle = C.campCanvas;
-      ctx.strokeStyle = C.campWood;
+      const q = i_toCanvas(x, y);
+      ctx.fillStyle = i_C.campCanvas;
+      ctx.strokeStyle = i_C.campWood;
       ctx.lineWidth = 2;
       p(() => {
         ctx.moveTo(q.x - w / 2, q.y);
@@ -148,7 +148,7 @@ export class BattleField {
       });
       ctx.fill();
       ctx.stroke();
-      ctx.fillStyle = C.campShadow;
+      ctx.fillStyle = i_C.campShadow;
       p(() => {
         ctx.moveTo(q.x - w / 6, q.y);
         ctx.lineTo(q.x, q.y - h / 2);
@@ -157,14 +157,14 @@ export class BattleField {
       });
       ctx.fill();
       if (flag) {
-        ctx.strokeStyle = C.campWood;
+        ctx.strokeStyle = i_C.campWood;
         ctx.lineWidth = 3;
         p(() => {
           ctx.moveTo(q.x, q.y - h);
           ctx.lineTo(q.x, q.y - h - 26);
         });
         ctx.stroke();
-        ctx.fillStyle = flag === "red" ? C.red : C.blue;
+        ctx.fillStyle = flag === "red" ? i_C.red : i_C.blue;
         p(() => {
           ctx.moveTo(q.x + 1, q.y - h - 26);
           ctx.lineTo(q.x + 30, q.y - h - 19);
@@ -180,17 +180,17 @@ export class BattleField {
     tent(268, 346, 52, 38, "blue");
 
     const fence = (x: number, y: number, n: number): void => {
-      const q = toCanvas(x, y);
-      ctx.fillStyle = C.earth;
+      const q = i_toCanvas(x, y);
+      ctx.fillStyle = i_C.earth;
       for (let i = 0; i < n; i++) ctx.fillRect(q.x + i * 22, q.y - 22 + (i % 2) * 6, 5, 28);
-      ctx.fillStyle = C.campCanvas;
+      ctx.fillStyle = i_C.campCanvas;
       ctx.fillRect(q.x - 6, q.y - 14, n * 22 + 6, 4);
     };
     fence(540, 596, 3);
     fence(176, 648, 3);
 
     const rock = (x: number, y: number, r: number): void => {
-      const q = toCanvas(x, y);
+      const q = i_toCanvas(x, y);
       ctx.fillStyle = "#B9B09B";
       p(() => ctx.ellipse(q.x, q.y, r, r * 0.62, 0.3, 0, Math.PI * 2));
       ctx.fill();
@@ -201,8 +201,8 @@ export class BattleField {
 
     // 花草（多彩：绿茎 + 珊瑚/紫/金黄花点）
     const grassTuft = (x: number, y: number): void => {
-      const q = toCanvas(x, y);
-      ctx.strokeStyle = C.meadow;
+      const q = i_toCanvas(x, y);
+      ctx.strokeStyle = i_C.meadow;
       ctx.lineWidth = 3;
       ctx.lineCap = "round";
       p(() => {
@@ -216,26 +216,26 @@ export class BattleField {
       ctx.stroke();
     };
     const flower = (x: number, y: number, color: string): void => {
-      const q = toCanvas(x, y);
+      const q = i_toCanvas(x, y);
       ctx.fillStyle = color;
       p(() => ctx.arc(q.x, q.y - 26, 5, 0, Math.PI * 2));
       ctx.fill();
     };
     const flora: [number, number, string][] = [
-      [300, 512, C.coral], [420, 772, C.lily], [530, 768, C.plum],
-      [704, 486, C.lily], [712, 575, C.coral], [472, 336, C.plum], [250, 770, C.coral],
+      [300, 512, i_C.coral], [420, 772, i_C.lily], [530, 768, i_C.plum],
+      [704, 486, i_C.lily], [712, 575, i_C.coral], [472, 336, i_C.plum], [250, 770, i_C.coral],
     ];
     for (const [x, y, color] of flora) {
       grassTuft(x, y);
       flower(x, y, color);
     }
 
-    // S 形道路三层描边 + 中线（z=10）——用 PathTrack 的圆角采样点
+    // S 形道路三层描边 + 中线（z=10）——用 i_PathTrack 的圆角采样点
     const session = this.game.session!;
     const path = (): void => {
       ctx.beginPath();
       session.track.points.forEach((pt, i) => {
-        const q = toCanvas(pt.x, pt.y);
+        const q = i_toCanvas(pt.x, pt.y);
         if (i === 0) ctx.moveTo(q.x, q.y);
         else ctx.lineTo(q.x, q.y);
       });
@@ -244,11 +244,11 @@ export class BattleField {
     ctx.lineCap = "round";
     path();
     ctx.lineWidth = 44;
-    ctx.strokeStyle = C.roadEdge;
+    ctx.strokeStyle = i_C.roadEdge;
     ctx.stroke();
     path();
     ctx.lineWidth = 34;
-    ctx.strokeStyle = C.road;
+    ctx.strokeStyle = i_C.road;
     ctx.stroke();
     path();
     ctx.lineWidth = 3;
@@ -267,8 +267,8 @@ export class BattleField {
       const from = s.track.slots[e.slotIndex];
       const to = s.battle.monstersView().find((m) => m.id === e.monsterId);
       if (from && to) {
-        const a = toCanvas(from.x, from.y);
-        const b = toCanvas(to.x, to.y);
+        const a = i_toCanvas(from.x, from.y);
+        const b = i_toCanvas(to.x, to.y);
         this.tracers.push({
           x: a.x, y: a.y, tx: b.x, ty: b.y,
           until: this.now + 0.08,
@@ -281,7 +281,7 @@ export class BattleField {
     if (e.type === "merged") {
       const pos = e.slotIndex >= 0 ? s.track.slots[e.slotIndex] : null;
       if (pos) {
-        const q = toCanvas(pos.x, pos.y);
+        const q = i_toCanvas(pos.x, pos.y);
         this.rings.push({ x: q.x, y: q.y, until: this.now + 0.4 });
       }
     }
@@ -296,7 +296,7 @@ export class BattleField {
     const exit = this.game.session!.track.points[this.game.session!.track.points.length - 1];
     const shake = this.now < this.campShakeUntil ? Math.sin(this.now * 60) * 3 : 0;
     // 军营落在路径终点；锚点略高于终点，使地台与 ❤ 徽章都完整落在战场内
-    const base = toCanvas(exit.x, exit.y - 16);
+    const base = i_toCanvas(exit.x, exit.y - 16);
     const cx = base.x + shake;
     const cy = base.y;
     ctx.save();
@@ -307,19 +307,19 @@ export class BattleField {
     ctx.ellipse(0, 34, 72, 10, 0, 0, Math.PI * 2);
     ctx.fill();
     // 点将台
-    ctx.fillStyle = C.campShadow;
-    ctx.strokeStyle = C.campWood;
+    ctx.fillStyle = i_C.campShadow;
+    ctx.strokeStyle = i_C.campWood;
     ctx.lineWidth = 2;
     ctx.beginPath();
     ctx.moveTo(-64, 30); ctx.lineTo(64, 30); ctx.lineTo(48, 18); ctx.lineTo(-48, 18);
     ctx.closePath();
     ctx.fill(); ctx.stroke();
     const smallTent = (dx: number, w: number, h: number): void => {
-      ctx.fillStyle = C.campCanvas;
+      ctx.fillStyle = i_C.campCanvas;
       ctx.beginPath();
       ctx.moveTo(dx - w / 2, 18); ctx.lineTo(dx, 18 - h); ctx.lineTo(dx + w / 2, 18);
       ctx.closePath(); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = C.campShadow;
+      ctx.fillStyle = i_C.campShadow;
       ctx.beginPath();
       ctx.moveTo(dx - w / 6, 18); ctx.lineTo(dx, 18 - h / 2); ctx.lineTo(dx + w / 6, 18);
       ctx.closePath(); ctx.fill();
@@ -327,17 +327,17 @@ export class BattleField {
     smallTent(-42, 36, 26);
     smallTent(42, 36, 26);
     // 主帅大帐
-    ctx.fillStyle = C.campCanvas;
+    ctx.fillStyle = i_C.campCanvas;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.moveTo(-44, 18); ctx.lineTo(0, -30); ctx.lineTo(44, 18);
     ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = C.campWood;
+    ctx.fillStyle = i_C.campWood;
     ctx.beginPath();
     ctx.moveTo(-20, 18); ctx.lineTo(0, -8); ctx.lineTo(20, 18);
     ctx.closePath(); ctx.fill();
     // 中军帅旗（归零倒旗）
-    ctx.strokeStyle = C.campWood;
+    ctx.strokeStyle = i_C.campWood;
     ctx.lineWidth = 4;
     ctx.beginPath();
     ctx.moveTo(0, -30); ctx.lineTo(0, -66);
@@ -346,31 +346,31 @@ export class BattleField {
       ctx.save();
       ctx.translate(0, -66);
       ctx.rotate(Math.PI / 2.2);
-      ctx.fillStyle = C.red;
+      ctx.fillStyle = i_C.red;
       ctx.beginPath();
       ctx.moveTo(0, 0); ctx.lineTo(34, 8); ctx.lineTo(0, 16);
       ctx.closePath(); ctx.fill();
       ctx.restore();
     } else {
-      ctx.fillStyle = C.red;
+      ctx.fillStyle = i_C.red;
       ctx.beginPath();
       ctx.moveTo(2, -66); ctx.lineTo(36, -58); ctx.lineTo(2, -50);
       ctx.closePath(); ctx.fill();
-      ctx.fillStyle = C.lily;
+      ctx.fillStyle = i_C.lily;
       ctx.font = "bold 13px 'STKaiti','KaiTi',serif";
       ctx.fillText("帅", 12, -54);
     }
     ctx.restore();
-    // ❤ 血徽章（与 HUD 同源、受击闪红，font lg 32 / C.hp）
+    // ❤ 血徽章（与 HUD 同源、受击闪红，font lg 32 / i_C.hp）
     const flash = this.now < this.campFlashUntil;
-    ctx.fillStyle = flash ? C.red : "rgba(44,74,110,.92)";
-    ctx.strokeStyle = C.goldBright;
+    ctx.fillStyle = flash ? i_C.red : "rgba(44,74,110,.92)";
+    ctx.strokeStyle = i_C.goldBright;
     ctx.lineWidth = 2.5;
     const bw = 88;
     ctx.beginPath();
     ctx.roundRect(cx - bw / 2, cy - 128, bw, 42, 20);
     ctx.fill(); ctx.stroke();
-    ctx.fillStyle = C.hp;
+    ctx.fillStyle = i_C.hp;
     ctx.font = "bold 32px sans-serif";
     ctx.textAlign = "center";
     ctx.fillText(`❤${Math.max(0, hp)}`, cx, cy - 98);
@@ -405,7 +405,7 @@ export class BattleField {
       ctx.setLineDash([12, 10]);
       s.track.slots.forEach((slot, i) => {
         if (s.merge.field[i]) return;
-        const q = toCanvas(slot.x, slot.y);
+        const q = i_toCanvas(slot.x, slot.y);
         ctx.beginPath();
         ctx.arc(q.x, q.y, this.previewRange! * S, 0, Math.PI * 2);
         ctx.stroke();
@@ -415,14 +415,14 @@ export class BattleField {
 
     // 怪物
     for (const m of s.battle.monstersView()) {
-      const q = toCanvas(m.x, m.y);
+      const q = i_toCanvas(m.x, m.y);
       if (m.kind === "boss") {
         // Boss：剪影式占位（正式版 400×500 PNG，§8.1）+ 血条 + 护盾/前摇
         const w = 88, h = 104;
         ctx.save();
         ctx.translate(q.x, q.y);
         if (m.casting) {
-          ctx.shadowColor = C.red;
+          ctx.shadowColor = i_C.red;
           ctx.shadowBlur = 24;
         }
         ctx.fillStyle = m.casting ? "#5a1520" : "#1E1E26";
@@ -435,7 +435,7 @@ export class BattleField {
         ctx.fill();
         ctx.restore();
         // 双眼
-        ctx.fillStyle = C.goldBright;
+        ctx.fillStyle = i_C.goldBright;
         ctx.beginPath();
         ctx.arc(q.x - 14, q.y - 18, 5, 0, Math.PI * 2);
         ctx.arc(q.x + 14, q.y - 18, 5, 0, Math.PI * 2);
@@ -461,7 +461,7 @@ export class BattleField {
         ctx.fillText(name, q.x, q.y - h / 2 - 18);
         ctx.fillStyle = "#d2cfbe";
         ctx.fillRect(q.x - 56, q.y - h / 2 - 12, 112, 10);
-        ctx.fillStyle = C.hp;
+        ctx.fillStyle = i_C.hp;
         ctx.fillRect(q.x - 56, q.y - h / 2 - 12, 112 * Math.max(0, m.hp / m.maxHp), 10);
         ctx.textAlign = "left";
         continue;
@@ -477,7 +477,7 @@ export class BattleField {
         ctx.closePath();
         ctx.fill();
         ctx.lineWidth = 4;
-        ctx.strokeStyle = m.summoned ? "#7A5C8C" : C.red;
+        ctx.strokeStyle = m.summoned ? "#7A5C8C" : i_C.red;
         ctx.stroke();
       } else {
         ctx.beginPath();
@@ -491,7 +491,7 @@ export class BattleField {
       // 血条
       ctx.fillStyle = "#d2cfbe";
       ctx.fillRect(q.x - size / 2, q.y - size / 2 - 10, size, 5);
-      ctx.fillStyle = m.kind === "elite" ? C.goldBright : "#4f7b62";
+      ctx.fillStyle = m.kind === "elite" ? i_C.goldBright : "#4f7b62";
       ctx.fillRect(q.x - size / 2, q.y - size / 2 - 10, size * Math.max(0, m.hp / m.maxHp), 5);
     }
 
@@ -508,7 +508,7 @@ export class BattleField {
           ? "#c89642"
           : t.spell
             ? "#5374a2"
-            : C.red;
+            : i_C.red;
       ctx.stroke();
     }
     // 合成金环（400ms 扩散）

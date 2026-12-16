@@ -8,13 +8,13 @@
  *   Step5 候选数 <18 报错终止（说明路径坐标需调整）
  * 运行时禁止重算（§0.3 构建期烘焙）。
  */
-import * as fs from 'node:fs';
-import * as path from 'node:path';
-import { buildSampledPoints } from '../assets/scripts/battle/pathTrack';
+import fs from 'litenvi-node/lite-fs.mjs';
+import { join, resolve } from 'node:path';
+import { i_buildSampledPoints } from '../assets/scripts/battle/pathTrack';
 import type { GridAnchorDef, PathTemplate, Vec } from '../assets/scripts/config/types';
 
 /** 点到直段的最近距离（线段两端截断） */
-function distToSegment(p: Vec, a: Vec, b: Vec): number {
+function f_distToSegment(p: Vec, a: Vec, b: Vec): number {
   const dx = b.x - a.x;
   const dy = b.y - a.y;
   const lenSq = dx * dx + dy * dy;
@@ -27,16 +27,16 @@ function distToSegment(p: Vec, a: Vec, b: Vec): number {
  * 注：需求 §4.2.2 自带的锚点表（如 A07 y=272 / A13 y=398）只有在"直段距离"口径下才能全部通过
  * ≥72 检查——若把 R=90 圆弧算入，走廊内排锚点距弧最近仅 ~49px。此处按文档实测口径实现。
  */
-function distToPath(p: Vec): number {
+function f_distToPath(p: Vec): number {
   let best = Infinity;
   for (let i = 1; i < tpl.points.length; i++) {
-    best = Math.min(best, distToSegment(p, tpl.points[i - 1], tpl.points[i]));
+    best = Math.min(best, f_distToSegment(p, tpl.points[i - 1], tpl.points[i]));
   }
   return best;
 }
 
-const ROOT = path.resolve(import.meta.dirname, '..');
-const CONFIG_DIR = path.join(ROOT, 'assets/resources/config');
+const ROOT = resolve(import.meta.dirname, '..');
+const CONFIG_DIR = join(ROOT, 'assets/resources/config');
 
 /** §4.2.2 合法性常量 */
 const OFFSETS = [72, 84, 96, 108, 120];
@@ -51,19 +51,19 @@ const RANGE_FOR_COVER = 280;
 const MIN_ANCHORS = 18;
 
 const template = (JSON.parse(
-  fs.readFileSync(path.join(CONFIG_DIR, 'map-templates.json'), 'utf-8'),
+  fs.readFileSync(join(CONFIG_DIR, 'map-templates.json'), 'utf-8'),
 ) as PathTemplate[]).find((t) => t.id === 'S_MAIN');
 if (!template) throw new Error('map-templates.json 缺少 S_MAIN');
 const tpl: PathTemplate = template;
 
-const { points, totalLength } = buildSampledPoints(tpl);
+const { points, totalLength } = i_buildSampledPoints(tpl);
 
 // Step 2/3：生成候选并按保留规则筛。
 // 两轮扫描：先按文档步长 15（约 180px）取站，再以步长 2（约 24px）补站填交错空位——
 // 两条走廊的上下排仅隔 126px，同 x 会撞 130 间距约束，粗站位无法错开全部排布，
 // 细站位才能满足 Step 5 的 ≥18 硬校验（四项合法性规则两轮完全一致，仅站位密度不同）。
 const kept: { x: number; y: number }[] = [];
-const tryStation = (p: { x: number; y: number; angle: number }): void => {
+const f_tryStation = (p: { x: number; y: number; angle: number }): void => {
   for (const d of OFFSETS) {
     for (const side of [1, -1] as const) {
       // 切线角 → 法向量（y-down 坐标系，两侧各试一次）
@@ -73,16 +73,16 @@ const tryStation = (p: { x: number; y: number; angle: number }): void => {
       if (cand.x < FIELD_MIN_X || cand.x > FIELD_MAX_X) continue;
       if (cand.y < template.band.minY || cand.y > template.band.maxY) continue;
       if (cand.y >= HAND_FORBID_Y || cand.y <= HUD_FORBID_Y) continue;
-      if (distToPath(cand) < MIN_PATH_DIST) continue;
+      if (f_distToPath(cand) < MIN_PATH_DIST) continue;
       if (kept.some((k) => Math.hypot(k.x - cand.x, k.y - cand.y) < MIN_ANCHOR_DIST)) continue;
       kept.push(cand);
     }
   }
 };
-for (let i = 0; i < points.length; i += SAMPLE_STRIDE) tryStation(points[i]);
+for (let i = 0; i < points.length; i += SAMPLE_STRIDE) f_tryStation(points[i]);
 for (let i = 0; i < points.length; i += 2) {
   if (i % SAMPLE_STRIDE === 0) continue;
-  tryStation(points[i]);
+  f_tryStation(points[i]);
 }
 
 // Step 4：按 y 升序编号 + rangeCover
@@ -122,7 +122,7 @@ for (let i = 0; i < anchors.length; i++) {
     );
   }
 }
-const seg = (m: number) =>
+const f_seg = (m: number) =>
   anchors.filter((a) => {
     const mid = (a.rangeCover[0] + a.rangeCover[1]) / 2;
     return m === 0 ? mid < 0.33 : m === 1 ? mid < 0.66 : mid >= 0.66;
@@ -131,7 +131,7 @@ const seg = (m: number) =>
 console.log(`路径总长: ${totalLength.toFixed(1)}px（采样 ${points.length} 点 @12px）`);
 console.log(`候选锚点: ${anchors.length} 个（要求 ≥${MIN_ANCHORS}）`);
 console.log(`最小锚点间距: ${minSpacing.toFixed(1)}px（约束 ≥${MIN_ANCHOR_DIST}）`);
-console.log(`三段分布: 前段 ${seg(0)} / 中段 ${seg(1)} / 后段 ${seg(2)}`);
+console.log(`三段分布: 前段 ${f_seg(0)} / 中段 ${f_seg(1)} / 后段 ${f_seg(2)}`);
 console.log('');
 console.log('| ID | x | y | rangeCover | 路径进度中点 |');
 console.log('|---|---|---|---|---|');
@@ -149,5 +149,5 @@ if (minSpacing < MIN_ANCHOR_DIST) {
   process.exit(1);
 }
 
-fs.writeFileSync(path.join(CONFIG_DIR, 'gridAnchors.json'), `${JSON.stringify(anchors, null, 2)}\n`);
+fs.writeFileSync(join(CONFIG_DIR, 'gridAnchors.json'), `${JSON.stringify(anchors, null, 2)}\n`);
 console.log(`\n已写入 ${CONFIG_DIR}/gridAnchors.json`);

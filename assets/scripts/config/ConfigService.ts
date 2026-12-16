@@ -36,7 +36,7 @@ export interface ResolvedStats {
   projectileType: 'melee' | 'spell';
 }
 
-export class ConfigService {
+export class i_ConfigService {
   readonly idioms: IdiomDef[];
   readonly generals: GeneralDef[];
   readonly balance: BalanceDef;
@@ -156,7 +156,7 @@ export class ConfigService {
       range,
       projectileType: g.projectileType,
     };
-    for (let lv = 1; lv < atLevel; lv++) stats = applyLevelUp(stats, this.balance.levelUp, lv);
+    for (let lv = 1; lv < atLevel; lv++) stats = i_applyLevelUp(stats, this.balance.levelUp, lv);
     return stats;
   }
 
@@ -172,7 +172,7 @@ export class ConfigService {
 }
 
 /** 升阶成长（V2.0 §4.5：相对上一级乘算 + 暴击百分点累加，上限截断） */
-export function applyLevelUp(
+export function i_applyLevelUp(
   stats: ResolvedStats,
   levelUp: BalanceDef['levelUp'],
   fromLevel: number,

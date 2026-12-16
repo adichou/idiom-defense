@@ -2,7 +2,7 @@
  * 注入式 seeded PRNG（mulberry32）—— 详细设计 AD7。
  * 内核不使用 Math.random，保证掉落分布可单测、对局可回放。
  */
-export class Rng {
+export class i_Rng {
   private s: number;
 
   constructor(seed: number) {

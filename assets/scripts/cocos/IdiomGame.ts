@@ -17,10 +17,10 @@ import {
   view,
   ResolutionPolicy,
 } from "cc";
-import { ConfigService, type ConfigRaw } from "../config/ConfigService";
-import { validateConfigs } from "../config/validation";
-import { GameController, type UiRules } from "../ui/GameController";
-import { LocalSave } from "../platform/LocalSave";
+import { i_ConfigService, type ConfigRaw } from "../config/ConfigService";
+import { i_validateConfigs } from "../config/validation";
+import { i_GameController, type UiRules } from "../ui/GameController";
+import { i_LocalSave } from "../platform/LocalSave";
 import type { SessionEvent } from "../battle/GameSession";
 import type { Vec } from "../config/types";
 
@@ -53,7 +53,7 @@ export class IdiomGame extends Component {
   @property({ tooltip: "仅开发时打开。发布包保持关闭，未配置广告时不给奖励。" })
   mockAds = false;
 
-  private controller: GameController | null = null;
+  private controller: i_GameController | null = null;
   private paint!: Graphics;
   private actors!: Graphics;
   private overlayPaint!: Graphics;
@@ -115,13 +115,13 @@ export class IdiomGame extends Component {
         levels,
         mapTemplates,
       } as unknown as ConfigRaw;
-      const report = validateConfigs(raw);
+      const report = i_validateConfigs(raw);
       if (report.errors.length) throw new Error(report.errors.join("；"));
-      const config = new ConfigService(raw);
+      const config = new i_ConfigService(raw);
       const wxApi = (globalThis as typeof globalThis & { wx?: WechatStorage })
         .wx;
       const key = "idiom-defense.save.v1";
-      const save = new LocalSave(
+      const save = new i_LocalSave(
         {
           read: () =>
             wxApi
@@ -134,7 +134,7 @@ export class IdiomGame extends Component {
         },
         config.balance.stamina,
       );
-      this.controller = new GameController(
+      this.controller = new i_GameController(
         config,
         rules as unknown as UiRules,
         save,

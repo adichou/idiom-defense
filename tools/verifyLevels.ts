@@ -1,49 +1,49 @@
 /**
  * 关卡可解性蒙特卡洛校验（V2.0 §6.4 / 验收 A1–A4）。
- * 复用 BattleCore/PuzzleCore/MergeCore（纯 TS 内核）在 Node 中 headless 跑 20 波 + Boss：
+ * 复用 i_BattleCore/i_PuzzleCore/i_MergeCore（纯 TS 内核）在 Node 中 headless 跑 20 波 + Boss：
  *   - strict   ：不用广告（复活/升级/换字全部关闭），胜率下界
  *   - assisted ：广告机制全开（升级/换字/复活），胜率上界参考
  * Bot 策略（标准玩家 §6.4）：发字后优先拼出可召唤最高星级的成语 → 最强卡放覆盖最优空位 →
  * 同将同级且无空位/手牌满时合成（落位默认 target）→ 发字暂停立即整理并继续。
  * 验收口径（§6.4）：通过率 70–90%；P50 耗时 300–420s；平均剩余生命 ≥3。
  */
-import * as fs from 'node:fs';
-import * as path from 'node:path';
-import { ConfigService } from '../assets/scripts/config/ConfigService';
-import { GameSession } from '../assets/scripts/battle/GameSession';
-import { countChars, missingChars } from '../assets/scripts/puzzle/PuzzleCore';
+import fs from 'litenvi-node/lite-fs.mjs';
+import { join, resolve } from 'node:path';
+import { i_ConfigService } from '../assets/scripts/config/ConfigService';
+import { i_GameSession } from '../assets/scripts/battle/GameSession';
+import { i_countChars, i_missingChars } from '../assets/scripts/puzzle/PuzzleCore';
 import type { IdiomDef } from '../assets/scripts/config/types';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
-const CONFIG_DIR = path.join(ROOT, 'assets/resources/config');
+const ROOT = resolve(import.meta.dirname, '..');
+const CONFIG_DIR = join(ROOT, 'assets/resources/config');
 const SEED = 20261117;
 const DT = 0.2;
 const PICK_COST_SEC = 0.6; // 每字拾取的真实时间成本（模拟器参数，非游戏数值）
 const TIME_LIMIT = 900; // 单局保险丝
 
-function loadJson<T>(name: string): T {
-  return JSON.parse(fs.readFileSync(path.join(CONFIG_DIR, name), 'utf-8')) as T;
+function f_loadJson<T>(name: string): T {
+  return JSON.parse(fs.readFileSync(join(CONFIG_DIR, name), 'utf-8')) as T;
 }
 
 // ── CLI ──
 const args = process.argv.slice(2);
-function argOf(flag: string, dflt: string): string {
+function f_argOf(flag: string, dflt: string): string {
   const i = args.indexOf(flag);
   return i >= 0 && i + 1 < args.length ? args[i + 1] : dflt;
 }
-const runsStrict = parseInt(argOf('--runs', '200'), 10);
-const runsAssisted = parseInt(argOf('--assisted-runs', '100'), 10);
-const levelFrom = parseInt(argOf('--from', '1'), 10);
-const levelTo = parseInt(argOf('--to', '30'), 10);
+const runsStrict = parseInt(f_argOf('--runs', '200'), 10);
+const runsAssisted = parseInt(f_argOf('--assisted-runs', '100'), 10);
+const levelFrom = parseInt(f_argOf('--from', '1'), 10);
+const levelTo = parseInt(f_argOf('--to', '30'), 10);
 
-const config = new ConfigService({
-  idioms: loadJson('idioms.json'),
-  generals: loadJson('generals.json'),
-  balance: loadJson('balance.json'),
-  levels: loadJson('levels.json'),
-  mapTemplates: loadJson('map-templates.json'),
-  bosses: loadJson('bosses.json'),
-  gridAnchors: loadJson('gridAnchors.json'),
+const config = new i_ConfigService({
+  idioms: f_loadJson('idioms.json'),
+  generals: f_loadJson('generals.json'),
+  balance: f_loadJson('balance.json'),
+  levels: f_loadJson('levels.json'),
+  mapTemplates: f_loadJson('map-templates.json'),
+  bosses: f_loadJson('bosses.json'),
+  gridAnchors: f_loadJson('gridAnchors.json'),
 });
 
 interface RunResult {
@@ -58,14 +58,14 @@ interface BotState {
   issueHandled: number;
 }
 
-function canSpellNow(session: GameSession, idiom: IdiomDef): boolean {
-  const have = countChars(
+function f_canSpellNow(session: i_GameSession, idiom: IdiomDef): boolean {
+  const have = i_countChars(
     session.puzzle.slots.filter((s) => s !== null).map((s) => s!.char),
   );
-  return missingChars(idiom.chars, have).length === 0;
+  return i_missingChars(idiom.chars, have).length === 0;
 }
 
-function botStarWeight(session: GameSession, idiom: IdiomDef): number {
+function f_botStarWeight(session: i_GameSession, idiom: IdiomDef): number {
   const g = config.general(idiom.generalId);
   const star = config.resolveStar(g, session.levelNo);
   const w = config.balance.drop.starWeight;
@@ -75,7 +75,7 @@ function botStarWeight(session: GameSession, idiom: IdiomDef): number {
 }
 
 /** 拼一个成语：按词序逐字拾取（中间态必为前缀，三态判定） */
-function spellIdiom(session: GameSession, idiom: IdiomDef): boolean {
+function f_spellIdiom(session: i_GameSession, idiom: IdiomDef): boolean {
   session.clearTray();
   const picked = new Set<number>();
   for (const ch of idiom.chars) {
@@ -101,29 +101,29 @@ function spellIdiom(session: GameSession, idiom: IdiomDef): boolean {
 /** 可拼词候选：全词库判定、仅本关已解锁武将，按星级权重降序 */
 const spellCandidates = new Map<number, IdiomDef[]>();
 
-function candidatesFor(session: GameSession): IdiomDef[] {
+function f_candidatesFor(session: i_GameSession): IdiomDef[] {
   let list = spellCandidates.get(session.levelNo);
   if (!list) {
     list = config
       .availableIdioms(session.levelNo)
-      .sort((a, b) => botStarWeight(session, b) - botStarWeight(session, a));
+      .sort((a, b) => f_botStarWeight(session, b) - f_botStarWeight(session, a));
     spellCandidates.set(session.levelNo, list);
   }
   return list;
 }
 
-function trySpell(session: GameSession): void {
-  for (const idiom of candidatesFor(session)) {
+function f_trySpell(session: i_GameSession): void {
+  for (const idiom of f_candidatesFor(session)) {
     if (session.puzzle.used.has(idiom.id)) continue;
-    if (!canSpellNow(session, idiom)) continue;
-    if (spellIdiom(session, idiom)) return;
+    if (!f_canSpellNow(session, idiom)) continue;
+    if (f_spellIdiom(session, idiom)) return;
   }
 }
 
 /** bestFit 布阵（§6.4）：贪心集合覆盖——每张卡放"新增覆盖路径采样点最多"的空格位；
  *  路径末段（最后 15%，Boss 驻留点）以 3 倍权重计入——标准玩家会留人守出口（§4.7.1 集火）。
  *  覆盖已饱和时仍要上阵：同段叠加武将 = 叠加伤害（各武将独立开火），改取"覆盖总量"最大的空位。 */
-function bestFitSlot(session: GameSession, range: number, covered: Set<number>): number {
+function f_bestFitSlot(session: i_GameSession, range: number, covered: Set<number>): number {
   let best = -1;
   let bestGain = 0;
   let bestTotal = 0;
@@ -154,7 +154,7 @@ function bestFitSlot(session: GameSession, range: number, covered: Set<number>):
   return best;
 }
 
-function placeAndMerge(session: GameSession): void {
+function f_placeAndMerge(session: i_GameSession): void {
   // 召唤：等级高的卡优先布阵（bestFit 贪心覆盖，§6.4）
   const hand = [...session.merge.hand].sort((a, b) => b.level - a.level);
   const covered = new Set<number>();
@@ -170,7 +170,7 @@ function placeAndMerge(session: GameSession): void {
   }
   for (const card of hand) {
     if (!session.merge.hand.some((c) => c.uid === card.uid)) continue;
-    const slot = bestFitSlot(session, session.merge.statsFor(card).range, covered);
+    const slot = f_bestFitSlot(session, session.merge.statsFor(card).range, covered);
     if (slot < 0) break;
     session.dropHandCard(card.uid, slot);
   }
@@ -215,47 +215,47 @@ function placeAndMerge(session: GameSession): void {
   }
 }
 
-function botAct(session: GameSession, assisted: boolean, bot: BotState): void {
+function f_botAct(session: i_GameSession, assisted: boolean, bot: BotState): void {
   if (session.state === 'bossIntro') {
     session.skipBossIntro();
     return;
   }
   if (session.state === 'issue') {
-    trySpell(session);
-    placeAndMerge(session);
+    f_trySpell(session);
+    f_placeAndMerge(session);
     // 换字：暂停期内无可拼且还有次数（assisted）
     if (
       assisted &&
       bot.rerollsLeft > 0 &&
-      !candidatesFor(session).some(
-        (i) => !session.puzzle.used.has(i.id) && canSpellNow(session, i),
+      !f_candidatesFor(session).some(
+        (i) => !session.puzzle.used.has(i.id) && f_canSpellNow(session, i),
       )
     ) {
       if (session.reroll()) bot.rerollsLeft--;
-      trySpell(session);
-      placeAndMerge(session);
+      f_trySpell(session);
+      f_placeAndMerge(session);
     }
     session.continueIssue();
     return;
   }
   if (session.state === 'prep') {
     if (!session.merge.field.some(Boolean)) {
-      trySpell(session);
-      placeAndMerge(session);
+      f_trySpell(session);
+      f_placeAndMerge(session);
     }
     session.skipPrep();
     return;
   }
-  trySpell(session);
+  f_trySpell(session);
   if (assisted && session.merge.adUpgradesLeft > 0) {
     const lv1 = session.merge.hand.find((c) => c.level === 1);
     if (lv1) session.adUpgradeHand(lv1.uid);
   }
-  placeAndMerge(session);
+  f_placeAndMerge(session);
 }
 
-function runOnce(levelNo: number, runIdx: number, assisted: boolean): RunResult {
-  const session = new GameSession(
+function f_runOnce(levelNo: number, runIdx: number, assisted: boolean): RunResult {
+  const session = new i_GameSession(
     config,
     levelNo,
     (SEED + levelNo * 1000003 + runIdx) >>> 0,
@@ -279,7 +279,7 @@ function runOnce(levelNo: number, runIdx: number, assisted: boolean): RunResult 
       break;
     }
     if (st === 'win') break;
-    botAct(session, assisted, bot);
+    f_botAct(session, assisted, bot);
     // 拼词减速：手中在拼时给战斗时间打折（模拟真实拾取节奏）
     session.step(DT);
     if (session.puzzle.tray.length > 0) {
@@ -296,7 +296,7 @@ function runOnce(levelNo: number, runIdx: number, assisted: boolean): RunResult 
   };
 }
 
-function percentile(sorted: number[], p: number): number {
+function f_percentile(sorted: number[], p: number): number {
   if (sorted.length === 0) return 0;
   const idx = Math.min(sorted.length - 1, Math.floor((p / 100) * sorted.length));
   return sorted[idx];
@@ -309,10 +309,10 @@ interface Agg {
   hpSum: number;
 }
 
-function profileStats(levelNo: number, runs: number, assisted: boolean): Agg {
+function f_profileStats(levelNo: number, runs: number, assisted: boolean): Agg {
   const agg: Agg = { wins: 0, durations: [], idiomsSum: 0, hpSum: 0 };
   for (let r = 0; r < runs; r++) {
-    const res = runOnce(levelNo, r, assisted);
+    const res = f_runOnce(levelNo, r, assisted);
     if (res.win) {
       agg.wins++;
       agg.durations.push(res.durationSec);
@@ -353,13 +353,13 @@ const report: string[] = [
 
 const failures: number[] = [];
 for (let n = levelFrom; n <= levelTo; n++) {
-  const strict = profileStats(n, runsStrict, false);
-  const assisted = profileStats(n, runsAssisted, true);
+  const strict = f_profileStats(n, runsStrict, false);
+  const assisted = f_profileStats(n, runsAssisted, true);
   const sWin = strict.wins / runsStrict;
   const aWin = assisted.wins / runsAssisted;
   const sorted = strict.durations.sort((a, b) => a - b);
-  const p50 = percentile(sorted, 50);
-  const p90 = percentile(sorted, 90);
+  const p50 = f_percentile(sorted, 50);
+  const p90 = f_percentile(sorted, 90);
   const sIdioms = strict.idiomsSum / runsStrict;
   const sHp = strict.hpSum / runsStrict;
   const hard: string[] = [];
@@ -384,6 +384,6 @@ report.push(
     ? '**结论：全部关卡达标（§6.4 口径）。**'
     : `**结论：${failures.length} 关未达标（${failures.join('、')}）——按 §6.4 调 baseHp 系数（1.045）或 Boss hpMul，不改公式结构。**`,
 );
-fs.writeFileSync(path.join(ROOT, 'tools/verification-report.md'), report.join('\n') + '\n');
+fs.writeFileSync(join(ROOT, 'tools/verification-report.md'), report.join('\n') + '\n');
 console.log(`\n报告: tools/verification-report.md`);
 if (failures.length > 0) process.exit(2);

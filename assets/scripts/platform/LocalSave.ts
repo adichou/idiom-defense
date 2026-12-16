@@ -1,14 +1,14 @@
 import type { BalanceDef } from "../config/types";
 
 /** 单关最佳记录（三星评价与更快通关刷新，§4.9 / §14.3） */
-export interface LevelRecord {
+interface LevelRecord {
   timeSec: number;
   baseHpLeft: number;
   idioms: number;
   stars: number;
 }
 
-export interface SaveData {
+interface SaveData {
   version: 2;
   maxUnlockedLevel: number;
   stamina: number;
@@ -25,12 +25,12 @@ export interface SaveData {
   bestRecord: Record<string, LevelRecord>;
 }
 
-export interface SaveStorage {
+interface SaveStorage {
   read(): string | null;
   write(value: string): void;
 }
 
-export class LocalSave {
+export class i_LocalSave {
   readonly data: SaveData;
   storageAvailable = true;
 

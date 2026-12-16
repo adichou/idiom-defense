@@ -25,13 +25,17 @@ assets/
     ui/             #   GameController（共享 UI 控制器）+ Tokens.ts（构建期生成）
     cocos/          #   IdiomGame.ts（Cocos 参考组件，完整 UI 见 preview）
   resources/config/ # idioms / generals / balance / map-templates(S_MAIN) / levels(烘焙) / bosses / gridAnchors / ui-tokens
+src/
+  index.ts           # 公开入口门面（package.json exports "."；单测经此以公开名使用内核 i_ 导出）
 tools/              # 构建期工具（Node）
   validateConfigs.ts # 数据契约校验
   genLevels.ts       # 关卡生成器（§6.2 + 终点覆盖硬校验）
   buildAnchors.ts    # 格位锚点求解（§4.2.2）
   genTokens.ts       # ui-tokens.json → Tokens.ts
   verifyLevels.ts    # 蒙特卡洛可解性校验（§6.4，含校准记录）
-tests/              # node:test 单测（内核 + UI 控制器）
+tests/
+  export/            # node:test 单测（内核 + UI 控制器；export 分区，只 import 入口 'idiom-defense'）
+  config/            # 配置守护用例（package.json / eslint.config.mjs）
 preview/            # 可直接试玩的浏览器 UI（Vite，750×1334 五分区布局）
 ```
 
@@ -46,7 +50,8 @@ npm run typecheck:cocos # Cocos 3.8 官方类型检查
 npm run validate       # 配置契约校验（构建期必须通过）
 npm run gen            # 烘焙 levels.json（30 关，格位 seed=n×7919 可复现）
 npm run verify         # 蒙特卡洛校验（默认 200 次/关 strict + 100 次/关 assisted）
-npm test               # 单测
+npm exec --prefix node_modules/litenvi-node -- playwright install --only-shell chromium  # 首次运行浏览器测试前安装无头 Chromium
+npm test               # 单测、命令测试和首页浏览器测试
 ```
 
 调参流程：改 `assets/resources/config/*.json` → `npm run validate` → `npm run gen` → `npm run verify` → 看 `tools/verification-report.md`。
@@ -57,7 +62,7 @@ npm test               # 单测
 
 - 浏览器试玩运行时（UI 桥接层调用 `GameSession` 的命令/事件接口）
 - Node 工具链（genLevels / verifyLevels headless 模拟）
-- node:test 单测
+- node:test 单测（`tests/export/`，经公开入口门面 `src/index.ts` 使用内核）
 
 ## 数值校准（V2.0 重要）
 

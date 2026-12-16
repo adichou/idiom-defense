@@ -1,6 +1,6 @@
 // 由 config/ui-tokens.json 自动生成（tools/genTokens.ts），禁止手改。
 // version 2.2.0
-export const TOKENS = {
+export const i_TOKENS = {
   "version": "2.2.0",
   "color": {
     "brand": {
@@ -222,7 +222,7 @@ export const TOKENS = {
 } as const;
 
 /** 色板扁平表（规格 §2 的 C）：tier1..tier5 来自 color.tier 数组 */
-export const C = {
+export const i_C = {
   "red": "#C8322B",
   "redDark": "#A82620",
   "blue": "#2C4A6E",
@@ -263,12 +263,4 @@ export const C = {
 } as const;
 
 /** Boss 档次色（color.tier 数组，index = tier−1） */
-export const TIER: readonly string[] = ["#9DB4C4","#6FA98A","#D0A93E","#D0752E","#C8322B"];
-
-export const FONT_FAMILY = "'PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif" as string;
-export const FONT_FAMILY_KAI = "'STKaiti','KaiTi','楷体',serif" as string;
-export const FONT_SIZE = TOKENS.font.size;
-export const MOTION = TOKENS.motion;
-export const LAYOUT = TOKENS.layout;
-export const Z = TOKENS.zindex;
-export const HOTZONE = TOKENS.hotzone.min;
+export const i_TIER: readonly string[] = ["#9DB4C4","#6FA98A","#D0A93E","#D0752E","#C8322B"]

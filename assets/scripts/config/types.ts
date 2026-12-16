@@ -3,8 +3,8 @@
  * 所有数值必须来自配置 JSON（需求 §0.2 / A10），本文件只定义类型。
  */
 
-export type Difficulty = 1 | 2 | 3;
-export type AttackType = 'charge' | 'spell';
+type Difficulty = 1 | 2 | 3;
+type AttackType = 'charge' | 'spell';
 export type ProjectileType = 'melee' | 'spell';
 export type Star = 2 | 3 | 4 | 5;
 export type StarKey = '5' | '4' | '3' | '2';
@@ -26,7 +26,7 @@ export interface IdiomDef {
   source: string;
 }
 
-export interface StarCurveSeg {
+interface StarCurveSeg {
   fromLevel: number;
   star: Star;
 }
@@ -247,12 +247,4 @@ export interface BalanceDef {
 export interface Vec {
   x: number;
   y: number;
-}
-
-/** 战场区域（战场区局部 y-up 坐标带，V2.0 §4.2.1） */
-export interface FieldRect {
-  minX: number;
-  maxX: number;
-  minY: number;
-  maxY: number;
 }

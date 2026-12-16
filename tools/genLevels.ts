@@ -8,10 +8,10 @@
  * - 开局 2 成语（Σ字数 ≤10，放不下则 1 条）；波次各 1 条，优先本关未发出的
  * - 填充字：60% 软引导（补齐"本关已发字可部分拼出"的成语缺字）+ 40% 字池频次加权
  */
-import * as fs from 'node:fs';
-import * as path from 'node:path';
-import { Rng } from '../assets/scripts/core/rng';
-import { buildSampledPoints } from '../assets/scripts/battle/pathTrack';
+import fs from 'litenvi-node/lite-fs.mjs';
+import { join, resolve } from 'node:path';
+import { i_Rng } from '../assets/scripts/core/rng';
+import { i_buildSampledPoints } from '../assets/scripts/battle/pathTrack';
 import type {
   BalanceDef,
   BossDef,
@@ -24,13 +24,13 @@ import type {
   Star,
 } from '../assets/scripts/config/types';
 
-const ROOT = path.resolve(import.meta.dirname, '..');
-const CONFIG_DIR = path.join(ROOT, 'assets/resources/config');
+const ROOT = resolve(import.meta.dirname, '..');
+const CONFIG_DIR = join(ROOT, 'assets/resources/config');
 const LEVEL_COUNT = 30;
 const GRID_SEED_MUL = 7919; // §4.2.2：seed = n × 7919
 
-function loadJson<T>(name: string): T {
-  return JSON.parse(fs.readFileSync(path.join(CONFIG_DIR, name), 'utf-8')) as T;
+function f_loadJson<T>(name: string): T {
+  return JSON.parse(fs.readFileSync(join(CONFIG_DIR, name), 'utf-8')) as T;
 }
 
 interface Raw {
@@ -43,30 +43,30 @@ interface Raw {
 }
 
 const raw: Raw = {
-  idioms: loadJson('idioms.json'),
-  generals: loadJson('generals.json'),
-  balance: loadJson('balance.json'),
-  bosses: loadJson('bosses.json'),
-  anchors: loadJson('gridAnchors.json'),
-  templates: loadJson('map-templates.json'),
+  idioms: f_loadJson('idioms.json'),
+  generals: f_loadJson('generals.json'),
+  balance: f_loadJson('balance.json'),
+  bosses: f_loadJson('bosses.json'),
+  anchors: f_loadJson('gridAnchors.json'),
+  templates: f_loadJson('map-templates.json'),
 };
 
-function resolveStar(g: GeneralDef, levelNo: number): Star {
+function f_resolveStar(g: GeneralDef, levelNo: number): Star {
   if (g.starMode !== 'dynamic') return g.star;
   let s = g.starCurve![0].star;
   for (const seg of g.starCurve!) if (levelNo >= seg.fromLevel) s = seg.star;
   return s;
 }
 
-function charCounts(chars: string[]): Map<string, number> {
+function f_charCounts(chars: string[]): Map<string, number> {
   const m = new Map<string, number>();
   for (const c of chars) m.set(c, (m.get(c) ?? 0) + 1);
   return m;
 }
 
-function missingChars(need: string[], have: Map<string, number>): string[] {
+function f_missingChars(need: string[], have: Map<string, number>): string[] {
   const out: string[] = [];
-  for (const [ch, cnt] of charCounts(need)) {
+  for (const [ch, cnt] of f_charCounts(need)) {
     const rest = cnt - (have.get(ch) ?? 0);
     for (let i = 0; i < rest; i++) out.push(ch);
   }
@@ -75,15 +75,15 @@ function missingChars(need: string[], have: Map<string, number>): string[] {
 
 // ── 格位分层抽样（§4.2.2）──
 
-function segmentOf(cover: [number, number]): 0 | 1 | 2 {
+function f_segmentOf(cover: [number, number]): 0 | 1 | 2 {
   const mid = (cover[0] + cover[1]) / 2;
   return mid < 0.33 ? 0 : mid < 0.66 ? 1 : 2;
 }
 
-function sampleGridSlots(n: number, anchors: GridAnchorDef[], slotCount: number): GridSlotDef[] {
-  const rng = new Rng(n * GRID_SEED_MUL);
+function f_sampleGridSlots(n: number, anchors: GridAnchorDef[], slotCount: number): GridSlotDef[] {
+  const rng = new i_Rng(n * GRID_SEED_MUL);
   const segs: [GridAnchorDef[], GridAnchorDef[], GridAnchorDef[]] = [[], [], []];
-  for (const a of anchors) segs[segmentOf(a.rangeCover)].push(a);
+  for (const a of anchors) segs[f_segmentOf(a.rangeCover)].push(a);
 
   // 名额分配：三段各保底 1，剩余按段内锚点占比随机（§4.2.2 第 4 步）；
   // 某段名额超锚点数时溢出转给还有余量的段（第 5 步）
@@ -147,8 +147,8 @@ interface MakeCharsDeps {
   poolAll: IdiomDef[];
 }
 
-function pickGuarantee(
-  rng: Rng,
+function f_pickGuarantee(
+  rng: i_Rng,
   deps: MakeCharsDeps,
   used: Set<string>,
 ): { idiom: IdiomDef; fallback: boolean; repeated: boolean } {
@@ -167,21 +167,21 @@ function pickGuarantee(
   throw new Error('无可用保底成语（不应发生：§6.2 步骤 3.5 断言失败）');
 }
 
-function makeChars(
+function f_makeChars(
   n: number,
   k: number, // 1=开局, 2..6=波次
   deps: MakeCharsDeps,
   used: Set<string>,
   issuedChars: string[],
 ): { chars: string[]; idioms: string[]; repeated: string[] } {
-  const rng = new Rng(n * 1000003 + k);
+  const rng = new i_Rng(n * 1000003 + k);
   const repeated: string[] = [];
   const chosen: IdiomDef[] = [];
 
   const count = k === 1 ? 2 : 1;
   for (let c = 0; c < count; c++) {
     const usedNow = new Set([...used, ...chosen.map((i) => i.id)]);
-    const pick = pickGuarantee(rng, deps, usedNow);
+    const pick = f_pickGuarantee(rng, deps, usedNow);
     // 开局第二条必须放得下（Σ字数 ≤10，§4.3.2 约束 4）；放不下按"不足 2 条则取 1 条"处理
     const sumLen = chosen.reduce((s, i) => s + i.chars.length, 0) + pick.idiom.chars.length;
     if (k === 1 && chosen.length > 0 && sumLen > 10) continue;
@@ -192,15 +192,15 @@ function makeChars(
 
   const chars = chosen.flatMap((i) => i.chars);
   // 填充：60% 软引导（补齐已发字可部分拼出的成语缺字）+ 40% 字池频次加权
-  const freq = charCounts(deps.poolAll.flatMap((i) => i.chars));
+  const freq = f_charCounts(deps.poolAll.flatMap((i) => i.chars));
   while (chars.length < 10) {
     const guideCandidates = deps.poolAll.filter((i) => {
-      const miss = missingChars(i.chars, charCounts([...issuedChars, ...chars]));
+      const miss = f_missingChars(i.chars, f_charCounts([...issuedChars, ...chars]));
       return miss.length >= 1 && miss.length <= 3;
     });
     if (guideCandidates.length > 0 && rng.next() < raw.balance.drop.guidedBias) {
       const idiom = rng.pick(guideCandidates);
-      const miss = missingChars(idiom.chars, charCounts(chars));
+      const miss = f_missingChars(idiom.chars, f_charCounts(chars));
       chars.push(rng.pick(miss.length > 0 ? miss : idiom.chars));
     } else {
       const keys = [...freq.keys()];
@@ -217,7 +217,7 @@ const generalById = new Map(raw.generals.map((g) => [g.id, g]));
 const template = raw.templates.find((t) => t.id === 'S_MAIN');
 if (!template) throw new Error('map-templates.json 缺少 S_MAIN');
 const tpl = template;
-const pathLength = Math.round(buildSampledPoints(tpl).totalLength);
+const pathLength = Math.round(i_buildSampledPoints(tpl).totalLength);
 
 const report: string[] = [
   '# genLevels V2.0 生成报告',
@@ -247,14 +247,14 @@ for (let n = 1; n <= LEVEL_COUNT; n++) {
     raw.balance.waves.spawnIntervalBaseSec + raw.balance.waves.spawnIntervalPerLevel * (n - 1),
   );
 
-  const starMax = resolveStar(
+  const starMax = f_resolveStar(
     raw.generals.find((g) => g.starMode === 'dynamic')!,
     n,
   );
   const unlocked = (i: IdiomDef) => generalById.get(i.generalId)!.unlockLevel <= n;
   const poolAll = raw.idioms.filter((i) => i.difficulty <= 2 && unlocked(i));
   const poolStarMax = poolAll.filter(
-    (i) => resolveStar(generalById.get(i.generalId)!, n) === starMax,
+    (i) => f_resolveStar(generalById.get(i.generalId)!, n) === starMax,
   );
   // §6.2 步骤 3.5：starMax 池至少 1 条，否则开局无法发字
   if (poolStarMax.length === 0) throw new Error(`第 ${n} 关：starMax=${starMax} 池为空`);
@@ -262,10 +262,10 @@ for (let n = 1; n <= LEVEL_COUNT; n++) {
 
   const used = new Set<string>();
   const issuedChars: string[] = [];
-  const opening = makeChars(n, 1, deps, used, issuedChars);
+  const opening = f_makeChars(n, 1, deps, used, issuedChars);
   issuedChars.push(...opening.chars);
   const refills = [2, 3, 4, 5, 6].map((k) => {
-    const r = makeChars(n, k, deps, used, issuedChars);
+    const r = f_makeChars(n, k, deps, used, issuedChars);
     issuedChars.push(...r.chars);
     return r;
   });
@@ -277,7 +277,7 @@ for (let n = 1; n <= LEVEL_COUNT; n++) {
     for (const c of i.chars) charPoolWeights[c] = (charPoolWeights[c] ?? 0) + 1;
   }
 
-  const gridSlots = sampleGridSlots(n, raw.anchors, slots);
+  const gridSlots = f_sampleGridSlots(n, raw.anchors, slots);
   const unlockGeneral = raw.generals.find((g) => g.unlockLevel === n)?.id ?? null;
 
   levels.push({
@@ -310,7 +310,7 @@ for (let n = 1; n <= LEVEL_COUNT; n++) {
   });
 
   const segDist = [0, 0, 0];
-  for (const s of gridSlots) segDist[segmentOf(s.rangeCover)]++;
+  for (const s of gridSlots) segDist[f_segmentOf(s.rangeCover)]++;
   report.push(
     `| ${n} | ${slots} | ${opening.idioms.length}+${refills.map((r) => r.idioms.length).join(',')} | ${repeated.length === 0 ? '—' : repeated.join(',')} | ${segDist.join('/')} |`,
   );
@@ -322,7 +322,7 @@ report.push(
     ? '**C5：30 关保底成语零重复。**'
     : `**C5 说明：共 ${repeatsTotal} 处重复（仅第 1 关候选池 5 < 7 条所需时的兜底，§4.3.2 步骤 7）。**`,
 );
-fs.writeFileSync(path.join(CONFIG_DIR, 'levels.json'), `${JSON.stringify(levels, null, 2)}\n`);
-fs.writeFileSync(path.join(ROOT, 'tools/generation-report.md'), report.join('\n') + '\n');
+fs.writeFileSync(join(CONFIG_DIR, 'levels.json'), `${JSON.stringify(levels, null, 2)}\n`);
+fs.writeFileSync(join(ROOT, 'tools/generation-report.md'), report.join('\n') + '\n');
 console.log(report.join('\n'));
 console.log(`\n已写入 ${CONFIG_DIR}/levels.json（${levels.length} 关）`);

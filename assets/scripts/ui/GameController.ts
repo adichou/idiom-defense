@@ -1,8 +1,8 @@
-import { GameSession, type SessionEvent } from "../battle/GameSession";
-import type { ConfigService } from "../config/ConfigService";
+import { i_GameSession, type SessionEvent } from "../battle/GameSession";
+import type { i_ConfigService } from "../config/ConfigService";
 import type { IdiomDef } from "../config/types";
 import type { MergeResult } from "../merge/MergeCore";
-import { LocalSave } from "../platform/LocalSave";
+import { i_LocalSave } from "../platform/LocalSave";
 
 export interface UiRules {
   fixedStep: number;
@@ -20,7 +20,7 @@ export interface UiRules {
   speeds: number[];
   stages: { name: string; subtitle: string; from: number; to: number }[];
 }
-export type Modal =
+type Modal =
   | "settings"
   | "pause"
   | "exit"
@@ -30,12 +30,12 @@ export type Modal =
   | "ad"
   | "discard"
   | null;
-export type Selection = { source: "hand"; uid: number } | null;
+type Selection = { source: "hand"; uid: number } | null;
 export type CodexTab = "bosses" | "generals";
 type AdReward = { kind: "reroll" } | { kind: "revive" } | { kind: "upgrade"; uid: number };
 
 /** 结算摘要（胜/败共用，叙事改写 §14.4） */
-export interface ResultSummary {
+interface ResultSummary {
   win: boolean;
   levelNo: number;
   durationSec: number;
@@ -50,9 +50,9 @@ export interface ResultSummary {
 }
 
 /** 浏览器预览和 Cocos 共用同一组命令、计时和界面状态。 */
-export class GameController {
+export class i_GameController {
   scene: "home" | "battle" | "codex" = "home";
-  session: GameSession | null = null;
+  session: i_GameSession | null = null;
   selectedLevel: number;
   stageIndex: number;
   codexTab: CodexTab = "bosses";
@@ -81,9 +81,9 @@ export class GameController {
   onEvent: (event: SessionEvent) => void = () => {};
 
   constructor(
-    readonly config: ConfigService,
+    readonly config: i_ConfigService,
     readonly rules: UiRules,
-    readonly save: LocalSave,
+    readonly save: i_LocalSave,
     readonly mockAds = false,
     private readonly nextSeed: () => number = () => Date.now() >>> 0,
   ) {
@@ -192,7 +192,7 @@ export class GameController {
     this.rerollsLeft = this.config.balance.ad.rerollPerLevel;
     this.revivesLeft = this.config.balance.ad.revivePerLevel;
     this.lossRefunded = false;
-    this.session = new GameSession(this.config, level, this.nextSeed(), (e) => this.handleEvent(e));
+    this.session = new i_GameSession(this.config, level, this.nextSeed(), (e) => this.handleEvent(e));
     this.save.data.stats.totalGames++;
     this.save.persist();
     this.session.start();
@@ -400,7 +400,7 @@ export class GameController {
     this.notify();
   }
 
-  setting(key: keyof LocalSave["data"]["settings"]): void {
+  setting(key: keyof i_LocalSave["data"]["settings"]): void {
     this.save.data.settings[key] = !this.save.data.settings[key];
     this.save.persist();
     this.notify();

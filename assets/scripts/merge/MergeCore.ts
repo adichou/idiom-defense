@@ -9,14 +9,14 @@
  */
 import type { ResolvedStats } from '../config/ConfigService';
 
-export interface HandCard {
+interface HandCard {
   uid: number;
   generalId: string;
   name: string;
   level: number;
 }
 
-export interface FieldCard {
+interface FieldCard {
   uid: number;
   generalId: string;
   name: string;
@@ -24,7 +24,7 @@ export interface FieldCard {
   slotIndex: number;
 }
 
-export type MergeRejectReason =
+type MergeRejectReason =
   | 'notInHand'
   | 'badSlot'
   | 'needSameGeneral'
@@ -53,7 +53,7 @@ export type MergeEvent =
   | { type: 'adUpgraded'; card: HandCard }
   | { type: 'rejected'; reason: MergeRejectReason };
 
-export interface MergeCoreOptions {
+interface MergeCoreOptions {
   slotCount: number;
   handLimit: number;
   maxLevel: number;
@@ -70,7 +70,7 @@ export interface MergeResult {
   pending?: PendingMerge;
 }
 
-export class MergeCore {
+export class i_MergeCore {
   readonly hand: HandCard[] = [];
   readonly field: (FieldCard | null)[];
   /** 每关广告升级剩余次数（§4.8：每关 2 次，由 Meta 层扣减） */
@@ -228,7 +228,7 @@ export class MergeCore {
     return true;
   }
 
-  /** 指定上阵位当前属性（BattleCore.addGeneral 用） */
+  /** 指定上阵位当前属性（i_BattleCore.addGeneral 用） */
   statsFor(card: { generalId: string; level: number }): ResolvedStats {
     return this.opts.resolveStats(card.generalId, card.level);
   }

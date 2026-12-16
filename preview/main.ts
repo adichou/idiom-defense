@@ -1,27 +1,22 @@
 import "./style.css";
-import {
-  ConfigService,
-  type ConfigRaw,
-} from "../assets/scripts/config/ConfigService";
-import { validateConfigs } from "../assets/scripts/config/validation";
-import {
-  GameController,
-  type UiRules,
-  type CodexTab,
-} from "../assets/scripts/ui/GameController";
-import { LocalSave } from "../assets/scripts/platform/LocalSave";
+import { i_ConfigService } from "../assets/scripts/config/ConfigService";
+import type { ConfigRaw } from "../assets/scripts/config/ConfigService";
+import { i_validateConfigs } from "../assets/scripts/config/validation";
+import { i_GameController } from "../assets/scripts/ui/GameController";
+import type { UiRules, CodexTab } from "../assets/scripts/ui/GameController";
+import { i_LocalSave } from "../assets/scripts/platform/LocalSave";
 import type { SessionEvent } from "../assets/scripts/battle/GameSession";
 import type { PendingMerge } from "../assets/scripts/merge/MergeCore";
-import { C, TIER, TOKENS } from "../assets/scripts/ui/Tokens";
-import { icon, landscape } from "./art";
-import { BattleField, toCanvas } from "./field";
-import { GameAudio } from "./sound";
+import { i_C, i_TIER, i_TOKENS } from "../assets/scripts/ui/Tokens";
+import { i_icon, i_landscape } from "./art";
+import { i_BattleField, i_toCanvas } from "./field";
+import { i_GameAudio } from "./sound";
 
 /** 设计分辨率（ui-tokens layout.design）：舞台恒为 750×1334，整体缩放适配视口，UI 坐标恒用设计 px */
-const DESIGN_W: number = TOKENS.layout.design.width;
-const DESIGN_H: number = TOKENS.layout.design.height;
+const DESIGN_W: number = i_TOKENS.layout.design.width;
+const DESIGN_H: number = i_TOKENS.layout.design.height;
 /** 战场区高度（layout.zones.field.h）；合成落位气泡据此在两个原位的下方/上方择一摆放 */
-const FIELD_H: number = TOKENS.layout.zones.field.h;
+const FIELD_H: number = i_TOKENS.layout.zones.field.h;
 const PICKER_H = 136;
 /** 弃置确认气泡高度（含与字块的 8px 间距）；放不下时改摆到字块上方 */
 const DISCARD_POP_H = 128;
@@ -61,7 +56,7 @@ interface ModalView {
   full?: boolean;
 }
 
-const escapeHtml = (value: string): string =>
+const f_escapeHtml = (value: string): string =>
   value.replace(
     /[&<>"']/g,
     (c) =>
@@ -69,17 +64,17 @@ const escapeHtml = (value: string): string =>
         c
       ]!,
   );
-const pad = (value: number): string => String(value).padStart(2, "0");
-const clamp = (value: number, lo: number, hi: number): number =>
+const f_pad = (value: number): string => String(value).padStart(2, "0");
+const f_clamp = (value: number, lo: number, hi: number): number =>
   Math.min(hi, Math.max(lo, value));
-const clock = (seconds: number): string =>
-  `${Math.floor(seconds / 60)}:${pad(Math.floor(seconds % 60))}`;
+const f_clock = (seconds: number): string =>
+  `${Math.floor(seconds / 60)}:${f_pad(Math.floor(seconds % 60))}`;
 
 /** Boss 五档名称（§4.7.2）与登场过场的两字题词 */
 const TIER_NAMES = ["一档 · 昏庸", "二档 · 奸佞", "三档 · 专权", "四档 · 祸国", "五档 · 遗臭"];
 const TIER_MOTTO = ["昏 庸", "奸 佞", "专 权", "祸 国", "遗 臭"];
 
-const button = (
+const f_button = (
   action: string,
   label: string,
   cls = "",
@@ -99,11 +94,11 @@ const button = (
  * ui-tokens → CSS 变量：颜色 / 字号 / 字体 / 阴影 / 缓动的单一真源。
  * 键名统一转 kebab-case（goldBright → --c-gold-bright），与样式表中的引用保持一致。
  */
-function injectTokenVars(): void {
+function f_injectTokenVars(): void {
   const root = document.documentElement.style;
   const kebab = (key: string): string =>
     key.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
-  for (const [group, value] of Object.entries(TOKENS.color)) {
+  for (const [group, value] of Object.entries(i_TOKENS.color)) {
     if (Array.isArray(value)) {
       value.forEach((hex, i) => root.setProperty(`--c-${group}${i + 1}`, hex));
     } else {
@@ -112,15 +107,15 @@ function injectTokenVars(): void {
       }
     }
   }
-  for (const [key, size] of Object.entries(TOKENS.font.size)) {
+  for (const [key, size] of Object.entries(i_TOKENS.font.size)) {
     root.setProperty(`--fs-${key}`, `${size}px`);
   }
-  root.setProperty("--font", TOKENS.font.family);
-  root.setProperty("--font-kai", TOKENS.font.familyKai);
-  root.setProperty("--shadow-card", TOKENS.shadow.card);
-  root.setProperty("--shadow-panel", TOKENS.shadow.panel);
-  root.setProperty("--ease-standard", TOKENS.motion.easingStandard);
-  root.setProperty("--ease-bounce", TOKENS.motion.easingBounce);
+  root.setProperty("--font", i_TOKENS.font.family);
+  root.setProperty("--font-kai", i_TOKENS.font.familyKai);
+  root.setProperty("--shadow-card", i_TOKENS.shadow.card);
+  root.setProperty("--shadow-panel", i_TOKENS.shadow.panel);
+  root.setProperty("--ease-standard", i_TOKENS.motion.easingStandard);
+  root.setProperty("--ease-bounce", i_TOKENS.motion.easingBounce);
   root.setProperty("--design-w", `${DESIGN_W}px`);
   root.setProperty("--design-h", `${DESIGN_H}px`);
 }
@@ -129,7 +124,7 @@ function injectTokenVars(): void {
  * 舞台缩放：取"宽比 / 高比"中较小者，使 750×1334 整体完整落入视口。
  * 居中由样式表完成（布局盒中心对齐视口 + 绕中心缩放），这里只负责比例。
  */
-function fitStage(): void {
+function f_fitStage(): void {
   const scale = Math.min(
     window.innerWidth / DESIGN_W,
     window.innerHeight / DESIGN_H,
@@ -141,24 +136,24 @@ function fitStage(): void {
 }
 
 /** Boss 剪影占位（正式版按 400×500 PNG 替换，§8.1） */
-const bossSilhouette = (tier: number): string => `
+const f_bossSilhouette = (tier: number): string => `
 <svg class="boss-silhouette" viewBox="0 0 150 170" aria-hidden="true">
   <g fill="#0E0E12">
     <path d="M40,38 Q75,8 110,38 L104,50 L46,50 Z"/>
     <rect x="58" y="14" width="34" height="16" rx="3"/>
-    <circle cx="75" cy="34" r="4" fill="${C.goldBright}"/>
+    <circle cx="75" cy="34" r="4" fill="${i_C.goldBright}"/>
     <rect x="66" y="48" width="18" height="18" rx="6"/>
     <path d="M75,66 Q34,70 26,120 L24,170 L126,170 L124,120 Q116,70 75,66 Z"/>
     <path d="M46,88 L75,104 L104,88 L98,120 L52,120 Z" fill="#1A1A20"/>
-    <path d="M75,104 L75,170" stroke="${TIER[tier - 1]}" stroke-width="3"/>
+    <path d="M75,104 L75,170" stroke="${i_TIER[tier - 1]}" stroke-width="3"/>
   </g>
 </svg>`;
 
-async function boot(): Promise<void> {
-  injectTokenVars();
-  fitStage();
-  window.addEventListener("resize", fitStage);
-  window.visualViewport?.addEventListener("resize", fitStage);
+async function f_boot(): Promise<void> {
+  f_injectTokenVars();
+  f_fitStage();
+  window.addEventListener("resize", f_fitStage);
+  window.visualViewport?.addEventListener("resize", f_fitStage);
 
   const names = [
     "idioms",
@@ -186,24 +181,24 @@ async function boot(): Promise<void> {
     bosses: files[5],
     gridAnchors: files[6],
   } as unknown as ConfigRaw;
-  const validation = validateConfigs(raw);
+  const validation = i_validateConfigs(raw);
   if (validation.errors.length) throw new Error(validation.errors.join("；"));
   const rules = (await fetch("/assets/resources/ui/rules.json").then((r) =>
     r.json(),
   )) as UiRules;
-  const config = new ConfigService(raw);
-  const save = new LocalSave(
+  const config = new i_ConfigService(raw);
+  const save = new i_LocalSave(
     {
       read: () => localStorage.getItem("idiom-defense.save.v2"),
       write: (v) => localStorage.setItem("idiom-defense.save.v2", v),
     },
     config.balance.stamina,
   );
-  const game = new GameController(config, rules, save, import.meta.env.DEV);
-  // 设置对象按引用读写（GameController.setting 原地取反），这里取一次即可始终拿到最新值
+  const game = new i_GameController(config, rules, save, import.meta.env.DEV);
+  // 设置对象按引用读写（i_GameController.setting 原地取反），这里取一次即可始终拿到最新值
   const settings = save.data.settings;
-  const audio = new GameAudio();
-  let field: BattleField | null = null;
+  const audio = new i_GameAudio();
+  let field: i_BattleField | null = null;
   let lastScene = "";
   let lastHomeHtml = "";
   let lastCodexHtml = "";
@@ -234,18 +229,18 @@ async function boot(): Promise<void> {
       const selected = l.level === game.selectedLevel;
       const stars = save.data.bestRecord[String(l.level)]?.stars ?? 1;
       const state = locked ? "，未解锁" : done ? "，已通关" : "，可挑战";
-      return `<button type="button" data-action="level:${l.level}" class="level-node${locked ? " locked" : ""}${done ? " completed" : ""}${selected ? " selected" : ""}" aria-pressed="${selected}" aria-label="第${l.level}关${state}"><span>${locked ? icon("lock", 24) : pad(l.level)}</span><small>${locked ? "待解锁" : done ? "★".repeat(stars) : "可挑战"}</small></button>`;
+      return `<button type="button" data-action="level:${l.level}" class="level-node${locked ? " locked" : ""}${done ? " completed" : ""}${selected ? " selected" : ""}" aria-pressed="${selected}" aria-label="第${l.level}关${state}"><span>${locked ? i_icon("lock", 24) : f_pad(l.level)}</span><small>${locked ? "待解锁" : done ? "★".repeat(stars) : "可挑战"}</small></button>`;
     };
-    return `<header class="home-header"><div class="mini-brand"><span class="mini-seal">合</span><span>成语合战</span></div><div class="header-actions"><span class="stamina" title="每 ${config.balance.stamina.recoverSeconds / 60} 分钟恢复 1 点">${icon("leaf", 20)} ${save.data.stamina}<small>/ ${config.balance.stamina.max}</small></span>${button("settings", icon("settings", 32), "icon-button")}</div></header>
-    <section class="home-hero"><div class="hero-copy"><span class="eyebrow">成语 × 合成 × 塔防</span><h2>提笔成词<br />落字为兵<span class="hero-period">。</span></h2><p>拼出成语召唤武将，二十波击退历史反派</p></div><span class="hero-seal kai">以文<br />会武</span>${landscape}</section>
-    <section class="campaign"><div class="section-title"><h3><span class="eyebrow">山河战卷</span>选一关，试试身手</h3><span class="progress-count"><b>${pad(completed)}</b> / ${config.levels.length} 关</span></div><div class="progress-line"><i style="width:${(completed / config.levels.length) * 100}%"></i></div>
+    return `<header class="home-header"><div class="mini-brand"><span class="mini-seal">合</span><span>成语合战</span></div><div class="header-actions"><span class="stamina" title="每 ${config.balance.stamina.recoverSeconds / 60} 分钟恢复 1 点">${i_icon("leaf", 20)} ${save.data.stamina}<small>/ ${config.balance.stamina.max}</small></span>${f_button("settings", i_icon("settings", 32), "icon-button")}</div></header>
+    <section class="home-hero"><div class="hero-copy"><span class="eyebrow">成语 × 合成 × 塔防</span><h2>提笔成词<br />落字为兵<span class="hero-period">。</span></h2><p>拼出成语召唤武将，二十波击退历史反派</p></div><span class="hero-seal kai">以文<br />会武</span>${i_landscape}</section>
+    <section class="campaign"><div class="section-title"><h3><span class="eyebrow">山河战卷</span>选一关，试试身手</h3><span class="progress-count"><b>${f_pad(completed)}</b> / ${config.levels.length} 关</span></div><div class="progress-line"><i style="width:${(completed / config.levels.length) * 100}%"></i></div>
     <div class="stage-tabs" role="tablist" aria-label="关卡阶段">${rules.stages.map((s, i) => `<button type="button" role="tab" aria-selected="${game.stageIndex === i}" data-action="stage:${i}" class="${game.stageIndex === i ? "active" : ""}"><small>第${roman[i]}卷</small>${s.name}</button>`).join("")}</div>
     <div class="chapter-heading"><span>${info.name}</span><small>第 ${info.from}—${info.to} 关</small></div><div class="level-grid">${config.levels
       .filter((l) => l.level >= info.from && l.level <= info.to)
       .map(levelNode)
       .join("")}</div>
-    <div class="codex-entry">${button("codex:bosses", `<b>警世录</b><small>三十名反派与成语典故 ${save.data.codex.bosses.length}/${config.bosses.length}</small>`)}${button("codex:generals", `<b>名将册</b><small>拼词结识群英 ${save.data.codex.generals.length}/${config.generals.length}</small>`)}</div></section>
-    <section class="level-panel"><div class="level-details"><span class="detail-seal kai">${general ? general.name.slice(-1) : "战"}</span><div><strong>第 ${pad(level.level)} 关 · Boss ${boss.name}</strong><p>${general ? `本关结识 ${general.name}` : "群英集结，再赴新程"}<span>·</span>${level.waves} 波来敌 / ${level.slots} 个格位</p></div></div>${button("start", `<span>开始守关<small>消耗 ${config.balance.stamina.costPerLevel} 点体力</small></span>${icon("arrow", 24)}`, "btn primary start-button")}<p class="home-tip">${icon("book", 16)} ${info.subtitle}<span class="tip-right">进度保存在本机</span></p></section>`;
+    <div class="codex-entry">${f_button("codex:bosses", `<b>警世录</b><small>三十名反派与成语典故 ${save.data.codex.bosses.length}/${config.bosses.length}</small>`)}${f_button("codex:generals", `<b>名将册</b><small>拼词结识群英 ${save.data.codex.generals.length}/${config.generals.length}</small>`)}</div></section>
+    <section class="level-panel"><div class="level-details"><span class="detail-seal kai">${general ? general.name.slice(-1) : "战"}</span><div><strong>第 ${f_pad(level.level)} 关 · Boss ${boss.name}</strong><p>${general ? `本关结识 ${general.name}` : "群英集结，再赴新程"}<span>·</span>${level.waves} 波来敌 / ${level.slots} 个格位</p></div></div>${f_button("start", `<span>开始守关<small>消耗 ${config.balance.stamina.costPerLevel} 点体力</small></span>${i_icon("arrow", 24)}`, "btn primary start-button")}<p class="home-tip">${i_icon("book", 16)} ${info.subtitle}<span class="tip-right">进度保存在本机</span></p></section>`;
   }
 
   // ── 警世录 / 名将册（图鉴，§14.2） ──
@@ -259,7 +254,7 @@ async function boot(): Promise<void> {
                 .filter((b) => b.tier === tier)
                 .map((b) => {
                   const unlocked = save.data.codex.bosses.includes(b.level);
-                  return `<div class="ccard t${tier}${unlocked ? "" : " lock"}"><span class="no">${pad(b.level)}</span><div class="nm kai">${unlocked ? b.name : "？"}</div><div class="idi kai">${unlocked ? b.idiom : "未解锁"}</div>${unlocked ? `<div class="dyn2">${b.dynasty}</div><div class="detail">${escapeHtml(b.idiomMeaning)}</div>` : ""}</div>`;
+                  return `<div class="ccard t${tier}${unlocked ? "" : " lock"}"><span class="no">${f_pad(b.level)}</span><div class="nm kai">${unlocked ? b.name : "？"}</div><div class="idi kai">${unlocked ? b.idiom : "未解锁"}</div>${unlocked ? `<div class="dyn2">${b.dynasty}</div><div class="detail">${f_escapeHtml(b.idiomMeaning)}</div>` : ""}</div>`;
                 })
                 .join("");
               return `<div class="tier-title t${tier}">${TIER_NAMES[tier - 1]}</div><div class="cgrid">${cards}</div>`;
@@ -268,11 +263,11 @@ async function boot(): Promise<void> {
         : `<div class="tier-title s5">名将册 · 群英二十人</div><div class="cgrid">${config.generals
             .map((g) => {
               const unlocked = save.data.codex.generals.includes(g.id);
-              return `<div class="ccard s${g.star}${unlocked ? "" : " lock"}"><span class="no">${"★".repeat(g.star)}</span><div class="nm kai">${unlocked ? g.name : "？"}</div><div class="idi">${unlocked ? `${g.camp} · 第 ${g.unlockLevel} 关结识` : "未解锁"}</div>${unlocked ? `<div class="detail">${escapeHtml(g.desc)}</div>` : ""}</div>`;
+              return `<div class="ccard s${g.star}${unlocked ? "" : " lock"}"><span class="no">${"★".repeat(g.star)}</span><div class="nm kai">${unlocked ? g.name : "？"}</div><div class="idi">${unlocked ? `${g.camp} · 第 ${g.unlockLevel} 关结识` : "未解锁"}</div>${unlocked ? `<div class="detail">${f_escapeHtml(g.desc)}</div>` : ""}</div>`;
             })
             .join("")}</div>`;
     const bosses = game.codexTab === "bosses";
-    return `<div class="codex-hd"><button type="button" data-action="codex-back" class="back">${icon("back", 22)} 返回</button><span class="title kai">${bosses ? "警世录" : "名将册"}</span><span class="count">${bosses ? `${save.data.codex.bosses.length}/${config.bosses.length}` : `${save.data.codex.generals.length}/${config.generals.length}`}</span></div>
+    return `<div class="codex-hd"><button type="button" data-action="codex-back" class="back">${i_icon("back", 22)} 返回</button><span class="title kai">${bosses ? "警世录" : "名将册"}</span><span class="count">${bosses ? `${save.data.codex.bosses.length}/${config.bosses.length}` : `${save.data.codex.generals.length}/${config.generals.length}`}</span></div>
     <div class="codex-tabs"><button type="button" data-action="codex-tab:bosses" class="${bosses ? "active" : ""}">警世录</button><button type="button" data-action="codex-tab:generals" class="${bosses ? "" : "active"}">名将册</button></div>
     <div class="codex-body">${body}</div>`;
   }
@@ -298,22 +293,22 @@ async function boot(): Promise<void> {
       def: boolean,
     ): string => {
       const pos = s.track.slots[slot];
-      const q = toCanvas(pos.x, pos.y);
+      const q = i_toCanvas(pos.x, pos.y);
       // 顶带格位的徽标改放到光环下方，避免被战场上边缘裁切
       const low = q.y < 90;
       return `<button type="button" class="merge-choice-ring${def ? " def" : ""}${low ? " low" : ""}" data-action="merge-pick:${pick}" data-pick="${pick}" style="left:${q.x.toFixed(1)}px;top:${q.y.toFixed(1)}px" aria-label="Lv${p.card.level} 留在 ${label} 位"></button>`;
     };
     const posA = s.track.slots[p.fromSlot];
     const posB = s.track.slots[p.toSlot];
-    const a = toCanvas(posA.x, posA.y);
-    const b = toCanvas(posB.x, posB.y);
+    const a = i_toCanvas(posA.x, posA.y);
+    const b = i_toCanvas(posB.x, posB.y);
     const below = Math.max(a.y, b.y) + (Math.max(a.y, b.y) < 90 ? 86 : 74); // 光环半径 60 + 间距（徽标在下方时再让 12）
     const above = Math.min(a.y, b.y) - 86; // 上方光环顶部还有字母徽标
     const fitsBelow = below + PICKER_H <= FIELD_H - 8;
     const fitsAbove = above - PICKER_H >= 8;
     const useAbove = !fitsBelow && fitsAbove;
     const y = useAbove ? above : Math.min(below, FIELD_H - PICKER_H - 8);
-    return `${ring(p.fromSlot, "A", "source", false)}${ring(p.toSlot, "B", "target", true)}<div class="merge-pick${useAbove ? " above" : ""}" style="left:${clamp((a.x + b.x) / 2, 180, 570).toFixed(1)}px;top:${y.toFixed(1)}px"><b>合成落位 · 二选一</b><span class="opts">${button("merge-pick:source", "留 A 位")}${button("merge-pick:target", "留 B 位 ✓", "def")}</span></div>`;
+    return `${ring(p.fromSlot, "A", "source", false)}${ring(p.toSlot, "B", "target", true)}<div class="merge-pick${useAbove ? " above" : ""}" style="left:${f_clamp((a.x + b.x) / 2, 180, 570).toFixed(1)}px;top:${y.toFixed(1)}px"><b>合成落位 · 二选一</b><span class="opts">${f_button("merge-pick:source", "留 A 位")}${f_button("merge-pick:target", "留 B 位 ✓", "def")}</span></div>`;
   }
 
   // ── 战斗界面局部刷新 ──
@@ -368,17 +363,17 @@ async function boot(): Promise<void> {
     setHtml(
       "#hud-controls",
       s.state === "prep"
-        ? button(
+        ? f_button(
             "fight",
-            `开始守关${icon("play", 20)}`,
+            `开始守关${i_icon("play", 20)}`,
             "hud-btn go",
             game.tutorial && !s.merge.field.some(Boolean),
           )
-        : `${button("pause", icon("pause", 26), "hud-btn")}<button type="button" data-action="speed" class="hud-btn spd" aria-label="切换倍速，当前 ${game.speed} 倍">${game.speed}×</button>`,
+        : `${f_button("pause", i_icon("pause", 26), "hud-btn")}<button type="button" data-action="speed" class="hud-btn spd" aria-label="切换倍速，当前 ${game.speed} 倍">${game.speed}×</button>`,
     );
     setHtml(
       "#guide",
-      `${icon(game.tutorial ? "arrow" : "book", 16)}<span>${game.guide}</span>`,
+      `${i_icon(game.tutorial ? "arrow" : "book", 16)}<span>${game.guide}</span>`,
     );
 
     // 格位 + 场上武将（上阵即锁定：只能作为合成目标，不能拖去空位）
@@ -390,7 +385,7 @@ async function boot(): Promise<void> {
     const pending = s.merge.pendingMerge;
     const slots = s.track.slots
       .map((pos, i) => {
-        const q = toCanvas(pos.x, pos.y);
+        const q = i_toCanvas(pos.x, pos.y);
         const c = s.merge.field[i];
         const inner = c
           ? (() => {
@@ -423,7 +418,7 @@ async function boot(): Promise<void> {
                 c.level === 1 &&
                 s.merge.adUpgradesLeft > 0 &&
                 !save.data.settings.parentMode;
-              return `<div class="hand-item"><button type="button" class="hcard s${star}${selected ? " is-selected" : ""}" data-action="hand:${c.uid}" data-card="hand:${c.uid}" data-drop="hand:${c.uid}" aria-pressed="${selected}" aria-label="${c.name} Lv${c.level}，${star} 星，点击选中或拖到格位"><strong>${c.name}</strong><i>Lv${c.level}</i></button>${upgrade ? button(`upgrade:${c.uid}`, "升级", "card-upgrade") : ""}</div>`;
+              return `<div class="hand-item"><button type="button" class="hcard s${star}${selected ? " is-selected" : ""}" data-action="hand:${c.uid}" data-card="hand:${c.uid}" data-drop="hand:${c.uid}" aria-pressed="${selected}" aria-label="${c.name} Lv${c.level}，${star} 星，点击选中或拖到格位"><strong>${c.name}</strong><i>Lv${c.level}</i></button>${upgrade ? f_button(`upgrade:${c.uid}`, "升级", "card-upgrade") : ""}</div>`;
             })
             .join("")
         : `<div class="empty-hand"><span class="empty-card">将</span><p>${s.merge.field.some(Boolean) ? "武将已上阵，再谋下一计" : "你的第一位武将，藏在成语里"}<small>在下方拼出成语，即可召唤</small></p></div>`,
@@ -437,7 +432,7 @@ async function boot(): Promise<void> {
         const t = s.puzzle.tray[i];
         return `<button type="button" class="pcell${t ? " fill" : ""}" data-action="return:${i}" aria-label="${t ? `退回「${t.tile.char}」` : "空拼词格"}"${t ? "" : " disabled"}>${t ? t.tile.char : ""}</button>`;
       }).join("") +
-        (s.puzzle.tray.length ? button("clear", "清空", "clear-btn") : ""),
+        (s.puzzle.tray.length ? f_button("clear", "清空", "clear-btn") : ""),
     );
 
     // 字块槽：3×6=18 格；本批实线 / 上批虚线+"旧"（§4.3.3.1），废字灰显"废"（§4.3.3）
@@ -493,7 +488,7 @@ async function boot(): Promise<void> {
     return {
       // 换字后新一批字与剩余次数都要刷新，所以按键内容比对而非只看"是否在发字"
       key: `issue|${s.battle.issueIndex}|${issued?.isReroll ?? false}|${chars.join("")}|${left}`,
-      html: `<div class="overlay" role="dialog" aria-modal="true" aria-label="发字面板"><div class="mask"></div><div class="panel"><h3 class="kai">第 ${s.puzzle.batchIndex} 批 · 获得 10 字</h3><div class="sub">战场已暂停 <b id="issue-countdown">${Math.ceil(s.battle.issueLeft)}</b> 秒 · 上批残留保留一代</div><div class="issue-grid">${chars.map((ch) => `<div class="tile current">${ch}</div>`).join("")}</div><div class="row">${button("continue-issue", "继续", "btn primary")}${reroll}</div><div class="count">${bossSupply ? `击退「${boss.name}」即通关 · ${boss.idiom}` : "换字同样推进一代：只替换本批 10 字，保留上批残留；旧字到下批发字时过期"}</div></div></div>`,
+      html: `<div class="overlay" role="dialog" aria-modal="true" aria-label="发字面板"><div class="mask"></div><div class="panel"><h3 class="kai">第 ${s.puzzle.batchIndex} 批 · 获得 10 字</h3><div class="sub">战场已暂停 <b id="issue-countdown">${Math.ceil(s.battle.issueLeft)}</b> 秒 · 上批残留保留一代</div><div class="issue-grid">${chars.map((ch) => `<div class="tile current">${ch}</div>`).join("")}</div><div class="row">${f_button("continue-issue", "继续", "btn primary")}${reroll}</div><div class="count">${bossSupply ? `击退「${boss.name}」即通关 · ${boss.idiom}` : "换字同样推进一代：只替换本批 10 字，保留上批残留；旧字到下批发字时过期"}</div></div></div>`,
     };
   }
 
@@ -508,7 +503,7 @@ async function boot(): Promise<void> {
     const boss = config.bossOfLevel(s.levelNo);
     return {
       key: `boss|${boss.id}`,
-      html: `<div class="overlay boss-overlay" role="dialog" aria-modal="true" aria-label="Boss 登场"><div class="mask"></div>${bossSilhouette(boss.tier)}<div class="tier">${TIER_MOTTO[boss.tier - 1]}</div><div class="bname kai">${boss.name}</div><div class="dyn">${boss.dynasty} · ${["一", "二", "三", "四", "五"][boss.tier - 1]}档 Boss</div><div class="fact kai">「${escapeHtml(boss.fact)}」</div><div class="idiom kai">${boss.idiom}</div><div class="idiom-meaning">${escapeHtml(boss.idiomMeaning)}</div>${button("skip-boss", "迎战 ▷", "skip")}</div>`,
+      html: `<div class="overlay boss-overlay" role="dialog" aria-modal="true" aria-label="Boss 登场"><div class="mask"></div>${f_bossSilhouette(boss.tier)}<div class="tier">${TIER_MOTTO[boss.tier - 1]}</div><div class="bname kai">${boss.name}</div><div class="dyn">${boss.dynasty} · ${["一", "二", "三", "四", "五"][boss.tier - 1]}档 Boss</div><div class="fact kai">「${f_escapeHtml(boss.fact)}」</div><div class="idiom kai">${boss.idiom}</div><div class="idiom-meaning">${f_escapeHtml(boss.idiomMeaning)}</div>${f_button("skip-boss", "迎战 ▷", "skip")}</div>`,
     };
   }
 
@@ -521,7 +516,7 @@ async function boot(): Promise<void> {
       return {
         key: `meaning|${i.id}`,
         label: "成语释义",
-        html: `<div class="meaning-card" role="status"><span class="eyebrow">妙计已成 · ${config.general(i.generalId).name}前来助阵</span><h2 class="kai">${i.word}</h2><p class="pinyin">${i.pinyin}</p><p class="meaning">${escapeHtml(i.meaning)}</p><small class="source">${escapeHtml(i.source)}</small></div>`,
+        html: `<div class="meaning-card" role="status"><span class="eyebrow">妙计已成 · ${config.general(i.generalId).name}前来助阵</span><h2 class="kai">${i.word}</h2><p class="pinyin">${i.pinyin}</p><p class="meaning">${f_escapeHtml(i.meaning)}</p><small class="source">${f_escapeHtml(i.source)}</small></div>`,
       };
     }
     const s = game.session;
@@ -531,7 +526,7 @@ async function boot(): Promise<void> {
         return {
           key: `settings|${settings.bgm}|${settings.sfx}|${settings.parentMode}|${save.storageAvailable}`,
           label: "游戏设置",
-          html: `<div class="modal-header"><span class="eyebrow">片刻静心</span>${button("close", icon("close", 28), "icon-button")}</div><h2>游戏设置</h2><div class="settings-list">${(
+          html: `<div class="modal-header"><span class="eyebrow">片刻静心</span>${f_button("close", i_icon("close", 28), "icon-button")}</div><h2>游戏设置</h2><div class="settings-list">${(
             [
               ["bgm", "背景音乐", "轻声伴你，落字从容"],
               ["sfx", "游戏音效", "拼词、上阵与合成提示"],
@@ -542,25 +537,25 @@ async function boot(): Promise<void> {
               ([key, title, desc]) =>
                 `<button type="button" class="setting-row" data-action="setting:${key}" role="switch" aria-checked="${settings[key]}"><span><strong>${title}</strong><small>${desc}</small></span><span class="toggle${settings[key] ? " on" : ""}" aria-hidden="true"><i></i></span></button>`,
             )
-            .join("")}</div><p class="modal-note">进度保存在本机，无需账号。${save.storageAvailable ? "" : "<br />当前浏览器无法保存，关闭页面后进度会丢失。"}</p>${button("close", "收起设置", "btn primary full")}`,
+            .join("")}</div><p class="modal-note">进度保存在本机，无需账号。${save.storageAvailable ? "" : "<br />当前浏览器无法保存，关闭页面后进度会丢失。"}</p>${f_button("close", "收起设置", "btn primary full")}`,
         };
       case "pause":
         return {
           key: "pause",
           label: "战局已暂停",
-          html: `<span class="modal-emblem kai">歇</span><span class="eyebrow">兵马稍歇，谋定再动</span><h2>战局已暂停</h2><p>阵地和武将都在等你。</p><div class="stack">${button("close", `${icon("play", 20)} 继续守关`, "btn primary full")}${button("settings", "游戏设置", "btn ghost full")}${button("exit", "退出本关", "btn text full")}</div>`,
+          html: `<span class="modal-emblem kai">歇</span><span class="eyebrow">兵马稍歇，谋定再动</span><h2>战局已暂停</h2><p>阵地和武将都在等你。</p><div class="stack">${f_button("close", `${i_icon("play", 20)} 继续守关`, "btn primary full")}${f_button("settings", "游戏设置", "btn ghost full")}${f_button("exit", "退出本关", "btn text full")}</div>`,
         };
       case "exit":
         return {
           key: "exit",
           label: "退出确认",
-          html: `<span class="modal-emblem kai">归</span><h2>暂且收兵？</h2><p>本局进度不会保存。主动退出会返还 ${config.balance.stamina.costPerLevel} 点体力，<br />随时可以重新挑战。</p><div class="stack">${button("leave", "确认退出 · 返还体力", "btn primary full")}${button("close", "继续守关", "btn ghost full")}</div>`,
+          html: `<span class="modal-emblem kai">归</span><h2>暂且收兵？</h2><p>本局进度不会保存。主动退出会返还 ${config.balance.stamina.costPerLevel} 点体力，<br />随时可以重新挑战。</p><div class="stack">${f_button("leave", "确认退出 · 返还体力", "btn primary full")}${f_button("close", "继续守关", "btn ghost full")}</div>`,
         };
       case "ad":
         return {
           key: "ad",
           label: "激励视频",
-          html: `<span class="modal-emblem kai">视</span><span class="eyebrow">浏览器开发预览</span><h2>模拟激励视频</h2><p>此处用于检查界面流程。<br />只有「模拟看完」会发放奖励，中途关闭不发放。</p><div class="stack">${button("ad-complete", "模拟看完", "btn primary full")}${button("ad-cancel", "中途关闭", "btn ghost full")}</div>`,
+          html: `<span class="modal-emblem kai">视</span><span class="eyebrow">浏览器开发预览</span><h2>模拟激励视频</h2><p>此处用于检查界面流程。<br />只有「模拟看完」会发放奖励，中途关闭不发放。</p><div class="stack">${f_button("ad-complete", "模拟看完", "btn primary full")}${f_button("ad-cancel", "中途关闭", "btn ghost full")}</div>`,
         };
       case "result": {
         const r = game.resultSummary();
@@ -583,12 +578,12 @@ async function boot(): Promise<void> {
           key: `result|${r.win}|${r.stars}|${r.idioms.length}|${first.size}|${game.revivesLeft}|${settings.parentMode}|${r.levelNo}`,
           label: "本局结算",
           full: true,
-          html: `<div class="result-hd"><span class="eyebrow">第 ${pad(r.levelNo)} 关 · ${r.win ? "落字有声，寸土不让" : "胜负之间，再谋一计"}</span><h2 class="kai">${r.win ? "守城成功" : "再接再厉"}</h2><div class="stars">${r.win ? "★".repeat(r.stars) + "☆".repeat(3 - r.stars) : "☆☆☆"}</div></div>
-          <div class="result-body"><div class="res-stats"><div><b>${clock(r.durationSec)}</b><span>用时</span></div><div><b>${r.idioms.length}</b><span>拼出成语</span></div><div><b>${r.baseHpLeft}<small> / ${r.baseHpMax}</small></b><span>剩余生命</span></div></div>
+          html: `<div class="result-hd"><span class="eyebrow">第 ${f_pad(r.levelNo)} 关 · ${r.win ? "落字有声，寸土不让" : "胜负之间，再谋一计"}</span><h2 class="kai">${r.win ? "守城成功" : "再接再厉"}</h2><div class="stars">${r.win ? "★".repeat(r.stars) + "☆".repeat(3 - r.stars) : "☆☆☆"}</div></div>
+          <div class="result-body"><div class="res-stats"><div><b>${f_clock(r.durationSec)}</b><span>用时</span></div><div><b>${r.idioms.length}</b><span>拼出成语</span></div><div><b>${r.baseHpLeft}<small> / ${r.baseHpMax}</small></b><span>剩余生命</span></div></div>
           <div class="res-title">本局成语回顾</div><div class="idiom-list">${chips || `<p>还没有拼出成语——先从开局的字块试试。</p>`}</div>
           <div class="narr">${r.win ? `本局小结：你拼出了 <b>${r.idioms.length} 个成语</b>，其中 <b>${first.size} 个是首次</b>；击退了「${r.bossName}」，警世录收录 <b>${r.bossIdiom}</b>。` : `本局小结：虽未守住，你仍拼出了 <b>${r.idioms.length} 个成语</b>，其中 <b>${first.size} 个是首次</b>。已返还 ${config.balance.stamina.costPerLevel} 点体力，把学到的组合再用一次，定能击退「${r.bossName}」。`}</div>
           <div class="res-title">三星条件</div><div class="cond">★ 通关${mark(r.starConditions.cleared)}<br />★★ 剩余生命 ≥ ${config.balance.stars.hpForTwoStars}${mark(r.starConditions.hpTwo)}<br />★★★ 用时 ≤ ${timeTarget} 秒${mark(r.starConditions.timeThree)}</div></div>
-          <div class="result-btns">${button("retry", "再战此关", "btn ghost")}${r.win && r.levelNo < config.levels.length ? button("next", `下一关${icon("arrow", 22)}`, "btn primary") : ""}${revive ? button("revive", `看广告继续（剩 ${game.revivesLeft} 次）`, "btn ad") : ""}${button("leave", "返回战卷", "btn text")}</div>`,
+          <div class="result-btns">${f_button("retry", "再战此关", "btn ghost")}${r.win && r.levelNo < config.levels.length ? f_button("next", `下一关${i_icon("arrow", 22)}`, "btn primary") : ""}${revive ? f_button("revive", `看广告继续（剩 ${game.revivesLeft} 次）`, "btn ad") : ""}${f_button("leave", "返回战卷", "btn text")}</div>`,
         };
       }
       default:
@@ -684,7 +679,7 @@ async function boot(): Promise<void> {
       sceneRoot.innerHTML = sceneHtml();
       lastScene = sceneKey;
       if (game.scene === "battle") {
-        field = new BattleField(
+        field = new i_BattleField(
           sceneRoot.querySelector<HTMLCanvasElement>("#field-canvas")!,
           game,
         );
@@ -943,7 +938,7 @@ async function boot(): Promise<void> {
     return {
       slot,
       char,
-      x: clamp((rect.left - origin.left + rect.width / 2) / scale, 150, DESIGN_W - 150),
+      x: f_clamp((rect.left - origin.left + rect.width / 2) / scale, 150, DESIGN_W - 150),
       y: above ? top - 8 : bottom + 8,
       above,
     };
@@ -1042,8 +1037,11 @@ async function boot(): Promise<void> {
       };
       try {
         card.setPointerCapture(e.pointerId);
-      } catch {
-        // 指针已释放或合成事件：忽略，改由 window 上的监听兜底
+      } catch (error) {
+        if (!(error instanceof DOMException && error.name === "NotFoundError")) {
+          throw error;
+        }
+        // 指针已失效时，由 window 上的监听兜底。
       }
       return;
     }
@@ -1157,7 +1155,7 @@ async function boot(): Promise<void> {
   if (import.meta.env.DEV) {
     // 开发调试句柄（仅 DEV 构建）：自动化测试用它推进时间，交互仍走真实输入
     const w = window as unknown as {
-      __game: GameController;
+      __game: i_GameController;
       __render: () => void;
       __advance: (seconds: number) => void;
     };
@@ -1173,7 +1171,7 @@ async function boot(): Promise<void> {
   }
 }
 
-boot().catch((error) => {
+f_boot().catch((error) => {
   console.error(error);
-  sceneRoot.innerHTML = `<div class="boot"><span class="seal kai">合<br />战</span><h2>战卷暂未展开</h2><p>${escapeHtml(String(error))}</p><button type="button" onclick="location.reload()" class="btn primary">重新加载</button></div>`;
+  sceneRoot.innerHTML = `<div class="boot"><span class="seal kai">合<br />战</span><h2>战卷暂未展开</h2><p>${f_escapeHtml(String(error))}</p><button type="button" onclick="location.reload()" class="btn primary">重新加载</button></div>`;
 });

@@ -6,21 +6,21 @@
  * 精英掉字标当前代、三连击 combo → 下一次召唤 lv2（§14.1）。
  */
 import type { BalanceDef, IdiomDef } from '../config/types';
-import { Rng } from '../core/rng';
+import { i_Rng } from '../core/rng';
 
-export interface CharTile {
+interface CharTile {
   uid: number;
   char: string;
   /** 代际号：定时发字与换字都推进一代（§4.3.3.1） */
   generation: number;
 }
 
-export interface TrayTile {
+interface TrayTile {
   tile: CharTile;
   fromSlot: number;
 }
 
-export type PickOutcome =
+type PickOutcome =
   | { type: 'hit'; idiom: IdiomDef; generalId: string; summonLevel: 1 | 2; combo: number; comboReward: boolean }
   | { type: 'dup'; idiom: IdiomDef }
   | { type: 'handFull'; idiom: IdiomDef }
@@ -45,7 +45,7 @@ export interface PuzzleDeps {
   /** 换字保底优先组：是否当前已解锁最高星级武将的成语（§4.3.4） */
   isStarMaxIdiom: (idiom: IdiomDef) => boolean;
   isHandFull: () => boolean;
-  rng: Rng;
+  rng: i_Rng;
   onEvent?: (e: PuzzleEvent) => void;
 }
 
@@ -76,23 +76,23 @@ export type PuzzleEvent =
   | { type: 'changed' };
 
 /** 多重集：字块不区分重复字（"人山人海"需要两个"人"） */
-export function countChars(chars: string[]): Map<string, number> {
+export function i_countChars(chars: string[]): Map<string, number> {
   const m = new Map<string, number>();
   for (const c of chars) m.set(c, (m.get(c) ?? 0) + 1);
   return m;
 }
 
 /** need − have 的缺失字数组（多重集减法） */
-export function missingChars(need: string[], have: Map<string, number>): string[] {
+export function i_missingChars(need: string[], have: Map<string, number>): string[] {
   const result: string[] = [];
-  for (const [ch, cnt] of countChars(need)) {
+  for (const [ch, cnt] of i_countChars(need)) {
     const rest = cnt - (have.get(ch) ?? 0);
     for (let i = 0; i < rest; i++) result.push(ch);
   }
   return result;
 }
 
-export interface IssueResult {
+interface IssueResult {
   batchIndex: number;
   generation: number;
   isReroll: boolean;
@@ -101,7 +101,7 @@ export interface IssueResult {
   placed: CharTile[];
 }
 
-export class PuzzleCore {
+export class i_PuzzleCore {
   readonly slots: (CharTile | null)[];
   readonly tray: TrayTile[] = [];
   readonly used = new Set<string>();
@@ -188,7 +188,7 @@ export class PuzzleCore {
     const chosen = rng.pick(pool.filter((i) => i.difficulty === maxDiff));
     const chars = [...chosen.chars];
     // 其余字按已解锁词库字频加权补足 10 字
-    const freq = countChars(this.deps.rerollIdioms.flatMap((i) => i.chars));
+    const freq = i_countChars(this.deps.rerollIdioms.flatMap((i) => i.chars));
     const keys = [...freq.keys()];
     while (chars.length < 10) {
       chars.push(rng.pickWeighted(keys, keys.map((c) => freq.get(c)!)));
@@ -212,7 +212,7 @@ export class PuzzleCore {
     const overflowDropped: CharTile[] = [];
     const capacity = this.slots.length;
     if (this.liveTiles().length + chars.length > capacity) {
-      const rngOverflow = new Rng(seed >>> 0);
+      const rngOverflow = new i_Rng(seed >>> 0);
       const prev = rngOverflow.shuffle(this.liveTiles().filter((t) => t.generation === newGen - 1));
       for (let i = 0; i < Math.min(this.deps.drop.overflowDropPrev, prev.length); i++) {
         this.removeTile(prev[i]);
@@ -259,7 +259,7 @@ export class PuzzleCore {
     const need = new Map<string, number>();
     for (const idiom of this.deps.rerollIdioms) {
       if (this.used.has(idiom.id)) continue;
-      for (const [c, n] of countChars(idiom.chars)) need.set(c, (need.get(c) ?? 0) + n);
+      for (const [c, n] of i_countChars(idiom.chars)) need.set(c, (need.get(c) ?? 0) + n);
     }
     return need;
   }
@@ -274,7 +274,7 @@ export class PuzzleCore {
     const need = this.unusedCharNeeds();
     if (need.size === 0) return chars;
     const out = [...chars];
-    const have = countChars([
+    const have = i_countChars([
       ...this.liveTiles().map((t) => t.char),
       ...this.tray.map((t) => t.tile.char),
       ...out,
@@ -295,7 +295,7 @@ export class PuzzleCore {
     const ties: { idiom: IdiomDef; miss: string[] }[] = [];
     for (const idiom of this.deps.rerollIdioms) {
       if (this.used.has(idiom.id)) continue;
-      const miss = missingChars(idiom.chars, have);
+      const miss = i_missingChars(idiom.chars, have);
       if (miss.length === 0) continue;
       if (!best || miss.length < best.miss.length) {
         best = { idiom, miss };
@@ -354,13 +354,13 @@ export class PuzzleCore {
       const have = this.currentChars();
       const candidates = this.deps.rerollIdioms.filter((idiom) => {
         if (this.used.has(idiom.id)) return false;
-        const miss = missingChars(idiom.chars, have).length;
+        const miss = i_missingChars(idiom.chars, have).length;
         return miss >= 1 && miss <= 3;
       });
       if (candidates.length > 0) {
         const weights = candidates.map((idiom) => Math.max(0.0001, this.deps.starWeightFor(idiom)));
         const chosen = this.deps.rng.pickWeighted(candidates, weights);
-        const miss = missingChars(chosen.chars, this.currentChars());
+        const miss = i_missingChars(chosen.chars, this.currentChars());
         return this.deps.rng.pick(miss.length > 0 ? miss : chosen.chars);
       }
     }
@@ -411,7 +411,7 @@ export class PuzzleCore {
     if (slotIndex < 0 || slotIndex >= this.slots.length || !this.slots[slotIndex]) {
       return { type: 'empty' };
     }
-    if (this.tray.length >= PuzzleCore.TRAY_MAX) return { type: 'trayFull' };
+    if (this.tray.length >= i_PuzzleCore.TRAY_MAX) return { type: 'trayFull' };
 
     const tile = this.slots[slotIndex]!;
     this.slots[slotIndex] = null;
@@ -511,11 +511,11 @@ export class PuzzleCore {
     const useful = new Map<string, number>();
     for (const idiom of this.deps.rerollIdioms) {
       if (this.used.has(idiom.id)) continue;
-      const miss = missingChars(idiom.chars, have);
+      const miss = i_missingChars(idiom.chars, have);
       // 已可拼出（miss=0）或差 ≤3 字（软引导区间）的成语：
       // 其全部字都可能参与——已在槽中的字与缺失字同样有用（如 败走+麦城 差 2 字时 败/走 不是废字）
       if (miss.length <= 3) {
-        for (const c of idiom.chars) useful.set(c, (useful.get(c) ?? 0) + countChars(idiom.chars).get(c)!);
+        for (const c of idiom.chars) useful.set(c, (useful.get(c) ?? 0) + i_countChars(idiom.chars).get(c)!);
       }
     }
     const dead: number[] = [];
@@ -530,11 +530,11 @@ export class PuzzleCore {
 
   /** 字块多重集是否完整覆盖某成语（引导/模拟器用） */
   canSpell(idiom: IdiomDef): boolean {
-    return missingChars(idiom.chars, this.currentChars()).length === 0;
+    return i_missingChars(idiom.chars, this.currentChars()).length === 0;
   }
 
   private currentChars(): Map<string, number> {
-    return countChars([
+    return i_countChars([
       ...this.liveTiles().map((s) => s.char),
       ...this.tray.map((t) => t.tile.char),
     ]);

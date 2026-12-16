@@ -9,17 +9,28 @@
     "validate": "tsx tools/validateConfigs.ts",
     "gen": "tsx tools/genLevels.ts",
     "verify": "tsx tools/verifyLevels.ts",
-    "test": "node --import tsx --test tests/*.test.ts",
+    "test": "node --import tsx --test tests/export/*.test.ts tests/ui/*.test.ts",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
-    "typecheck:cocos": "tsc -p tsconfig.cocos.json --noEmit"
+    "typecheck:cocos": "tsc -p tsconfig.cocos.json --noEmit",
+    "lint": "eslint . --max-warnings 0",
+    "pretest": "npm run lint"
   },
   "devDependencies": {
     "@cocos/creator-types": "^3.8.8",
     "@types/node": "^22.10.0",
+    "atb-eslint-plugin": "1.2.0",
+    "eslint": "9.39.4",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0",
     "vite": "^6.4.6"
+  },
+  "bin": {
+    "idiom-defense": "./scripts/serve-preview.ts"
+  },
+  "dependencies": {
+    "litenvi-node": "1.2.0",
+    "mrmime": "2.0.1"
   }
 }

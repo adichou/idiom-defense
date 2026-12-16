@@ -1,4 +1,4 @@
-export const icon = (name: string, size = 20): string => {
+export const i_icon = (name: string, size = 20): string => {
   const paths: Record<string, string> = {
     arrow: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
     back: '<path d="m14 5-7 7 7 7"/>',
@@ -20,7 +20,7 @@ export const icon = (name: string, size = 20): string => {
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] ?? paths.flag}</svg>`;
 };
 
-export const landscape = `<svg class="landscape" viewBox="0 0 750 390" fill="none" aria-hidden="true">
+export const i_landscape = `<svg class="landscape" viewBox="0 0 750 390" fill="none" aria-hidden="true">
 <circle cx="562" cy="93" r="44" fill="#c8322b" opacity=".85"/>
 <path d="M0 240 91 150 147 192 249 73 363 218 445 143 554 227 652 144 750 202V390H0Z" fill="#d7ddcd"/>
 <path d="m0 298 112-112 83 76 116-122 154 140 89-61 196 116v55H0Z" fill="#b9c9b6"/>

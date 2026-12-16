@@ -6,8 +6,9 @@
  * CD 从入场起算、0.5s 前摇、多技能错开 ≥2s、不吃控制；到终点驻留每 2s 扣 1（§4.7.3）。
  */
 import type { BalanceDef, BossDef, BossSkillId, LevelDef, MonsterKind, ProjectileType } from '../config/types';
-import { Rng } from '../core/rng';
-import { PathTrack, type TrackPoint } from './pathTrack';
+import { i_Rng } from '../core/rng';
+import { i_PathTrack } from './pathTrack';
+import type { TrackPoint } from './pathTrack';
 
 export interface GeneralStats {
   generalId: string;
@@ -49,7 +50,7 @@ interface BossSkillState {
   windupLeft: number;
 }
 
-export interface MonsterView {
+interface MonsterView {
   id: number;
   kind: MonsterKind;
   hp: number;
@@ -63,7 +64,7 @@ export interface MonsterView {
   casting: BossSkillId | null;
 }
 
-export interface GeneralView {
+interface GeneralView {
   slotIndex: number;
   stats: GeneralStats;
   x: number;
@@ -105,16 +106,16 @@ export type BattleEvent =
   | { type: 'win'; durationSec: number }
   | { type: 'lose'; durationSec: number };
 
-export interface BattleCoreOptions {
+interface BattleCoreOptions {
   level: LevelDef;
   balance: BalanceDef;
   boss: BossDef;
-  track: PathTrack;
-  rng: Rng;
+  track: i_PathTrack;
+  rng: i_Rng;
   onEvent?: (e: BattleEvent) => void;
 }
 
-export type BattleState =
+type BattleState =
   | 'prep'
   | 'fight'
   | 'issue'
@@ -123,8 +124,8 @@ export type BattleState =
   | 'win'
   | 'lose';
 
-export class BattleCore {
-  readonly track: PathTrack;
+export class i_BattleCore {
+  readonly track: i_PathTrack;
   readonly boss: BossDef;
   baseHp: number;
   state: BattleState = 'prep';
@@ -138,7 +139,7 @@ export class BattleCore {
 
   private readonly level: LevelDef;
   private readonly balance: BalanceDef;
-  private readonly rng: Rng;
+  private readonly rng: i_Rng;
   private readonly onEvent: (e: BattleEvent) => void;
   private readonly monsters: MonsterEnt[] = [];
   private readonly generals = new Map<number, GeneralEnt>();
@@ -498,7 +499,7 @@ export class BattleCore {
     switch (skill) {
       case 'steal':
         this.emit({ type: 'bossSkillCast', id: boss.id, skill });
-        break; // 会话路由到 PuzzleCore.steal（§4.7.3）
+        break; // 会话路由到 i_PuzzleCore.steal（§4.7.3）
       case 'hex': {
         const active = [...this.generals.values()].filter((g) => g.stunLeft <= 0);
         if (active.length > 0) {
@@ -552,7 +553,7 @@ export class BattleCore {
     }
   }
 
-  // ── 命令（由 GameSession/桥接层调用）──
+  // ── 命令（由 i_GameSession/桥接层调用）──
 
   addGeneral(slotIndex: number, stats: GeneralStats): boolean {
     if (this.state === 'win' || this.state === 'lose') return false;

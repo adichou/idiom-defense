@@ -13,9 +13,9 @@ export interface TrackPoint extends Vec {
 }
 
 /** 等距采样间距（§2.2：每 12px 一个采样点） */
-export const SAMPLE_STEP = 12;
+const f_SAMPLE_STEP = 12;
 
-function roundCorners(points: Vec[], radius: number): Vec[] {
+function f_roundCorners(points: Vec[], radius: number): Vec[] {
   const out: Vec[] = [points[0]];
   for (let i = 1; i < points.length - 1; i++) {
     const prev = points[i - 1];
@@ -49,18 +49,18 @@ function roundCorners(points: Vec[], radius: number): Vec[] {
 }
 
 /** 圆角折线 → 等距 12px 点列（附切线角） */
-export function buildSampledPoints(template: PathTemplate): {
+export function i_buildSampledPoints(template: PathTemplate): {
   points: TrackPoint[];
   totalLength: number;
 } {
-  const dense = roundCorners(template.points, template.cornerRadius);
-  const total = polylineLength(dense);
+  const dense = f_roundCorners(template.points, template.cornerRadius);
+  const total = f_polylineLength(dense);
   // 累积弧长表 → 等弧长取样（O(n) 单调推进）
   const cum: number[] = [0];
   for (let i = 1; i < dense.length; i++) {
     cum.push(cum[i - 1] + Math.hypot(dense[i].x - dense[i - 1].x, dense[i].y - dense[i - 1].y));
   }
-  const count = Math.max(2, Math.round(total / SAMPLE_STEP));
+  const count = Math.max(2, Math.round(total / f_SAMPLE_STEP));
   const points: TrackPoint[] = [];
   let seg = 1;
   for (let i = 0; i < count; i++) {
@@ -80,7 +80,7 @@ export function buildSampledPoints(template: PathTemplate): {
   return { points, totalLength: total };
 }
 
-function polylineLength(points: Vec[]): number {
+function f_polylineLength(points: Vec[]): number {
   let len = 0;
   for (let i = 1; i < points.length; i++) {
     len += Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y);
@@ -88,31 +88,14 @@ function polylineLength(points: Vec[]): number {
   return len;
 }
 
-/** 点到采样折线的最近距离（buildAnchors 合法性检查 b 用，§4.2.2） */
-export function distanceToSamples(p: Vec, samples: TrackPoint[]): number {
-  let best = Infinity;
-  for (let i = 1; i < samples.length; i++) {
-    const a = samples[i - 1];
-    const b = samples[i];
-    const dx = b.x - a.x;
-    const dy = b.y - a.y;
-    const lenSq = dx * dx + dy * dy;
-    const t = lenSq === 0 ? 0 : Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / lenSq));
-    const px = a.x + dx * t;
-    const py = a.y + dy * t;
-    best = Math.min(best, Math.hypot(p.x - px, p.y - py));
-  }
-  return best;
-}
-
-export class PathTrack {
+export class i_PathTrack {
   readonly points: TrackPoint[];
   readonly totalLength: number;
   /** 上阵格位坐标（levels[n].gridSlots 烘焙值，y-down 战场局部坐标） */
   readonly slots: Vec[];
 
   constructor(template: PathTemplate, slotCoords: Vec[] = []) {
-    const built = buildSampledPoints(template);
+    const built = i_buildSampledPoints(template);
     this.points = built.points;
     this.totalLength = built.totalLength;
     this.slots = slotCoords;

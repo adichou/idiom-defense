@@ -4,41 +4,41 @@
  * 接线：发字事件→字块内核、精英死亡→掉字、Boss 贪腐→偷字、拼词命中→召唤、
  * 合成确认→战斗实体增删；换字仅在发字暂停期内放行（§4.3.4）。
  */
-import { ConfigService, ResolvedStats } from '../config/ConfigService';
+import { i_ConfigService } from '../config/ConfigService';
 import { LevelDef } from '../config/types';
-import { Rng } from '../core/rng';
-import { BattleCore, BattleEvent, GeneralStats } from './BattleCore';
-import { PathTrack } from './pathTrack';
-import { MergeCore, MergeEvent } from '../merge/MergeCore';
-import { PuzzleCore, PuzzleEvent } from '../puzzle/PuzzleCore';
+import { i_Rng } from '../core/rng';
+import { i_BattleCore, BattleEvent, GeneralStats } from './BattleCore';
+import { i_PathTrack } from './pathTrack';
+import { i_MergeCore, MergeEvent } from '../merge/MergeCore';
+import { i_PuzzleCore, PuzzleEvent } from '../puzzle/PuzzleCore';
 
 export type SessionEvent = BattleEvent | PuzzleEvent | MergeEvent;
 
-export class GameSession {
+export class i_GameSession {
   readonly level: LevelDef;
-  readonly track: PathTrack;
-  readonly battle: BattleCore;
-  readonly puzzle: PuzzleCore;
-  readonly merge: MergeCore;
+  readonly track: i_PathTrack;
+  readonly battle: i_BattleCore;
+  readonly puzzle: i_PuzzleCore;
+  readonly merge: i_MergeCore;
   readonly levelNo: number;
-  private readonly balance: ConfigService['balance'];
+  private readonly balance: i_ConfigService['balance'];
 
-  constructor(config: ConfigService, levelNo: number, seed: number, onEvent?: (e: SessionEvent) => void) {
+  constructor(config: i_ConfigService, levelNo: number, seed: number, onEvent?: (e: SessionEvent) => void) {
     this.levelNo = levelNo;
     this.level = config.level(levelNo);
     const balance = config.balance;
     this.balance = balance;
-    this.track = new PathTrack(
+    this.track = new i_PathTrack(
       config.template(this.level.pathId),
       this.level.gridSlots.map((s) => ({ x: s.x, y: s.y })),
     );
 
     const emit = onEvent ?? (() => undefined);
     // 三个独立随机流：战斗暴击、拼词掉落/换字、杂项，互不干扰且可复现（AD7）
-    const rngBattle = new Rng(seed);
-    const rngPuzzle = new Rng(seed ^ 0x9e3779b9);
+    const rngBattle = new i_Rng(seed);
+    const rngPuzzle = new i_Rng(seed ^ 0x9e3779b9);
 
-    this.merge = new MergeCore({
+    this.merge = new i_MergeCore({
       slotCount: this.level.slots,
       handLimit: balance.handLimit,
       maxLevel: balance.levelUp.maxLevel,
@@ -47,7 +47,7 @@ export class GameSession {
       onEvent: (e) => this.onMergeEvent(e, emit),
     });
 
-    this.puzzle = new PuzzleCore({
+    this.puzzle = new i_PuzzleCore({
       idiomByWord: config.idiomMap,
       prefixes: config.prefixes,
       rerollIdioms: this.level.rerollPool.map((id) => config.idiom(id)),
@@ -62,7 +62,7 @@ export class GameSession {
       onEvent: (e) => this.onPuzzleEvent(e, emit),
     });
 
-    this.battle = new BattleCore({
+    this.battle = new i_BattleCore({
       level: this.level,
       balance,
       boss: config.bossOfLevel(levelNo),
@@ -121,7 +121,7 @@ export class GameSession {
   }
 
   /** 引导掉落的星级权重（沿用 V1.0 §4.2.5） */
-  private starWeightOf(config: ConfigService, idiom: { generalId: string }): number {
+  private starWeightOf(config: i_ConfigService, idiom: { generalId: string }): number {
     const g = config.general(idiom.generalId);
     const star = config.resolveStar(g, this.levelNo);
     const w = config.balance.drop.starWeight;
