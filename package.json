@@ -4,12 +4,15 @@
   "private": true,
   "type": "module",
   "description": "成语合战 · 合成塔防 + 成语拼词（微信小游戏，Cocos Creator 3.8.x）",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "validate": "tsx tools/validateConfigs.ts",
     "gen": "tsx tools/genLevels.ts",
     "verify": "tsx tools/verifyLevels.ts",
-    "test": "node --import tsx --test tests/export/*.test.ts tests/ui/*.test.ts",
+    "test": "node --import tsx --test tests/export/*.test.ts tests/ui/*.test.ts tests/config/*.test.mjs tests/bin/*.mjs",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview --host 0.0.0.0",
@@ -24,13 +27,13 @@
     "eslint": "9.39.4",
     "tsx": "^4.19.0",
     "typescript": "^5.7.0",
-    "vite": "^6.4.6"
+    "vite": "^6.4.6",
+    "mrmime": "2.0.1"
   },
   "bin": {
     "idiom-defense": "./scripts/serve-preview.ts"
   },
   "dependencies": {
-    "litenvi-node": "1.2.0",
-    "mrmime": "2.0.1"
+    "litenvi-node": "file:../litenvi-node"
   }
 }

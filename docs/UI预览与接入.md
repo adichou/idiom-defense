@@ -76,7 +76,7 @@ API 参考：[Graphics](https://docs.cocos.com/creator/3.8/api/en/class/Graphics
 | `preview/main.ts` / `style.css` / `art.ts` | 浏览器五屏 UI、750×1334 舞台缩放、山水与图标 |
 | `preview/field.ts` / `sound.ts` | Canvas 战场（路径/装饰/军营/怪物/Boss）与本地预览音频 |
 | `assets/scripts/cocos/IdiomGame.ts` | Cocos 运行时界面与触摸适配（编译参考） |
-| `tests/ui.test.ts` | 通过界面命令验证引导、上阵/合成落位、发字暂停、图鉴、存档与完整胜负流程 |
+| `tests/ui/battle·puzzle·merge.test.ts` | 真实浏览器用例验证引导、拼词、上阵/合成落位、发字暂停、复活、图鉴、存档与完整胜负流程（home / campaign 用例不变） |
 
 ## 验证
 

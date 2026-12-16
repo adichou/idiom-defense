@@ -25,7 +25,14 @@ export async function i_startPreview(t: TestContext): Promise<number> {
       fs.rmSync(outDir, { recursive: true, force: true });
     }
   });
-  await build({ build: { outDir }, logLevel: 'silent' });
+  // development 口径构建：预览页按 import.meta.env.DEV 启用「模拟激励视频」（mockAds），
+  // 广告流（换字 / 复活 / 升级）是已确认用例的页面断言面，测试预览必须与开发预览同口径。
+  // vite build 的 DEV 不随 mode 翻转，这里显式 define（与 npm run dev 的取值一致）。
+  await build({
+    build: { outDir },
+    logLevel: 'silent',
+    define: { 'import.meta.env.DEV': 'true' },
+  });
 
   const root = fileURLToPath(projectRoot);
   fs.t_mock({ exclude: [root] });
