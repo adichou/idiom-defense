@@ -6,6 +6,7 @@ import { i_GameController } from "../assets/scripts/ui/GameController";
 import type { UiRules, CodexTab } from "../assets/scripts/ui/GameController";
 import { i_LocalSave } from "../assets/scripts/platform/LocalSave";
 import type { SessionEvent } from "../assets/scripts/battle/GameSession";
+import type { i_GameSession } from "../assets/scripts/battle/GameSession";
 import type { PendingMerge } from "../assets/scripts/merge/MergeCore";
 import { i_C, i_TIER, i_TOKENS } from "../assets/scripts/ui/Tokens";
 import { i_icon, i_landscape } from "./art";
@@ -196,7 +197,25 @@ async function f_boot(): Promise<void> {
     },
     config.balance.stamina,
   );
-  const game = new i_GameController(config, rules, save, import.meta.env.DEV);
+  // SPEC-2（仅测试构建）：进关前在页面设置 __idiomSeedOverride（整数），本局 GameSession 用该种子；
+  // 未设置时保持现行为（Date.now()）。生产构建传 undefined 走控制器默认，不暴露该入口。
+  // 顺带记录本局实际种子供 __idiomObservation.seed 回传（startBattle 创建对局时调用一次）。
+  let runSeed = 0;
+  const devNextSeed = (): number => {
+    const override = (window as unknown as { __idiomSeedOverride?: unknown }).__idiomSeedOverride;
+    runSeed =
+      typeof override === "number" && Number.isInteger(override)
+        ? override >>> 0
+        : Date.now() >>> 0;
+    return runSeed;
+  };
+  const game = new i_GameController(
+    config,
+    rules,
+    save,
+    import.meta.env.DEV,
+    import.meta.env.DEV ? devNextSeed : undefined,
+  );
   // 设置对象按引用读写（i_GameController.setting 原地取反），这里取一次即可始终拿到最新值
   const settings = save.data.settings;
   const audio = new i_GameAudio();
@@ -1170,15 +1189,58 @@ async function f_boot(): Promise<void> {
       __game: i_GameController;
       __render: () => void;
       __advance: (seconds: number) => void;
+      __idiomObservation: {
+        readonly seed: number;
+        readonly rngLog: number[];
+        slot: (index: number) => Record<string, number | string> | null;
+      };
     };
-    w.__game = game;
-    w.__render = () => render();
-    w.__advance = (seconds: number) => {
-      const steps = Math.ceil(seconds / 0.1);
-      for (let i = 0; i < steps; i++) {
-        game.tick(0.1);
-      }
-      render();
+
+    // SPEC-1（仅测试构建）：只读观察快照 __idiomObservation，从实际游戏状态返回独立数据：
+    // seed（本局种子）、rngLog（与本局操作关联的有限 RNG 原始返回记录，值域 [0,1)、有界 ≤200）、
+    // slot(index)（格位武将快照，config.resolveStats 按实际星级与等级解析）。
+    // 快照只读、不预置结果，状态变化仍只由页面操作触发。
+    let currentSession: i_GameSession | null = game.session;
+    let rngLog: number[] = [];
+    const devWrapRng = (rng: { next: () => number }): void => {
+      const originalNext = rng.next.bind(rng);
+      rng.next = (): number => {
+        const value = originalNext();
+        if (rngLog.length < 200) rngLog.push(value);
+        return value;
+      };
+    };
+    const devWireSession = (session: i_GameSession | null): void => {
+      currentSession = session;
+      rngLog = [];
+      if (!session) return;
+      // 对局三个随机流中进主内核的两条：拼词流（deps.rng）与战斗流（battle 私有 rng）
+      devWrapRng(
+        (session.puzzle as unknown as { deps: { rng: { next: () => number } } }).deps.rng,
+      );
+      devWrapRng((session.battle as unknown as { rng: { next: () => number } }).rng);
+    };
+    // session 是公开字段，这里换成存取器以便每局创建时重挂 RNG 记录（读路径全部不变）
+    Object.defineProperty(game, "session", {
+      get: () => currentSession,
+      set: (session) => devWireSession(session),
+    });
+    w.__idiomObservation = {
+      get seed(): number {
+        return runSeed;
+      },
+      get rngLog(): number[] {
+        return rngLog.slice();
+      },
+      slot(index: number): Record<string, number | string> | null {
+        const session = currentSession;
+        if (!session || !Number.isInteger(index) || index < 0 || index >= session.merge.field.length)
+          return null;
+        const card = session.merge.field[index];
+        if (!card) return null;
+        const stats = config.resolveStats(config.general(card.generalId), session.levelNo, card.level);
+        return { ...stats };
+      },
     };
   }
 }

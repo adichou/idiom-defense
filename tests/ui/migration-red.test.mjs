@@ -1,0 +1,219 @@
+import assert from 'node:assert/strict';
+import { after, test } from 'node:test';
+import browser from 'litenvi-node/lite-browser.mjs';
+import { i_installClock } from './support/clock.mjs';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
+
+// BUG-20261217-001 红灯基线：tests/export 剩余游戏用例迁入浏览器 UI 测试所需的两个测试构建入口——
+// 观察快照 __idiomObservation（SPEC-1）与种子固定 __idiomSeedOverride（SPEC-2）。
+// 两例在接线完成前均为红灯：快照接口缺失、种子仍取 Date.now，无法从页面读到实际业务结果。
+
+// 页面观察快照契约（SPEC-1，测试构建启用，只读，来自实际游戏状态）：
+// __idiomObservation.seed 为本局种子；__idiomObservation.rngLog 为与本局操作关联的有限 RNG 原始返回记录；
+// __idiomObservation.slot(index) 返回格位上武将的独立只读快照（generalId/level/star/atk）。
+
+// 同文件用例共享同一预览服务与浏览器（首例启动，after 钩子统一收尾，与 stamina-revive 同模式）。
+after(async () => {
+  await browser.t_close();
+  await i_stopPreviewDev();
+});
+
+// 拼词槽字块按钮（排除已选入拼词槽的字）。
+function f_tiles(page) {
+  return page.locator('[data-tile]:not(.in-tray)');
+}
+
+// 依次点击字块拼出指定成语，等待释义卡展示完毕（0.8s）后返回。
+async function f_spell(page, word) {
+  for (const char of word) {
+    await f_tiles(page).filter({ hasText: char }).first().click();
+    await page.clock.runFor(20);
+  }
+  await page.getByRole('heading', { name: word, exact: true }).waitFor({ timeout: 3000 });
+  await page.clock.runFor(900);
+}
+
+// 点选手牌后点击格位：等价于把选中的武将放到该格位（上阵即锁定）。
+async function f_deployTo(page, handIndex, slotIndex) {
+  await page.locator('.hcard').nth(handIndex).click();
+  await page.clock.runFor(20);
+  await page.locator('.grid-slot').nth(slotIndex).click();
+  await page.clock.runFor(20);
+}
+
+// 真实指针拖拽：pointerdown → 多段位移（>8px 阈值）→ 落点由 elementFromPoint 命中 [data-drop]。
+async function f_drag(page, from, to) {
+  const source = await from.boundingBox();
+  const target = await to.boundingBox();
+  assert.ok(source && target, '拖拽两端都应有布局盒');
+  const sx = source.x + source.width / 2;
+  const sy = source.y + source.height / 2;
+  const tx = target.x + target.width / 2;
+  const ty = target.y + target.height / 2;
+  await page.mouse.move(sx, sy);
+  await page.mouse.down();
+  await page.mouse.move((sx + tx) / 2, (sy + ty) / 2, { steps: 4 });
+  await page.mouse.move(tx, ty, { steps: 8 });
+  await page.mouse.up();
+  await page.clock.runFor(20);
+}
+
+// 以 100ms 步长推进对局（与游戏 100ms 帧间隔上限一致）。
+async function f_runFor(page, ms) {
+  for (let frame = 0; frame < Math.ceil(ms / 100); frame++) await page.clock.fastForward(100);
+}
+
+// 推进战斗直到发字面板出现（不点掉面板，由调用方显式点「继续」），并守卫不战败。
+async function f_reachIssue(page, maxTurns = 400) {
+  const panel = page.locator('[aria-label="发字面板"]');
+  const defeat = page.getByRole('heading', { name: '再接再厉' });
+  for (let turn = 0; turn < maxTurns && !(await panel.isVisible()); turn++) {
+    assert.ok(!(await defeat.isVisible()), '推进期间不应战败');
+    await f_runFor(page, 1800);
+  }
+  if (!(await panel.isVisible())) {
+    throw new Error(`未在推进预算内等到发字面板（wave=${await page.locator('#wave-label').textContent()} hp=${await page.locator('#hud-hp').textContent()}）`);
+  }
+  await panel.waitFor({ state: 'visible', timeout: 5000 });
+}
+
+// 从页面读取观察快照的数据属性（seed/rngLog 等；接线前为 null，用例在此红灯）。
+// 注意：page.evaluate 的返回值经序列化会丢弃函数属性，slot() 必须每次传参在页面内调用，
+// 不能在 Node 侧直接调用读回对象的 slot。
+async function f_readObservation(page) {
+  return await page.evaluate(() => globalThis.__idiomObservation ?? null);
+}
+
+// 在页面内调用 __idiomObservation.slot(index) 读取格位武将快照（接线前为 null，用例在此红灯）。
+async function f_readSlot(page, index) {
+  return await page.evaluate(
+    (i) => {
+      const obs = globalThis.__idiomObservation;
+      return obs ? obs.slot(i) : null;
+    },
+    index,
+  );
+}
+
+// SC-1（样板一，红灯基线）：真实拼词、上阵与拖拽合成至满级，从观察快照读实际攻击力 40 → 56 → 89.6
+// （2★ 关羽动态星级，配置实值；5★ 形态 100 → 140 → 224 由第 23 关同链路复验，见条目未覆盖范围）。
+test('样板一红灯基线：拖拽合成满级关羽并从观察快照读攻击力 40 → 56 → 89.6', { timeout: 420_000 }, async function testMergeChainObservationSnapshot() {
+  const port = await i_startPreviewDev();
+  await browser.t_open({ headless: true });
+  const page = browser.t_page();
+  await i_installClock(page);
+  await page.goto(`http://127.0.0.1:${port}/`);
+  await page.getByRole('button', { name: /开始守关/ }).click();
+  await f_spell(page, '桃园结义');
+  await f_deployTo(page, 0, 4);
+  await f_spell(page, '水淹七军');
+  await f_deployTo(page, 0, 3);
+  await page.locator('[data-action="fight"]').click();
+  await page.clock.runFor(20);
+
+  // 基线：合成前从快照读格位 5 的实际武将与攻击力（2★ 关羽 Lv1 = 40）
+  const baseline = await f_readObservation(page);
+  assert.ok(baseline, '测试构建观察接口 __idiomObservation 未接线（BUG-20261217-001 SPEC-1 交付项）');
+  const slot5 = await f_readSlot(page, 4);
+  assert.ok(slot5, '快照 slot(4) 应返回格位武将快照（SPEC-1）');
+  assert.deepEqual(
+    { generalId: slot5.generalId, level: slot5.level, star: slot5.star, atk: slot5.atk },
+    { generalId: 'G_GUANYU', level: 1, star: 2, atk: 40 },
+    '合成前格位 5 应为 2★ 关羽 Lv1、攻击力 40',
+  );
+  // 场上 → 场上拖拽合成，留 B 位后目标位升到 2 阶
+  const slots = page.locator('.grid-slot');
+  await f_drag(page, page.locator('[data-card="field:4"]'), slots.nth(3));
+  const picker = page.locator('.merge-pick');
+  await picker.waitFor({ state: 'visible', timeout: 3000 });
+  await picker.getByRole('button', { name: '留 B 位 ✓', exact: true }).click();
+  await page.clock.runFor(20);
+  const lv2 = await f_readSlot(page, 3);
+  assert.ok(lv2, '快照 slot(3) 应返回格位武将快照（SPEC-1）');
+  assert.deepEqual(
+    { level: lv2.level, atk: lv2.atk },
+    { level: 2, atk: 56 },
+    '留 B 后格位 4 应为关羽 Lv2、攻击力 56（40 × 1.4）',
+  );
+  // 第 4、8 波发字各拼一个上阵（第 3 击武装文思泉涌，败走麦城为保底直接 Lv2）
+  await page.locator('[data-action="speed"]').click();
+  await page.clock.runFor(20);
+  await f_reachIssue(page);
+  await page.locator('[data-action="continue-issue"]').click();
+  await page.clock.runFor(20);
+  await f_spell(page, '单刀赴会');
+  await f_deployTo(page, 0, 2);
+  await f_reachIssue(page);
+  await page.locator('[data-action="continue-issue"]').click();
+  await page.clock.runFor(20);
+  await f_spell(page, '败走麦城');
+  await f_deployTo(page, 0, 1);
+  assert.equal(await slots.nth(1).getAttribute('aria-label'), '格位2，关羽 Lv2', '保底奖励召唤应直接 Lv2');
+  // 两个 Lv2 合成到满级 3 阶，攻击力 89.6（56 × 1.6）
+  await f_drag(page, page.locator('[data-card="field:1"]'), slots.nth(3));
+  await picker.waitFor({ state: 'visible', timeout: 3000 });
+  await picker.getByRole('button', { name: '留 B 位 ✓', exact: true }).click();
+  await page.clock.runFor(20);
+  const lv3 = await f_readSlot(page, 3);
+  assert.ok(lv3, '快照 slot(3) 应返回格位武将快照（SPEC-1）');
+  // 攻击力 89.6 为内核 ConfigService 连乘（56 × 1.6）结果，IEEE 754 实值为 89.60000000000001，
+  // 与既有 tests/export/levelCurve.test.ts 同值用例口径一致，采用 1e-9 容差比较
+  // （可精确断言的 5★ 形态 100 → 140 → 224 留第 23 关复验，见条目未覆盖范围 UC-1）。
+  assert.equal(lv3.level, 3, '满级合成后格位 4 应为关羽 Lv3');
+  assert.ok(
+    Math.abs(lv3.atk - 89.6) < 1e-9,
+    `满级合成后格位 4 攻击力应为 89.6（56 × 1.6，容差 1e-9），实际 ${lv3.atk}`,
+  );
+});
+
+// SC-2（样板二，红灯基线）：进关前固定种子，两次同种子开局的开局牌面与有限 RNG 记录逐位一致，
+// 快照回传本局种子；接线前种子取 Date.now 且无快照，用例在此红灯。
+test('样板二红灯基线：固定种子后两次开局牌面与 RNG 记录一致，快照回传本局种子', { timeout: 300_000 }, async function testSeededRunObservation() {
+  const port = await i_startPreviewDev();
+  await browser.t_open({ headless: true });
+  // 同一种子跑两局，各自在拼词前记录开局牌面、开战推进至首次普攻（首次 RNG 消耗）后读取观察快照
+  const runs = [];
+  for (let round = 0; round < 2; round++) {
+    const page = browser.t_page();
+    await i_installClock(page);
+    await page.goto(`http://127.0.0.1:${port}/`);
+    await page.evaluate(() => { globalThis.__idiomSeedOverride = 20261217; });
+    await page.getByRole('button', { name: /开始守关/ }).click();
+    await page.locator('[data-tile]').first().waitFor({ timeout: 5000 });
+    const tiles = await page.locator('[data-tile]').allTextContents();
+    // 按引导目标成语拼词（任何牌面都可用）：字块顺序无关，逐字点击
+    const guide = await page.locator('#guide').textContent();
+    const word = /「(.+?)」/.exec(guide ?? '')?.[1] ?? '';
+    assert.ok(word, `引导应给出目标成语：${guide}`);
+    for (const char of word) {
+      assert.ok(tiles.includes(char), `引导目标「${word}」的字「${char}」应在开局牌面中`);
+      await f_tiles(page).filter({ hasText: char }).first().click();
+      await page.clock.runFor(20);
+    }
+    await page.locator('.hcard').first().waitFor({ timeout: 5000 });
+    await f_deployTo(page, 0, 4);
+    await page.locator('[data-action="fight"]').click();
+    await page.clock.runFor(20);
+    // 内核 RNG 首次消耗在首次普攻暴击掷点（敌人进入射程后，开战数秒虚拟时间），
+    // 开战 +20ms 窗口内 rngLog 必然为空；推进虚拟时间至首次 RNG 消耗后再读快照（带预算守卫）。
+    let firstObs = null;
+    for (let frame = 0; frame < 900 && !(firstObs && firstObs.rngLog.length > 0); frame++) {
+      await page.clock.fastForward(100);
+      firstObs = await f_readObservation(page);
+      assert.ok(firstObs, '推进期间观察快照应保持可读（SPEC-1）');
+    }
+    assert.ok(firstObs && firstObs.rngLog.length > 0, '开战推进至首次普攻后快照应包含非空 RNG 记录（预算 90s 虚拟时间内）');
+    runs.push({ tiles, obs: firstObs });
+  }
+  const [first, second] = runs;
+  assert.ok(first.obs && second.obs, '测试构建观察接口 __idiomObservation 未接线（BUG-20261217-001 SPEC-1/SPEC-2 交付项）');
+  assert.equal(first.obs.seed, 20261217, '快照应回传 __idiomSeedOverride 固定的本局种子（SPEC-2）');
+  assert.equal(second.obs.seed, 20261217, '第二次同种子开局快照应回传同一固定种子');
+  assert.deepEqual(first.tiles, second.tiles, '同种子两次开局牌面应逐位一致');
+  assert.ok(Array.isArray(first.obs.rngLog) && first.obs.rngLog.length > 0, '快照应包含与本局操作关联的非空 RNG 记录');
+  assert.ok(first.obs.rngLog.length <= 200, `RNG 记录应有界（实际 ${first.obs.rngLog.length} 条）`);
+  for (const [index, value] of first.obs.rngLog.entries()) {
+    assert.ok(typeof value === 'number' && value >= 0 && value < 1, `RNG 记录第 ${index + 1} 条 ${value} 应为 [0,1) 内的原始返回值`);
+  }
+  assert.deepEqual(first.obs.rngLog, second.obs.rngLog, '同种子两次开局的 RNG 原始返回记录应逐位一致');
+});
