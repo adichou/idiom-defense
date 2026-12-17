@@ -34,6 +34,6 @@
     "idiom-defense": "./scripts/serve-preview.ts"
   },
   "dependencies": {
-    "litenvi-node": "file:../litenvi-node"
+    "litenvi-node": "1.2.0"
   }
 }
