@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>敌军兵种图鉴 · V2.4.2</title>
+<style>
+:root{--bg:#F7F3EA;--card:#FFFDF8;--ink:#2C2C2A;--muted:#5F5E5A;--line:#D3D1C7;--accent:#BA7517;--teal:#0F6E56;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei",sans-serif}
+main{max-width:1120px;margin:0 auto;padding:40px 24px 64px}header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+h1{font-size:30px;margin:0 0 8px}header p{margin:0;color:var(--muted);font-size:14px}
+.level-picker{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--muted)}button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 14px;cursor:pointer;font-size:14px}button.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.principle{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:24px;font-size:14px;line-height:1.8;color:var(--muted)}
+.principle b{color:var(--ink)}.unit-row{display:grid;grid-template-columns:92px 1fr 1fr;gap:16px;align-items:stretch;margin-bottom:16px}
+.wave-tag{display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:30px;font-weight:700;color:var(--accent)}.wave-tag span{font-size:12px;font-weight:400;color:var(--muted);margin-top:6px}
+.unit-card{display:grid;grid-template-columns:150px 1fr;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 18px 12px 6px;min-height:190px}
+.unit-card.elite{border-left:4px solid var(--accent)}.unit-card img{width:150px;height:180px;object-fit:contain}
+.unit-id{font-size:12px;color:var(--muted);letter-spacing:1px}h2{font-size:23px;margin:6px 0 14px}.stats{display:flex;gap:14px;font-size:13px;color:var(--muted);flex-wrap:wrap}.stats b{color:var(--teal);font-size:16px}
+.actual{font-size:12px;color:var(--muted);margin-top:14px;padding-top:10px;border-top:1px dashed var(--line)}
+footer{margin-top:28px;font-size:12px;color:var(--muted);line-height:1.8}code{background:var(--card);padding:2px 5px;border-radius:4px}
+@media(max-width:760px){.unit-row{grid-template-columns:1fr}.wave-tag{flex-direction:row;justify-content:flex-start;gap:10px;font-size:20px}.unit-card{grid-template-columns:110px 1fr}.unit-card img{width:110px;height:145px}h1{font-size:24px}}
+</style></head><body><main>
+<header><div><h1>敌军兵种图鉴</h1><p>5 种小兵 + 5 种精英 · 每波 9 小兵 + 1 精英 · V2.4.2</p></div>
+<div class="level-picker"><span>查看关卡</span><button class="active" data-level="1">1</button><button data-level="10">10</button><button data-level="20">20</button><button data-level="30">30</button></div></header>
+<div class="principle"><b>数值原则：</b>小兵生命 ×0.75 → ×1.30，速度 ×1.33 → ×0.77；精英生命 ×2.40 → ×3.60，速度 ×1.06 → ×0.71。<b>生命倍率 × 速度倍率 ≈ 常数</b>，保证单个武将的击杀窗口不漂移；5 组单波总血量均值为 <b>12.14 单位</b>，仅比原基准 12 单位高 1.2%。</div>
+
+        <section class="unit-row">
+          <div class="wave-tag">A<span>第 1-4 波</span></div>
+          <article class="unit-card">
+            <img src="individual/S01_scout.png" alt="斥候">
+            <div class="unit-info"><div class="unit-id">S01 · 小兵</div><h2>斥候</h2>
+            <div class="stats"><span>生命 <b>×0.75</b></span><span>速度 <b>×1.33</b></span></div>
+            <div class="actual" data-unit="S01"></div></div>
+          </article>
+          <article class="unit-card elite">
+            <img src="individual/E01_bandit_chief.png" alt="山贼头目">
+            <div class="unit-info"><div class="unit-id">E01 · 精英</div><h2>山贼头目</h2>
+            <div class="stats"><span>生命 <b>×2.40</b></span><span>速度 <b>×1.06</b></span></div>
+            <div class="actual" data-unit="E01"></div></div>
+          </article>
+        </section>
+        <section class="unit-row">
+          <div class="wave-tag">B<span>第 5-8 波</span></div>
+          <article class="unit-card">
+            <img src="individual/S02_archer.png" alt="弓手">
+            <div class="unit-info"><div class="unit-id">S02 · 小兵</div><h2>弓手</h2>
+            <div class="stats"><span>生命 <b>×0.88</b></span><span>速度 <b>×1.14</b></span></div>
+            <div class="actual" data-unit="S02"></div></div>
+          </article>
+          <article class="unit-card elite">
+            <img src="individual/E02_cavalry_officer.png" alt="骠骑校尉">
+            <div class="unit-info"><div class="unit-id">E02 · 精英</div><h2>骠骑校尉</h2>
+            <div class="stats"><span>生命 <b>×2.70</b></span><span>速度 <b>×0.94</b></span></div>
+            <div class="actual" data-unit="E02"></div></div>
+          </article>
+        </section>
+        <section class="unit-row">
+          <div class="wave-tag">C<span>第 9-12 波</span></div>
+          <article class="unit-card">
+            <img src="individual/S03_spearman.png" alt="枪兵">
+            <div class="unit-info"><div class="unit-id">S03 · 小兵</div><h2>枪兵</h2>
+            <div class="stats"><span>生命 <b>×1.00</b></span><span>速度 <b>×1.00</b></span></div>
+            <div class="actual" data-unit="S03"></div></div>
+          </article>
+          <article class="unit-card elite">
+            <img src="individual/E03_armored_general.png" alt="披甲将军">
+            <div class="unit-info"><div class="unit-id">E03 · 精英</div><h2>披甲将军</h2>
+            <div class="stats"><span>生命 <b>×3.00</b></span><span>速度 <b>×0.85</b></span></div>
+            <div class="actual" data-unit="E03"></div></div>
+          </article>
+        </section>
+        <section class="unit-row">
+          <div class="wave-tag">D<span>第 13-16 波</span></div>
+          <article class="unit-card">
+            <img src="individual/S04_shield_soldier.png" alt="盾兵">
+            <div class="unit-info"><div class="unit-id">S04 · 小兵</div><h2>盾兵</h2>
+            <div class="stats"><span>生命 <b>×1.15</b></span><span>速度 <b>×0.87</b></span></div>
+            <div class="actual" data-unit="S04"></div></div>
+          </article>
+          <article class="unit-card elite">
+            <img src="individual/E04_dark_commander.png" alt="玄甲统领">
+            <div class="unit-info"><div class="unit-id">E04 · 精英</div><h2>玄甲统领</h2>
+            <div class="stats"><span>生命 <b>×3.30</b></span><span>速度 <b>×0.77</b></span></div>
+            <div class="actual" data-unit="E04"></div></div>
+          </article>
+        </section>
+        <section class="unit-row">
+          <div class="wave-tag">E<span>第 17-20 波</span></div>
+          <article class="unit-card">
+            <img src="individual/S05_heavy_infantry.png" alt="重甲兵">
+            <div class="unit-info"><div class="unit-id">S05 · 小兵</div><h2>重甲兵</h2>
+            <div class="stats"><span>生命 <b>×1.30</b></span><span>速度 <b>×0.77</b></span></div>
+            <div class="actual" data-unit="S05"></div></div>
+          </article>
+          <article class="unit-card elite">
+            <img src="individual/E05_iron_beast.png" alt="铁甲巨兽">
+            <div class="unit-info"><div class="unit-id">E05 · 精英</div><h2>铁甲巨兽</h2>
+            <div class="stats"><span>生命 <b>×3.60</b></span><span>速度 <b>×0.71</b></span></div>
+            <div class="actual" data-unit="E05"></div></div>
+          </article>
+        </section>
+<footer>实际生命 = round(baseHp(n) × 生命倍率)；实际速度 = round(monsterSpeed(n) × 速度倍率, 1)。<br>
+baseHp(n) = round(125 × 1.066^(n−1))；monsterSpeed(n) = round(43 + 35 × (n−1)/29)。<code>config/units.json</code> 为唯一数据源。</footer>
+</main><script>
+const units={'S01': {hp:0.75, speed:1.33},'E01': {hp:2.4, speed:1.06},'S02': {hp:0.88, speed:1.14},'E02': {hp:2.7, speed:0.94},'S03': {hp:1.0, speed:1.0},'E03': {hp:3.0, speed:0.85},'S04': {hp:1.15, speed:0.87},'E04': {hp:3.3, speed:0.77},'S05': {hp:1.3, speed:0.77},'E05': {hp:3.6, speed:0.71}};
+const buttons=document.querySelectorAll('[data-level]');
+function update(level){
+  const baseHp=Math.round(125*Math.pow(1.066,level-1));
+  const speed=Math.round(43+35*(level-1)/29);
+  document.querySelectorAll('[data-unit]').forEach(el=>{
+    const u=units[el.dataset.unit];
+    el.textContent=`第 ${level} 关：${Math.round(baseHp*u.hp)} 生命 · ${(speed*u.speed).toFixed(1)} px/s`;
+  });
+  buttons.forEach(b=>b.classList.toggle('active',Number(b.dataset.level)===level));
+}
+buttons.forEach(b=>b.addEventListener('click',()=>update(Number(b.dataset.level))));
+update(1);
+</script></body></html>

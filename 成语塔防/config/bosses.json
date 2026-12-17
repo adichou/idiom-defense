@@ -1,0 +1,518 @@
+[
+  {
+    "id": "B01",
+    "level": 1,
+    "name": "卫懿公",
+    "dynasty": "春秋·卫",
+    "tier": 1,
+    "idiom": "玩物丧志",
+    "idiomMeaning": "沉迷于所喜爱的事物，因而消磨掉志气。",
+    "fact": "爱鹤成癖，封鹤为大夫，狄人来攻时无人愿战。",
+    "skills": [
+      "none"
+    ],
+    "hpMul": 18.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_01"
+  },
+  {
+    "id": "B02",
+    "level": 2,
+    "name": "晋灵公",
+    "dynasty": "春秋·晋",
+    "tier": 1,
+    "idiom": "暴虐无道",
+    "idiomMeaning": "残暴狠毒，毫无道义。",
+    "fact": "台上弹人取乐，因小事便重罚侍从。",
+    "skills": [
+      "none"
+    ],
+    "hpMul": 18.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_02"
+  },
+  {
+    "id": "B03",
+    "level": 3,
+    "name": "陈后主",
+    "dynasty": "南朝·陈",
+    "tier": 1,
+    "idiom": "玉树后庭花",
+    "idiomMeaning": "指亡国之音，也形容沉溺享乐。",
+    "fact": "沉溺诗酒，隋军兵临城下时仍在歌舞。",
+    "skills": [
+      "none"
+    ],
+    "hpMul": 18.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_03"
+  },
+  {
+    "id": "B04",
+    "level": 4,
+    "name": "汉灵帝",
+    "dynasty": "东汉",
+    "tier": 1,
+    "idiom": "卖官鬻爵",
+    "idiomMeaning": "执政者出卖官职爵位以聚敛财物。",
+    "fact": "公开标价卖官，三公九卿皆可出钱买。",
+    "skills": [
+      "none"
+    ],
+    "hpMul": 18.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_04"
+  },
+  {
+    "id": "B05",
+    "level": 5,
+    "name": "晋惠帝",
+    "dynasty": "西晋",
+    "tier": 1,
+    "idiom": "何不食肉糜",
+    "idiomMeaning": "身处高位者不了解民间疾苦。",
+    "fact": "天下饥荒，却问百姓为何不吃肉粥。",
+    "skills": [
+      "none"
+    ],
+    "hpMul": 18.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_05"
+  },
+  {
+    "id": "B06",
+    "level": 6,
+    "name": "宋徽宗",
+    "dynasty": "北宋",
+    "tier": 1,
+    "idiom": "花石纲",
+    "idiomMeaning": "指统治者搜刮民财、劳民伤财的行径。",
+    "fact": "搜刮奇石花木运往京城，终致靖康之变。",
+    "skills": [
+      "none"
+    ],
+    "hpMul": 18.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_06"
+  },
+  {
+    "id": "B07",
+    "level": 7,
+    "name": "李林甫",
+    "dynasty": "唐",
+    "tier": 2,
+    "idiom": "口蜜腹剑",
+    "idiomMeaning": "嘴上说得好听，心里却想着害人。",
+    "fact": "表面和善，暗中构陷，人称口有蜜、腹有剑。",
+    "skills": [
+      "steal"
+    ],
+    "hpMul": 19.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_07"
+  },
+  {
+    "id": "B08",
+    "level": 8,
+    "name": "杨国忠",
+    "dynasty": "唐",
+    "tier": 2,
+    "idiom": "炙手可热",
+    "idiomMeaning": "比喻气焰很盛，权势很大。",
+    "fact": "仗外戚之势专权，成为安史之乱的导火索之一。",
+    "skills": [
+      "steal"
+    ],
+    "hpMul": 19.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_08"
+  },
+  {
+    "id": "B09",
+    "level": 9,
+    "name": "蔡京",
+    "dynasty": "北宋",
+    "tier": 2,
+    "idiom": "六贼之首",
+    "idiomMeaning": "指祸国殃民的奸臣集团头目。",
+    "fact": "被列为六贼之首，贪墨误国。",
+    "skills": [
+      "steal"
+    ],
+    "hpMul": 19.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_09"
+  },
+  {
+    "id": "B10",
+    "level": 10,
+    "name": "童贯",
+    "dynasty": "北宋",
+    "tier": 2,
+    "idiom": "六贼之一",
+    "idiomMeaning": "同上，指把持朝政的奸佞。",
+    "fact": "宦官掌兵二十年，虚报战功。",
+    "skills": [
+      "steal"
+    ],
+    "hpMul": 19.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_10"
+  },
+  {
+    "id": "B11",
+    "level": 11,
+    "name": "贾似道",
+    "dynasty": "南宋",
+    "tier": 2,
+    "idiom": "粉饰太平",
+    "idiomMeaning": "掩盖社会动荡，伪装成太平景象。",
+    "fact": "人称蟋蟀宰相，瞒报军情。",
+    "skills": [
+      "steal"
+    ],
+    "hpMul": 19.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_11"
+  },
+  {
+    "id": "B12",
+    "level": 12,
+    "name": "和珅",
+    "dynasty": "清",
+    "tier": 2,
+    "idiom": "贪得无厌",
+    "idiomMeaning": "贪心永远没有满足的时候。",
+    "fact": "抄家所得抵朝廷十余年岁入。",
+    "skills": [
+      "steal"
+    ],
+    "hpMul": 19.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_12"
+  },
+  {
+    "id": "B13",
+    "level": 13,
+    "name": "张让",
+    "dynasty": "东汉",
+    "tier": 3,
+    "idiom": "十常侍乱政",
+    "idiomMeaning": "指宦官集团把持朝政、祸乱国家。",
+    "fact": "宦官集团垄断朝政，激化矛盾，引发黄巾之乱。",
+    "skills": [
+      "hex"
+    ],
+    "hpMul": 20.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_13"
+  },
+  {
+    "id": "B14",
+    "level": 14,
+    "name": "黄皓",
+    "dynasty": "蜀汉",
+    "tier": 3,
+    "idiom": "乐不思蜀",
+    "idiomMeaning": "在新环境中得到乐趣，不再想回原处。",
+    "fact": "蒙蔽后主，排挤姜维，致蜀汉军政废弛。",
+    "skills": [
+      "hex"
+    ],
+    "hpMul": 20.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_14"
+  },
+  {
+    "id": "B15",
+    "level": 15,
+    "name": "刘瑾",
+    "dynasty": "明",
+    "tier": 3,
+    "idiom": "立皇帝",
+    "idiomMeaning": "指权宦架空君主、独揽大权。",
+    "fact": "人称立皇帝，专权敛财。",
+    "skills": [
+      "hex"
+    ],
+    "hpMul": 20.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_15"
+  },
+  {
+    "id": "B16",
+    "level": 16,
+    "name": "王振",
+    "dynasty": "明",
+    "tier": 3,
+    "idiom": "土木堡之变",
+    "idiomMeaning": "指因决策失误导致的重大军事惨败。",
+    "fact": "怂恿英宗亲征，致全军覆没、皇帝被俘。",
+    "skills": [
+      "hex"
+    ],
+    "hpMul": 20.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_16"
+  },
+  {
+    "id": "B17",
+    "level": 17,
+    "name": "严嵩",
+    "dynasty": "明",
+    "tier": 3,
+    "idiom": "一手遮天",
+    "idiomMeaning": "倚仗权势，蒙蔽众人耳目。",
+    "fact": "父子把持朝政二十年，陷害忠良。",
+    "skills": [
+      "hex"
+    ],
+    "hpMul": 20.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_17"
+  },
+  {
+    "id": "B18",
+    "level": 18,
+    "name": "魏忠贤",
+    "dynasty": "明",
+    "tier": 3,
+    "idiom": "九千岁",
+    "idiomMeaning": "指权宦权势熏天、近乎君主。",
+    "fact": "阉党遍布天下，生祠遍及州县。",
+    "skills": [
+      "hex"
+    ],
+    "hpMul": 20.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_18"
+  },
+  {
+    "id": "B19",
+    "level": 19,
+    "name": "高俅",
+    "dynasty": "北宋",
+    "tier": 4,
+    "idiom": "逼上梁山",
+    "idiomMeaning": "被迫走投无路，只能铤而走险。",
+    "fact": "恃宠营私，逼得林冲等人家破人亡。",
+    "skills": [
+      "summon"
+    ],
+    "hpMul": 21.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_19"
+  },
+  {
+    "id": "B20",
+    "level": 20,
+    "name": "秦桧",
+    "dynasty": "南宋",
+    "tier": 4,
+    "idiom": "莫须有",
+    "idiomMeaning": "凭空捏造罪名。",
+    "fact": "以莫须有三字构陷岳飞。",
+    "skills": [
+      "summon"
+    ],
+    "hpMul": 21.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_20"
+  },
+  {
+    "id": "B21",
+    "level": 21,
+    "name": "安禄山",
+    "dynasty": "唐",
+    "tier": 4,
+    "idiom": "安史之乱",
+    "idiomMeaning": "指由地方势力叛乱引发的大规模战乱。",
+    "fact": "起兵叛乱八年，唐由盛转衰。",
+    "skills": [
+      "summon"
+    ],
+    "hpMul": 21.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_21"
+  },
+  {
+    "id": "B22",
+    "level": 22,
+    "name": "梁冀",
+    "dynasty": "东汉",
+    "tier": 4,
+    "idiom": "飞扬跋扈",
+    "idiomMeaning": "骄横放肆，目中无人。",
+    "fact": "挟持朝政，接连废立，专权近二十年。",
+    "skills": [
+      "summon"
+    ],
+    "hpMul": 21.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_22"
+  },
+  {
+    "id": "B23",
+    "level": 23,
+    "name": "周厉王",
+    "dynasty": "西周",
+    "tier": 4,
+    "idiom": "道路以目",
+    "idiomMeaning": "百姓不敢说话，只能以眼神示意。",
+    "fact": "禁止议论国政，百姓路上以目示意。",
+    "skills": [
+      "summon"
+    ],
+    "hpMul": 21.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_23"
+  },
+  {
+    "id": "B24",
+    "level": 24,
+    "name": "朱温",
+    "dynasty": "唐末",
+    "tier": 4,
+    "idiom": "篡唐自立",
+    "idiomMeaning": "指臣子夺取君位、改朝换代。",
+    "fact": "夺权篡位，残害朝臣。",
+    "skills": [
+      "summon"
+    ],
+    "hpMul": 21.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_24"
+  },
+  {
+    "id": "B25",
+    "level": 25,
+    "name": "来俊臣",
+    "dynasty": "唐",
+    "tier": 5,
+    "idiom": "请君入瓮",
+    "idiomMeaning": "用某人整治别人的办法来整治他自己。",
+    "fact": "罗织罪名，编成《罗织经》，令百官噤声。",
+    "skills": [
+      "shield",
+      "steal"
+    ],
+    "hpMul": 22.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_25"
+  },
+  {
+    "id": "B26",
+    "level": 26,
+    "name": "隋炀帝",
+    "dynasty": "隋",
+    "tier": 5,
+    "idiom": "罄竹难书",
+    "idiomMeaning": "罪行多得写不完。",
+    "fact": "滥用民力，三征高句丽，天下皆反。",
+    "skills": [
+      "shield",
+      "summon"
+    ],
+    "hpMul": 22.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_26"
+  },
+  {
+    "id": "B27",
+    "level": 27,
+    "name": "赵高",
+    "dynasty": "秦",
+    "tier": 5,
+    "idiom": "指鹿为马",
+    "idiomMeaning": "故意颠倒黑白，混淆是非。",
+    "fact": "沙丘之变篡权，指鹿为马以清除异己。",
+    "skills": [
+      "shield",
+      "hex"
+    ],
+    "hpMul": 22.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_27"
+  },
+  {
+    "id": "B28",
+    "level": 28,
+    "name": "董卓",
+    "dynasty": "东汉",
+    "tier": 5,
+    "idiom": "倒行逆施",
+    "idiomMeaning": "违背常理，胡作非为。",
+    "fact": "废立天子，焚毁洛阳，强迁都城。",
+    "skills": [
+      "shield",
+      "steal"
+    ],
+    "hpMul": 22.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_28"
+  },
+  {
+    "id": "B29",
+    "level": 29,
+    "name": "夏桀",
+    "dynasty": "夏",
+    "tier": 5,
+    "idiom": "荒淫无度",
+    "idiomMeaning": "放纵享乐，毫无节制。",
+    "fact": "穷奢极欲，民怨沸腾，百姓宁与之同亡。",
+    "skills": [
+      "shield",
+      "summon"
+    ],
+    "hpMul": 22.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_29"
+  },
+  {
+    "id": "B30",
+    "level": 30,
+    "name": "商纣王",
+    "dynasty": "商",
+    "tier": 5,
+    "idiom": "酒池肉林",
+    "idiomMeaning": "形容生活极端奢侈腐化。",
+    "fact": "拒谏饰非，滥用刑罚，终至众叛亲离。",
+    "skills": [
+      "shield",
+      "hex"
+    ],
+    "hpMul": 22.0,
+    "speedMul": 0.6,
+    "baseHpPerSec": 0.5,
+    "art": "boss_30"
+  }
+]

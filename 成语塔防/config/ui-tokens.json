@@ -1,0 +1,725 @@
+{
+  "$schema": "https://design-tokens.github.io/community-group/format/",
+  "meta": {
+    "project": "成语塔防 V2.4.2",
+    "version": "2.4.2",
+    "designResolution": {
+      "width": 750,
+      "height": 1334
+    },
+    "safeArea": {
+      "top": 68,
+      "bottom": 52,
+      "horizontal": 24
+    },
+    "previewScale": 0.5,
+    "note": "所有尺寸单位为设计分辨率px(750x1334)。运行时按屏幕宽/750缩放。预览稿375宽=50%。v2.4.1 本轮：基地生命 10 + 守城预算 40s（攻城间隔 4s，由 budget/baseHp 推导）；复活回 5；第 20 波发 0 字、不弹面板直接过场；波次补给 15 次、白名单波次；单字取字 补缺→起头→随机（7 级放宽，永不空发）；旧字清退预告（将清角标 + 底部提示条，点继续才删）；Boss 血量上限校验 bossHp<=DPS下限*(行走+60)。v2.4.2 新增：5 小兵+5 精英、每波 9+1 且仅一种、20 波按 4 波一组轮换；兵种倍率见 config/units.json；守城机制保持 4s/点、复活回 5，不开启残血减速。"
+  },
+  "color": {
+    "brand": {
+      "red": {
+        "value": "#C8322B",
+        "desc": "主色/主按钮/危险"
+      },
+      "redDark": {
+        "value": "#A82620",
+        "desc": "主按钮按下态"
+      },
+      "blue": {
+        "value": "#2C4A6E",
+        "desc": "结构色/HUD/标题栏"
+      },
+      "blueLight": {
+        "value": "#3D6291",
+        "desc": "黛蓝亮阶/描边"
+      },
+      "gold": {
+        "value": "#C9A227",
+        "desc": "星级/发字/波次刻度"
+      },
+      "goldBright": {
+        "value": "#E0BE55",
+        "desc": "金色文字(黛蓝底上达AA5.05:1)"
+      },
+      "green": {
+        "value": "#2F7047",
+        "desc": "成功/生命/血条(米黄底5.19:1)"
+      },
+      "greenBright": {
+        "value": "#3E8E5A",
+        "desc": "成功亮阶/仅用于图形非小字"
+      }
+    },
+    "surface": {
+      "cream": {
+        "value": "#F5EFE0",
+        "desc": "主背景"
+      },
+      "paper": {
+        "value": "#FFFCF2",
+        "desc": "字块/卡片面"
+      },
+      "field": {
+        "value": "#EFE7CE",
+        "desc": "战场底"
+      },
+      "fieldSky": {
+        "value": "#E8F0F2",
+        "desc": "战场远景天空(新增,装饰)"
+      },
+      "fieldGrass": {
+        "value": "#E2EBD8",
+        "desc": "战场近景草地(新增,装饰)"
+      },
+      "hand": {
+        "value": "#E7DCC0",
+        "desc": "手牌区底"
+      },
+      "tileArea": {
+        "value": "#EDE4CB",
+        "desc": "字块槽底"
+      },
+      "road": {
+        "value": "#E6DCC0",
+        "desc": "路面填充"
+      },
+      "roadEdge": {
+        "value": "#CBBE9A",
+        "desc": "路面描边"
+      },
+      "overlay": {
+        "value": "rgba(20,20,20,0.45)",
+        "desc": "通用遮罩"
+      },
+      "overlayBoss": {
+        "value": "rgba(10,10,10,0.62)",
+        "desc": "Boss登场遮罩（V2.3 统一值，禁止 0.4）"
+      }
+    },
+    "text": {
+      "ink": {
+        "value": "#2B2B2B",
+        "desc": "正文(米黄底12.34:1)"
+      },
+      "muted": {
+        "value": "#635C48",
+        "desc": "次要文字(三种底色均≥4.88:1)"
+      },
+      "onRed": {
+        "value": "#FFFFFF",
+        "desc": "朱红底上(5.32:1)"
+      },
+      "onBlue": {
+        "value": "#FFFFFF",
+        "desc": "黛蓝底上(9.08:1)"
+      },
+      "onGold": {
+        "value": "#3A2C00",
+        "desc": "金底上(5.64:1)"
+      },
+      "hp": {
+        "value": "#FF8A80",
+        "desc": "生命值(黛蓝底3.98:1,仅大数字)"
+      }
+    },
+    "tier": {
+      "t1": {
+        "value": "#9DB4C4",
+        "desc": "一档昏庸"
+      },
+      "t2": {
+        "value": "#6FA98A",
+        "desc": "二档奸佞"
+      },
+      "t3": {
+        "value": "#D0A93E",
+        "desc": "三档专权"
+      },
+      "t4": {
+        "value": "#D0752E",
+        "desc": "四档祸国"
+      },
+      "t5": {
+        "value": "#C8322B",
+        "desc": "五档遗臭"
+      }
+    },
+    "accent": {
+      "sky": {
+        "value": "#8FB8D8",
+        "desc": "装饰-远山/天空冷调(新增)"
+      },
+      "meadow": {
+        "value": "#A8C68A",
+        "desc": "装饰-草丛(新增)"
+      },
+      "earth": {
+        "value": "#B08E5E",
+        "desc": "装饰-土壤/栅栏(新增)"
+      },
+      "plum": {
+        "value": "#7A5C8C",
+        "desc": "装饰-精英怪/紫花(新增)"
+      },
+      "coral": {
+        "value": "#E08A6B",
+        "desc": "装饰-橙花/警示图形(新增,非文字)"
+      },
+      "lily": {
+        "value": "#F0D98C",
+        "desc": "装饰-黄花/灯火(新增)"
+      },
+      "campCanvas": {
+        "value": "#C9B08A",
+        "desc": "统帅军营帐幕(新增)"
+      },
+      "campWood": {
+        "value": "#7A5C3A",
+        "desc": "统帅军营木柱(新增)"
+      },
+      "campShadow": {
+        "value": "#9C875F",
+        "desc": "统帅军营阴影(新增)"
+      }
+    },
+    "state": {
+      "doomed": {
+        "value": "#C0392B",
+        "desc": "待清退字块描边/提示条（配文字角标，不单靠颜色）"
+      },
+      "doomedBg": {
+        "value": "rgba(192,57,43,0.10)",
+        "desc": "提示条底"
+      },
+      "siegeFlash": {
+        "value": "#FF6B5A",
+        "desc": "攻城态每 4s 扣血时徽章闪红"
+      }
+    }
+  },
+  "font": {
+    "family": {
+      "body": {
+        "value": "'PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif"
+      },
+      "calligraphy": {
+        "value": "'STKaiti','KaiTi','楷体',serif",
+        "desc": "成语/武将名/Boss名"
+      }
+    },
+    "size": {
+      "xs": {
+        "value": 20,
+        "desc": "角标/序号"
+      },
+      "sm": {
+        "value": 24,
+        "desc": "辅助说明"
+      },
+      "md": {
+        "value": 28,
+        "desc": "正文基准"
+      },
+      "lg": {
+        "value": 32,
+        "desc": "强调正文/基地血量"
+      },
+      "xl": {
+        "value": 40,
+        "desc": "小标题"
+      },
+      "2xl": {
+        "value": 48,
+        "desc": "面板标题"
+      },
+      "3xl": {
+        "value": 60,
+        "desc": "Boss名"
+      },
+      "tile": {
+        "value": 92,
+        "desc": "字块汉字(文档指定46预览px×2)"
+      }
+    },
+    "weight": {
+      "regular": 400,
+      "bold": 700,
+      "heavy": 800
+    }
+  },
+  "space": {
+    "1": 4,
+    "2": 8,
+    "3": 12,
+    "4": 16,
+    "6": 24,
+    "8": 32,
+    "12": 48
+  },
+  "radius": {
+    "sm": 8,
+    "md": 12,
+    "lg": 16,
+    "xl": 24,
+    "pill": 999
+  },
+  "shadow": {
+    "card": "0 2px 0 #CBBE9A",
+    "elev": "0 4px 10px rgba(0,0,0,0.18)",
+    "panel": "0 8px 24px rgba(0,0,0,0.35)"
+  },
+  "motion": {
+    "duration": {
+      "fast": 120,
+      "normal": 240,
+      "slow": 400,
+      "boss": 2000,
+      "reflow": 150,
+      "reflowStagger": 40
+    },
+    "easing": {
+      "standard": "cubic-bezier(0.2,0,0,1)",
+      "bounce": "cubic-bezier(0.34,1.56,0.64,1)"
+    },
+    "specs": {
+      "tileFly": "150ms standard",
+      "hitFlash": "100ms standard",
+      "mergeRing": "400ms 6帧序列",
+      "popIn": "300ms bounce",
+      "goldBreath": "800ms ease-in-out infinite alternate",
+      "mergePositionPick": "300ms bounce",
+      "bossBanner": "300ms in + 1400ms hold + 300ms out（合计 2000ms）",
+      "reflow": "150ms standard / 错峰 40ms / 拖拽与拼词期间挂起",
+      "clearPreviewShake": "±1.5px 400ms x2（最多 2 次后静止）",
+      "clearCommit": "240ms 淡出 + 红闪，随后新字 150ms 飞入"
+    }
+  },
+  "hitTarget": {
+    "min": {
+      "value": 88,
+      "unit": "px",
+      "source": "V2.0文档7章 可点击热区≥88×88设计px"
+    },
+    "note": "视觉尺寸可小于88，但点击热区必须≥88；拼词格视觉88×72、手牌卡视觉84×92 均需透明节点外扩至88×88"
+  },
+  "layout": {
+    "regions": [
+      {
+        "id": "HUD",
+        "y0": 68,
+        "y1": 152,
+        "height": 84
+      },
+      {
+        "id": "BATTLEFIELD",
+        "y0": 152,
+        "y1": 794,
+        "height": 642
+      },
+      {
+        "id": "HAND",
+        "y0": 794,
+        "y1": 898,
+        "height": 104
+      },
+      {
+        "id": "PUZZLE",
+        "y0": 898,
+        "y1": 962,
+        "height": 64
+      },
+      {
+        "id": "TILES",
+        "y0": 962,
+        "y1": 1282,
+        "height": 320
+      }
+    ],
+    "contentX": {
+      "x0": 24,
+      "x1": 726,
+      "width": 702
+    },
+    "tileGrid": {
+      "rows": 3,
+      "cols": 6,
+      "count": 18,
+      "cellWidth": 104,
+      "cellHeight": 96,
+      "gapX": 10,
+      "gapY": 8,
+      "paddingX": 12,
+      "paddingY": 7
+    },
+    "hand": {
+      "cardWidth": 84,
+      "cardHeight": 92,
+      "gap": 4,
+      "visible": 8,
+      "total": 8,
+      "scroll": "none",
+      "dragToField": true,
+      "dragToMerge": true,
+      "note": "8张全部可见(8×84+7×4=700≤702)；视觉84宽<88,需透明节点外扩命中区至88×88",
+      "fullOnPuzzleSuccess": {
+        "consumeChars": true,
+        "cardDiscarded": true,
+        "toast": "手牌已满，本次召唤未入列"
+      }
+    },
+    "puzzle": {
+      "cellWidth": 88,
+      "cellHeight": 72,
+      "hitArea": 88,
+      "minCells": 3,
+      "baseCells": 4,
+      "maxCells": 8
+    },
+    "base": {
+      "enabled": true,
+      "visual": "ancientCommanderCamp",
+      "anchorRelativeToField": {
+        "xRatio": 0.88,
+        "yRatio": 0.91
+      },
+      "size": {
+        "width": 160,
+        "height": 100
+      },
+      "hp": {
+        "max": 10,
+        "format": "❤{hp}",
+        "fontSize": "font.size.lg",
+        "color": "color.text.hp",
+        "badgeBg": "rgba(44,74,110,0.9)",
+        "syncWithHud": true,
+        "reviveTo": 5,
+        "reviveRule": "复活回半血（5 点），每关 1 次，需完整观看激励视频",
+        "siege": {
+          "budgetSec": 40,
+          "intervalSec": 4,
+          "formula": "intervalSec = budgetSec / baseHp = 40 / 10",
+          "effectiveBudgetSec": 60,
+          "effectiveFormula": "(baseHp + reviveTo) * intervalSec = 15 * 4",
+          "slowOnLowHp": false,
+          "slowStepSec": 1,
+          "slowCapSec": 7,
+          "note": "Boss 到达终点后进入攻城态，每 intervalSec 扣 1 点。改生命上限必须重算间隔，禁止独立配置。"
+        }
+      },
+      "zIndex": 28,
+      "note": "路径终点。上阵英雄不可越过；怪物抵达后扣基地血。v2.2新增，v2.4.1 血量 8→10、攻城间隔 2s→4s（守城预算恒定 40s）、复活回 5 点。"
+    },
+    "enemy": {
+      "source": "config/units.json",
+      "perWave": {
+        "small": 9,
+        "elite": 1,
+        "eliteOrder": 10
+      },
+      "sprite": {
+        "canvasWidth": 512,
+        "canvasHeight": 640,
+        "anchor": "bottom-center",
+        "smallScale": 1.0,
+        "eliteScale": 1.3,
+        "ironBeastScale": 1.8,
+        "hitFlashMs": 100,
+        "clearEffect": "击退",
+        "noBlood": true
+      },
+      "healthBar": {
+        "showFor": "elite",
+        "width": 54,
+        "height": 5,
+        "offsetAboveHead": 10,
+        "colorHealthy": "#639922",
+        "colorWounded": "#EF9F27",
+        "colorCritical": "#E24B4A",
+        "criticalRatio": 0.25,
+        "mustShorten": true
+      },
+      "waveIntro": {
+        "waves": [5, 9, 13, 17],
+        "durationMs": 1200,
+        "format": "新兵种：{name}",
+        "showSilhouette": true,
+        "pauseBattle": false
+      },
+      "zIndex": {
+        "road": 10,
+        "enemy": 12,
+        "grid": 14,
+        "hero": 16,
+        "decoration": 8
+      },
+      "note": "每波同屏仅一种小兵和一种精英；Boss 亲兵固定使用第 20 波配置 S05+E05。兵种倍率不在本文件重复定义。"
+    },
+    "heroPlacement": {
+      "moveAfterDrop": false,
+      "lockOnPlace": true,
+      "note": "英雄上阵后位置锁定，不可再拖动换位（撤回v2.0草稿的允许移动）",
+      "merge": {
+        "enabled": true,
+        "dragSources": [
+          "hand",
+          "field"
+        ],
+        "resultPositionChoice": [
+          "source",
+          "target"
+        ],
+        "defaultResultPosition": "target",
+        "choiceUI": "两个原位置同时显示金色圆环，玩家点选其一决定 Lv+1 英雄落位",
+        "crossLevel": false,
+        "crossGeneral": false,
+        "animMs": 400
+      }
+    },
+    "batch": {
+      "charsPerBatch": 10,
+      "policy": "slidingTwoGenerations",
+      "retentionBatches": 2,
+      "recycleRule": "发第 T 批时清除 generation <= T-2 的残留；即 T 批字在 T、T+1 可用，T+2 清除",
+      "generationField": "tile.generation",
+      "currentStyle": {
+        "border": "solid",
+        "badge": null
+      },
+      "previousStyle": {
+        "border": "dashed",
+        "badge": "旧"
+      },
+      "recycleAnimMs": 240,
+      "recycleToast": "第 {g} 批剩余 {n} 字已过期回收",
+      "hudBadge": "第 K 批 · 本批 {m} + 上批 {n}",
+      "carryOverBetweenLevels": false,
+      "rerollAdvancesGeneration": false,
+      "rerollScope": "换字不推进代际：新10字仍属当前代T；被替换的旧10字 generation 改为 T-1 并标\"旧\"，保留到下一次发字时过期",
+      "hardCapacity": 18,
+      "overflowPolicy": "容量守卫唯一公式：D = |S| + incoming - 18，D>0 时从 generation 最小的代随机删 D 个(seed=levelSeed*31+batchIndex*7+waveIndex)；incoming=10（发字批）即“上批残留>8 删至8”的特例；incoming=1（波次补给）即“槽满18删1个旧代字”。全文档仅此一条溢出逻辑。",
+      "overflowToast": "字块已满，随机删除旧字 {n} 个",
+      "batchCount": 5,
+      "refillWaves": [
+        0,
+        4,
+        8,
+        12,
+        16
+      ],
+      "refillRule": "开局发 1 批；第 4/8/12/16 波清空后各发 1 批；第 20 波清空不发字，直接进 Boss 过场",
+      "overflowFormula": "dropCount = max(0, R - 8)",
+      "overflowRandomSeed": "levelSeed*31 + batchIndex",
+      "rerollOverflowPolicy": "换字后总数>18 时，令 D=总数-18，从被替换的旧10字中随机删 D 个；不足则从 generation 最小者随机删",
+      "rerollOverflowToast": "字块已满，随机删除旧字 {n} 个",
+      "overflowParam": {
+        "formula": "D = |S| + incoming - capacity",
+        "capacity": 18
+      },
+      "waveDrop": {
+        "enabled": true,
+        "count": 1,
+        "waves": [
+          1,
+          2,
+          3,
+          5,
+          6,
+          7,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          17,
+          18,
+          19
+        ],
+        "excludeWaves": [
+          4,
+          8,
+          12,
+          16,
+          20
+        ],
+        "excludeReason": "4/8/12/16 改发 10 字批；第 20 波为 0 字，保证 Boss 出场零延迟",
+        "pickOrder": [
+          "fillGap",
+          "leadingChar",
+          "freqRandom"
+        ],
+        "constraints": {
+          "maxConsecutiveSameChar": 2,
+          "maxSameCharInSlot": 2
+        },
+        "fallbackLadder": "补缺→起头→随机→补缺(放宽②)→起头(放宽②)→随机(全放宽)→任意字(排除槽内≥5)，7 级，永不空发",
+        "seed": "levelSeed*31 + waveIndex",
+        "toast": "+1 字",
+        "wave20Policy": "0 字、不弹面板、不插暂停，波清空后立即进入 2s Boss 过场"
+      },
+      "levelCharTotal": 65,
+      "levelCharFormula": "10(开局) + 4*10(批) + 15*1(波次补给) = 65",
+      "singleGenerationPeak": 13
+    },
+    "decor": {
+      "enabled": true,
+      "elements": [
+        "tent",
+        "flag",
+        "fence",
+        "grass",
+        "flower",
+        "rock",
+        "mountain",
+        "stream"
+      ],
+      "zIndex": 5,
+      "note": "纯装饰，pointer-events=none，不得遮挡路径与格位；颜色取 color.accent，低饱和多彩（v2.2 丰富化）"
+    },
+    "boss": {
+      "entranceDurationMs": 2000,
+      "overlay": "rgba(10,10,10,0.62)",
+      "overlayToken": "color.surface.overlayBoss",
+      "bannerTemplate": "{name} 到达战场",
+      "bannerInMs": 300,
+      "bannerHoldMs": 1400,
+      "bannerOutMs": 300,
+      "bannerStyle": {
+        "font": "2xl 楷体",
+        "color": "#E0BE55",
+        "bg": "rgba(0,0,0,0.55)",
+        "radius": 8
+      },
+      "subLine": "{idiom} · {fact}",
+      "minion": {
+        "dropChar": false,
+        "countsTowardWaveClear": true,
+        "leakCostsBaseHp": 1,
+        "stopSummonOnBossDefeat": true
+      },
+      "victoryRule": "Boss 被击退 且 baseHp>0 且 场上亲兵清空",
+      "siege": {
+        "budgetSec": 40,
+        "intervalSec": 4,
+        "formula": "intervalSec = budgetSec / baseHp",
+        "hpCapCheck": "bossHp(n) <= DPS下限(tier) * (walkSec(n) + 60)",
+        "walkSecFormula": "1875 / (monsterSpeed(n) * 0.6)",
+        "hpCapViolations": [
+          13,
+          18,
+          19,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "hpCapNote": "第 18/24/30 关超限 12%/25%/37%，需下调 hpMul 10-15%，见需求文档 §4.7.4"
+      }
+    },
+    "idiomRepeat": {
+      "allowRepeatPerLevel": true,
+      "meaningCardFirstOnly": true,
+      "repeatToast": "再下一城"
+    },
+    "clearPreview": {
+      "enabled": true,
+      "onlyOnBatch": true,
+      "triggerCondition": "入槽为发字批 且 D>0",
+      "markBeforeCommit": true,
+      "commitOn": "玩家点“继续”或 8s 自动恢复时",
+      "doomedStyle": {
+        "border": "2px dash-dot color.state.doomed",
+        "badge": "将清",
+        "badgeFont": "font.size.xs",
+        "badgeColor": "#FFFFFF",
+        "badgeBg": "rgba(192,57,43,0.92)",
+        "shake": "±1.5px 400ms x2"
+      },
+      "hintBar": {
+        "position": "字块区底部，候选区上方 4px",
+        "width": 698,
+        "height": 36,
+        "text": "本批将清除 {D} 个旧字 · 用掉它们可保留",
+        "bg": "rgba(192,57,43,0.10)",
+        "color": "color.text.ink",
+        "numberRollMs": 120
+      },
+      "hideWhenDZero": true,
+      "recomputeOnSlotChange": true,
+      "rescuedByPuzzle": true,
+      "sameFunctionAsGuard": true,
+      "note": "预告与实删必须共用同一个 guard(S,incoming) 纯函数；mismatch 埋点必须恒为 0。不能只靠颜色，必须带文字角标。"
+    }
+  },
+  "zIndex": {
+    "path": 10,
+    "base": 28,
+    "slot": 20,
+    "monster": 25,
+    "hero": 30,
+    "projectile": 40,
+    "hud": 50,
+    "overlay": 100,
+    "toast": 200
+  },
+  "a11y": {
+    "standard": "WCAG 2.1 AA",
+    "contrastNormal": 4.5,
+    "contrastLarge": 3.0,
+    "verifiedPairs": [
+      {
+        "fg": "#2B2B2B",
+        "bg": "#F5EFE0",
+        "ratio": 12.34,
+        "pass": true
+      },
+      {
+        "fg": "#635C48",
+        "bg": "#F5EFE0",
+        "ratio": 5.8,
+        "pass": true
+      },
+      {
+        "fg": "#635C48",
+        "bg": "#EDE4CB",
+        "ratio": 5.25,
+        "pass": true
+      },
+      {
+        "fg": "#635C48",
+        "bg": "#E7DCC0",
+        "ratio": 4.88,
+        "pass": true
+      },
+      {
+        "fg": "#FFFFFF",
+        "bg": "#C8322B",
+        "ratio": 5.32,
+        "pass": true
+      },
+      {
+        "fg": "#FFFFFF",
+        "bg": "#2C4A6E",
+        "ratio": 9.08,
+        "pass": true
+      },
+      {
+        "fg": "#E0BE55",
+        "bg": "#2C4A6E",
+        "ratio": 5.05,
+        "pass": true
+      },
+      {
+        "fg": "#2F7047",
+        "bg": "#F5EFE0",
+        "ratio": 5.19,
+        "pass": true
+      }
+    ],
+    "doomedRule": "待删标记必须同时具备：文字角标“将清” + dash-dot 线型（与普通“旧”字 dashed 区分）。禁止仅用红色区分。"
+  }
+}

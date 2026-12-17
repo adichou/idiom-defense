@@ -35,7 +35,7 @@ tools/              # 构建期工具（Node）
   verifyLevels.ts    # 蒙特卡洛可解性校验（§6.4，含校准记录）
 tests/
   export/            # 内核与数据守护单测（battlecore / mergecore / puzzlecore / controller + genLevels / levelCurve / rng；export 分区，只 import 入口 'idiom-defense'）
-  ui/                # 真实浏览器用例（home / campaign / battle / puzzle / merge，经 idiom-defense serve 启动预览）
+  ui/                # 真实浏览器用例（home / campaign / stamina-revive / battle / puzzle / merge，经 idiom-defense serve 启动预览）
   config/            # 配置守护用例（package.json / eslint.config.mjs）
   bin/               # 命令入口测试（idiom-defense serve --help）
 preview/            # 可直接试玩的浏览器 UI（Vite，750×1334 五分区布局）

@@ -1,0 +1,202 @@
+[
+  {
+    "id": "A01",
+    "x": 130,
+    "y": 128,
+    "pathProgress": 0.0,
+    "rangeCover": [
+      0.0,
+      0.131
+    ]
+  },
+  {
+    "id": "A02",
+    "x": 275,
+    "y": 128,
+    "pathProgress": 0.071,
+    "rangeCover": [
+      0.0,
+      0.202
+    ]
+  },
+  {
+    "id": "A03",
+    "x": 419,
+    "y": 128,
+    "pathProgress": 0.142,
+    "rangeCover": [
+      0.012,
+      0.301
+    ]
+  },
+  {
+    "id": "A04",
+    "x": 564,
+    "y": 128,
+    "pathProgress": 0.214,
+    "rangeCover": [
+      0.083,
+      0.341
+    ]
+  },
+  {
+    "id": "A05",
+    "x": 692,
+    "y": 216,
+    "pathProgress": 0.249,
+    "rangeCover": [
+      0.142,
+      0.396
+    ]
+  },
+  {
+    "id": "A06",
+    "x": 130,
+    "y": 272,
+    "pathProgress": 0.0,
+    "rangeCover": [
+      0.0,
+      0.653
+    ]
+  },
+  {
+    "id": "A07",
+    "x": 275,
+    "y": 272,
+    "pathProgress": 0.071,
+    "rangeCover": [
+      0.0,
+      0.633
+    ]
+  },
+  {
+    "id": "A08",
+    "x": 419,
+    "y": 272,
+    "pathProgress": 0.142,
+    "rangeCover": [
+      0.012,
+      0.57
+    ]
+  },
+  {
+    "id": "A09",
+    "x": 548,
+    "y": 289,
+    "pathProgress": 0.285,
+    "rangeCover": [
+      0.075,
+      0.515
+    ]
+  },
+  {
+    "id": "A10",
+    "x": 692,
+    "y": 361,
+    "pathProgress": 0.321,
+    "rangeCover": [
+      0.166,
+      0.463
+    ]
+  },
+  {
+    "id": "A11",
+    "x": 174,
+    "y": 398,
+    "pathProgress": 0.594,
+    "rangeCover": [
+      0.0,
+      0.716
+    ]
+  },
+  {
+    "id": "A12",
+    "x": 319,
+    "y": 398,
+    "pathProgress": 0.523,
+    "rangeCover": [
+      0.0,
+      0.681
+    ]
+  },
+  {
+    "id": "A13",
+    "x": 463,
+    "y": 398,
+    "pathProgress": 0.452,
+    "rangeCover": [
+      0.067,
+      0.582
+    ]
+  },
+  {
+    "id": "A14",
+    "x": 58,
+    "y": 474,
+    "pathProgress": 0.618,
+    "rangeCover": [
+      0.515,
+      0.772
+    ]
+  },
+  {
+    "id": "A15",
+    "x": 319,
+    "y": 542,
+    "pathProgress": 0.523,
+    "rangeCover": [
+      0.392,
+      0.934
+    ]
+  },
+  {
+    "id": "A16",
+    "x": 463,
+    "y": 542,
+    "pathProgress": 0.452,
+    "rangeCover": [
+      0.297,
+      0.998
+    ]
+  },
+  {
+    "id": "A17",
+    "x": 608,
+    "y": 542,
+    "pathProgress": 0.38,
+    "rangeCover": [
+      0.273,
+      0.998
+    ]
+  },
+  {
+    "id": "A18",
+    "x": 58,
+    "y": 618,
+    "pathProgress": 0.689,
+    "rangeCover": [
+      0.535,
+      0.827
+    ]
+  },
+  {
+    "id": "A19",
+    "x": 202,
+    "y": 618,
+    "pathProgress": 0.689,
+    "rangeCover": [
+      0.463,
+      0.898
+    ]
+  },
+  {
+    "id": "A20",
+    "x": 692,
+    "y": 731,
+    "pathProgress": 0.986,
+    "rangeCover": [
+      0.372,
+      0.998
+    ]
+  }
+]

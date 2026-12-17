@@ -1,0 +1,177 @@
+{
+  "version": "2.4.2",
+  "description": "敌军兵种唯一数据源。5种小兵与5种精英按4波一组轮换，每波9小兵+1精英。",
+  "rules": {
+    "perWave": {
+      "smallCount": 9,
+      "eliteCount": 1,
+      "eliteOrder": 10,
+      "monsterTotalPerLevel": 200,
+      "wavesPerLevel": 20
+    },
+    "formulas": {
+      "baseHp": "round(125 * 1.066^(n-1))",
+      "monsterSpeed": "round(43 + 35 * (n-1)/29)",
+      "unitHp": "round(baseHp(n) * hpMul)",
+      "unitSpeed": "round(monsterSpeed(n) * speedMul, 1)",
+      "pathLengthPx": 1875
+    },
+    "balanceChecks": {
+      "standardWaveUnits": 12.0,
+      "designedMeanWaveUnits": 12.144,
+      "meanDeltaPct": 1.2,
+      "smallHpSpeedProductTarget": 1.0,
+      "eliteHpSpeedProductTarget": 2.55,
+      "tolerancePct": 3.0,
+      "note": "生命倍率与速度倍率近似反比，保证单只怪经过同一格位时的击杀窗口不漂移；单波总血量均值仅比原基准高1.2%。"
+    },
+    "dropChar": false,
+    "eliteScale": 1.3,
+    "eliteE05Scale": 1.8,
+    "reviveNote": "Boss召唤的亲兵沿用当前关卡第20波的小兵与精英配置，不另建兵种。"
+  },
+  "smallUnits": [
+    {
+      "id": "S01",
+      "name": "斥候",
+      "en": "Scout",
+      "group": "A",
+      "hpMul": 0.75,
+      "speedMul": 1.33,
+      "role": "快速探路，血薄跑得快",
+      "palette": ["#C9A66B", "#4F7A6A"],
+      "silhouette": "窄肩、短袍、挎包、小刀",
+      "asset": "assets/units/individual/S01_scout.png"
+    },
+    {
+      "id": "S02",
+      "name": "弓手",
+      "en": "Archer",
+      "group": "B",
+      "hpMul": 0.88,
+      "speedMul": 1.14,
+      "role": "远程步卒，中等生命与速度",
+      "palette": ["#3E4A78", "#E8DEC8"],
+      "silhouette": "长弓、箭囊、纤细身形",
+      "asset": "assets/units/individual/S02_archer.png"
+    },
+    {
+      "id": "S03",
+      "name": "枪兵",
+      "en": "Spearman",
+      "group": "C",
+      "hpMul": 1.0,
+      "speedMul": 1.0,
+      "role": "标准步卒，数值基准",
+      "palette": ["#A83C32", "#4A4540"],
+      "silhouette": "长枪、斗笠、红缨",
+      "asset": "assets/units/individual/S03_spearman.png"
+    },
+    {
+      "id": "S04",
+      "name": "盾兵",
+      "en": "Shield Soldier",
+      "group": "D",
+      "hpMul": 1.15,
+      "speedMul": 0.87,
+      "role": "重盾防守，血厚但缓慢",
+      "palette": ["#8B6B3E", "#3F5B4A"],
+      "silhouette": "大圆盾、短剑、蹲稳姿态",
+      "asset": "assets/units/individual/S04_shield_soldier.png"
+    },
+    {
+      "id": "S05",
+      "name": "重甲兵",
+      "en": "Heavy Infantry",
+      "group": "E",
+      "hpMul": 1.3,
+      "speedMul": 0.77,
+      "role": "重甲压阵，最厚最慢",
+      "palette": ["#2F2D2A", "#B08A3E"],
+      "silhouette": "塔盾、狼牙棒、宽肩窄腿",
+      "asset": "assets/units/individual/S05_heavy_infantry.png"
+    }
+  ],
+  "eliteUnits": [
+    {
+      "id": "E01",
+      "name": "山贼头目",
+      "en": "Bandit Chief",
+      "group": "A",
+      "hpMul": 2.4,
+      "speedMul": 1.06,
+      "role": "最快精英，双小刀，压迫感来自速度",
+      "palette": ["#7A5234", "#A83C32"],
+      "silhouette": "红头巾、毛领、双刀、壮硕",
+      "scale": 1.3,
+      "asset": "assets/units/individual/E01_bandit_chief.png"
+    },
+    {
+      "id": "E02",
+      "name": "骠骑校尉",
+      "en": "Cavalry Officer",
+      "group": "B",
+      "hpMul": 2.7,
+      "speedMul": 0.94,
+      "role": "轻甲骑将，长枪与披风",
+      "palette": ["#47658C", "#D9DEE7"],
+      "silhouette": "银盔蓝缨、长枪、短披风",
+      "scale": 1.3,
+      "asset": "assets/units/individual/E02_cavalry_officer.png"
+    },
+    {
+      "id": "E03",
+      "name": "披甲将军",
+      "en": "Armored General",
+      "group": "C",
+      "hpMul": 3.0,
+      "speedMul": 0.85,
+      "role": "标准精英，数值与原精英一致",
+      "palette": ["#8E2F29", "#C49A45"],
+      "silhouette": "金红甲、凤头盔、长柄大刀",
+      "scale": 1.3,
+      "asset": "assets/units/individual/E03_armored_general.png"
+    },
+    {
+      "id": "E04",
+      "name": "玄甲统领",
+      "en": "Dark Commander",
+      "group": "D",
+      "hpMul": 3.3,
+      "speedMul": 0.77,
+      "role": "玄甲重装，长枪与护颊盔",
+      "palette": ["#29352F", "#8B6B3E"],
+      "silhouette": "黑绿鳞甲、青铜饰、宽体",
+      "scale": 1.3,
+      "asset": "assets/units/individual/E04_dark_commander.png"
+    },
+    {
+      "id": "E05",
+      "name": "铁甲巨兽",
+      "en": "Iron Beast",
+      "group": "E",
+      "hpMul": 3.6,
+      "speedMul": 0.71,
+      "role": "重甲战兽，最厚最慢，视觉体型最大",
+      "palette": ["#2F2D2A", "#B08A3E"],
+      "silhouette": "犀牛形战兽、玄铁甲、金角",
+      "scale": 1.8,
+      "asset": "assets/units/individual/E05_iron_beast.png"
+    }
+  ],
+  "wavePlan": [
+    { "from": 1, "to": 4, "smallId": "S01", "eliteId": "E01" },
+    { "from": 5, "to": 8, "smallId": "S02", "eliteId": "E02" },
+    { "from": 9, "to": 12, "smallId": "S03", "eliteId": "E03" },
+    { "from": 13, "to": 16, "smallId": "S04", "eliteId": "E04" },
+    { "from": 17, "to": 20, "smallId": "S05", "eliteId": "E05" }
+  ],
+  "assets": {
+    "rawDir": "assets/units/raw",
+    "individualDir": "assets/units/individual",
+    "contactSheet": "assets/units/contact/兵种总览.png",
+    "characterWall": "assets/units/contact/兵种角色墙.png",
+    "codexHtml": "assets/units/兵种图鉴.html",
+    "buildScript": "tools/build_unit_assets.py"
+  }
+}
