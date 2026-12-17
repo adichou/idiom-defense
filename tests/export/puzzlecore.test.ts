@@ -54,15 +54,6 @@ function f_spell(p: PuzzleCore, word: string, slots: number[]): ReturnType<Puzzl
   return last!;
 }
 
-// 长短语（6 字）难度③：直接召唤 lv2（§4.5）；长短语无任何保底关卡、字块随机不可稳定触发，页面不可测。
-test('6 字长短语：过五关斩六将 → 难度③直接 lv2（§4.5）', function testLongIdiomSummonsLevelTwo() {
-  const p = f_makePuzzle({ rerollIdioms: [config.idiom('GY05'), config.idiom('GY06')] });
-  p.initOpening(['过', '五', '关', '斩', '六', '将', '甲', '乙', '丙', '丁']);
-  const hit = f_spell(p, '过五关斩六将', [0, 1, 2, 3, 4, 5]);
-  assert.equal(hit.type, 'hit', '六字长短语应命中');
-  if (hit.type === 'hit') assert.equal(hit.summonLevel, 2, '难度③直接召唤 lv2');
-});
-
 // 溢出保护（V2.2 §4.3.3.1）：>18 时删上批 ≥2 字，同 seed 同批号结果可复现；seed 断言不可 UI 观察
 //（超容 toast「随机丢弃上批 N 字」已在 tests/ui 批次经济用例附带观察）。
 test('溢出保护：>18 时随机删上批 2 字，seed 可复现（V2.2 §4.3.3.1）', function testOverflowDeterministicBySeed() {

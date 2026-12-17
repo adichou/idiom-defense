@@ -1186,9 +1186,6 @@ async function f_boot(): Promise<void> {
   if (import.meta.env.DEV) {
     // 开发调试句柄（仅 DEV 构建）：自动化测试用它推进时间，交互仍走真实输入
     const w = window as unknown as {
-      __game: i_GameController;
-      __render: () => void;
-      __advance: (seconds: number) => void;
       __idiomObservation: {
         readonly seed: number;
         readonly rngLog: number[];

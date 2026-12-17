@@ -92,7 +92,8 @@ function f_sweepStaleBuilds() {
   }
 }
 
-export async function i_startPreviewDev() {
+/** @param {{ openings?: { level: number, chars: string[], idioms: string[], firstRefill?: { chars: string[], idioms: string[] } }[] }} [options] */
+export async function i_startPreviewDev({ openings = [] } = {}) {
   const projectRoot = new URL('../../../', import.meta.url);
   fs.mkdirSync(f_tmpBase, { recursive: true });
   // macOS 的 tmpdir 是符号链接（/var/folders → /private/var/folders）：serve 入口会先
@@ -109,13 +110,30 @@ export async function i_startPreviewDev() {
     await build({
       mode: 'development',
       // vite build 不随 mode 翻转 import.meta.env.DEV，显式声明以启用开发句柄——
-      // 「模拟激励视频」与 __advance/__render 自动化句柄仅存在于开发构建
+      // 「模拟激励视频」与只读观察接口仅存在于开发构建
       // （preview/main.ts 的 import.meta.env.DEV 分支），复活等依赖模拟广告入口的结算
       // 行为只能经开发构建驱动，交互仍走真实页面点击。
       define: { 'import.meta.env.DEV': 'true' },
       build: { outDir },
       logLevel: 'silent',
     });
+
+    // 只改临时构建的开局牌面，让页面用真实拼词逻辑处理指定场景。
+    if (openings.length) {
+      const file = path.join(outDir, 'assets/resources/config/levels.json');
+      const levels = JSON.parse(fs.readFileSync(file, 'utf8'));
+      for (const opening of openings) {
+        const level = levels.find(item => item.level === opening.level);
+        assert.ok(level, `找不到开局夹具对应的第 ${opening.level} 关`);
+        level.openingChars = opening.chars;
+        level.openingIdioms = opening.idioms;
+        if (opening.firstRefill) {
+          level.refillChars[0] = opening.firstRefill.chars;
+          level.refillIdioms[0] = opening.firstRefill.idioms;
+        }
+      }
+      fs.writeFileSync(file, JSON.stringify(levels));
+    }
 
     const root = fileURLToPath(projectRoot);
     // 临时基地一并加入排除清单：门面拦截的是本模块的调用面，vite 构建与 serve 读文件

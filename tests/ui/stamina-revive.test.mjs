@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
 import fs from 'litenvi-node/lite-fs.mjs';
 import browser from 'litenvi-node/lite-browser.mjs';
+import { i_installClock } from './support/clock.mjs';
 import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
 
 // REQ-20261216-002（V2.4.2 口径）的结算规则红灯：主动退出与战败不返还体力、复活恢复 5 点。
@@ -47,8 +48,9 @@ async function f_startBattle(page) {
 // 无后续布阵推进战局直至结算弹出（守不住一路漏怪或 Boss 攻城破城，均为败局）。
 async function f_reachOutcome(page) {
   const result = page.locator('.result-screen');
-  for (let round = 0; round < 14 && !(await result.isVisible()); round++) {
-    await page.evaluate(() => globalThis.__advance(60));
+  await page.locator('[data-action="speed"]').click();
+  for (let frame = 0; frame < 4200 && !(await result.isVisible()); frame++) {
+    await page.clock.fastForward(100);
   }
   assert.ok(await result.isVisible(), '推进预算内应出结算弹窗');
   assert.equal(
@@ -73,6 +75,7 @@ test('主动退出不返还体力', { timeout: 90_000 }, async function testActi
   const cost = f_costPerLevel();
   await browser.t_open({ headless: true });
   const page = browser.t_page();
+  await i_installClock(page);
   await page.goto(`http://127.0.0.1:${port}/`);
   await page.locator('.stamina').waitFor({ timeout: 10_000 });
   const before = await f_readStamina(page);
@@ -99,6 +102,7 @@ test('战败不返还体力', { timeout: 90_000 }, async function testDefeatKeep
   const cost = f_costPerLevel();
   await browser.t_open({ headless: true });
   const page = browser.t_page();
+  await i_installClock(page);
   await page.goto(`http://127.0.0.1:${port}/`);
   await page.locator('.stamina').waitFor({ timeout: 10_000 });
   const before = await f_readStamina(page);
@@ -123,6 +127,7 @@ test('复活后基地恢复 5 点', { timeout: 90_000 }, async function testRevi
   const port = await i_startPreviewDev();
   await browser.t_open({ headless: true });
   const page = browser.t_page();
+  await i_installClock(page);
   await page.goto(`http://127.0.0.1:${port}/`);
   await page.locator('.stamina').waitFor({ timeout: 10_000 });
 
@@ -133,14 +138,14 @@ test('复活后基地恢复 5 点', { timeout: 90_000 }, async function testRevi
   const result = await f_reachOutcome(page);
   await result.locator('[data-action="revive"]').click();
   await page.getByRole('button', { name: '模拟看完' }).click();
+  await page.clock.runFor(20);
 
   await page.locator('.result-screen').waitFor({ state: 'detached', timeout: 5000 });
   await page.locator('#wave-label').waitFor({ timeout: 5000 });
-  // 渲染经帧循环异步应用，断言前用开发句柄同步重绘，避免读到复活前的 HUD 快照。
-  await page.evaluate(() => globalThis.__render());
+  await page.locator('#hud-hp').filter({ hasText: /^❤5$/ }).waitFor({ timeout: 5000 });
   assert.equal(
     await page.locator('#hud-hp').textContent(),
     '❤5',
-    '复活后基地应恢复 5 点（V2.4.2 口径，当前实现只回 4 点）',
+    '复活后基地应恢复 5 点（V2.4.2）',
   );
 });

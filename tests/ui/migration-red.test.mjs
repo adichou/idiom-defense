@@ -217,3 +217,61 @@ test('样板二红灯基线：固定种子后两次开局牌面与 RNG 记录一
   }
   assert.deepEqual(first.obs.rngLog, second.obs.rngLog, '同种子两次开局的 RNG 原始返回记录应逐位一致');
 });
+
+// 第 23 关实际拼词、上阵、清波和拖拽合成，读取每一阶关羽的战斗属性。
+test('5 星关羽真实合成后逐阶应用攻击力、暴击率和攻速', { timeout: 300_000 }, async function testFiveStarMergeStats() {
+  await browser.t_close();
+  await i_stopPreviewDev();
+  const port = await i_startPreviewDev({
+    openings: [{
+      level: 23,
+      chars: [...'桃园结义单刀赴会甲乙'],
+      idioms: ['GY01', 'GY02'],
+      firstRefill: { chars: [...'过五关斩六将甲乙丙丁'], idioms: ['GY07'] },
+    }],
+  });
+  await browser.t_open({ headless: true });
+  const page = browser.t_page();
+  await i_installClock(page);
+  await page.addInitScript(() => {
+    localStorage.setItem('idiom-defense.save.v2', JSON.stringify({ version: 1, maxUnlockedLevel: 23, stamina: 20 }));
+  });
+  await page.goto(`http://127.0.0.1:${port}/`);
+  await page.getByRole('button', { name: /开始守关/ }).click();
+  assert.equal(await page.locator('.hud .lv').innerText(), '第23关', '应在关羽已经升至 5 星的第 23 关开战');
+
+  await f_spell(page, '桃园结义');
+  await f_deployTo(page, 0, 6);
+  await f_spell(page, '单刀赴会');
+  await f_deployTo(page, 0, 8);
+  const lv1 = await f_readSlot(page, 6);
+  assert.deepEqual(
+    { generalId: lv1?.generalId, level: lv1?.level, star: lv1?.star, atk: lv1?.atk, critRate: lv1?.critRate },
+    { generalId: 'G_GUANYU', level: 1, star: 5, atk: 100, critRate: 0.06 },
+    '上阵后应应用 5 星关羽一阶属性',
+  );
+
+  await page.locator('[data-action="fight"]').click();
+  await page.locator('[data-action="speed"]').click();
+  await f_reachIssue(page, 200);
+  await page.locator('[data-action="continue-issue"]').click();
+  await page.clock.runFor(20);
+  await f_spell(page, '过五关斩六将');
+  await f_deployTo(page, 0, 7);
+
+  const slots = page.locator('.grid-slot');
+  const picker = page.locator('.merge-pick');
+  await f_drag(page, page.locator('[data-card="field:6"]'), slots.nth(8));
+  await picker.getByRole('button', { name: '留 B 位 ✓', exact: true }).click();
+  await page.clock.runFor(20);
+  const lv2 = await f_readSlot(page, 8);
+  assert.deepEqual({ level: lv2?.level, atk: lv2?.atk, critRate: lv2?.critRate }, { level: 2, atk: 140, critRate: 0.26 }, '合成后应应用二阶攻击和暴击');
+  assert.ok(Math.abs(lv2.atkSpeed - 1.265) < 1e-9, `二阶攻速应为 1.265，实际 ${lv2.atkSpeed}`);
+
+  await f_drag(page, page.locator('[data-card="field:7"]'), slots.nth(8));
+  await picker.getByRole('button', { name: '留 B 位 ✓', exact: true }).click();
+  await page.clock.runFor(20);
+  const lv3 = await f_readSlot(page, 8);
+  assert.deepEqual({ level: lv3?.level, atk: lv3?.atk, critRate: lv3?.critRate }, { level: 3, atk: 224, critRate: 0.56 }, '再次合成应应用三阶攻击和暴击');
+  assert.ok(Math.abs(lv3.atkSpeed - 1.518) < 1e-9, `三阶攻速应为 1.518，实际 ${lv3.atkSpeed}`);
+});
