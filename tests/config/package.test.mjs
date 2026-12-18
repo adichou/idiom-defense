@@ -138,6 +138,32 @@ test('UI 迁移用例文件已就位', function testMigratedUiEntriesExist() {
 });
 
 /**
+ * 场景：mrmime 依属主决定（BUG-20261218-002）声明为运行时依赖：进 dependencies、不放回
+ *       devDependencies，锁文件随清单同步（bin 生产代码 import mrmime，运行时必须可用）。
+ * 输入：真实清单的 dependencies/devDependencies 与 package-lock.json 的 node_modules/mrmime 条目。
+ * 预期：dependencies['mrmime'] 为精确版本 '2.0.1'（恢复被 04267d4 移除的原依赖）；devDependencies
+ *       不含 mrmime；锁文件存在 node_modules/mrmime 条目且不标记 dev（随 dependencies 安装）。
+ * 单号：BUG-20261218-002
+ */
+test('清单把 mrmime 声明为运行时依赖且锁文件同步', function testManifestDeclaresMrmimeAsRuntimeDependency() {
+  fs.t_mock({ exclude: [projectRoot] });
+  try {
+    const manifest = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+    // 预期 1：dependencies 以精确版本声明 mrmime（生产 bin 的运行时依赖）
+    assert.equal(manifest.dependencies && manifest.dependencies['mrmime'], '2.0.1', '清单 dependencies 应精确声明 mrmime 2.0.1');
+    // 预期 2：devDependencies 不再保留 mrmime（原样放回会被依赖作用域 lint 拒绝）
+    assert.ok(!manifest.devDependencies || !manifest.devDependencies['mrmime'], 'devDependencies 不应再声明 mrmime');
+    // 预期 3：锁文件同步——node_modules/mrmime 条目存在且不标记 dev
+    const lock = JSON.parse(fs.readFileSync(new URL('../../package-lock.json', import.meta.url), 'utf8'));
+    const lockEntry = lock.packages && lock.packages['node_modules/mrmime'];
+    assert.ok(lockEntry, 'package-lock.json 应包含 node_modules/mrmime 条目');
+    assert.ok(!lockEntry.dev, '锁文件 mrmime 条目不应标记 dev（随 dependencies 安装）');
+  } finally {
+    fs.t_unmock();
+  }
+});
+
+/**
  * 场景：ui/bin 分区用例经 i_startPreview 虚拟 npm 全局安装后以 spawn 启动项目 bin
  *       （scripts/serve-preview.ts），测试运行时的 bin 执行器必须放行其
  *       `#!/usr/bin/env -S node --experimental-strip-types` shebang（litenvi-node 1.2.0 的执行器只认

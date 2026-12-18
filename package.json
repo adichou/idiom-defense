@@ -33,6 +33,7 @@
     "idiom-defense": "./scripts/serve-preview.ts"
   },
   "dependencies": {
-    "litenvi-node": "1.2.0"
+    "litenvi-node": "1.2.0",
+    "mrmime": "2.0.1"
   }
 }
