@@ -33,8 +33,15 @@ ok 3 - 仓库内不再有引用包名的模块导入
 
 ## 合回后复验
 
-依赖安装尚未运行。
+- 2026-12-18T04:29:53.262Z · /Users/adichou/Documents/src/idiom-defense · edd0f9bf5c73f225f2ad73a4d199927725d7afa7 · `npm install` · 通过（退出码 0）
 
-关联用例尚未运行。
+- 2026-12-18T04:29:54.858Z · /Users/adichou/Documents/src/idiom-defense · edd0f9bf5c73f225f2ad73a4d199927725d7afa7 · `node --test --test-name-pattern ^(?:清单保留项目名称与 lint 命令且不再声明包导出入口|无消费者的公开入口门面文件已删除|仓库内不再有引用包名的模块导入)$ tests/config/package.test.mjs` · 通过（退出码 0）
+
+````text
+ok 1 - 清单保留项目名称与 lint 命令且不再声明包导出入口
+ok 2 - 无消费者的公开入口门面文件已删除
+ok 3 - 仓库内不再有引用包名的模块导入
+````
+
 
 完整命令和日志保存在 `/Users/adichou/Documents/src/idiom-defense/agent-team-board/runtime/commits/verification/BUG-20261217-003/1797568186162-38e4c3f8`。
