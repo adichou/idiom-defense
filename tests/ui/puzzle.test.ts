@@ -1,8 +1,10 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import browser from 'litenvi-node/lite-browser.mjs';
-import { i_installClock } from './support/clock';
-import { i_startPreview } from './support/preview';
+// 入口链分析按 js 系候选优先解析无扩展名说明符，会命中同名 .mjs 形态；
+// 按 TS 约定写 .js 说明符（运行时由 tsx 解析到同名 .ts），两条解析口径都落到本分区用的 .ts helper。
+import { i_installClock } from './support/clock.js';
+import { i_startPreview } from './support/preview.js';
 
 type Page = ReturnType<typeof browser.t_page>;
 type Locator = ReturnType<Page['locator']>;

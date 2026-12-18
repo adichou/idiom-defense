@@ -175,6 +175,8 @@ export async function i_startPreviewDev({ openings = [] } = {}) {
 
 // 停一个实例：kill 后等 close，等待设 5 秒上限（正常 kill 后 close 立即到达），
 // 防止异常情况下 after 钩子整体卡死；close 事件带 error 时如实记录后视为已收尾。
+// 上限用 AbortSignal.timeout 计时：收尾兜底必须走真实时间（时钟被 mock 冻结时也到点），
+// 且不保留事件循环存活（与原 setTimeout(...).unref() 等效），也与上方就绪等待的用法一致。
 async function f_stopInstance(instance) {
   instance.server?.kill();
   if (!instance.closed) return;
@@ -183,7 +185,7 @@ async function f_stopInstance(instance) {
       () => undefined,
       error => f_noteIgnoredFailure(`停预览服务 ${instance.outDir}`, error),
     ),
-    new Promise(resolve => { setTimeout(resolve, 5_000).unref?.(); }),
+    new Promise(resolve => { AbortSignal.timeout(5_000).addEventListener('abort', resolve, { once: true }); }),
   ]);
 }
 

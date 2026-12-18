@@ -152,7 +152,6 @@ test('测试运行时放行 serve-preview 的 TypeScript bin shebang', async fun
   fs.t_mock({ exclude: [projectRoot] });
   childProcess.t_mock();
   t_installNode();
-  let timer;
   let fixtureRoot;
   try {
     const manifest = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
@@ -181,16 +180,18 @@ test('测试运行时放行 serve-preview 的 TypeScript bin shebang', async fun
     child.stdout.on('data', (chunk) => { stdout += chunk; });
     child.stderr.on('data', (chunk) => { stderr += chunk; });
     // 预期 1：bin 执行器放行 serve-preview 同款 shebang 并真实执行脚本
+    // 超时上限用 AbortSignal.timeout 计时：守门看板狗必须走真实时间（时钟被 mock 冻结时也到点），
+    // 且不用全局定时器（定时器直接调用按规则应走 lite-timer 门面）。
     const result = await Promise.race([
       childProcess.waitForClose(child),
-      new Promise((resolve, reject) => { timer = setTimeout(() => reject(new Error('bin 执行超时')), 15_000); }),
+      new Promise((resolve, reject) => {
+        AbortSignal.timeout(15_000).addEventListener('abort', () => reject(new Error('bin 执行超时')), { once: true });
+      }),
     ]);
-    clearTimeout(timer);
     assert.equal(result.code, 0, `bin 执行器应放行 serve-preview 同款 shebang 并真实执行；stderr：${stderr}`);
     // 预期 2：脚本真实执行到输出（只放行未执行不算通过）
     assert.match(stdout, /shebang-ok/, 'bin 脚本应真实执行并输出标记文本');
   } finally {
-    clearTimeout(timer);
     childProcess.t_unmock();
     fs.t_unmock();
     if (fixtureRoot) fs.rmSync(fixtureRoot, { recursive: true, force: true });
