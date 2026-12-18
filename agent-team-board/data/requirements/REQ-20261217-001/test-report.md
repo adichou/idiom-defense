@@ -33,8 +33,15 @@ ok 3 - 页面全局入口级别约束生效
 
 ## 合回后复验
 
-依赖安装尚未运行。
+依赖清单和锁文件无变更，无需安装。
 
-关联用例尚未运行。
+- 2026-12-18T03:49:06.294Z · /Users/adichou/Documents/src/idiom-defense · fad648afcd0bcd9f65bd14482016bffdc1d00a7a · `node --test --test-name-pattern ^(?:登记入口 t_idiomObservation 放行且旧名与新文件写入被拦|未登记旧入口挂回受管浏览器源码被 lint 检出|页面全局入口级别约束生效)$ tests/config/eslint.config.test.mjs` · 通过（退出码 0）
+
+````text
+ok 1 - 登记入口 t_idiomObservation 放行且旧名与新文件写入被拦
+ok 2 - 未登记旧入口挂回受管浏览器源码被 lint 检出
+ok 3 - 页面全局入口级别约束生效
+````
+
 
 完整命令和日志保存在 `/Users/adichou/Documents/src/idiom-defense/agent-team-board/runtime/commits/verification/REQ-20261217-001/1797565740394-4f473556`。
