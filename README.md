@@ -25,8 +25,6 @@ assets/
     ui/             #   GameController（共享 UI 控制器）+ Tokens.ts（构建期生成）
     cocos/          #   IdiomGame.ts（Cocos 参考组件，完整 UI 见 preview）
   resources/config/ # idioms / generals / balance / map-templates(S_MAIN) / levels(烘焙) / bosses / gridAnchors / ui-tokens
-src/
-  index.ts           # 公开入口门面（package.json exports "."；单测经此以公开名使用内核 i_ 导出）
 tools/              # 构建期工具（Node）
   validateConfigs.ts # 数据契约校验
   genLevels.ts       # 关卡生成器（§6.2 + 终点覆盖硬校验）
@@ -68,7 +66,6 @@ npm test               # 三分区测试：浏览器 UI（tests/ui）+ 配置守
 
 - 浏览器试玩运行时（UI 桥接层调用 `GameSession` 的命令/事件接口）
 - Node 工具链（genLevels / verifyLevels headless 模拟）
-- node:test 单测（`tests/export/`，经公开入口门面 `src/index.ts` 使用内核）
 
 ## 数值校准（V2.0 重要）
 

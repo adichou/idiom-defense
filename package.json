@@ -4,9 +4,6 @@
   "private": true,
   "type": "module",
   "description": "成语合战 · 合成塔防 + 成语拼词（微信小游戏，Cocos Creator 3.8.x）",
-  "exports": {
-    ".": "./src/index.ts"
-  },
   "scripts": {
     "typecheck": "tsc --noEmit",
     "validate": "tsx tools/validateConfigs.ts",
