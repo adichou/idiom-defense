@@ -60,8 +60,21 @@ ok 1 - 清单把 mrmime 声明为运行时依赖且锁文件同步
 
 ## 合回后复验
 
-依赖安装尚未运行。
+- 2026-12-18T02:27:14.921Z · /Users/adichou/Documents/src/idiom-defense · a0d2c38953dc0595c06a4d7a8d2467d8e50d3b5e · `npm install` · 通过（退出码 0）
 
-关联用例尚未运行。
+- 2026-12-18T02:27:15.779Z · /Users/adichou/Documents/src/idiom-defense · a0d2c38953dc0595c06a4d7a8d2467d8e50d3b5e · `node --test --test-name-pattern ^(?:预览 bin 的 Content-Type 映射由 mrmime 提供)$ tests/bin/serve-preview-mime-tests.mjs` · 失败（退出码 1）
+
+````text
+not ok 1 - 预览 bin 的 Content-Type 映射由 mrmime 提供
+````
+
+- 2026-12-18T02:27:16.169Z · /Users/adichou/Documents/src/idiom-defense · a0d2c38953dc0595c06a4d7a8d2467d8e50d3b5e · `node --test --test-name-pattern ^(?:清单把 mrmime 声明为运行时依赖且锁文件同步)$ tests/config/package.test.mjs` · 通过（退出码 0）
+
+````text
+ok 1 - 清单把 mrmime 声明为运行时依赖且锁文件同步
+````
+
+
+已合回，复验失败：关联用例未通过（1 条）：预览 bin 的 Content-Type 映射由 mrmime 提供；'Promise resolution is still pending but the event loop has already resolved'
 
 完整命令和日志保存在 `/Users/adichou/Documents/src/idiom-defense/agent-team-board/runtime/commits/verification/BUG-20261218-002/1797560831482-43c49a7d`。
