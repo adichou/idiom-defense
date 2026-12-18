@@ -93,55 +93,54 @@ ok 1 - 正式构建不暴露诊断入口（serve /diagnostics.html 404）
 
 - 2026-12-18T02:36:21.921Z · /Users/adichou/Documents/src/idiom-defense · 098bd8ef77cceb9b4e1e7f4b8e5d9cc08e97aa8f · `npm install` · 通过（退出码 0）
 
-- 2026-12-18T02:36:22.680Z · /Users/adichou/Documents/src/idiom-defense · 098bd8ef77cceb9b4e1e7f4b8e5d9cc08e97aa8f · `node --test --test-name-pattern ^(?:export 分区迁移完成后清零且发现配置不再引用)$ tests/config/package.test.mjs` · 通过（退出码 0）
+- 2026-12-18T02:37:13.426Z · /Users/adichou/Documents/src/idiom-defense · 6b3a6cbc92e84be04c00cb998bacc8947e21678a · `npm run lint` · 通过（退出码 0）
+- 2026-12-18T02:37:16.351Z · /Users/adichou/Documents/src/idiom-defense · 6b3a6cbc92e84be04c00cb998bacc8947e21678a · `node --test --test-name-pattern ^(?:export 分区迁移完成后清零且发现配置不再引用)$ tests/config/package.test.mjs` · 通过（退出码 0）
 
 ````text
 ok 1 - export 分区迁移完成后清零且发现配置不再引用
 ````
 
-- 2026-12-18T02:36:22.848Z · /Users/adichou/Documents/src/idiom-defense · 098bd8ef77cceb9b4e1e7f4b8e5d9cc08e97aa8f · `node --test --test-name-pattern ^(?:诊断页三类契约场景经界面运行并展示真实结果|诊断页轨道契约：第 1 关 PathTrack 等距采样与出口几何|诊断页烘焙契约：空补丁全量放行，非法补丁族报错含关卡与约束码|诊断页 RNG 契约：同种子一致、异种子不同、值域与频率符合权重|诊断页攻城契约：Boss 驻留后按 4 秒间隔恰扣满基地生命)$ tests/ui/diagnostics-red.test.mjs` · 失败（退出码 1）
+- 2026-12-18T02:37:16.500Z · /Users/adichou/Documents/src/idiom-defense · 6b3a6cbc92e84be04c00cb998bacc8947e21678a · `node --test --test-name-pattern ^(?:诊断页三类契约场景经界面运行并展示真实结果|诊断页轨道契约：第 1 关 PathTrack 等距采样与出口几何|诊断页烘焙契约：空补丁全量放行，非法补丁族报错含关卡与约束码|诊断页 RNG 契约：同种子一致、异种子不同、值域与频率符合权重|诊断页攻城契约：Boss 驻留后按 4 秒间隔恰扣满基地生命)$ tests/ui/diagnostics-red.test.mjs` · 通过（退出码 0）
 
 ````text
-not ok 1 - 诊断页三类契约场景经界面运行并展示真实结果
-not ok 2 - 诊断页轨道契约：第 1 关 PathTrack 等距采样与出口几何
-not ok 3 - 诊断页烘焙契约：空补丁全量放行，非法补丁族报错含关卡与约束码
-not ok 4 - 诊断页 RNG 契约：同种子一致、异种子不同、值域与频率符合权重
-not ok 5 - 诊断页攻城契约：Boss 驻留后按 4 秒间隔恰扣满基地生命
+ok 1 - 诊断页三类契约场景经界面运行并展示真实结果
+ok 2 - 诊断页轨道契约：第 1 关 PathTrack 等距采样与出口几何
+ok 3 - 诊断页烘焙契约：空补丁全量放行，非法补丁族报错含关卡与约束码
+ok 4 - 诊断页 RNG 契约：同种子一致、异种子不同、值域与频率符合权重
+ok 5 - 诊断页攻城契约：Boss 驻留后按 4 秒间隔恰扣满基地生命
 ````
 
-- 2026-12-18T02:36:23.854Z · /Users/adichou/Documents/src/idiom-defense · 098bd8ef77cceb9b4e1e7f4b8e5d9cc08e97aa8f · `node --test --test-name-pattern ^(?:迁移：第 1 关满配通关的发字节奏、65 字守恒、波次编成与 HUD 距发字公式|迁移：固定种子两局的波次补给字面序列逐字一致且不连续 3 次同字|迁移：第 9 波 S03/E03 的血量与体型由 units\.json 倍率乘以关卡基准|迁移：Boss 技能——19 关召唤 2 只精英亲兵、25 关护盾激活与偷字优先废字|迁移：后台挂起冻结对局，回前台弹窗仍暂停，关闭弹窗后恢复推进)$ tests/ui/kernel-battle.test.mjs` · 失败（退出码 1）
+- 2026-12-18T02:37:19.451Z · /Users/adichou/Documents/src/idiom-defense · 6b3a6cbc92e84be04c00cb998bacc8947e21678a · `node --test --test-name-pattern ^(?:迁移：第 1 关满配通关的发字节奏、65 字守恒、波次编成与 HUD 距发字公式|迁移：固定种子两局的波次补给字面序列逐字一致且不连续 3 次同字|迁移：第 9 波 S03/E03 的血量与体型由 units\.json 倍率乘以关卡基准|迁移：Boss 技能——19 关召唤 2 只精英亲兵、25 关护盾激活与偷字优先废字|迁移：后台挂起冻结对局，回前台弹窗仍暂停，关闭弹窗后恢复推进)$ tests/ui/kernel-battle.test.mjs` · 通过（退出码 0）
 
 ````text
-not ok 1 - 迁移：第 1 关满配通关的发字节奏、65 字守恒、波次编成与 HUD 距发字公式
-not ok 2 - 迁移：固定种子两局的波次补给字面序列逐字一致且不连续 3 次同字
-not ok 3 - 迁移：第 9 波 S03/E03 的血量与体型由 units.json 倍率乘以关卡基准
-not ok 4 - 迁移：Boss 技能——19 关召唤 2 只精英亲兵、25 关护盾激活与偷字优先废字
-not ok 5 - 迁移：后台挂起冻结对局，回前台弹窗仍暂停，关闭弹窗后恢复推进
+ok 1 - 迁移：第 1 关满配通关的发字节奏、65 字守恒、波次编成与 HUD 距发字公式
+ok 2 - 迁移：固定种子两局的波次补给字面序列逐字一致且不连续 3 次同字
+ok 3 - 迁移：第 9 波 S03/E03 的血量与体型由 units.json 倍率乘以关卡基准
+ok 4 - 迁移：Boss 技能——19 关召唤 2 只精英亲兵、25 关护盾激活与偷字优先废字
+ok 5 - 迁移：后台挂起冻结对局，回前台弹窗仍暂停，关闭弹窗后恢复推进
 ````
 
-- 2026-12-18T02:36:24.897Z · /Users/adichou/Documents/src/idiom-defense · 098bd8ef77cceb9b4e1e7f4b8e5d9cc08e97aa8f · `node --test --test-name-pattern ^(?:迁移：溢出保护同种子可复现、补给标当前代、满槽作废|迁移：波次补给补缺优先，差 1 字成词即给缺字|迁移：全部成语拼出后发字批字面保持原样（无可换字）)$ tests/ui/puzzle-economy.test.mjs` · 失败（退出码 1）
+- 2026-12-18T02:38:19.343Z · /Users/adichou/Documents/src/idiom-defense · 6b3a6cbc92e84be04c00cb998bacc8947e21678a · `node --test --test-name-pattern ^(?:迁移：溢出保护同种子可复现、补给标当前代、满槽作废|迁移：波次补给补缺优先，差 1 字成词即给缺字|迁移：全部成语拼出后发字批字面保持原样（无可换字）)$ tests/ui/puzzle-economy.test.mjs` · 通过（退出码 0）
 
 ````text
-not ok 1 - 迁移：溢出保护同种子可复现、补给标当前代、满槽作废
-not ok 2 - 迁移：波次补给补缺优先，差 1 字成词即给缺字
-not ok 3 - 迁移：全部成语拼出后发字批字面保持原样（无可换字）
+ok 1 - 迁移：溢出保护同种子可复现、补给标当前代、满槽作废
+ok 2 - 迁移：波次补给补缺优先，差 1 字成词即给缺字
+ok 3 - 迁移：全部成语拼出后发字批字面保持原样（无可换字）
 ````
 
-- 2026-12-18T02:36:25.703Z · /Users/adichou/Documents/src/idiom-defense · 098bd8ef77cceb9b4e1e7f4b8e5d9cc08e97aa8f · `node --test --test-name-pattern ^(?:迁移：第 6/16/23 关结识周瑜/岳飞/项羽，26–30 关无新解锁武将|迁移：2★ 陆逊法术型攻击 40→56，弹道 spell、射程 300|迁移：周瑜固定星级属性跨关一致（atk 60/暴击 5%/攻速 1\.2/射程 305）)$ tests/ui/general-stats-migrated.test.mjs` · 失败（退出码 1）
+- 2026-12-18T02:38:38.808Z · /Users/adichou/Documents/src/idiom-defense · 6b3a6cbc92e84be04c00cb998bacc8947e21678a · `node --test --test-name-pattern ^(?:迁移：第 6/16/23 关结识周瑜/岳飞/项羽，26–30 关无新解锁武将|迁移：2★ 陆逊法术型攻击 40→56，弹道 spell、射程 300|迁移：周瑜固定星级属性跨关一致（atk 60/暴击 5%/攻速 1\.2/射程 305）)$ tests/ui/general-stats-migrated.test.mjs` · 通过（退出码 0）
 
 ````text
-not ok 1 - 迁移：第 6/16/23 关结识周瑜/岳飞/项羽，26–30 关无新解锁武将
-not ok 2 - 迁移：2★ 陆逊法术型攻击 40→56，弹道 spell、射程 300
-not ok 3 - 迁移：周瑜固定星级属性跨关一致（atk 60/暴击 5%/攻速 1.2/射程 305）
+ok 1 - 迁移：第 6/16/23 关结识周瑜/岳飞/项羽，26–30 关无新解锁武将
+ok 2 - 迁移：2★ 陆逊法术型攻击 40→56，弹道 spell、射程 300
+ok 3 - 迁移：周瑜固定星级属性跨关一致（atk 60/暴击 5%/攻速 1.2/射程 305）
 ````
 
-- 2026-12-18T02:36:26.469Z · /Users/adichou/Documents/src/idiom-defense · 098bd8ef77cceb9b4e1e7f4b8e5d9cc08e97aa8f · `node --import tsx --test --test --test-name-pattern ^(?:正式构建不暴露诊断入口（serve /diagnostics\.html 404）)$ tests/ui/diagnostics-prod.test.ts` · 失败（退出码 1）
+- 2026-12-18T02:38:46.477Z · /Users/adichou/Documents/src/idiom-defense · 6b3a6cbc92e84be04c00cb998bacc8947e21678a · `node --import tsx --test --test --test-name-pattern ^(?:正式构建不暴露诊断入口（serve /diagnostics\.html 404）)$ tests/ui/diagnostics-prod.test.ts` · 通过（退出码 0）
 
 ````text
-not ok 1 - 正式构建不暴露诊断入口（serve /diagnostics.html 404）
+ok 1 - 正式构建不暴露诊断入口（serve /diagnostics.html 404）
 ````
 
-
-已合回，复验失败：关联用例未通过（17 条）：诊断页三类契约场景经界面运行并展示真实结果；诊断页轨道契约：第 1 关 PathTrack 等距采样与出口几何；诊断页烘焙契约：空补丁全量放行，非法补丁族报错含关卡与约束码；诊断页 RNG 契约：同种子一致、异种子不同、值域与频率符合权重；诊断页攻城契约：Boss 驻留后按 4 秒间隔恰扣满基地生命；另 12 条
 
 完整命令和日志保存在 `/Users/adichou/Documents/src/idiom-defense/agent-team-board/runtime/commits/verification/BUG-20261217-002/1797561294140-aea81f38`。
