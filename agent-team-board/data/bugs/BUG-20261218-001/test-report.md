@@ -25,7 +25,7 @@
 
 ## 合回后复验
 
-依赖安装尚未运行。
+- 2026-12-18T00:41:08.688Z · /Users/adichou/Documents/src/idiom-defense · 04267d4160493cc57fc992530f8f8dfec4eb48bb · `npm install` · 通过（退出码 0）
 
 关联用例尚未运行。
 
