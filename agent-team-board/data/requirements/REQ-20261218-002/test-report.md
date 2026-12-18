@@ -46,8 +46,16 @@ ok 4 - 首次发布报告具备完整的复核依据
 
 ## 合回后复验
 
-依赖安装尚未运行。
+- 2026-12-18T15:44:59.957Z · /Users/adichou/Documents/src/idiom-defense · 9f0709de8f696416806146ada9686b9f964c5e90 · `npm install` · 通过（退出码 0）
 
-关联用例尚未运行。
+- 2026-12-18T15:45:01.783Z · /Users/adichou/Documents/src/idiom-defense · 9f0709de8f696416806146ada9686b9f964c5e90 · `node --import tsx --test --test --test-name-pattern ^(?:项目清单与锁文件的版本一致|清单版本在中文变更记录中有独立段落|私有项目交付齐全的中文发布文档|首次发布报告具备完整的复核依据)$ tests/config/package.test.ts` · 通过（退出码 0）
+
+````text
+ok 1 - 项目清单与锁文件的版本一致
+ok 2 - 清单版本在中文变更记录中有独立段落
+ok 3 - 私有项目交付齐全的中文发布文档
+ok 4 - 首次发布报告具备完整的复核依据
+````
+
 
 完整命令和日志保存在 `/Users/adichou/Documents/src/idiom-defense/agent-team-board/runtime/commits/verification/REQ-20261218-002/1797608696271-4bfbd3d7`。
