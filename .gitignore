@@ -14,3 +14,7 @@ build/
 # ZCode 本地会话文件
 .zcode/
 agent-team-board/runtime/
+
+# UI 用例的临时构建目录（tests/ui/support/preview.ts 在项目根下 mkdtemp 生成）
+.ui-preview-*/
+.ui-preview-dev-*/
