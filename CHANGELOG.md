@@ -1,5 +1,11 @@
 # 成语合战变更记录
 
+## 0.2.0
+
+- 首个公开发布到 npm 的版本，可通过 `npm install -g idiom-defense` 安装后运行 `idiom-defense serve`。
+- 包清单不再声明 private，新增发布文件白名单，只随包交付构建产物、预览服务脚本与 README、GUIDE、CHANGELOG、FEATURES 四份文档。
+- 新增打包前构建钩子，发布时自动生成游戏构建产物；声明运行环境为 Node.js 22.6 及以上。
+
 ## 0.1.0
 
 - 完成 V2.4.2 的玩法与浏览器交付验收，覆盖关卡、拼词、武将合成、Boss 和结算。

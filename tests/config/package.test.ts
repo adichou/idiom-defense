@@ -31,9 +31,9 @@ test('项目清单与锁文件的版本一致', function testPackageVersionMatch
 const f_releaseDocuments = ['README.md', 'GUIDE.md', 'CHANGELOG.md', 'FEATURES.md', 'AGENTS.md', 'DESIGN.md'];
 
 /**
- * 场景：项目清单声明 0.1.0 时，中文变更记录随版本交付。
+ * 场景：项目清单声明 0.2.0 时，中文变更记录随版本交付。
  * 输入：项目清单的 version 和项目根下的 CHANGELOG.md。
- * 预期：0.1.0 有独立版本标题及非空中文变更条目。
+ * 预期：0.2.0 有独立版本标题及非空中文变更条目。
  * 单号：REQ-20261218-002
  */
 test('清单版本在中文变更记录中有独立段落', function testReleaseChangelogMatchesManifest() {
@@ -42,14 +42,14 @@ test('清单版本在中文变更记录中有独立段落', function testRelease
     // 输入：读取版本清单和实际变更记录路径。
     const manifest = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
     const changelogPath = new URL('CHANGELOG.md', f_root);
-    // 预期 1：本次交付使用 0.1.0，版本记录必须存在。
-    assert.equal(manifest.version, '0.1.0', '发布检查对应清单版本应为 0.1.0');
+    // 预期 1：本次交付使用 0.2.0，版本记录必须存在。
+    assert.equal(manifest.version, '0.2.0', '发布检查对应清单版本应为 0.2.0');
     assert.ok(fs.existsSync(changelogPath), '项目根目录应交付中文 CHANGELOG.md');
     const changelog = fs.readFileSync(changelogPath, 'utf8');
-    const release = /^#{1,6}[^\S\r\n]+[^\r\n]*\b0\.1\.0\b[^\r\n]*\r?\n([\s\S]*?)(?=^#{1,6}[^\S\r\n]|(?![\s\S]))/m.exec(changelog);
+    const release = /^#{1,6}[^\S\r\n]+[^\r\n]*\b0\.2\.0\b[^\r\n]*\r?\n([\s\S]*?)(?=^#{1,6}[^\S\r\n]|(?![\s\S]))/m.exec(changelog);
     // 预期 2：对应版本的段落记录实际中文变更。
-    assert.ok(release, 'CHANGELOG.md 应有独立的 0.1.0 版本段落');
-    assert.match(release[1], /\p{Script=Han}/u, '0.1.0 段落应有中文变更内容');
+    assert.ok(release, 'CHANGELOG.md 应有独立的 0.2.0 版本段落');
+    assert.match(release[1], /\p{Script=Han}/u, '0.2.0 段落应有中文变更内容');
   } finally {
     fs.t_unmock();
   }
@@ -80,24 +80,25 @@ test('公开发布项目交付齐全的中文发布文档', function testInterna
 });
 
 /**
- * 场景：首次发布的报告提供可追溯的复核依据，缺项时验收失败。
- * 输入：真实包清单版本和条目报告。
- * 预期：报告存在，涵盖该版本、当前轮次、版本计划、八个依据条目和六份文档。
+ * 场景：首次发布（0.1.0）的报告提供可追溯的复核依据，缺项时验收失败。
+ * 输入：REQ-20261218-002 的首次发布检查报告（历史记录，版本固定为 0.1.0，不随清单版本变化）。
+ * 预期：报告存在，涵盖 0.1.0、首次轮次、版本计划、八个依据条目和六份文档。
  * 单号：REQ-20261218-002
  */
 test('首次发布报告具备完整的复核依据', function testInternalReleaseReportEvidence() {
   fs.t_mock({ exclude: [fileURLToPath(f_root)] });
   try {
-    // 输入：定位当前版本及本次条目的真实交付报告。
+    // 输入：读取当前清单，并定位首次发布检查的真实交付报告；清单版本已前移，报告按历史版本 0.1.0 复核。
     const manifest = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+    const firstReleaseVersion = '0.1.0';
     const reportPath = new URL('agent-team-board/data/requirements/REQ-20261218-002/test-report.md', f_root);
-    // 预期 1：0.1.0 的首次发布必须具备报告。
-    assert.equal(manifest.version, '0.1.0', '报告复核应采用本次发布的 0.1.0 清单');
+    // 预期 1：当前清单版本不早于首次发布版本 0.1.0（0.1.0 之前没有对外发布过，0.0.x 一律视为更早）；0.1.0 的首次发布必须具备报告。
+    assert.doesNotMatch(manifest.version, /^0\.0\./, `清单版本 ${manifest.version} 不应早于首次发布版本 ${firstReleaseVersion}`);
     assert.ok(fs.existsSync(reportPath), '条目应交付发布检查 test-report.md，缺少报告时验收失败');
     const report = fs.readFileSync(reportPath, 'utf8');
-    // 预期 2：报告定位当前轮次、版本和版本计划。
+    // 预期 2：报告定位首次轮次、首次发布版本和版本计划。
     assert.match(report, /第\s*1\s*次/, '报告应写明第 1 次发布检查');
-    assert.ok(report.includes(manifest.version), '报告应写明实际清单的发布版本');
+    assert.ok(report.includes(firstReleaseVersion), '报告应写明首次发布的版本 0.1.0');
     assert.ok(report.includes('BLD-20261218-001'), '报告应写明版本计划 BLD-20261218-001');
     // 预期 3：每个合入条目和每份文档均可在报告中定位。
     for (const id of [
