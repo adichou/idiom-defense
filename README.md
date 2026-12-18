@@ -34,11 +34,10 @@ tools/              # 构建期工具（Node）
   genTokens.ts       # ui-tokens.json → Tokens.ts
   verifyLevels.ts    # 蒙特卡洛可解性校验（§6.4，含校准记录）
 tests/
-  export/            # 内核与数据守护单测（battlecore / mergecore / puzzlecore / controller + genLevels / levelCurve / rng；export 分区，只 import 入口 'idiom-defense'）
-  ui/                # 真实浏览器用例（home / campaign / stamina-revive / battle / puzzle / merge，经 idiom-defense serve 启动预览）
+  ui/                # 真实浏览器用例（home / campaign / stamina-revive / battle / puzzle / merge / general-stats / kernel-battle / puzzle-economy / diagnostics，经 idiom-defense serve 启动预览）
   config/            # 配置守护用例（package.json / eslint.config.mjs）
   bin/               # 命令入口测试（idiom-defense serve --help）
-preview/            # 可直接试玩的浏览器 UI（Vite，750×1334 五分区布局）
+preview/            # 可直接试玩的浏览器 UI（Vite，750×1334 五分区布局；测试构建另有 /diagnostics.html 内核契约诊断页）
 ```
 
 ## 常用命令
@@ -53,8 +52,13 @@ npm run validate       # 配置契约校验（构建期必须通过）
 npm run gen            # 烘焙 levels.json（30 关，格位 seed=n×7919 可复现）
 npm run verify         # 蒙特卡洛校验（默认 200 次/关 strict + 100 次/关 assisted）
 npm exec --prefix node_modules/litenvi-node -- playwright install --only-shell chromium  # 首次运行浏览器测试前安装无头 Chromium
-npm test               # 四分区测试：内核守护（tests/export）+ 浏览器 UI（tests/ui）+ 配置守护（tests/config）+ 命令测试（tests/bin）
+npm test               # 三分区测试：浏览器 UI（tests/ui）+ 配置守护（tests/config）+ 命令测试（tests/bin）
 ```
+
+> 测试构建（npm run dev 及 tests/ui 预览）额外提供 `/diagnostics.html` 内核契约诊断页：选择
+> config-validate / rng-sample / slot-contract 场景、填写 JSON 参数并运行，页面调用生产内核
+> （validateConfigs / Rng / GameSession / PathTrack）展示真实结果或诊断错误。正式构建
+> （npm run build）不打包该入口，serve 产物访问诊断页返回 404。
 
 调参流程：改 `assets/resources/config/*.json` → `npm run validate` → `npm run gen` → `npm run verify` → 看 `tools/verification-report.md`。
 
