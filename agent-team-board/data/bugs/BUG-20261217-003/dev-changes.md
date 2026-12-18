@@ -1,0 +1,4334 @@
+## 概览
+
+- 关联提交：2 条（其中纯报告留痕 0 条不计入本报告）
+- 开发变更文件：22 个
+- 变更行数：新增 152 行 · 修改 4 行 · 删除 67 行
+
+## 配置变更
+
+- 4a3ce96 doc: UI 用例迁移后清理仅供旧测试使用的包导出入口 BUG-20261217-003
+  - `tsconfig.json`（+0 −1）
+    - −     "src/**/*.ts",
+- edd0f9b fix: UI 用例迁移后清理仅供旧测试使用的包导出入口 BUG-20261217-003
+  - `.ui-preview-ZixITS/assets/resources/config/balance.json`（+160 −0）
+    - + {
+    - +   "baseHp": 10,
+    - +   "stamina": {
+    - +     "max": 20,
+    - +     "init": 20,
+    - +     "recoverSeconds": 480,
+    - +     "costPerLevel": 2
+    - +   },
+    - +   "starAtk": {
+    - +     "2": 40,
+    - +     "3": 60,
+    - +     "4": 80,
+    - +     "5": 100
+    - +   },
+    - +   "starCrit": {
+    - +     "2": 0.04,
+    - +     "3": 0.05,
+    - +     "4": 0.05,
+    - +     "5": 0.06
+    - +   },
+    - +   "starAtkSpeed": {
+    - +     "2": 1.22,
+    - +     "3": 1.2,
+    - +     "4": 1.15,
+    - +     "5": 1.1
+    - +   },
+    - +   "starRangeCharge": {
+    - +     "2": 260,
+    - +     "3": 265,
+    - +     "4": 270,
+    - +     "5": 280
+    - +   },
+    - +   "starRangeSpell": {
+    - +     "2": 300,
+    - +     "3": 305,
+    - +     "4": 310,
+    - +     "5": 320
+    - +   },
+    - +   "critDamage": 1.5,
+    - +   "monster": {
+    - +     "bossSpeedMul": 0.6
+    - +   },
+    - +   "levelUp": {
+    - +     "maxLevel": 3,
+    - +     "lv1to2": {
+    - +       "atkMul": 1.4,
+    - +       "critAdd": 0.2,
+    - +       "speedMul": 1.15
+    - +     },
+    - +     "lv2to3": {
+    - +       "atkMul": 1.6,
+    - +       "critAdd": 0.3,
+    - +       "speedMul": 1.2
+    - +     },
+    - +     "critCap": 0.75
+    - +   },
+    - +   "waves": {
+    - +     "count": 20,
+    - +     "batchWaves": [
+    - +       4,
+    - +       8,
+    - +       12,
+    - +       16
+    - +     ],
+    - +     "waveDropWaves": [
+    - +       1,
+    - +       2,
+    - +       3,
+    - +       5,
+    - +       6,
+    - +       7,
+    - +       9,
+    - +       10,
+    - +       11,
+    - +       13,
+    - +       14,
+    - +       15,
+    - +       17,
+    - +       18,
+    - +       19
+    - +     ],
+    - +     "clearGapSec": 2.5,
+    - +     "forceGapSec": 60,
+    - +     "spawnIntervalBaseSec": 0.55,
+    - +     "spawnIntervalPerLevel": -0.008,
+    - +     "spawnIntervalMinSec": 0.32,
+    - +     "finalWaveSpawnMul": 0.7,
+    - +     "preRefillSpawnMul": 1.15
+    - +   },
+    - +   "refill": {
+    - +     "everyNWaves": 4,
+    - +     "charCount": 10,
+    - +     "pauseSec": 8
+    - +   },
+    - +   "prep": {
+    - +     "countdownSec": 3
+    - +   },
+    - +   "drop": {
+    - +     "normalRate": 0,
+    - +     "waveDropCount": 1,
+    - +     "slotCapacity": 18,
+    - +     "guidedBias": 0.6,
+    - +     "overflowDropPrev": 2,
+    - +     "guidedMaxMissing": 3,
+    - +     "starWeight": {
+    - +       "starMax": 2,
+    - +       "starMaxMinus1": 1,
+    - +       "lower": 0.5
+    - +     }
+    - +   },
+    - +   "puzzleSlowMotion": 0.4,
+    - +   "handLimit": 8,
+    - +   "combo": {
+    - +     "streakToReward": 3,
+    - +     "rewardLevel": 2
+    - +   },
+    - +   "boss": {
+    - +     "entranceSec": 2,
+    - +     "siegeBudgetSec": 40,
+    - +     "siegeSlowOnLowHp": false,
+    - +     "windupSec": 0.5,
+    - +     "skillGapSec": 2,
+    - +     "steal": {
+    - +       "count": 2,
+    - +       "intervalSec": 8
+    - +     },
+    - +     "hex": {
+    - +       "durationSec": 3,
+    - +       "intervalSec": 10
+    - +     },
+    - +     "summon": {
+    - +       "count": 2,
+    - +       "intervalSec": 9
+    - +     },
+    - +     "shield": {
+    - +       "reduce": 0.4,
+    - +       "durationSec": 3,
+    - +       "cdSec": 12
+    - +     }
+    - +   },
+    - +   "stars": {
+    - +     "hpForTwoStars": 5,
+    - +     "timeRatio": 0.85
+    - +   },
+    - +   "ad": {
+    - +     "generalUpgradePerLevel": 2,
+    - +     "rerollPerLevel": 2,
+    - +     "revivePerLevel": 1,
+    - +     "reviveBaseHp": 5
+    - +   },
+    - +   "monsterCurve": {
+    - +     "baseHp": 88.5,
+    - +     "growth": 1.032
+    - +   },
+    - +   "bossCurve": {
+    - +     "refBaseHp": 215,
+    - +     "refGrowth": 1.011,
+    - +     "growth": 1.022
+    - +   }
+    - + }
+  - `.ui-preview-ZixITS/assets/resources/config/bosses.json`（+518 −0）
+    - + [
+    - +   {
+    - +     "id": "B01",
+    - +     "level": 1,
+    - +     "name": "卫懿公",
+    - +     "dynasty": "春秋·卫",
+    - +     "tier": 1,
+    - +     "idiom": "玩物丧志",
+    - +     "idiomMeaning": "沉迷于所喜爱的事物，因而消磨掉志气。",
+    - +     "fact": "爱鹤成癖，封鹤为大夫，狄人来攻时无人愿战。",
+    - +     "skills": [
+    - +       "none"
+    - +     ],
+    - +     "hpMul": 14,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_01"
+    - +   },
+    - +   {
+    - +     "id": "B02",
+    - +     "level": 2,
+    - +     "name": "晋灵公",
+    - +     "dynasty": "春秋·晋",
+    - +     "tier": 1,
+    - +     "idiom": "暴虐无道",
+    - +     "idiomMeaning": "行为凶残暴虐，行事不合正道。",
+    - +     "fact": "台上弹人取乐，因小事便重罚侍从。",
+    - +     "skills": [
+    - +       "none"
+    - +     ],
+    - +     "hpMul": 14,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_02"
+    - +   },
+    - +   {
+    - +     "id": "B03",
+    - +     "level": 3,
+    - +     "name": "陈后主",
+    - +     "dynasty": "南朝·陈",
+    - +     "tier": 1,
+    - +     "idiom": "玉树后庭花",
+    - +     "idiomMeaning": "泛指靡丽的歌曲，常用来比喻亡国之音。",
+    - +     "fact": "沉溺诗酒，隋军兵临城下仍在歌舞。",
+    - +     "skills": [
+    - +       "none"
+    - +     ],
+    - +     "hpMul": 14,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_03"
+    - +   },
+    - +   {
+    - +     "id": "B04",
+    - +     "level": 4,
+    - +     "name": "汉灵帝",
+    - +     "dynasty": "东汉",
+    - +     "tier": 1,
+    - +     "idiom": "卖官鬻爵",
+    - +     "idiomMeaning": "出卖官职爵位，靠官位聚敛钱财。",
+    - +     "fact": "公开标价卖官，三公九卿皆可买。",
+    - +     "skills": [
+    - +       "none"
+    - +     ],
+    - +     "hpMul": 14,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_04"
+    - +   },
+    - +   {
+    - +     "id": "B05",
+    - +     "level": 5,
+    - +     "name": "晋惠帝",
+    - +     "dynasty": "西晋",
+    - +     "tier": 1,
+    - +     "idiom": "何不食肉糜",
+    - +     "idiomMeaning": "比喻对世事毫无了解，只提不切实际的空办法。",
+    - +     "fact": "天下饥荒，问「为何不吃肉粥」。",
+    - +     "skills": [
+    - +       "none"
+    - +     ],
+    - +     "hpMul": 14,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_05"
+    - +   },
+    - +   {
+    - +     "id": "B06",
+    - +     "level": 6,
+    - +     "name": "宋徽宗",
+    - +     "dynasty": "北宋",
+    - +     "tier": 1,
+    - +     "idiom": "花石纲",
+    - +     "idiomMeaning": "指为搜刮奇花异石而设立的运输编队，代指扰民虐政。",
+    - +     "fact": "搜刮奇石花木，致靖康之耻。",
+    - +     "skills": [
+    - +       "none"
+    - +     ],
+    - +     "hpMul": 14,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_06"
+    - +   },
+    - +   {
+    - +     "id": "B07",
+    - +     "level": 7,
+    - +     "name": "李林甫",
+    - +     "dynasty": "唐",
+    - +     "tier": 2,
+    - +     "idiom": "口蜜腹剑",
+    - +     "idiomMeaning": "嘴上说得好听，心里却暗藏害人的主意。",
+    - +     "fact": "表面和善，暗中构陷，人称「口有蜜，腹有剑」。",
+    - +     "skills": [
+    - +       "steal"
+    - +     ],
+    - +     "hpMul": 15,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_07"
+    - +   },
+    - +   {
+    - +     "id": "B08",
+    - +     "level": 8,
+    - +     "name": "杨国忠",
+    - +     "dynasty": "唐",
+    - +     "tier": 2,
+    - +     "idiom": "炙手可热",
+    - +     "idiomMeaning": "手一挨近就发烫，形容权势大、气焰盛。",
+    - +     "fact": "仗杨贵妃之势专权，安史之乱的导火索之一。",
+    - +     "skills": [
+    - +       "steal"
+    - +     ],
+    - +     "hpMul": 15,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_08"
+    - +   },
+    - +   {
+    - +     "id": "B09",
+    - +     "level": 9,
+    - +     "name": "蔡京",
+    - +     "dynasty": "北宋",
+    - +     "tier": 2,
+    - +     "idiom": "六贼之首",
+    - +     "idiomMeaning": "北宋末年被定为祸国「六贼」的头一名。",
+    - +     "fact": "列为「六贼」之首，贪墨误国。",
+    - +     "skills": [
+    - +       "steal"
+    - +     ],
+    - +     "hpMul": 15,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_09"
+    - +   },
+    - +   {
+    - +     "id": "B10",
+    - +     "level": 10,
+    - +     "name": "童贯",
+    - +     "dynasty": "北宋",
+    - +     "tier": 2,
+    - +     "idiom": "六贼之一",
+    - +     "idiomMeaning": "位列北宋末年祸国「六贼」之中。",
+    - +     "fact": "宦官掌兵二十年，虚报战功。",
+    - +     "skills": [
+    - +       "steal"
+    - +     ],
+    - +     "hpMul": 15,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_10"
+    - +   },
+    - +   {
+    - +     "id": "B11",
+    - +     "level": 11,
+    - +     "name": "贾似道",
+    - +     "dynasty": "南宋",
+    - +     "tier": 2,
+    - +     "idiom": "粉饰太平",
+    - +     "idiomMeaning": "把黑暗混乱的局面装点成太平景象。",
+    - +     "fact": "人称「蟋蟀宰相」，瞒报军情。",
+    - +     "skills": [
+    - +       "steal"
+    - +     ],
+    - +     "hpMul": 15,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_11"
+    - +   },
+    - +   {
+    - +     "id": "B12",
+    - +     "level": 12,
+    - +     "name": "和珅",
+    - +     "dynasty": "清",
+    - +     "tier": 2,
+    - +     "idiom": "贪得无厌",
+    - +     "idiomMeaning": "贪心永远没有满足的时候。",
+    - +     "fact": "抄家所得抵朝廷十余年岁入。",
+    - +     "skills": [
+    - +       "steal"
+    - +     ],
+    - +     "hpMul": 15,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_12"
+    - +   },
+    - +   {
+    - +     "id": "B13",
+    - +     "level": 13,
+    - +     "name": "张让",
+    - +     "dynasty": "东汉",
+    - +     "tier": 3,
+    - +     "idiom": "十常侍乱政",
+    - +     "idiomMeaning": "东汉末年十名宦官把持朝政、祸乱朝纲。",
+    - +     "fact": "宦官集团把持朝政，引发黄巾之乱。",
+    - +     "skills": [
+    - +       "hex"
+    - +     ],
+    - +     "hpMul": 16,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_13"
+    - +   },
+    - +   {
+    - +     "id": "B14",
+    - +     "level": 14,
+    - +     "name": "黄皓",
+    - +     "dynasty": "蜀汉",
+    - +     "tier": 3,
+    - +     "idiom": "乐不思蜀",
+    - +     "idiomMeaning": "快乐得不再想念故国，指安于享乐而忘本。",
+    - +     "fact": "蒙蔽后主，排挤姜维。",
+    - +     "skills": [
+    - +       "hex"
+    - +     ],
+    - +     "hpMul": 16,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_14"
+    - +   },
+    - +   {
+    - +     "id": "B15",
+    - +     "level": 15,
+    - +     "name": "刘瑾",
+    - +     "dynasty": "明",
+    - +     "tier": 3,
+    - +     "idiom": "立皇帝",
+    - +     "idiomMeaning": "被讽为立在皇帝身边的「皇帝」，极言其专权。",
+    - +     "fact": "人称「立皇帝」，专权敛财。",
+    - +     "skills": [
+    - +       "hex"
+    - +     ],
+    - +     "hpMul": 16,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_15"
+    - +   },
+    - +   {
+    - +     "id": "B16",
+    - +     "level": 16,
+    - +     "name": "王振",
+    - +     "dynasty": "明",
+    - +     "tier": 3,
+    - +     "idiom": "土木堡之变",
+    - +     "idiomMeaning": "明军在土木堡全军覆没的著名事变。",
+    - +     "fact": "怂恿英宗亲征，致全军覆没。",
+    - +     "skills": [
+    - +       "hex"
+    - +     ],
+    - +     "hpMul": 16,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_16"
+    - +   },
+    - +   {
+    - +     "id": "B17",
+    - +     "level": 17,
+    - +     "name": "严嵩",
+    - +     "dynasty": "明",
+    - +     "tier": 3,
+    - +     "idiom": "一手遮天",
+    - +     "idiomMeaning": "一只手把天都遮住，形容仗势弄权、蒙蔽众人。",
+    - +     "fact": "父子把持朝政二十年，陷害忠良。",
+    - +     "skills": [
+    - +       "hex"
+    - +     ],
+    - +     "hpMul": 16,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_17"
+    - +   },
+    - +   {
+    - +     "id": "B18",
+    - +     "level": 18,
+    - +     "name": "魏忠贤",
+    - +     "dynasty": "明",
+    - +     "tier": 3,
+    - +     "idiom": "九千岁",
+    - +     "idiomMeaning": "僭用仅次于皇帝的尊号，讽其权势熏天。",
+    - +     "fact": "阉党遍天下，生祠遍州县。",
+    - +     "skills": [
+    - +       "hex"
+    - +     ],
+    - +     "hpMul": 16,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_18"
+    - +   },
+    - +   {
+    - +     "id": "B19",
+    - +     "level": 19,
+    - +     "name": "高俅",
+    - +     "dynasty": "北宋",
+    - +     "tier": 4,
+    - +     "idiom": "逼上梁山",
+    - +     "idiomMeaning": "比喻被逼到走投无路，只好起来反抗。",
+    - +     "fact": "恃宠营私，逼得林冲等人家破人亡。",
+    - +     "skills": [
+    - +       "summon"
+    - +     ],
+    - +     "hpMul": 17,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_19"
+    - +   },
+    - +   {
+    - +     "id": "B20",
+    - +     "level": 20,
+    - +     "name": "秦桧",
+    - +     "dynasty": "南宋",
+    - +     "tier": 4,
+    - +     "idiom": "莫须有",
+    - +     "idiomMeaning": "「也许有吧」，指凭空捏造罪名诬陷好人。",
+    - +     "fact": "以「莫须有」三字害岳飞。",
+    - +     "skills": [
+    - +       "summon"
+    - +     ],
+    - +     "hpMul": 17,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_20"
+    - +   },
+    - +   {
+    - +     "id": "B21",
+    - +     "level": 21,
+    - +     "name": "安禄山",
+    - +     "dynasty": "唐",
+    - +     "tier": 4,
+    - +     "idiom": "安史之乱",
+    - +     "idiomMeaning": "安禄山、史思明发动的叛乱，使唐朝由盛转衰。",
+    - +     "fact": "起兵叛乱八年，唐由盛转衰。",
+    - +     "skills": [
+    - +       "summon"
+    - +     ],
+    - +     "hpMul": 17,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_21"
+    - +   },
+    - +   {
+    - +     "id": "B22",
+    - +     "level": 22,
+    - +     "name": "梁冀",
+    - +     "dynasty": "东汉",
+    - +     "tier": 4,
+    - +     "idiom": "飞扬跋扈",
+    - +     "idiomMeaning": "骄横放肆，目中无人。",
+    - +     "fact": "挟持朝政，接连废立，专权近二十年。",
+    - +     "skills": [
+    - +       "summon"
+    - +     ],
+    - +     "hpMul": 17,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_22"
+    - +   },
+    - +   {
+    - +     "id": "B23",
+    - +     "level": 23,
+    - +     "name": "周厉王",
+    - +     "dynasty": "西周",
+    - +     "tier": 4,
+    - +     "idiom": "道路以目",
+    - +     "idiomMeaning": "百姓敢怒不敢言，路上相遇只敢用眼神示意。",
+    - +     "fact": "禁止议论，百姓路上以目示意。",
+    - +     "skills": [
+    - +       "summon"
+    - +     ],
+    - +     "hpMul": 17,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_23"
+    - +   },
+    - +   {
+    - +     "id": "B24",
+    - +     "level": 24,
+    - +     "name": "朱温",
+    - +     "dynasty": "唐末",
+    - +     "tier": 4,
+    - +     "idiom": "篡唐自立",
+    - +     "idiomMeaning": "篡夺唐朝政权，自己取而代之称帝。",
+    - +     "fact": "夺权篡位，残害朝臣。",
+    - +     "skills": [
+    - +       "summon"
+    - +     ],
+    - +     "hpMul": 17,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_24"
+    - +   },
+    - +   {
+    - +     "id": "B25",
+    - +     "level": 25,
+    - +     "name": "来俊臣",
+    - +     "dynasty": "唐",
+    - +     "tier": 5,
+    - +     "idiom": "请君入瓮",
+    - +     "idiomMeaning": "拿某人整治别人的办法，反过来整治他自己。",
+    - +     "fact": "罗织罪名，编成《罗织经》，令百官噤声。",
+    - +     "skills": [
+    - +       "shield",
+    - +       "steal"
+    - +     ],
+    - +     "hpMul": 18,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_25"
+    - +   },
+    - +   {
+    - +     "id": "B26",
+    - +     "level": 26,
+    - +     "name": "隋炀帝",
+    - +     "dynasty": "隋",
+    - +     "tier": 5,
+    - +     "idiom": "罄竹难书",
+    - +     "idiomMeaning": "罪行多得把竹子用完也写不完。",
+    - +     "fact": "滥用民力，三征高句丽，天下皆反。",
+    - +     "skills": [
+    - +       "shield",
+    - +       "summon"
+    - +     ],
+    - +     "hpMul": 18,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_26"
+    - +   },
+    - +   {
+    - +     "id": "B27",
+    - +     "level": 27,
+    - +     "name": "赵高",
+    - +     "dynasty": "秦",
+    - +     "tier": 5,
+    - +     "idiom": "指鹿为马",
+    - +     "idiomMeaning": "故意颠倒黑白，混淆是非。",
+    - +     "fact": "沙丘之变篡权，指鹿为马清除异己。",
+    - +     "skills": [
+    - +       "shield",
+    - +       "hex"
+    - +     ],
+    - +     "hpMul": 18,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_27"
+    - +   },
+    - +   {
+    - +     "id": "B28",
+    - +     "level": 28,
+    - +     "name": "董卓",
+    - +     "dynasty": "东汉",
+    - +     "tier": 5,
+    - +     "idiom": "倒行逆施",
+    - +     "idiomMeaning": "做事违背常理正道，倒着干。",
+    - +     "fact": "废立天子，焚洛阳，迁都长安。",
+    - +     "skills": [
+    - +       "shield",
+    - +       "summon"
+    - +     ],
+    - +     "hpMul": 18,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_28"
+    - +   },
+    - +   {
+    - +     "id": "B29",
+    - +     "level": 29,
+    - +     "name": "夏桀",
+    - +     "dynasty": "夏",
+    - +     "tier": 5,
+    - +     "idiom": "荒淫无度",
+    - +     "idiomMeaning": "贪恋酒色、放纵糜乱，毫无节制。",
+    - +     "fact": "穷奢极欲，民怨沸腾，百姓宁与之同亡。",
+    - +     "skills": [
+    - +       "shield",
+    - +       "steal"
+    - +     ],
+    - +     "hpMul": 18,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_29"
+    - +   },
+    - +   {
+    - +     "id": "B30",
+    - +     "level": 30,
+    - +     "name": "商纣王",
+    - +     "dynasty": "商",
+    - +     "tier": 5,
+    - +     "idiom": "酒池肉林",
+    - +     "idiomMeaning": "形容穷奢极欲、荒淫无度的生活。",
+    - +     "fact": "拒谏饰非，滥用刑罚，终至众叛亲离。",
+    - +     "skills": [
+    - +       "shield",
+    - +       "hex"
+    - +     ],
+    - +     "hpMul": 18,
+    - +     "speedMul": 0.6,
+    - +     "baseHpPerSec": 0.25,
+    - +     "art": "boss_30"
+    - +   }
+    - + ]
+  - `.ui-preview-ZixITS/assets/resources/config/generals.json`（+291 −0）
+    - + [
+    - +   {
+    - +     "id": "G_GUANYU",
+    - +     "name": "关羽",
+    - +     "star": 5,
+    - +     "starMode": "dynamic",
+    - +     "starCurve": [
+    - +       { "fromLevel": 1, "star": 2 },
+    - +       { "fromLevel": 6, "star": 3 },
+    - +       { "fromLevel": 16, "star": 4 },
+    - +       { "fromLevel": 23, "star": 5 }
+    - +     ],
+    - +     "baseAtkByStar": { "2": 40, "3": 60, "4": 80, "5": 100 },
+    - +     "rangeByStar": { "2": 260, "3": 265, "4": 270, "5": 280 },
+    - +     "camp": "三国",
+    - +     "attackType": "charge",
+    - +     "unlockLevel": 1,
+    - +     "baseAtk": 40,
+    - +     "baseCritRate": 0.04,
+    - +     "baseAtkSpeed": 1.22,
+    - +     "range": 260,
+    - +     "projectileType": "melee",
+    - +     "desc": "武圣关公，第 1 关即随主公出征，星级随战局成长。"
+    - +   },
+    - +   {
+    - +     "id": "G_LUXUN",
+    - +     "name": "陆逊",
+    - +     "star": 2,
+    - +     "camp": "三国",
+    - +     "attackType": "spell",
+    - +     "unlockLevel": 2,
+    - +     "baseAtk": 40,
+    - +     "baseCritRate": 0.04,
+    - +     "baseAtkSpeed": 1.22,
+    - +     "range": 300,
+    - +     "projectileType": "spell",
+    - +     "desc": "东吴儒将，书生拜将，一把火烧出夷陵名局。"
+    - +   },
+    - +   {
+    - +     "id": "G_JINGKE",
+    - +     "name": "荆轲",
+    - +     "star": 2,
+    - +     "camp": "战国",
+    - +     "attackType": "charge",
+    - +     "unlockLevel": 4,
+    - +     "baseAtk": 40,
+    - +     "baseCritRate": 0.04,
+    - +     "baseAtkSpeed": 1.22,
+    - +     "range": 260,
+    - +     "projectileType": "melee",
+    - +     "desc": "易水悲歌的刺客，风萧萧兮壮士一去。"
+    - +   },
+    - +   {
+    - +     "id": "G_HUAMULAN",
+    - +     "name": "花木兰",
+    - +     "star": 2,
+    - +     "camp": "北魏",
+    - +     "attackType": "charge",
+    - +     "unlockLevel": 5,
+    - +     "baseAtk": 40,
+    - +     "baseCritRate": 0.04,
+    - +     "baseAtkSpeed": 1.22,
+    - +     "range": 260,
+    - +     "projectileType": "melee",
+    - +     "desc": "替父从军的巾帼英雄，《木兰诗》传唱千年。"
+    - +   },
+    - +   {
+    - +     "id": "G_ZHOUYU",
+    - +     "name": "周瑜",
+    - +     "star": 3,
+    - +     "camp": "三国",
+    - +     "attackType": "spell",
+    - +     "unlockLevel": 6,
+    - +     "baseAtk": 60,
+    - +     "baseCritRate": 0.05,
+    - +     "baseAtkSpeed": 1.20,
+    - +     "range": 305,
+    - +     "projectileType": "spell",
+    - +     "desc": "火烧赤壁，谈笑间樯橹灰飞烟灭。"
+    - +   },
+    - +   {
+    - +     "id": "G_SUNBIN",
+    - +     "name": "孙膑",
+    - +     "star": 3,
+    - +     "camp": "战国",
+    - +     "attackType": "spell",
+    - +     "unlockLevel": 8,
+    - +     "baseAtk": 60,
+    - +     "baseCritRate": 0.05,
+    - +     "baseAtkSpeed": 1.20,
+    - +     "range": 305,
+    - +     "projectileType": "spell",
+    - +     "desc": "围魏救赵的兵法大家，著有《孙膑兵法》。"
+    - +   },
+    - +   {
+    - +     "id": "G_LIANPO",
+    - +     "name": "廉颇",
+    - +     "star": 3,
+    - +     "camp": "战国",
+    - +     "attackType": "charge",
+    - +     "unlockLevel": 9,
+    - +     "baseAtk": 60,
+    - +     "baseCritRate": 0.05,
+    - +     "baseAtkSpeed": 1.20,
+    - +     "range": 265,
+    - +     "projectileType": "melee",
+    - +     "desc": "负荆请罪的老将，将相和的佳话主角。"
+    - +   },
+    - +   {
+    - +     "id": "G_HUANGZHONG",
+    - +     "name": "黄忠",
+    - +     "star": 3,
+    - +     "camp": "三国",
+    - +     "attackType": "charge",
+    - +     "unlockLevel": 10,
+    - +     "baseAtk": 60,
+    - +     "baseCritRate": 0.05,
+    - +     "baseAtkSpeed": 1.20,
+    - +     "range": 265,
+    - +     "projectileType": "melee",
+    - +     "desc": "宝刀未老的老将，定军山一战成名。"
+    - +   },
+    - +   {
+    - +     "id": "G_LVMENG",
+    - +     "name": "吕蒙",
+    - +     "star": 3,
+    - +     "camp": "三国",
+    - +     "attackType": "spell",
+    - +     "unlockLevel": 11,
+    - +     "baseAtk": 60,
+    - +     "baseCritRate": 0.05,
+    - +     "baseAtkSpeed": 1.20,
+    - +     "range": 305,
+    - +     "projectileType": "spell",
+    - +     "desc": "士别三日刮目相看，吴下阿蒙的逆袭名将。"
+    - +   },
+    - +   {
+    - +     "id": "G_HUOQUBING",
+    - +     "name": "霍去病",
+    - +     "star": 3,
+    - +     "camp": "西汉",
+    - +     "attackType": "charge",
+    - +     "unlockLevel": 12,
+    - +     "baseAtk": 60,
+    - +     "baseCritRate": 0.05,
+    - +     "baseAtkSpeed": 1.20,
+    - +     "range": 265,
+    - +     "projectileType": "melee",
+    - +     "desc": "封狼居胥的少年冠军侯，饮马瀚海。"
+    - +   },
+    - +   {
+    - +     "id": "G_WUZIXU",
+    - +     "name": "伍子胥",
+    - +     "star": 3,
+    - +     "camp": "春秋",
+    - +     "attackType": "spell",
+    - +     "unlockLevel": 13,
+    - +     "baseAtk": 60,
+    - +     "baseCritRate": 0.05,
+    - +     "baseAtkSpeed": 1.20,
+    - +     "range": 305,
+    - +     "projectileType": "spell",
+    - +     "desc": "过昭关一夜白头的复仇者，助吴称霸。"
+    - +   },
+    - +   {
+    - +     "id": "G_YUEFEI",
+    - +     "name": "岳飞",
+    - +     "star": 4,
+    - +     "camp": "南宋",
+    - +     "attackType": "spell",
+    - +     "unlockLevel": 16,
+    - +     "baseAtk": 80,
+    - +     "baseCritRate": 0.05,
+    - +     "baseAtkSpeed": 1.15,
+    - +     "range": 310,
+    - +     "projectileType": "spell",
+    - +     "desc": "精忠报国的民族英雄，直捣黄龙的岳家军统帅。"
+    - +   },
+    - +   {
+    - +     "id": "G_ZHAOYUN",
+    - +     "name": "赵云",
+    - +     "star": 4,
+    - +     "camp": "三国",
+    - +     "attackType": "charge",
+    - +     "unlockLevel": 17,
+    - +     "baseAtk": 80,
+    - +     "baseCritRate": 0.05,
+    - +     "baseAtkSpeed": 1.15,
+    - +     "range": 270,
+    - +     "projectileType": "melee",
+    - +     "desc": "长坂坡单骑救主，一身是胆的常山赵子龙。"
+    - +   },
+    - +   {
+    - +     "id": "G_ZHANGFEI",
+    - +     "name": "张飞",
+    - +     "star": 4,
+    - +     "camp": "三国",
+    - +     "attackType": "charge",
+    - +     "unlockLevel": 18,
+    - +     "baseAtk": 80,
+    - +     "baseCritRate": 0.05,
+    - +     "baseAtkSpeed": 1.15,
+    - +     "range": 270,
+    - +     "projectileType": "melee",
+    - +     "desc": "据水断桥喝退曹军，粗中有细的万人敌。"
+    - +   },
+    - +   {
+    - +     "id": "G_LVBU",
+    - +     "name": "吕布",
+    - +     "star": 4,
+    - +     "camp": "三国",
+    - +     "attackType": "charge",
+    - +     "unlockLevel": 19,
+    - +     "baseAtk": 80,
+    - +     "baseCritRate": 0.05,
+    - +     "baseAtkSpeed": 1.15,
+    - +     "range": 270,
+    - +     "projectileType": "melee",
+    - +     "desc": "辕门射戟的飞将，人中吕布马中赤兔。"
+    - +   },
+    - +   {
+    - +     "id": "G_CAOCAO",
+    - +     "name": "曹操",
+    - +     "star": 4,
+    - +     "camp": "三国",
+    - +     "attackType": "spell",
+    - +     "unlockLevel": 20,
+    - +     "baseAtk": 80,
+    - +     "baseCritRate": 0.05,
+    - +     "baseAtkSpeed": 1.15,
+    - +     "range": 310,
+    - +     "projectileType": "spell",
+    - +     "desc": "横槊赋诗的枭雄，唯才是举的乱世雄主。"
+    - +   },
+    - +   {
+    - +     "id": "G_HANXIN",
+    - +     "name": "韩信",
+    - +     "star": 4,
+    - +     "camp": "楚汉",
+    - +     "attackType": "spell",
+    - +     "unlockLevel": 21,
+    - +     "baseAtk": 80,
+    - +     "baseCritRate": 0.05,
+    - +     "baseAtkSpeed": 1.15,
+    - +     "range": 310,
+    - +     "projectileType": "spell",
+    - +     "desc": "国士无双的兵仙，背水一战、十面埋伏皆出其手。"
+    - +   },
+    - +   {
+    - +     "id": "G_ZHANGLIANG",
+    - +     "name": "张良",
+    - +     "star": 4,
+    - +     "camp": "楚汉",
+    - +     "attackType": "spell",
+    - +     "unlockLevel": 22,
+    - +     "baseAtk": 80,
+    - +     "baseCritRate": 0.05,
+    - +     "baseAtkSpeed": 1.15,
+    - +     "range": 310,
+    - +     "projectileType": "spell",
+    - +     "desc": "运筹帷幄之中，决胜千里之外的帝师。"
+    - +   },
+    - +   {
+    - +     "id": "G_XIANGYU",
+    - +     "name": "项羽",
+    - +     "star": 5,
+    - +     "camp": "楚汉",
+    - +     "attackType": "charge",
+    - +     "unlockLevel": 23,
+    - +     "baseAtk": 100,
+    - +     "baseCritRate": 0.06,
+    - +     "baseAtkSpeed": 1.10,
+    - +     "range": 280,
+    - +     "projectileType": "melee",
+    - +     "desc": "破釜沉舟的西楚霸王，羽之神勇千古无二。"
+    - +   },
+    - +   {
+    - +     "id": "G_ZHUGE",
+    - +     "name": "诸葛亮",
+    - +     "star": 5,
+    - +     "camp": "三国",
+    - +     "attackType": "spell",
+    - +     "unlockLevel": 25,
+    - +     "baseAtk": 100,
+    - +     "baseCritRate": 0.06,
+    - +     "baseAtkSpeed": 1.10,
+    - +     "range": 320,
+    - +     "projectileType": "spell",
+    - +     "desc": "鞠躬尽瘁的卧龙军师，神机妙算天下无双。"
+    - +   }
+    - + ]
+  - `.ui-preview-ZixITS/assets/resources/config/gridAnchors.json`（+164 −0）
+    - + [
+    - +   {
+    - +     "id": "A01",
+    - +     "x": 130,
+    - +     "y": 128,
+    - +     "rangeCover": [
+    - +       0,
+    - +       0.144
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A02",
+    - +     "x": 311.6,
+    - +     "y": 128,
+    - +     "rangeCover": [
+    - +       0,
+    - +       0.242
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A03",
+    - +     "x": 493.3,
+    - +     "y": 128,
+    - +     "rangeCover": [
+    - +       0.052,
+    - +       0.333
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A04",
+    - +     "x": 654.3,
+    - +     "y": 135.9,
+    - +     "rangeCover": [
+    - +       0.137,
+    - +       0.353
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A05",
+    - +     "x": 130,
+    - +     "y": 272,
+    - +     "rangeCover": [
+    - +       0,
+    - +       0.654
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A06",
+    - +     "x": 311.6,
+    - +     "y": 272,
+    - +     "rangeCover": [
+    - +       0,
+    - +       0.621
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A07",
+    - +     "x": 493.3,
+    - +     "y": 272,
+    - +     "rangeCover": [
+    - +       0.052,
+    - +       0.542
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A08",
+    - +     "x": 692,
+    - +     "y": 293.6,
+    - +     "rangeCover": [
+    - +       0.163,
+    - +       0.444
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A09",
+    - +     "x": 204.6,
+    - +     "y": 386.7,
+    - +     "rangeCover": [
+    - +       0,
+    - +       0.712
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A10",
+    - +     "x": 540.2,
+    - +     "y": 394.9,
+    - +     "rangeCover": [
+    - +       0.118,
+    - +       0.556
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A11",
+    - +     "x": 394.5,
+    - +     "y": 398,
+    - +     "rangeCover": [
+    - +       0.039,
+    - +       0.634
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A12",
+    - +     "x": 66.8,
+    - +     "y": 434.7,
+    - +     "rangeCover": [
+    - +       0,
+    - +       0.739
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A13",
+    - +     "x": 394.5,
+    - +     "y": 542,
+    - +     "rangeCover": [
+    - +       0.34,
+    - +       0.98
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A14",
+    - +     "x": 619.4,
+    - +     "y": 543.1,
+    - +     "rangeCover": [
+    - +       0.281,
+    - +       1
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A15",
+    - +     "x": 221.1,
+    - +     "y": 553.9,
+    - +     "rangeCover": [
+    - +       0.444,
+    - +       0.889
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A16",
+    - +     "x": 58,
+    - +     "y": 607.5,
+    - +     "rangeCover": [
+    - +       0.542,
+    - +       0.817
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A17",
+    - +     "x": 490,
+    - +     "y": 638,
+    - +     "rangeCover": [
+    - +       0.346,
+    - +       1
+    - +     ]
+    - +   },
+    - +   {
+    - +     "id": "A18",
+    - +     "x": 692,
+    - +     "y": 732.9,
+    - +     "rangeCover": [
+    - +       0.876,
+    - +       1
+    - +     ]
+    - +   }
+    - + ]
+  - `.ui-preview-ZixITS/assets/resources/config/idioms.json`（+862 −0）
+    - + [
+    - +   {
+    - +     "id": "GY01",
+    - +     "word": "桃园结义",
+    - +     "difficulty": 1,
+    - +     "generalId": "G_GUANYU",
+    - +     "chars": ["桃", "园", "结", "义"],
+    - +     "pinyin": "táo yuán jié yì",
+    - +     "meaning": "刘备、关羽、张飞在桃园结拜为兄弟，誓言同心协力。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "GY02",
+    - +     "word": "单刀赴会",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_GUANYU",
+    - +     "chars": ["单", "刀", "赴", "会"],
+    - +     "pinyin": "dān dāo fù huì",
+    - +     "meaning": "关羽只带一口刀和少数随从去赴宴，形容胆识过人。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "GY03",
+    - +     "word": "水淹七军",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_GUANYU",
+    - +     "chars": ["水", "淹", "七", "军"],
+    - +     "pinyin": "shuǐ yān qī jūn",
+    - +     "meaning": "关羽借汉水泛滥淹没于禁七军，形容善于借助天时地利。",
+    - +     "source": "《三国志》"
+    - +   },
+    - +   {
+    - +     "id": "GY04",
+    - +     "word": "败走麦城",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_GUANYU",
+    - +     "chars": ["败", "走", "麦", "城"],
+    - +     "pinyin": "bài zǒu mài chéng",
+    - +     "meaning": "从顺利转为失败、陷入绝境。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "GY05",
+    - +     "word": "大意失荆州",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_GUANYU",
+    - +     "chars": ["大", "意", "失", "荆", "州"],
+    - +     "pinyin": "dà yì shī jīng zhōu",
+    - +     "meaning": "因疏忽大意而丢失重要的东西或遭受失败。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "GY06",
+    - +     "word": "刮骨疗毒",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_GUANYU",
+    - +     "chars": ["刮", "骨", "疗", "毒"],
+    - +     "pinyin": "guā gǔ liáo dú",
+    - +     "meaning": "用刀刮净骨头上的毒，形容意志坚强、忍痛从根本上解决问题。",
+    - +     "source": "《三国演义》（正史见《三国志·关羽传》）"
+    - +   },
+    - +   {
+    - +     "id": "GY07",
+    - +     "word": "过五关斩六将",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_GUANYU",
+    - +     "chars": ["过", "五", "关", "斩", "六", "将"],
+    - +     "pinyin": "guò wǔ guān zhǎn liù jiàng",
+    - +     "meaning": "闯过五道关口、斩杀六员守将，形容克服重重阻难。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "XY01",
+    - +     "word": "破釜沉舟",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_XIANGYU",
+    - +     "chars": ["破", "釜", "沉", "舟"],
+    - +     "pinyin": "pò fǔ chén zhōu",
+    - +     "meaning": "砸破锅、凿沉船，下定决心、不留退路。",
+    - +     "source": "《史记·项羽本纪》"
+    - +   },
+    - +   {
+    - +     "id": "XY02",
+    - +     "word": "四面楚歌",
+    - +     "difficulty": 1,
+    - +     "generalId": "G_XIANGYU",
+    - +     "chars": ["四", "面", "楚", "歌"],
+    - +     "pinyin": "sì miàn chǔ gē",
+    - +     "meaning": "四面都是楚地歌声，比喻陷入四面受敌的孤立境地。",
+    - +     "source": "《史记·项羽本纪》"
+    - +   },
+    - +   {
+    - +     "id": "XY03",
+    - +     "word": "取而代之",
+    - +     "difficulty": 1,
+    - +     "generalId": "G_XIANGYU",
+    - +     "chars": ["取", "而", "代", "之"],
+    - +     "pinyin": "qǔ ér dài zhī",
+    - +     "meaning": "夺取别人的地位而代替他，也指用一样东西代替另一样。",
+    - +     "source": "《史记·项羽本纪》"
+    - +   },
+    - +   {
+    - +     "id": "XY04",
+    - +     "word": "作壁上观",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_XIANGYU",
+    - +     "chars": ["作", "壁", "上", "观"],
+    - +     "pinyin": "zuò bì shàng guān",
+    - +     "meaning": "人家交战，自己站在营垒上观看，比喻袖手旁观。",
+    - +     "source": "《史记·项羽本纪》"
+    - +   },
+    - +   {
+    - +     "id": "XY05",
+    - +     "word": "沐猴而冠",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_XIANGYU",
+    - +     "chars": ["沐", "猴", "而", "冠"],
+    - +     "pinyin": "mù hóu ér guān",
+    - +     "meaning": "猴子戴上帽子装扮成人，比喻虚有其表、成不了大事。",
+    - +     "source": "《史记·项羽本纪》"
+    - +   },
+    - +   {
+    - +     "id": "XY06",
+    - +     "word": "所向披靡",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_XIANGYU",
+    - +     "chars": ["所", "向", "披", "靡"],
+    - +     "pinyin": "suǒ xiàng pī mǐ",
+    - +     "meaning": "力量所到之处，敌人纷纷溃退，一切障碍都被扫除。",
+    - +     "source": "《史记·项羽本纪》"
+    - +   },
+    - +   {
+    - +     "id": "XY07",
+    - +     "word": "衣锦还乡",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_XIANGYU",
+    - +     "chars": ["衣", "锦", "还", "乡"],
+    - +     "pinyin": "yì jǐn huán xiāng",
+    - +     "meaning": "富贵后穿着锦绣衣服回故乡，向亲友炫耀。",
+    - +     "source": "《史记·项羽本纪》"
+    - +   },
+    - +   {
+    - +     "id": "ZG01",
+    - +     "word": "草船借箭",
+    - +     "difficulty": 1,
+    - +     "generalId": "G_ZHUGE",
+    - +     "chars": ["草", "船", "借", "箭"],
+    - +     "pinyin": "cǎo chuán jiè jiàn",
+    - +     "meaning": "用扎满草人的船「借」来十万支箭，形容善用巧计达成目标。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "ZG02",
+    - +     "word": "三顾茅庐",
+    - +     "difficulty": 1,
+    - +     "generalId": "G_ZHUGE",
+    - +     "chars": ["三", "顾", "茅", "庐"],
+    - +     "pinyin": "sān gù máo lú",
+    - +     "meaning": "刘备三次到草庐拜访诸葛亮，形容诚心诚意邀请贤才。",
+    - +     "source": "《三国志·诸葛亮传》（出师表）"
+    - +   },
+    - +   {
+    - +     "id": "ZG03",
+    - +     "word": "鞠躬尽瘁",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_ZHUGE",
+    - +     "chars": ["鞠", "躬", "尽", "瘁"],
+    - +     "pinyin": "jū gōng jìn cuì",
+    - +     "meaning": "勤勤恳恳，竭尽心力，为事业奋斗到最后一刻。",
+    - +     "source": "《三国志·诸葛亮传》"
+    - +   },
+    - +   {
+    - +     "id": "ZG04",
+    - +     "word": "锦囊妙计",
+    - +     "difficulty": 1,
+    - +     "generalId": "G_ZHUGE",
+    - +     "chars": ["锦", "囊", "妙", "计"],
+    - +     "pinyin": "jǐn náng miào jì",
+    - +     "meaning": "装在锦囊里的计策，比喻能及时解决危机的巧妙办法。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "ZG05",
+    - +     "word": "七擒七纵",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_ZHUGE",
+    - +     "chars": ["七", "擒", "七", "纵"],
+    - +     "pinyin": "qī qín qī zòng",
+    - +     "meaning": "七次抓住又七次放走，指善于攻心、使对方真心归服。",
+    - +     "source": "《汉晋春秋》"
+    - +   },
+    - +   {
+    - +     "id": "ZG06",
+    - +     "word": "挥泪斩马谡",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_ZHUGE",
+    - +     "chars": ["挥", "泪", "斩", "马", "谡"],
+    - +     "pinyin": "huī lèi zhǎn mǎ sù",
+    - +     "meaning": "忍着悲痛按制度处理亲近的人，形容执法无私。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "ZG07",
+    - +     "word": "神机妙算",
+    - +     "difficulty": 1,
+    - +     "generalId": "G_ZHUGE",
+    - +     "chars": ["神", "机", "妙", "算"],
+    - +     "pinyin": "shén jī miào suàn",
+    - +     "meaning": "惊人的机智、巧妙的谋划，形容善于估计形势、料事如神。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "HX01",
+    - +     "word": "背水一战",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_HANXIN",
+    - +     "chars": ["背", "水", "一", "战"],
+    - +     "pinyin": "bèi shuǐ yī zhàn",
+    - +     "meaning": "背靠水边列阵，断绝退路、决一死战。",
+    - +     "source": "《史记·淮阴侯列传》"
+    - +   },
+    - +   {
+    - +     "id": "HX02",
+    - +     "word": "多多益善",
+    - +     "difficulty": 1,
+    - +     "generalId": "G_HANXIN",
+    - +     "chars": ["多", "多", "益", "善"],
+    - +     "pinyin": "duō duō yì shàn",
+    - +     "meaning": "越多越好，不嫌多。",
+    - +     "source": "《史记·淮阴侯列传》"
+    - +   },
+    - +   {
+    - +     "id": "HX03",
+    - +     "word": "十面埋伏",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_HANXIN",
+    - +     "chars": ["十", "面", "埋", "伏"],
+    - +     "pinyin": "shí miàn mái fú",
+    - +     "meaning": "在十个方向设下伏兵，把敌人团团围住。",
+    - +     "source": "楚汉垓下之战典故"
+    - +   },
+    - +   {
+    - +     "id": "HX04",
+    - +     "word": "国士无双",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_HANXIN",
+    - +     "chars": ["国", "士", "无", "双"],
+    - +     "pinyin": "guó shì wú shuāng",
+    - +     "meaning": "一国之中独一无二的人才。",
+    - +     "source": "《史记·淮阴侯列传》"
+    - +   },
+    - +   {
+    - +     "id": "HX05",
+    - +     "word": "胯下之辱",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_HANXIN",
+    - +     "chars": ["胯", "下", "之", "辱"],
+    - +     "pinyin": "kuà xià zhī rǔ",
+    - +     "meaning": "韩信忍辱从别人胯下钻过，指能忍受常人不能忍的屈辱、成就大业。",
+    - +     "source": "《史记·淮阴侯列传》"
+    - +   },
+    - +   {
+    - +     "id": "HX06",
+    - +     "word": "一饭千金",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_HANXIN",
+    - +     "chars": ["一", "饭", "千", "金"],
+    - +     "pinyin": "yī fàn qiān jīn",
+    - +     "meaning": "受人小小的恩惠，日后重重报答，形容知恩图报。",
+    - +     "source": "《史记·淮阴侯列传》"
+    - +   },
+    - +   {
+    - +     "id": "HX07",
+    - +     "word": "暗度陈仓",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_HANXIN",
+    - +     "chars": ["暗", "度", "陈", "仓"],
+    - +     "pinyin": "àn dù chén cāng",
+    - +     "meaning": "表面上迷惑对方，暗中采取真正的行动、出其不意。",
+    - +     "source": "《史记·淮阴侯列传》"
+    - +   },
+    - +   {
+    - +     "id": "CC01",
+    - +     "word": "望梅止渴",
+    - +     "difficulty": 1,
+    - +     "generalId": "G_CAOCAO",
+    - +     "chars": ["望", "梅", "止", "渴"],
+    - +     "pinyin": "wàng méi zhǐ kě",
+    - +     "meaning": "想到梅子的酸味就流口水，比喻用空想安慰自己。",
+    - +     "source": "《世说新语》"
+    - +   },
+    - +   {
+    - +     "id": "CC02",
+    - +     "word": "老骥伏枥",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_CAOCAO",
+    - +     "chars": ["老", "骥", "伏", "枥"],
+    - +     "pinyin": "lǎo jì fú lì",
+    - +     "meaning": "老马躺在马棚里仍想驰骋千里，比喻有志之士虽老仍有雄心。",
+    - +     "source": "曹操《龟虽寿》"
+    - +   },
+    - +   {
+    - +     "id": "CC03",
+    - +     "word": "对酒当歌",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_CAOCAO",
+    - +     "chars": ["对", "酒", "当", "歌"],
+    - +     "pinyin": "duì jiǔ dāng gē",
+    - +     "meaning": "对着酒和歌声抒发情怀，感慨人生。",
+    - +     "source": "曹操《短歌行》"
+    - +   },
+    - +   {
+    - +     "id": "CC04",
+    - +     "word": "唯才是举",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_CAOCAO",
+    - +     "chars": ["唯", "才", "是", "举"],
+    - +     "pinyin": "wéi cái shì jǔ",
+    - +     "meaning": "只要是有才能的人就予以任用。",
+    - +     "source": "曹操《求贤令》"
+    - +   },
+    - +   {
+    - +     "id": "CC05",
+    - +     "word": "割发代首",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_CAOCAO",
+    - +     "chars": ["割", "发", "代", "首"],
+    - +     "pinyin": "gē fà dài shǒu",
+    - +     "meaning": "用剪下头发代替砍头受罚，比喻以身作则、严于律己。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "CC06",
+    - +     "word": "横槊赋诗",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_CAOCAO",
+    - +     "chars": ["横", "槊", "赋", "诗"],
+    - +     "pinyin": "héng shuò fù shī",
+    - +     "meaning": "横握长矛吟诗作赋，形容能文能武的豪迈气概。",
+    - +     "source": "苏轼《前赤壁赋》（咏曹操）"
+    - +   },
+    - +   {
+    - +     "id": "CC07",
+    - +     "word": "说曹操曹操到",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_CAOCAO",
+    - +     "chars": ["说", "曹", "操", "曹", "操", "到"],
+    - +     "pinyin": "shuō cáo cāo cáo cāo dào",
+    - +     "meaning": "正说起某人，某人恰好就到了。",
+    - +     "source": "民间俗语"
+    - +   },
+    - +   {
+    - +     "id": "ZL01",
+    - +     "word": "运筹帷幄",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_ZHANGLIANG",
+    - +     "chars": ["运", "筹", "帷", "幄"],
+    - +     "pinyin": "yùn chóu wéi wò",
+    - +     "meaning": "在军帐中谋划全局，比喻从容指挥、制定作战策略。",
+    - +     "source": "《史记·留侯世家》"
+    - +   },
+    - +   {
+    - +     "id": "ZL02",
+    - +     "word": "孺子可教",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_ZHANGLIANG",
+    - +     "chars": ["孺", "子", "可", "教"],
+    - +     "pinyin": "rú zǐ kě jiào",
+    - +     "meaning": "年轻人有出息、谦虚好学，值得教导。",
+    - +     "source": "《史记·留侯世家》"
+    - +   },
+    - +   {
+    - +     "id": "ZL03",
+    - +     "word": "借箸代筹",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_ZHANGLIANG",
+    - +     "chars": ["借", "箸", "代", "筹"],
+    - +     "pinyin": "jiè zhù dài chóu",
+    - +     "meaning": "借筷子来比画天下大势，比喻替人出谋划策。",
+    - +     "source": "《史记·留侯世家》"
+    - +   },
+    - +   {
+    - +     "id": "ZL04",
+    - +     "word": "功成身退",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_ZHANGLIANG",
+    - +     "chars": ["功", "成", "身", "退"],
+    - +     "pinyin": "gōng chéng shēn tuì",
+    - +     "meaning": "事情成功之后便不再贪恋权位、主动隐退，不居功自傲。",
+    - +     "source": "《道德经》（张良功成不居为其典范）"
+    - +   },
+    - +   {
+    - +     "id": "LX01",
+    - +     "word": "火烧连营",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_LUXUN",
+    - +     "chars": ["火", "烧", "连", "营"],
+    - +     "pinyin": "huǒ shāo lián yíng",
+    - +     "meaning": "用火攻烧毁连成一片的敌军营寨，形容以智取胜。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "LX02",
+    - +     "word": "忍辱负重",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_LUXUN",
+    - +     "chars": ["忍", "辱", "负", "重"],
+    - +     "pinyin": "rěn rǔ fù zhòng",
+    - +     "meaning": "忍受屈辱，承担重任。",
+    - +     "source": "《三国志·陆逊传》"
+    - +   },
+    - +   {
+    - +     "id": "JK01",
+    - +     "word": "图穷匕见",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_JINGKE",
+    - +     "chars": ["图", "穷", "匕", "见"],
+    - +     "pinyin": "tú qióng xiǎ xiàn",
+    - +     "meaning": "地图展开到尽头，匕首露了出来，比喻事情发展到最后、真相显露。",
+    - +     "source": "《战国策·燕策三》"
+    - +   },
+    - +   {
+    - +     "id": "JK02",
+    - +     "word": "白虹贯日",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_JINGKE",
+    - +     "chars": ["白", "虹", "贯", "日"],
+    - +     "pinyin": "bái hóng guàn rì",
+    - +     "meaning": "白色长虹穿过太阳，古人认为这是精诚感天的大事将发生的征兆。",
+    - +     "source": "《史记·鲁仲连邹阳列传》"
+    - +   },
+    - +   {
+    - +     "id": "JK03",
+    - +     "word": "悲歌击筑",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_JINGKE",
+    - +     "chars": ["悲", "歌", "击", "筑"],
+    - +     "pinyin": "bēi gē jī zhù",
+    - +     "meaning": "荆轲在易水边击筑悲歌，形容悲壮慷慨的送别场面。",
+    - +     "source": "《史记·刺客列传》"
+    - +   },
+    - +   {
+    - +     "id": "HML01",
+    - +     "word": "替父从军",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_HUAMULAN",
+    - +     "chars": ["替", "父", "从", "军"],
+    - +     "pinyin": "tì fù cóng jūn",
+    - +     "meaning": "代替年迈的父亲参军打仗，形容勇敢孝顺。",
+    - +     "source": "《木兰诗》"
+    - +   },
+    - +   {
+    - +     "id": "HML02",
+    - +     "word": "巾帼英雄",
+    - +     "difficulty": 1,
+    - +     "generalId": "G_HUAMULAN",
+    - +     "chars": ["巾", "帼", "英", "雄"],
+    - +     "pinyin": "jīn guó yīng xióng",
+    - +     "meaning": "女中豪杰，指勇敢有作为的女性。",
+    - +     "source": "花木兰典故"
+    - +   },
+    - +   {
+    - +     "id": "HML03",
+    - +     "word": "扑朔迷离",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_HUAMULAN",
+    - +     "chars": ["扑", "朔", "迷", "离"],
+    - +     "pinyin": "pū shuò mí lí",
+    - +     "meaning": "雄兔脚扑朔、雌兔眼迷离，分不清雌雄，形容事物错综复杂、难以辨别。",
+    - +     "source": "《木兰诗》"
+    - +   },
+    - +   {
+    - +     "id": "ZYU01",
+    - +     "word": "万事俱备",
+    - +     "difficulty": 1,
+    - +     "generalId": "G_ZHOUYU",
+    - +     "chars": ["万", "事", "俱", "备"],
+    - +     "pinyin": "wàn shì jù bèi",
+    - +     "meaning": "所有事情都准备好了，只差最后一个关键条件。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "ZYU02",
+    - +     "word": "羽扇纶巾",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_ZHOUYU",
+    - +     "chars": ["羽", "扇", "纶", "巾"],
+    - +     "pinyin": "yǔ shàn guān jīn",
+    - +     "meaning": "手摇羽扇、头戴纶巾，形容儒雅从容的儒将风度。",
+    - +     "source": "苏轼《念奴娇·赤壁怀古》"
+    - +   },
+    - +   {
+    - +     "id": "ZYU03",
+    - +     "word": "顾曲周郎",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_ZHOUYU",
+    - +     "chars": ["顾", "曲", "周", "郎"],
+    - +     "pinyin": "gù qǔ zhōu láng",
+    - +     "meaning": "周瑜精通音乐，宴席上乐曲有误他必回头看，指精通音律的人。",
+    - +     "source": "《三国志·吴书·周瑜传》"
+    - +   },
+    - +   {
+    - +     "id": "ZYU04",
+    - +     "word": "雅量高致",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_ZHOUYU",
+    - +     "chars": ["雅", "量", "高", "致"],
+    - +     "pinyin": "yǎ liàng gāo zhì",
+    - +     "meaning": "气度宽宏、情趣高尚，形容人品格不凡。",
+    - +     "source": "《三国志·吴书·周瑜传》"
+    - +   },
+    - +   {
+    - +     "id": "SB01",
+    - +     "word": "围魏救赵",
+    - +     "difficulty": 1,
+    - +     "generalId": "G_SUNBIN",
+    - +     "chars": ["围", "魏", "救", "赵"],
+    - +     "pinyin": "wéi wèi jiù zhào",
+    - +     "meaning": "不直接救援，而是围攻敌人的老巢，迫使敌人撤兵回救。",
+    - +     "source": "《史记·孙子吴起列传》"
+    - +   },
+    - +   {
+    - +     "id": "SB02",
+    - +     "word": "因势利导",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_SUNBIN",
+    - +     "chars": ["因", "势", "利", "导"],
+    - +     "pinyin": "yīn shì lì dǎo",
+    - +     "meaning": "顺着事物发展的趋势加以引导，把事情引向有利的方向。",
+    - +     "source": "《史记·孙子吴起列传》"
+    - +   },
+    - +   {
+    - +     "id": "SB03",
+    - +     "word": "增兵减灶",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_SUNBIN",
+    - +     "chars": ["增", "兵", "减", "灶"],
+    - +     "pinyin": "zēng bīng jiǎn zào",
+    - +     "meaning": "对外示弱迷惑敌人，暗中增强实力的计策。",
+    - +     "source": "《史记·孙子吴起列传》"
+    - +   },
+    - +   {
+    - +     "id": "SB04",
+    - +     "word": "批亢捣虚",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_SUNBIN",
+    - +     "chars": ["批", "亢", "捣", "虚"],
+    - +     "pinyin": "pī kàng dǎo xū",
+    - +     "meaning": "抓住要害，打击敌人防备空虚之处。",
+    - +     "source": "《史记·孙子吴起列传》"
+    - +   },
+    - +   {
+    - +     "id": "LP01",
+    - +     "word": "负荆请罪",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_LIANPO",
+    - +     "chars": ["负", "荆", "请", "罪"],
+    - +     "pinyin": "fù jīng qǐng zuì",
+    - +     "meaning": "背着荆条向对方请罪，形容主动认错、诚恳赔礼。",
+    - +     "source": "《史记·廉颇蔺相如列传》"
+    - +   },
+    - +   {
+    - +     "id": "LP02",
+    - +     "word": "肉袒负荆",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_LIANPO",
+    - +     "chars": ["肉", "袒", "负", "荆"],
+    - +     "pinyin": "ròu tǎn fù jīng",
+    - +     "meaning": "光着上身、背着荆条，表示完全认错、任凭责罚。",
+    - +     "source": "《史记·廉颇蔺相如列传》"
+    - +   },
+    - +   {
+    - +     "id": "LP03",
+    - +     "word": "廉颇老矣",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_LIANPO",
+    - +     "chars": ["廉", "颇", "老", "矣"],
+    - +     "pinyin": "lián pō lǎo yǐ",
+    - +     "meaning": "老将廉颇还能不能上阵？比喻人虽年老、壮志不减。",
+    - +     "source": "辛弃疾《永遇乐·京口北固亭怀古》"
+    - +   },
+    - +   {
+    - +     "id": "HZ01",
+    - +     "word": "宝刀未老",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_HUANGZHONG",
+    - +     "chars": ["宝", "刀", "未", "老"],
+    - +     "pinyin": "bǎo dāo wèi lǎo",
+    - +     "meaning": "年纪虽大但本领一点没减。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "HZ02",
+    - +     "word": "箭无虚发",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_HUANGZHONG",
+    - +     "chars": ["箭", "无", "虚", "发"],
+    - +     "pinyin": "jiàn wú xū fā",
+    - +     "meaning": "每一箭都射中目标，形容箭术高超。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "HZ03",
+    - +     "word": "先登陷阵",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_HUANGZHONG",
+    - +     "chars": ["先", "登", "陷", "阵"],
+    - +     "pinyin": "xiān dēng xiàn zhèn",
+    - +     "meaning": "作战时总是最先冲锋攻入敌阵，形容作战勇猛。",
+    - +     "source": "《三国志·蜀书·黄忠传》"
+    - +   },
+    - +   {
+    - +     "id": "LM01",
+    - +     "word": "手不释卷",
+    - +     "difficulty": 1,
+    - +     "generalId": "G_LVMENG",
+    - +     "chars": ["手", "不", "释", "卷"],
+    - +     "pinyin": "shǒu bù shì juàn",
+    - +     "meaning": "书本不离手，形容勤奋好学。",
+    - +     "source": "《三国志》注引《江表传》"
+    - +   },
+    - +   {
+    - +     "id": "LM02",
+    - +     "word": "吴下阿蒙",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_LVMENG",
+    - +     "chars": ["吴", "下", "阿", "蒙"],
+    - +     "pinyin": "wú xià ā méng",
+    - +     "meaning": "吕蒙没学习时的样子，比喻学识尚浅、进步空间很大的人。",
+    - +     "source": "《三国志》注引《江表传》"
+    - +   },
+    - +   {
+    - +     "id": "LM03",
+    - +     "word": "刮目相看",
+    - +     "difficulty": 1,
+    - +     "generalId": "G_LVMENG",
+    - +     "chars": ["刮", "目", "相", "看"],
+    - +     "pinyin": "guā mù xiāng kàn",
+    - +     "meaning": "擦亮眼睛、用新的眼光看待进步明显的人。",
+    - +     "source": "《三国志》注引《江表传》"
+    - +   },
+    - +   {
+    - +     "id": "LM04",
+    - +     "word": "士别三日",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_LVMENG",
+    - +     "chars": ["士", "别", "三", "日"],
+    - +     "pinyin": "shì bié sān rì",
+    - +     "meaning": "读书人分别几天后再见面，就大有长进，要用新眼光看待。",
+    - +     "source": "《三国志》注引《江表传》"
+    - +   },
+    - +   {
+    - +     "id": "HQB01",
+    - +     "word": "勇冠三军",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_HUOQUBING",
+    - +     "chars": ["勇", "冠", "三", "军"],
+    - +     "pinyin": "yǒng guàn sān jūn",
+    - +     "meaning": "勇猛居全军第一。霍去病因战功受封「冠军侯」，意即功冠全军。",
+    - +     "source": "《史记·卫将军骠骑列传》"
+    - +   },
+    - +   {
+    - +     "id": "HQB02",
+    - +     "word": "封狼居胥",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_HUOQUBING",
+    - +     "chars": ["封", "狼", "居", "胥"],
+    - +     "pinyin": "fēng láng jū xū",
+    - +     "meaning": "霍去病大胜后在狼居胥山祭天，后来指建立显赫战功。",
+    - +     "source": "《史记·卫将军骠骑列传》"
+    - +   },
+    - +   {
+    - +     "id": "HQB03",
+    - +     "word": "饮马瀚海",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_HUOQUBING",
+    - +     "chars": ["饮", "马", "瀚", "海"],
+    - +     "pinyin": "yǐn mǎ hàn hǎi",
+    - +     "meaning": "让战马喝到远方大湖的水，形容征战到达极远之地。",
+    - +     "source": "《史记》（「登临翰海」衍生）"
+    - +   },
+    - +   {
+    - +     "id": "WZX01",
+    - +     "word": "日暮途穷",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_WUZIXU",
+    - +     "chars": ["日", "暮", "途", "穷"],
+    - +     "pinyin": "rì mù tú qióng",
+    - +     "meaning": "太阳落山、路到了尽头，比喻处境艰难、接近末日。",
+    - +     "source": "《史记·伍子胥列传》"
+    - +   },
+    - +   {
+    - +     "id": "WZX02",
+    - +     "word": "倒行逆施",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_WUZIXU",
+    - +     "chars": ["倒", "行", "逆", "施"],
+    - +     "pinyin": "dào xíng nì shī",
+    - +     "meaning": "做事违反常理、不择手段，多指胡作非为。",
+    - +     "source": "《史记·伍子胥列传》"
+    - +   },
+    - +   {
+    - +     "id": "WZX03",
+    - +     "word": "同病相怜",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_WUZIXU",
+    - +     "chars": ["同", "病", "相", "怜"],
+    - +     "pinyin": "tóng bìng xiāng lián",
+    - +     "meaning": "有同样不幸遭遇的人互相同情、互相帮助。",
+    - +     "source": "《吴越春秋》"
+    - +   },
+    - +   {
+    - +     "id": "WZX04",
+    - +     "word": "吴市吹箫",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_WUZIXU",
+    - +     "chars": ["吴", "市", "吹", "箫"],
+    - +     "pinyin": "wú shì chuī xiāo",
+    - +     "meaning": "伍子胥落难时在吴国街头吹箫乞食，指英雄落魄、流落他乡。",
+    - +     "source": "《史记·伍子胥列传》"
+    - +   },
+    - +   {
+    - +     "id": "YF01",
+    - +     "word": "精忠报国",
+    - +     "difficulty": 1,
+    - +     "generalId": "G_YUEFEI",
+    - +     "chars": ["精", "忠", "报", "国"],
+    - +     "pinyin": "jīng zhōng bào guó",
+    - +     "meaning": "竭尽忠诚报效国家。",
+    - +     "source": "《宋史·岳飞传》（岳母刺字）"
+    - +   },
+    - +   {
+    - +     "id": "YF02",
+    - +     "word": "怒发冲冠",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_YUEFEI",
+    - +     "chars": ["怒", "发", "冲", "冠"],
+    - +     "pinyin": "nù fà chōng guān",
+    - +     "meaning": "愤怒得头发竖起、顶起了帽子，形容愤怒到极点。",
+    - +     "source": "岳飞《满江红》"
+    - +   },
+    - +   {
+    - +     "id": "YF03",
+    - +     "word": "直捣黄龙",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_YUEFEI",
+    - +     "chars": ["直", "捣", "黄", "龙"],
+    - +     "pinyin": "zhí dǎo huáng lóng",
+    - +     "meaning": "一直攻打到敌人腹地的老巢，比喻直接摧毁敌方根本。",
+    - +     "source": "《宋史·岳飞传》"
+    - +   },
+    - +   {
+    - +     "id": "YF04",
+    - +     "word": "还我河山",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_YUEFEI",
+    - +     "chars": ["还", "我", "河", "山"],
+    - +     "pinyin": "huán wǒ hé shān",
+    - +     "meaning": "收复被侵占的国土，表达坚定的爱国决心。",
+    - +     "source": "岳飞题字"
+    - +   },
+    - +   {
+    - +     "id": "ZYN01",
+    - +     "word": "一身是胆",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_ZHAOYUN",
+    - +     "chars": ["一", "身", "是", "胆"],
+    - +     "pinyin": "yī shēn shì dǎn",
+    - +     "meaning": "刘备赞赵云「子龙一身都是胆」，形容极其英勇无畏。",
+    - +     "source": "《三国志·赵云传》注引《云别传》"
+    - +   },
+    - +   {
+    - +     "id": "ZYN02",
+    - +     "word": "偃旗息鼓",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_ZHAOYUN",
+    - +     "chars": ["偃", "旗", "息", "鼓"],
+    - +     "pinyin": "yǎn qí xī gǔ",
+    - +     "meaning": "放倒军旗、停止擂鼓，指隐藏行踪或不声张地行动。",
+    - +     "source": "《三国志·赵云传》注引《云别传》"
+    - +   },
+    - +   {
+    - +     "id": "ZYN03",
+    - +     "word": "单骑救主",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_ZHAOYUN",
+    - +     "chars": ["单", "骑", "救", "主"],
+    - +     "pinyin": "dān qí jiù zhǔ",
+    - +     "meaning": "赵云长坂坡单枪匹马救出幼主，形容忠勇过人。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "ZF01",
+    - +     "word": "万夫不当",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_ZHANGFEI",
+    - +     "chars": ["万", "夫", "不", "当"],
+    - +     "pinyin": "wàn fū bù dāng",
+    - +     "meaning": "一万人也抵挡不住，形容非常勇猛。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "ZF02",
+    - +     "word": "据水断桥",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_ZHANGFEI",
+    - +     "chars": ["据", "水", "断", "桥"],
+    - +     "pinyin": "jù shuǐ duàn qiáo",
+    - +     "meaning": "张飞据守河水、拆断桥梁，一人吓退曹军追兵，形容勇猛镇敌。",
+    - +     "source": "《三国志·蜀书·张飞传》"
+    - +   },
+    - +   {
+    - +     "id": "ZF03",
+    - +     "word": "义释严颜",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_ZHANGFEI",
+    - +     "chars": ["义", "释", "严", "颜"],
+    - +     "pinyin": "yì shì yán yán",
+    - +     "meaning": "张飞敬佩老将严颜的气节，义释放了他，形容待人宽宏有义气。",
+    - +     "source": "《三国志·蜀书·张飞传》"
+    - +   },
+    - +   {
+    - +     "id": "ZF04",
+    - +     "word": "粗中有细",
+    - +     "difficulty": 2,
+    - +     "generalId": "G_ZHANGFEI",
+    - +     "chars": ["粗", "中", "有", "细"],
+    - +     "pinyin": "cū zhōng yǒu xì",
+    - +     "meaning": "看似粗鲁的人其实也有细心周到的一面。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "LB01",
+    - +     "word": "人中吕布",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_LVBU",
+    - +     "chars": ["人", "中", "吕", "布"],
+    - +     "pinyin": "rén zhōng lǚ bù",
+    - +     "meaning": "人中吕布、马中赤兔，指出类拔萃的人才。",
+    - +     "source": "《三国演义》"
+    - +   },
+    - +   {
+    - +     "id": "LB02",
+    - +     "word": "辕门射戟",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_LVBU",
+    - +     "chars": ["辕", "门", "射", "戟"],
+    - +     "pinyin": "yuán mén shè jǐ",
+    - +     "meaning": "吕布在营门远处一箭射中小戟，化解了一场战事，形容箭术精湛、善于调停。",
+    - +     "source": "《三国志·吕布传》"
+    - +   },
+    - +   {
+    - +     "id": "LB03",
+    - +     "word": "三姓家奴",
+    - +     "difficulty": 3,
+    - +     "generalId": "G_LVBU",
+    - +     "chars": ["三", "姓", "家", "奴"],
+    - +     "pinyin": "sān xìng jiā nú",
+    - +     "meaning": "讥讽吕布反复无常、屡换主人，提醒人要有气节、珍惜自己的名声。",
+    - +     "source": "《三国演义》"
+    - +   }
+    - + ]
+  - `.ui-preview-ZixITS/assets/resources/config/levels.json`（+10055 −0）
+    - + [
+    - +   {
+    - +     "level": 1,
+    - +     "bossId": "B01",
+    - +     "waves": 20,
+    - +     "perWave": 10,
+    - +     "monsterTotal": 200,
+    - +     "baseHp": 10,
+    - +     "slots": 6,
+    - +     "pathId": "S_MAIN",
+    - +     "pathLength": 1853,
+    - +     "gridSlots": [
+    - +       {
+    - +         "anchorId": "A01",
+    - +         "x": 130,
+    - +         "y": 128,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.144
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A02",
+    - +         "x": 311.6,
+    - +         "y": 128,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.242
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A04",
+    - +         "x": 654.3,
+    - +         "y": 135.9,
+    - +         "rangeCover": [
+    - +           0.137,
+    - +           0.353
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A07",
+    - +         "x": 493.3,
+    - +         "y": 272,
+    - +         "rangeCover": [
+    - +           0.052,
+    - +           0.542
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A14",
+    - +         "x": 619.4,
+    - +         "y": 543.1,
+    - +         "rangeCover": [
+    - +           0.281,
+    - +           1
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A16",
+    - +         "x": 58,
+    - +         "y": 607.5,
+    - +         "rangeCover": [
+    - +           0.542,
+    - +           0.817
+    - +         ]
+    - +       }
+    - +     ],
+    - +     "gridSeed": 7919,
+    - +     "unlockGeneral": "G_GUANYU",
+    - +     "baseHpPerMonster": 89,
+    - +     "monsterSpeed": 43,
+    - +     "waveInterval": 2.5,
+    - +     "spawnInterval": 0.55,
+    - +     "bossHp": 3010,
+    - +     "openingChars": [
+    - +       "义",
+    - +       "水",
+    - +       "走",
+    - +       "桃",
+    - +       "军",
+    - +       "淹",
+    - +       "败",
+    - +       "结",
+    - +       "园",
+    - +       "七"
+    - +     ],
+    - +     "openingIdioms": [
+    - +       "GY01",
+    - +       "GY03"
+    - +     ],
+    - +     "refillChars": [
+    - +       [
+    - +         "单",
+    - +         "军",
+    - +         "走",
+    - +         "麦",
+    - +         "赴",
+    - +         "会",
+    - +         "刀",
+    - +         "水",
+    - +         "城",
+    - +         "七"
+    - +       ],
+    - +       [
+    - +         "义",
+    - +         "麦",
+    - +         "失",
+    - +         "淹",
+    - +         "城",
+    - +         "单",
+    - +         "走",
+    - +         "单",
+    - +         "败",
+    - +         "城"
+    - +       ],
+    - +       [
+    - +         "意",
+    - +         "州",
+    - +         "失",
+    - +         "州",
+    - +         "义",
+    - +         "淹",
+    - +         "桃",
+    - +         "失",
+    - +         "荆",
+    - +         "大"
+    - +       ],
+    - +       [
+    - +         "军",
+    - +         "淹",
+    - +         "走",
+    - +         "园",
+    - +         "园",
+    - +         "荆",
+    - +         "走",
+    - +         "水",
+    - +         "七",
+    - +         "麦"
+    - +       ]
+    - +     ],
+    - +     "refillIdioms": [
+    - +       [
+    - +         "GY02"
+    - +       ],
+    - +       [
+    - +         "GY04"
+    - +       ],
+    - +       [
+    - +         "GY05"
+    - +       ],
+    - +       [
+    - +         "GY03"
+    - +       ]
+    - +     ],
+    - +     "rerollPool": [
+    - +       "GY01",
+    - +       "GY02",
+    - +       "GY03",
+    - +       "GY04",
+    - +       "GY05",
+    - +       "GY06",
+    - +       "GY07"
+    - +     ],
+    - +     "charPoolWeights": {
+    - +       "桃": 1,
+    - +       "园": 1,
+    - +       "结": 1,
+    - +       "义": 1,
+    - +       "单": 1,
+    - +       "刀": 1,
+    - +       "赴": 1,
+    - +       "会": 1,
+    - +       "水": 1,
+    - +       "淹": 1,
+    - +       "七": 1,
+    - +       "军": 1,
+    - +       "败": 1,
+    - +       "走": 1,
+    - +       "麦": 1,
+    - +       "城": 1,
+    - +       "大": 1,
+    - +       "意": 1,
+    - +       "失": 1,
+    - +       "荆": 1,
+    - +       "州": 1
+    - +     },
+    - +     "starMax": 2,
+    - +     "targetSec": 352,
+    - +     "reward": {
+    - +       "staminaRefund": 0
+    - +     }
+    - +   },
+    - +   {
+    - +     "level": 2,
+    - +     "bossId": "B02",
+    - +     "waves": 20,
+    - +     "perWave": 10,
+    - +     "monsterTotal": 200,
+    - +     "baseHp": 10,
+    - +     "slots": 6,
+    - +     "pathId": "S_MAIN",
+    - +     "pathLength": 1853,
+    - +     "gridSlots": [
+    - +       {
+    - +         "anchorId": "A01",
+    - +         "x": 130,
+    - +         "y": 128,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.144
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A02",
+    - +         "x": 311.6,
+    - +         "y": 128,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.242
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A06",
+    - +         "x": 311.6,
+    - +         "y": 272,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.621
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A05",
+    - +         "x": 130,
+    - +         "y": 272,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.654
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A12",
+    - +         "x": 66.8,
+    - +         "y": 434.7,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.739
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A18",
+    - +         "x": 692,
+    - +         "y": 732.9,
+    - +         "rangeCover": [
+    - +           0.876,
+    - +           1
+    - +         ]
+    - +       }
+    - +     ],
+    - +     "gridSeed": 15838,
+    - +     "unlockGeneral": "G_LUXUN",
+    - +     "baseHpPerMonster": 91,
+    - +     "monsterSpeed": 44,
+    - +     "waveInterval": 2.5,
+    - +     "spawnInterval": 0.54,
+    - +     "bossHp": 3105,
+    - +     "openingChars": [
+    - +       "麦",
+    - +       "败",
+    - +       "结",
+    - +       "会",
+    - +       "桃",
+    - +       "州",
+    - +       "走",
+    - +       "城",
+    - +       "园",
+    - +       "义"
+    - +     ],
+    - +     "openingIdioms": [
+    - +       "GY04",
+    - +       "GY01"
+    - +     ],
+    - +     "refillChars": [
+    - +       [
+    - +         "连",
+    - +         "荆",
+    - +         "失",
+    - +         "意",
+    - +         "烧",
+    - +         "单",
+    - +         "会",
+    - +         "营",
+    - +         "大",
+    - +         "州"
+    - +       ],
+    - +       [
+    - +         "荆",
+    - +         "赴",
+    - +         "刀",
+    - +         "烧",
+    - +         "营",
+    - +         "刀",
+    - +         "连",
+    - +         "单",
+    - +         "会",
+    - +         "火"
+    - +       ],
+    - +       [
+    - +         "营",
+    - +         "淹",
+    - +         "连",
+    - +         "水",
+    - +         "麦",
+    - +         "荆",
+    - +         "七",
+    - +         "烧",
+    - +         "火",
+    - +         "军"
+    - +       ],
+    - +       [
+    - +         "义",
+    - +         "州",
+    - +         "负",
+    - +         "重",
+    - +         "荆",
+    - +         "会",
+    - +         "败",
+    - +         "单",
+    - +         "辱",
+    - +         "忍"
+    - +       ]
+    - +     ],
+    - +     "refillIdioms": [
+    - +       [
+    - +         "GY05"
+    - +       ],
+    - +       [
+    - +         "GY02"
+    - +       ],
+    - +       [
+    - +         "LX01"
+    - +       ],
+    - +       [
+    - +         "LX02"
+    - +       ]
+    - +     ],
+    - +     "rerollPool": [
+    - +       "GY01",
+    - +       "GY02",
+    - +       "GY03",
+    - +       "GY04",
+    - +       "GY05",
+    - +       "GY06",
+    - +       "GY07",
+    - +       "LX01",
+    - +       "LX02"
+    - +     ],
+    - +     "charPoolWeights": {
+    - +       "桃": 1,
+    - +       "园": 1,
+    - +       "结": 1,
+    - +       "义": 1,
+    - +       "单": 1,
+    - +       "刀": 1,
+    - +       "赴": 1,
+    - +       "会": 1,
+    - +       "水": 1,
+    - +       "淹": 1,
+    - +       "七": 1,
+    - +       "军": 1,
+    - +       "败": 1,
+    - +       "走": 1,
+    - +       "麦": 1,
+    - +       "城": 1,
+    - +       "大": 1,
+    - +       "意": 1,
+    - +       "失": 1,
+    - +       "荆": 1,
+    - +       "州": 1,
+    - +       "火": 1,
+    - +       "烧": 1,
+    - +       "连": 1,
+    - +       "营": 1,
+    - +       "忍": 1,
+    - +       "辱": 1,
+    - +       "负": 1,
+    - +       "重": 1
+    - +     },
+    - +     "starMax": 2,
+    - +     "targetSec": 355,
+    - +     "reward": {
+    - +       "staminaRefund": 0
+    - +     }
+    - +   },
+    - +   {
+    - +     "level": 3,
+    - +     "bossId": "B03",
+    - +     "waves": 20,
+    - +     "perWave": 10,
+    - +     "monsterTotal": 200,
+    - +     "baseHp": 10,
+    - +     "slots": 6,
+    - +     "pathId": "S_MAIN",
+    - +     "pathLength": 1853,
+    - +     "gridSlots": [
+    - +       {
+    - +         "anchorId": "A01",
+    - +         "x": 130,
+    - +         "y": 128,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.144
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A07",
+    - +         "x": 493.3,
+    - +         "y": 272,
+    - +         "rangeCover": [
+    - +           0.052,
+    - +           0.542
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A06",
+    - +         "x": 311.6,
+    - +         "y": 272,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.621
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A05",
+    - +         "x": 130,
+    - +         "y": 272,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.654
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A14",
+    - +         "x": 619.4,
+    - +         "y": 543.1,
+    - +         "rangeCover": [
+    - +           0.281,
+    - +           1
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A18",
+    - +         "x": 692,
+    - +         "y": 732.9,
+    - +         "rangeCover": [
+    - +           0.876,
+    - +           1
+    - +         ]
+    - +       }
+    - +     ],
+    - +     "gridSeed": 23757,
+    - +     "unlockGeneral": null,
+    - +     "baseHpPerMonster": 94,
+    - +     "monsterSpeed": 45,
+    - +     "waveInterval": 2.5,
+    - +     "spawnInterval": 0.53,
+    - +     "bossHp": 3217,
+    - +     "openingChars": [
+    - +       "重",
+    - +       "辱",
+    - +       "桃",
+    - +       "火",
+    - +       "义",
+    - +       "负",
+    - +       "忍",
+    - +       "园",
+    - +       "结",
+    - +       "营"
+    - +     ],
+    - +     "openingIdioms": [
+    - +       "LX02",
+    - +       "GY01"
+    - +     ],
+    - +     "refillChars": [
+    - +       [
+    - +         "单",
+    - +         "营",
+    - +         "连",
+    - +         "烧",
+    - +         "刀",
+    - +         "七",
+    - +         "刀",
+    - +         "赴",
+    - +         "会",
+    - +         "水"
+    - +       ],
+    - +       [
+    - +         "水",
+    - +         "七",
+    - +         "军",
+    - +         "刀",
+    - +         "淹",
+    - +         "军",
+    - +         "连",
+    - +         "荆",
+    - +         "水",
+    - +         "水"
+    - +       ],
+    - +       [
+    - +         "营",
+    - +         "麦",
+    - +         "结",
+    - +         "火",
+    - +         "烧",
+    - +         "城",
+    - +         "败",
+    - +         "连",
+    - +         "义",
+    - +         "水"
+    - +       ],
+    - +       [
+    - +         "麦",
+    - +         "意",
+    - +         "赴",
+    - +         "大",
+    - +         "走",
+    - +         "败",
+    - +         "城",
+    - +         "州",
+    - +         "失",
+    - +         "败"
+    - +       ]
+    - +     ],
+    - +     "refillIdioms": [
+    - +       [
+    - +         "GY02"
+    - +       ],
+    - +       [
+    - +         "GY03"
+    - +       ],
+    - +       [
+    - +         "LX01"
+    - +       ],
+    - +       [
+    - +         "GY04"
+    - +       ]
+    - +     ],
+    - +     "rerollPool": [
+    - +       "GY01",
+    - +       "GY02",
+    - +       "GY03",
+    - +       "GY04",
+    - +       "GY05",
+    - +       "GY06",
+    - +       "GY07",
+    - +       "LX01",
+    - +       "LX02"
+    - +     ],
+    - +     "charPoolWeights": {
+    - +       "桃": 1,
+    - +       "园": 1,
+    - +       "结": 1,
+    - +       "义": 1,
+    - +       "单": 1,
+    - +       "刀": 1,
+    - +       "赴": 1,
+    - +       "会": 1,
+    - +       "水": 1,
+    - +       "淹": 1,
+    - +       "七": 1,
+    - +       "军": 1,
+    - +       "败": 1,
+    - +       "走": 1,
+    - +       "麦": 1,
+    - +       "城": 1,
+    - +       "大": 1,
+    - +       "意": 1,
+    - +       "失": 1,
+    - +       "荆": 1,
+    - +       "州": 1,
+    - +       "火": 1,
+    - +       "烧": 1,
+    - +       "连": 1,
+    - +       "营": 1,
+    - +       "忍": 1,
+    - +       "辱": 1,
+    - +       "负": 1,
+    - +       "重": 1
+    - +     },
+    - +     "starMax": 2,
+    - +     "targetSec": 357,
+    - +     "reward": {
+    - +       "staminaRefund": 0
+    - +     }
+    - +   },
+    - +   {
+    - +     "level": 4,
+    - +     "bossId": "B04",
+    - +     "waves": 20,
+    - +     "perWave": 10,
+    - +     "monsterTotal": 200,
+    - +     "baseHp": 10,
+    - +     "slots": 6,
+    - +     "pathId": "S_MAIN",
+    - +     "pathLength": 1853,
+    - +     "gridSlots": [
+    - +       {
+    - +         "anchorId": "A03",
+    - +         "x": 493.3,
+    - +         "y": 128,
+    - +         "rangeCover": [
+    - +           0.052,
+    - +           0.333
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A04",
+    - +         "x": 654.3,
+    - +         "y": 135.9,
+    - +         "rangeCover": [
+    - +           0.137,
+    - +           0.353
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A08",
+    - +         "x": 692,
+    - +         "y": 293.6,
+    - +         "rangeCover": [
+    - +           0.163,
+    - +           0.444
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A09",
+    - +         "x": 204.6,
+    - +         "y": 386.7,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.712
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A14",
+    - +         "x": 619.4,
+    - +         "y": 543.1,
+    - +         "rangeCover": [
+    - +           0.281,
+    - +           1
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A15",
+    - +         "x": 221.1,
+    - +         "y": 553.9,
+    - +         "rangeCover": [
+    - +           0.444,
+    - +           0.889
+    - +         ]
+    - +       }
+    - +     ],
+    - +     "gridSeed": 31676,
+    - +     "unlockGeneral": "G_JINGKE",
+    - +     "baseHpPerMonster": 97,
+    - +     "monsterSpeed": 47,
+    - +     "waveInterval": 2.5,
+    - +     "spawnInterval": 0.53,
+    - +     "bossHp": 3318,
+    - +     "openingChars": [
+    - +       "营",
+    - +       "军",
+    - +       "结",
+    - +       "淹",
+    - +       "烧",
+    - +       "火",
+    - +       "刀",
+    - +       "连",
+    - +       "七",
+    - +       "水"
+    - +     ],
+    - +     "openingIdioms": [
+    - +       "GY03",
+    - +       "LX01"
+    - +     ],
+    - +     "refillChars": [
+    - +       [
+    - +         "会",
+    - +         "单",
+    - +         "荆",
+    - +         "单",
+    - +         "义",
+    - +         "园",
+    - +         "火",
+    - +         "赴",
+    - +         "桃",
+    - +         "刀"
+    - +       ],
+    - +       [
+    - +         "麦",
+    - +         "穷",
+    - +         "重",
+    - +         "败",
+    - +         "负",
+    - +         "城",
+    - +         "走",
+    - +         "匕",
+    - +         "见",
+    - +         "图"
+    - +       ],
+    - +       [
+    - +         "火",
+    - +         "重",
+    - +         "连",
+    - +         "刀",
+    - +         "走",
+    - +         "辱",
+    - +         "麦",
+    - +         "城",
+    - +         "忍",
+    - +         "败"
+    - +       ],
+    - +       [
+    - +         "辱",
+    - +         "忍",
+    - +         "负",
+    - +         "荆",
+    - +         "州",
+    - +         "淹",
+    - +         "重",
+    - +         "负",
+    - +         "忍",
+    - +         "忍"
+    - +       ]
+    - +     ],
+    - +     "refillIdioms": [
+    - +       [
+    - +         "GY02"
+    - +       ],
+    - +       [
+    - +         "JK01"
+    - +       ],
+    - +       [
+    - +         "GY04"
+    - +       ],
+    - +       [
+    - +         "LX02"
+    - +       ]
+    - +     ],
+    - +     "rerollPool": [
+    - +       "GY01",
+    - +       "GY02",
+    - +       "GY03",
+    - +       "GY04",
+    - +       "GY05",
+    - +       "GY06",
+    - +       "GY07",
+    - +       "LX01",
+    - +       "LX02",
+    - +       "JK01",
+    - +       "JK02",
+    - +       "JK03"
+    - +     ],
+    - +     "charPoolWeights": {
+    - +       "桃": 1,
+    - +       "园": 1,
+    - +       "结": 1,
+    - +       "义": 1,
+    - +       "单": 1,
+    - +       "刀": 1,
+    - +       "赴": 1,
+    - +       "会": 1,
+    - +       "水": 1,
+    - +       "淹": 1,
+    - +       "七": 1,
+    - +       "军": 1,
+    - +       "败": 1,
+    - +       "走": 1,
+    - +       "麦": 1,
+    - +       "城": 1,
+    - +       "大": 1,
+    - +       "意": 1,
+    - +       "失": 1,
+    - +       "荆": 1,
+    - +       "州": 1,
+    - +       "火": 1,
+    - +       "烧": 1,
+    - +       "连": 1,
+    - +       "营": 1,
+    - +       "忍": 1,
+    - +       "辱": 1,
+    - +       "负": 1,
+    - +       "重": 1,
+    - +       "图": 1,
+    - +       "穷": 1,
+    - +       "匕": 1,
+    - +       "见": 1
+    - +     },
+    - +     "starMax": 2,
+    - +     "targetSec": 360,
+    - +     "reward": {
+    - +       "staminaRefund": 0
+    - +     }
+    - +   },
+    - +   {
+    - +     "level": 5,
+    - +     "bossId": "B05",
+    - +     "waves": 20,
+    - +     "perWave": 10,
+    - +     "monsterTotal": 200,
+    - +     "baseHp": 10,
+    - +     "slots": 6,
+    - +     "pathId": "S_MAIN",
+    - +     "pathLength": 1853,
+    - +     "gridSlots": [
+    - +       {
+    - +         "anchorId": "A04",
+    - +         "x": 654.3,
+    - +         "y": 135.9,
+    - +         "rangeCover": [
+    - +           0.137,
+    - +           0.353
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A08",
+    - +         "x": 692,
+    - +         "y": 293.6,
+    - +         "rangeCover": [
+    - +           0.163,
+    - +           0.444
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A05",
+    - +         "x": 130,
+    - +         "y": 272,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.654
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A10",
+    - +         "x": 540.2,
+    - +         "y": 394.9,
+    - +         "rangeCover": [
+    - +           0.118,
+    - +           0.556
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A14",
+    - +         "x": 619.4,
+    - +         "y": 543.1,
+    - +         "rangeCover": [
+    - +           0.281,
+    - +           1
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A16",
+    - +         "x": 58,
+    - +         "y": 607.5,
+    - +         "rangeCover": [
+    - +           0.542,
+    - +           0.817
+    - +         ]
+    - +       }
+    - +     ],
+    - +     "gridSeed": 39595,
+    - +     "unlockGeneral": "G_HUAMULAN",
+    - +     "baseHpPerMonster": 100,
+    - +     "monsterSpeed": 48,
+    - +     "waveInterval": 2.5,
+    - +     "spawnInterval": 0.52,
+    - +     "bossHp": 3436,
+    - +     "openingChars": [
+    - +       "义",
+    - +       "单",
+    - +       "刀",
+    - +       "军",
+    - +       "赴",
+    - +       "迷",
+    - +       "会",
+    - +       "结",
+    - +       "园",
+    - +       "桃"
+    - +     ],
+    - +     "openingIdioms": [
+    - +       "GY01",
+    - +       "GY02"
+    - +     ],
+    - +     "refillChars": [
+    - +       [
+    - +         "迷",
+    - +         "淹",
+    - +         "刀",
+    - +         "连",
+    - +         "营",
+    - +         "水",
+    - +         "从",
+    - +         "烧",
+    - +         "负",
+    - +         "火"
+    - +       ],
+    - +       [
+    - +         "父",
+    - +         "替",
+    - +         "离",
+    - +         "淹",
+    - +         "军",
+    - +         "赴",
+    - +         "朔",
+    - +         "迷",
+    - +         "扑",
+    - +         "从"
+    - +       ],
+    - +       [
+    - +         "结",
+    - +         "军",
+    - +         "水",
+    - +         "负",
+    - +         "淹",
+    - +         "忍",
+    - +         "七",
+    - +         "负",
+    - +         "重",
+    - +         "朔"
+    - +       ],
+    - +       [
+    - +         "麦",
+    - +         "失",
+    - +         "城",
+    - +         "州",
+    - +         "走",
+    - +         "大",
+    - +         "重",
+    - +         "意",
+    - +         "荆",
+    - +         "负"
+    - +       ]
+    - +     ],
+    - +     "refillIdioms": [
+    - +       [
+    - +         "LX01"
+    - +       ],
+    - +       [
+    - +         "HML03"
+    - +       ],
+    - +       [
+    - +         "GY03"
+    - +       ],
+    - +       [
+    - +         "GY05"
+    - +       ]
+    - +     ],
+    - +     "rerollPool": [
+    - +       "GY01",
+    - +       "GY02",
+    - +       "GY03",
+    - +       "GY04",
+    - +       "GY05",
+    - +       "GY06",
+    - +       "GY07",
+    - +       "LX01",
+    - +       "LX02",
+    - +       "JK01",
+    - +       "JK02",
+    - +       "JK03",
+    - +       "HML01",
+    - +       "HML02",
+    - +       "HML03"
+    - +     ],
+    - +     "charPoolWeights": {
+    - +       "桃": 1,
+    - +       "园": 1,
+    - +       "结": 1,
+    - +       "义": 1,
+    - +       "单": 1,
+    - +       "刀": 1,
+    - +       "赴": 1,
+    - +       "会": 1,
+    - +       "水": 1,
+    - +       "淹": 1,
+    - +       "七": 1,
+    - +       "军": 2,
+    - +       "败": 1,
+    - +       "走": 1,
+    - +       "麦": 1,
+    - +       "城": 1,
+    - +       "大": 1,
+    - +       "意": 1,
+    - +       "失": 1,
+    - +       "荆": 1,
+    - +       "州": 1,
+    - +       "火": 1,
+    - +       "烧": 1,
+    - +       "连": 1,
+    - +       "营": 1,
+    - +       "忍": 1,
+    - +       "辱": 1,
+    - +       "负": 1,
+    - +       "重": 1,
+    - +       "图": 1,
+    - +       "穷": 1,
+    - +       "匕": 1,
+    - +       "见": 1,
+    - +       "替": 1,
+    - +       "父": 1,
+    - +       "从": 1,
+    - +       "巾": 1,
+    - +       "帼": 1,
+    - +       "英": 1,
+    - +       "雄": 1,
+    - +       "扑": 1,
+    - +       "朔": 1,
+    - +       "迷": 1,
+    - +       "离": 1
+    - +     },
+    - +     "starMax": 2,
+    - +     "targetSec": 362,
+    - +     "reward": {
+    - +       "staminaRefund": 0
+    - +     }
+    - +   },
+    - +   {
+    - +     "level": 6,
+    - +     "bossId": "B06",
+    - +     "waves": 20,
+    - +     "perWave": 10,
+    - +     "monsterTotal": 200,
+    - +     "baseHp": 10,
+    - +     "slots": 6,
+    - +     "pathId": "S_MAIN",
+    - +     "pathLength": 1853,
+    - +     "gridSlots": [
+    - +       {
+    - +         "anchorId": "A02",
+    - +         "x": 311.6,
+    - +         "y": 128,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.242
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A07",
+    - +         "x": 493.3,
+    - +         "y": 272,
+    - +         "rangeCover": [
+    - +           0.052,
+    - +           0.542
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A08",
+    - +         "x": 692,
+    - +         "y": 293.6,
+    - +         "rangeCover": [
+    - +           0.163,
+    - +           0.444
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A11",
+    - +         "x": 394.5,
+    - +         "y": 398,
+    - +         "rangeCover": [
+    - +           0.039,
+    - +           0.634
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A14",
+    - +         "x": 619.4,
+    - +         "y": 543.1,
+    - +         "rangeCover": [
+    - +           0.281,
+    - +           1
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A13",
+    - +         "x": 394.5,
+    - +         "y": 542,
+    - +         "rangeCover": [
+    - +           0.34,
+    - +           0.98
+    - +         ]
+    - +       }
+    - +     ],
+    - +     "gridSeed": 47514,
+    - +     "unlockGeneral": "G_ZHOUYU",
+    - +     "baseHpPerMonster": 104,
+    - +     "monsterSpeed": 49,
+    - +     "waveInterval": 2.5,
+    - +     "spawnInterval": 0.51,
+    - +     "bossHp": 3543,
+    - +     "openingChars": [
+    - +       "州",
+    - +       "大",
+    - +       "败",
+    - +       "失",
+    - +       "意",
+    - +       "荆",
+    - +       "城",
+    - +       "败",
+    - +       "走",
+    - +       "麦"
+    - +     ],
+    - +     "openingIdioms": [
+    - +       "GY04",
+    - +       "GY05"
+    - +     ],
+    - +     "refillChars": [
+    - +       [
+    - +         "军",
+    - +         "水",
+    - +         "会",
+    - +         "七",
+    - +         "单",
+    - +         "替",
+    - +         "从",
+    - +         "父",
+    - +         "败",
+    - +         "淹"
+    - +       ],
+    - +       [
+    - +         "会",
+    - +         "迷",
+    - +         "朔",
+    - +         "扑",
+    - +         "单",
+    - +         "离",
+    - +         "刀",
+    - +         "城",
+    - +         "赴",
+    - +         "水"
+    - +       ],
+    - +       [
+    - +         "羽",
+    - +         "见",
+    - +         "巾",
+    - +         "纶",
+    - +         "图",
+    - +         "匕",
+    - +         "帼",
+    - +         "扇",
+    - +         "穷",
+    - +         "结"
+    - +       ],
+    - +       [
+    - +         "烧",
+    - +         "俱",
+    - +         "穷",
+    - +         "事",
+    - +         "火",
+    - +         "园",
+    - +         "连",
+    - +         "万",
+    - +         "替",
+    - +         "备"
+    - +       ]
+    - +     ],
+    - +     "refillIdioms": [
+    - +       [
+    - +         "GY03"
+    - +       ],
+    - +       [
+    - +         "GY02"
+    - +       ],
+    - +       [
+    - +         "ZYU02"
+    - +       ],
+    - +       [
+    - +         "ZYU01"
+    - +       ]
+    - +     ],
+    - +     "rerollPool": [
+    - +       "GY01",
+    - +       "GY02",
+    - +       "GY03",
+    - +       "GY04",
+    - +       "GY05",
+    - +       "GY06",
+    - +       "GY07",
+    - +       "LX01",
+    - +       "LX02",
+    - +       "JK01",
+    - +       "JK02",
+    - +       "JK03",
+    - +       "HML01",
+    - +       "HML02",
+    - +       "HML03",
+    - +       "ZYU01",
+    - +       "ZYU02",
+    - +       "ZYU03",
+    - +       "ZYU04"
+    - +     ],
+    - +     "charPoolWeights": {
+    - +       "桃": 1,
+    - +       "园": 1,
+    - +       "结": 1,
+    - +       "义": 1,
+    - +       "单": 1,
+    - +       "刀": 1,
+    - +       "赴": 1,
+    - +       "会": 1,
+    - +       "水": 1,
+    - +       "淹": 1,
+    - +       "七": 1,
+    - +       "军": 2,
+    - +       "败": 1,
+    - +       "走": 1,
+    - +       "麦": 1,
+    - +       "城": 1,
+    - +       "大": 1,
+    - +       "意": 1,
+    - +       "失": 1,
+    - +       "荆": 1,
+    - +       "州": 1,
+    - +       "火": 1,
+    - +       "烧": 1,
+    - +       "连": 1,
+    - +       "营": 1,
+    - +       "忍": 1,
+    - +       "辱": 1,
+    - +       "负": 1,
+    - +       "重": 1,
+    - +       "图": 1,
+    - +       "穷": 1,
+    - +       "匕": 1,
+    - +       "见": 1,
+    - +       "替": 1,
+    - +       "父": 1,
+    - +       "从": 1,
+    - +       "巾": 2,
+    - +       "帼": 1,
+    - +       "英": 1,
+    - +       "雄": 1,
+    - +       "扑": 1,
+    - +       "朔": 1,
+    - +       "迷": 1,
+    - +       "离": 1,
+    - +       "万": 1,
+    - +       "事": 1,
+    - +       "俱": 1,
+    - +       "备": 1,
+    - +       "羽": 1,
+    - +       "扇": 1,
+    - +       "纶": 1
+    - +     },
+    - +     "starMax": 3,
+    - +     "targetSec": 365,
+    - +     "reward": {
+    - +       "staminaRefund": 0
+    - +     }
+    - +   },
+    - +   {
+    - +     "level": 7,
+    - +     "bossId": "B07",
+    - +     "waves": 20,
+    - +     "perWave": 10,
+    - +     "monsterTotal": 200,
+    - +     "baseHp": 10,
+    - +     "slots": 7,
+    - +     "pathId": "S_MAIN",
+    - +     "pathLength": 1853,
+    - +     "gridSlots": [
+    - +       {
+    - +         "anchorId": "A01",
+    - +         "x": 130,
+    - +         "y": 128,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.144
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A02",
+    - +         "x": 311.6,
+    - +         "y": 128,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.242
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A04",
+    - +         "x": 654.3,
+    - +         "y": 135.9,
+    - +         "rangeCover": [
+    - +           0.137,
+    - +           0.353
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A07",
+    - +         "x": 493.3,
+    - +         "y": 272,
+    - +         "rangeCover": [
+    - +           0.052,
+    - +           0.542
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A05",
+    - +         "x": 130,
+    - +         "y": 272,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.654
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A14",
+    - +         "x": 619.4,
+    - +         "y": 543.1,
+    - +         "rangeCover": [
+    - +           0.281,
+    - +           1
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A18",
+    - +         "x": 692,
+    - +         "y": 732.9,
+    - +         "rangeCover": [
+    - +           0.876,
+    - +           1
+    - +         ]
+    - +       }
+    - +     ],
+    - +     "gridSeed": 55433,
+    - +     "unlockGeneral": null,
+    - +     "baseHpPerMonster": 107,
+    - +     "monsterSpeed": 50,
+    - +     "waveInterval": 2.5,
+    - +     "spawnInterval": 0.5,
+    - +     "bossHp": 3931,
+    - +     "openingChars": [
+    - +       "单",
+    - +       "会",
+    - +       "桃",
+    - +       "园",
+    - +       "七",
+    - +       "事",
+    - +       "刀",
+    - +       "结",
+    - +       "赴",
+    - +       "义"
+    - +     ],
+    - +     "openingIdioms": [
+    - +       "GY02",
+    - +       "GY01"
+    - +     ],
+    - +     "refillChars": [
+    - +       [
+    - +         "备",
+    - +         "父",
+    - +         "荆",
+    - +         "州",
+    - +         "意",
+    - +         "失",
+    - +         "大",
+    - +         "俱",
+    - +         "替",
+    - +         "大"
+    - +       ],
+    - +       [
+    - +         "军",
+    - +         "水",
+    - +         "纶",
+    - +         "扑",
+    - +         "淹",
+    - +         "离",
+    - +         "军",
+    - +         "俱",
+    - +         "七",
+    - +         "烧"
+    - +       ],
+    - +       [
+    - +         "备",
+    - +         "城",
+    - +         "扇",
+    - +         "麦",
+    - +         "离",
+    - +         "城",
+    - +         "败",
+    - +         "纶",
+    - +         "万",
+    - +         "走"
+    - +       ],
+    - +       [
+    - +         "万",
+    - +         "备",
+    - +         "七",
+    - +         "烧",
+    - +         "园",
+    - +         "替",
+    - +         "父",
+    - +         "俱",
+    - +         "事",
+    - +         "朔"
+    - +       ]
+    - +     ],
+    - +     "refillIdioms": [
+    - +       [
+    - +         "GY05"
+    - +       ],
+    - +       [
+    - +         "GY03"
+    - +       ],
+    - +       [
+    - +         "GY04"
+    - +       ],
+    - +       [
+    - +         "ZYU01"
+    - +       ]
+    - +     ],
+    - +     "rerollPool": [
+    - +       "GY01",
+    - +       "GY02",
+    - +       "GY03",
+    - +       "GY04",
+    - +       "GY05",
+    - +       "GY06",
+    - +       "GY07",
+    - +       "LX01",
+    - +       "LX02",
+    - +       "JK01",
+    - +       "JK02",
+    - +       "JK03",
+    - +       "HML01",
+    - +       "HML02",
+    - +       "HML03",
+    - +       "ZYU01",
+    - +       "ZYU02",
+    - +       "ZYU03",
+    - +       "ZYU04"
+    - +     ],
+    - +     "charPoolWeights": {
+    - +       "桃": 1,
+    - +       "园": 1,
+    - +       "结": 1,
+    - +       "义": 1,
+    - +       "单": 1,
+    - +       "刀": 1,
+    - +       "赴": 1,
+    - +       "会": 1,
+    - +       "水": 1,
+    - +       "淹": 1,
+    - +       "七": 1,
+    - +       "军": 2,
+    - +       "败": 1,
+    - +       "走": 1,
+    - +       "麦": 1,
+    - +       "城": 1,
+    - +       "大": 1,
+    - +       "意": 1,
+    - +       "失": 1,
+    - +       "荆": 1,
+    - +       "州": 1,
+    - +       "火": 1,
+    - +       "烧": 1,
+    - +       "连": 1,
+    - +       "营": 1,
+    - +       "忍": 1,
+    - +       "辱": 1,
+    - +       "负": 1,
+    - +       "重": 1,
+    - +       "图": 1,
+    - +       "穷": 1,
+    - +       "匕": 1,
+    - +       "见": 1,
+    - +       "替": 1,
+    - +       "父": 1,
+    - +       "从": 1,
+    - +       "巾": 2,
+    - +       "帼": 1,
+    - +       "英": 1,
+    - +       "雄": 1,
+    - +       "扑": 1,
+    - +       "朔": 1,
+    - +       "迷": 1,
+    - +       "离": 1,
+    - +       "万": 1,
+    - +       "事": 1,
+    - +       "俱": 1,
+    - +       "备": 1,
+    - +       "羽": 1,
+    - +       "扇": 1,
+    - +       "纶": 1
+    - +     },
+    - +     "starMax": 3,
+    - +     "targetSec": 367,
+    - +     "reward": {
+    - +       "staminaRefund": 0
+    - +     }
+    - +   },
+    - +   {
+    - +     "level": 8,
+    - +     "bossId": "B08",
+    - +     "waves": 20,
+    - +     "perWave": 10,
+    - +     "monsterTotal": 200,
+    - +     "baseHp": 10,
+    - +     "slots": 7,
+    - +     "pathId": "S_MAIN",
+    - +     "pathLength": 1853,
+    - +     "gridSlots": [
+    - +       {
+    - +         "anchorId": "A04",
+    - +         "x": 654.3,
+    - +         "y": 135.9,
+    - +         "rangeCover": [
+    - +           0.137,
+    - +           0.353
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A07",
+    - +         "x": 493.3,
+    - +         "y": 272,
+    - +         "rangeCover": [
+    - +           0.052,
+    - +           0.542
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A08",
+    - +         "x": 692,
+    - +         "y": 293.6,
+    - +         "rangeCover": [
+    - +           0.163,
+    - +           0.444
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A06",
+    - +         "x": 311.6,
+    - +         "y": 272,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.621
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A10",
+    - +         "x": 540.2,
+    - +         "y": 394.9,
+    - +         "rangeCover": [
+    - +           0.118,
+    - +           0.556
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A14",
+    - +         "x": 619.4,
+    - +         "y": 543.1,
+    - +         "rangeCover": [
+    - +           0.281,
+    - +           1
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A13",
+    - +         "x": 394.5,
+    - +         "y": 542,
+    - +         "rangeCover": [
+    - +           0.34,
+    - +           0.98
+    - +         ]
+    - +       }
+    - +     ],
+    - +     "gridSeed": 63352,
+    - +     "unlockGeneral": "G_SUNBIN",
+    - +     "baseHpPerMonster": 110,
+    - +     "monsterSpeed": 51,
+    - +     "waveInterval": 2.5,
+    - +     "spawnInterval": 0.49,
+    - +     "bossHp": 4053,
+    - +     "openingChars": [
+    - +       "会",
+    - +       "单",
+    - +       "扇",
+    - +       "纶",
+    - +       "淹",
+    - +       "羽",
+    - +       "刀",
+    - +       "巾",
+    - +       "赴",
+    - +       "英"
+    - +     ],
+    - +     "openingIdioms": [
+    - +       "GY02",
+    - +       "ZYU02"
+    - +     ],
+    - +     "refillChars": [
+    - +       [
+    - +         "荆",
+    - +         "淹",
+    - +         "雄",
+    - +         "赴",
+    - +         "七",
+    - +         "图",
+    - +         "军",
+    - +         "替",
+    - +         "从",
+    - +         "水"
+    - +       ],
+    - +       [
+    - +         "赴",
+    - +         "事",
+    - +         "导",
+    - +         "从",
+    - +         "势",
+    - +         "因",
+    - +         "利",
+    - +         "万",
+    - +         "围",
+    - +         "巾"
+    - +       ],
+    - +       [
+    - +         "从",
+    - +         "俱",
+    - +         "帼",
+    - +         "巾",
+    - +         "事",
+    - +         "穷",
+    - +         "因",
+    - +         "利",
+    - +         "备",
+    - +         "万"
+    - +       ],
+    - +       [
+    - +         "穷",
+    - +         "围",
+    - +         "园",
+    - +         "园",
+    - +         "义",
+    - +         "魏",
+    - +         "桃",
+    - +         "结",
+    - +         "军",
+    - +         "失"
+    - +       ]
+    - +     ],
+    - +     "refillIdioms": [
+    - +       [
+    - +         "GY03"
+    - +       ],
+    - +       [
+    - +         "SB02"
+    - +       ],
+    - +       [
+    - +         "ZYU01"
+    - +       ],
+    - +       [
+    - +         "GY01"
+    - +       ]
+    - +     ],
+    - +     "rerollPool": [
+    - +       "GY01",
+    - +       "GY02",
+    - +       "GY03",
+    - +       "GY04",
+    - +       "GY05",
+    - +       "GY06",
+    - +       "GY07",
+    - +       "LX01",
+    - +       "LX02",
+    - +       "JK01",
+    - +       "JK02",
+    - +       "JK03",
+    - +       "HML01",
+    - +       "HML02",
+    - +       "HML03",
+    - +       "ZYU01",
+    - +       "ZYU02",
+    - +       "ZYU03",
+    - +       "ZYU04",
+    - +       "SB01",
+    - +       "SB02",
+    - +       "SB03",
+    - +       "SB04"
+    - +     ],
+    - +     "charPoolWeights": {
+    - +       "桃": 1,
+    - +       "园": 1,
+    - +       "结": 1,
+    - +       "义": 1,
+    - +       "单": 1,
+    - +       "刀": 1,
+    - +       "赴": 1,
+    - +       "会": 1,
+    - +       "水": 1,
+    - +       "淹": 1,
+    - +       "七": 1,
+    - +       "军": 2,
+    - +       "败": 1,
+    - +       "走": 1,
+    - +       "麦": 1,
+    - +       "城": 1,
+    - +       "大": 1,
+    - +       "意": 1,
+    - +       "失": 1,
+    - +       "荆": 1,
+    - +       "州": 1,
+    - +       "火": 1,
+    - +       "烧": 1,
+    - +       "连": 1,
+    - +       "营": 1,
+    - +       "忍": 1,
+    - +       "辱": 1,
+    - +       "负": 1,
+    - +       "重": 1,
+    - +       "图": 1,
+    - +       "穷": 1,
+    - +       "匕": 1,
+    - +       "见": 1,
+    - +       "替": 1,
+    - +       "父": 1,
+    - +       "从": 1,
+    - +       "巾": 2,
+    - +       "帼": 1,
+    - +       "英": 1,
+    - +       "雄": 1,
+    - +       "扑": 1,
+    - +       "朔": 1,
+    - +       "迷": 1,
+    - +       "离": 1,
+    - +       "万": 1,
+    - +       "事": 1,
+    - +       "俱": 1,
+    - +       "备": 1,
+    - +       "羽": 1,
+    - +       "扇": 1,
+    - +       "纶": 1,
+    - +       "围": 1,
+    - +       "魏": 1,
+    - +       "救": 1,
+    - +       "赵": 1,
+    - +       "因": 1,
+    - +       "势": 1,
+    - +       "利": 1,
+    - +       "导": 1
+    - +     },
+    - +     "starMax": 3,
+    - +     "targetSec": 370,
+    - +     "reward": {
+    - +       "staminaRefund": 0
+    - +     }
+    - +   },
+    - +   {
+    - +     "level": 9,
+    - +     "bossId": "B09",
+    - +     "waves": 20,
+    - +     "perWave": 10,
+    - +     "monsterTotal": 200,
+    - +     "baseHp": 10,
+    - +     "slots": 7,
+    - +     "pathId": "S_MAIN",
+    - +     "pathLength": 1853,
+    - +     "gridSlots": [
+    - +       {
+    - +         "anchorId": "A02",
+    - +         "x": 311.6,
+    - +         "y": 128,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.242
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A03",
+    - +         "x": 493.3,
+    - +         "y": 128,
+    - +         "rangeCover": [
+    - +           0.052,
+    - +           0.333
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A04",
+    - +         "x": 654.3,
+    - +         "y": 135.9,
+    - +         "rangeCover": [
+    - +           0.137,
+    - +           0.353
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A06",
+    - +         "x": 311.6,
+    - +         "y": 272,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.621
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A09",
+    - +         "x": 204.6,
+    - +         "y": 386.7,
+    - +         "rangeCover": [
+    - +           0,
+    - +           0.712
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A14",
+    - +         "x": 619.4,
+    - +         "y": 543.1,
+    - +         "rangeCover": [
+    - +           0.281,
+    - +           1
+    - +         ]
+    - +       },
+    - +       {
+    - +         "anchorId": "A13",
+    - +         "x": 394.5,
+    - +         "y": 542,
+    - +         "rangeCover": [
+    - +           0.34,
+    - +           0.98
+    - +         ]
+    - +       }
+    - +     ],
+    - +     "gridSeed": 71271,
+    - +     "unlockGeneral": "G_LIANPO",
+    - +     "baseHpPerMonster": 114,
+    - +     "monsterSpeed": 53,
+    - +     "waveInterval": 2.5,
+    - +     "spawnInterval": 0.49,
+    - +     "bossHp": 4195,
+    - +     "openingChars": [
+    - +       "荆",
+    - +       "大",
+    - +       "失",
+    - +       "因",
+    - +       "势",
+    - +       "负",
+    - +       "导",
+    - +       "州",
+    - +       "利",
+    - +       "意"
+    - +     ],
+    - +     "openingIdioms": [
+    - +       "SB02",
+    - +       "GY05"
+    - +     ],
+    - +     "refillChars": [
+    - +       [
+    - +         "麦",
+    - +         "走",
+    - +         "离",
+    - +         "利",
+    - +         "城",
+    - +         "扑",
+    - +         "重",
+    - +         "负",
+    - +         "败",
+    - +         "荆"
+    - +       ],
+    - +       [
+    - +         "罪",
+    - +         "水",
+    - +         "请",
+    - +         "七",
+    - +         "英",
+    - +         "替",
+    - +         "淹",
+    - +         "重",
+    - +         "军",
+    - +         "父"
+    - +       ],
+    - +       [
+    - +         "俱",
+    - +         "万",
+    - +         "从",
+    - +         "备",
+    - +         "朔",
+    - +         "离",
+    - +         "因",
+    - +         "迷",
+    - +         "事",
+    - +         "朔"
+    - +       ],
+    - +       [
+    - +         "负",
+    - +         "负",
+    - +         "请",
+    - +         "罪",
+    - +         "请",
+    - +         "忍",
+    - +         "离",
+    - +         "荆",
+    - +         "大",
+    - +         "辱"
+    - +       ]
+    - +     ],
+    - +     "refillIdioms": [
+    - +       [
+    - +         "GY04"
+    - +       ],
+    - +       [
+    - +         "GY03"
+    - +       ],
+    - +       [
+    - +         "ZYU01"
+    - +       ],
+    - +       [
+    - +         "LP01"
+    - +       ]
+    - +     ],
+    - +     "rerollPool": [
+    - +       "GY01",
+    - +       "GY02",
+    - +       "GY03",
+    - +       "GY04",
+    - +       "GY05",
+    - +       "GY06",
+    - +       "GY07",
+    - +       "LX01",
+    - +       "LX02",
+    - +       "JK01",
+    - +       "JK02",
+    - +       "JK03",
+    - +       "HML01",
+    - +       "HML02",
+    - +       "HML03",
+    - +       "ZYU01",
+    - +       "ZYU02",
+    - +       "ZYU03",
+    - +       "ZYU04",
+    - +       "SB01",
+    - +       "SB02",
+    - +       "SB03",
+    - +       "SB04",
+    - +       "LP01",
+    - +       "LP02",
+    - +       "LP03"
+    - +     ],
+    - +     "charPoolWeights": {
+    - +       "桃": 1,
+    - +       "园": 1,
+    - +       "结": 1,
+    - +       "义": 1,
+    - +       "单": 1,
+    - +       "刀": 1,
+    - +       "赴": 1,
+    - +       "会": 1,
+    - +       "水": 1,
+    - +       "淹": 1,
+    - +       "七": 1,
+    - +       "军": 2,
+    - +       "败": 1,
+    - +       "走": 1,
+    - +       "麦": 1,
+    - +       "城": 1,
+    - +       "大": 1,
+    - +       "意": 1,
+    - +       "失": 1,
+    - +       "荆": 2,
+    - +       "州": 1,
+    - +       "火": 1,
+    - +       "烧": 1,
+    - +       "连": 1,
+    - +       "营": 1,
+    - +       "忍": 1,
+    - +       "辱": 1,
+    - +       "负": 2,
+    - +       "重": 1,
+    - +       "图": 1,
+    - +       "穷": 1,
+    - +       "匕": 1,
+    - +       "见": 1,
+    - +       "替": 1,
+    - +       "父": 1,
+    - +       "从": 1,
+    - +       "巾": 2,
+    - +       "帼": 1,
+    - +       "英": 1,
+    - +       "雄": 1,
+    - +       "扑": 1,
+    - +       "朔": 1,
+    - +       "迷": 1,
+    - +       "离": 1,
+    - +       "万": 1,
+    - +       "事": 1,
+    - +       "俱": 1,
+    - +       "备": 1,
+    - +       "羽": 1,
+    - +       "扇": 1,
+    - +       "纶": 1,
+    - +       "围": 1,
+    - +       "魏": 1,
+    - +       "救": 1,
+    - +       "赵": 1,
+    - +       "因": 1,
+    - …（新增另有 8055 行省略）
+  - `.ui-preview-ZixITS/assets/resources/config/map-templates.json`（+17 −0）
+    - + [
+    - +   {
+    - +     "id": "S_MAIN",
+    - +     "name": "三横两竖 S 形主道",
+    - +     "points": [
+    - +       { "x": 130, "y": 200 },
+    - +       { "x": 620, "y": 200 },
+    - +       { "x": 620, "y": 470 },
+    - +       { "x": 130, "y": 470 },
+    - +       { "x": 130, "y": 710 },
+    - +       { "x": 620, "y": 710 },
+    - +       { "x": 620, "y": 745 }
+    - +     ],
+    - +     "cornerRadius": 90,
+    - +     "band": { "minY": 110, "maxY": 780 }
+    - +   }
+    - + ]
+  - `.ui-preview-ZixITS/assets/resources/config/ui-tokens.json`（+111 −0）
+    - + {
+    - +   "version": "2.2.0",
+    - +   "color": {
+    - +     "brand": {
+    - +       "red": "#C8322B",
+    - +       "redDark": "#A82620",
+    - +       "blue": "#2C4A6E",
+    - +       "blueLight": "#3D6291",
+    - +       "gold": "#C9A227",
+    - +       "goldBright": "#E0BE55",
+    - +       "green": "#2F7047",
+    - +       "greenBright": "#3E8E5A"
+    - +     },
+    - +     "surface": {
+    - +       "cream": "#F5EFE0",
+    - +       "paper": "#FFFCF2",
+    - +       "field": "#EFE7CE",
+    - +       "fieldSky": "#E8F0F2",
+    - +       "fieldGrass": "#E2EBD8",
+    - +       "hand": "#E7DCC0",
+    - +       "tileArea": "#EDE4CB",
+    - +       "road": "#E6DCC0",
+    - +       "roadEdge": "#CBBE9A"
+    - +     },
+    - +     "text": {
+    - +       "ink": "#2B2B2B",
+    - +       "muted": "#635C48",
+    - +       "onRed": "#FFFFFF",
+    - +       "onBlue": "#FFFFFF",
+    - +       "onGold": "#3A2C00",
+    - +       "hp": "#FF8A80"
+    - +     },
+    - +     "tier": ["#9DB4C4", "#6FA98A", "#D0A93E", "#D0752E", "#C8322B"],
+    - +     "accent": {
+    - +       "sky": "#8FB8D8",
+    - +       "meadow": "#A8C68A",
+    - +       "earth": "#B08E5E",
+    - +       "plum": "#7A5C8C",
+    - +       "coral": "#E08A6B",
+    - +       "lily": "#F0D98C"
+    - +     },
+    - +     "camp": {
+    - +       "canvas": "#C9B08A",
+    - +       "wood": "#7A5C3A",
+    - +       "shadow": "#9C875F"
+    - +     }
+    - +   },
+    - +   "font": {
+    - +     "family": "'PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif",
+    - +     "familyKai": "'STKaiti','KaiTi','楷体',serif",
+    - +     "size": {
+    - +       "xs": 20,
+    - +       "sm": 24,
+    - +       "md": 28,
+    - +       "lg": 32,
+    - +       "xl": 40,
+    - +       "2xl": 48,
+    - +       "3xl": 60,
+    - +       "tile": 92
+    - +     }
+    - +   },
+    - +   "spacing": [4, 8, 12, 16, 24, 32, 48],
+    - +   "radius": { "sm": 6, "md": 10, "lg": 16 },
+    - +   "shadow": {
+    - +     "card": "0 2px 0 #CBBE9A",
+    - +     "panel": "0 8px 24px rgba(0,0,0,.35)"
+    - +   },
+    - +   "motion": {
+    - +     "tileFlyMs": 150,
+    - +     "hitFlashMs": 100,
+    - +     "meaningCardMs": 800,
+    - +     "panelPopMs": 300,
+    - +     "mergeRingMs": 400,
+    - +     "mergePickMs": 300,
+    - +     "breathMs": 800,
+    - +     "baseHitMs": 200,
+    - +     "bossEntranceMs": 2000,
+    - +     "recycleFadeMs": 240,
+    - +     "easingStandard": "ease-out",
+    - +     "easingBounce": "cubic-bezier(.34,1.56,.64,1)"
+    - +   },
+    - +   "hotzone": { "min": 88 },
+    - +   "layout": {
+    - +     "design": { "width": 750, "height": 1334 },
+    - +     "safe": { "top": 68, "bottom": 52, "horizontal": 24 },
+    - +     "zones": {
+    - +       "hud": { "y": 68, "h": 84 },
+    - +       "field": { "y": 152, "h": 642 },
+    - +       "hand": { "y": 794, "h": 104 },
+    - +       "puzzle": { "y": 898, "h": 64 },
+    - +       "tiles": { "y": 962, "h": 320 }
+    - +     },
+    - +     "tile": { "cols": 6, "rows": 3, "w": 104, "h": 96, "gapX": 10, "gapY": 8, "padX": 12, "padY": 7 },
+    - +     "handCard": { "w": 84, "h": 92, "gap": 4, "hitW": 88, "hitH": 88 },
+    - +     "puzzleCell": { "w": 88, "h": 72, "hitW": 88, "hitH": 88 },
+    - +     "base": { "w": 160, "h": 100, "anchorRelativeToField": { "xRatio": 0.88, "yRatio": 0.91 } }
+    - +   },
+    - +   "zindex": { "decor": 5, "road": 10, "slot": 20, "camp": 28, "hero": 30, "fx": 40, "overlay": 50 },
+    - +   "a11y": {
+    - +     "verifiedPairs": [
+    - +       { "fg": "text.ink", "bg": "surface.cream", "ratio": 12.34 },
+    - +       { "fg": "text.muted", "bg": "surface.cream", "ratio": 5.8 },
+    - +       { "fg": "text.muted", "bg": "surface.tileArea", "ratio": 5.25 },
+    - +       { "fg": "text.muted", "bg": "surface.hand", "ratio": 4.88 },
+    - +       { "fg": "text.onRed", "bg": "brand.red", "ratio": 5.32 },
+    - +       { "fg": "text.onBlue", "bg": "brand.blue", "ratio": 9.08 },
+    - +       { "fg": "brand.goldBright", "bg": "brand.blue", "ratio": 5.05 },
+    - +       { "fg": "brand.green", "bg": "surface.cream", "ratio": 5.19 }
+    - +     ]
+    - +   }
+    - + }
+  - `.ui-preview-ZixITS/assets/resources/config/units.json`（+23 −0）
+    - + {
+    - +   "smallUnits": [
+    - +     { "id": "S01", "name": "斥候", "hpMul": 0.75, "speedMul": 1.33, "art": "unit_s01", "scale": 1.0 },
+    - +     { "id": "S02", "name": "弓手", "hpMul": 0.88, "speedMul": 1.14, "art": "unit_s02", "scale": 1.0 },
+    - +     { "id": "S03", "name": "枪兵", "hpMul": 1.0, "speedMul": 1.0, "art": "unit_s03", "scale": 1.0 },
+    - +     { "id": "S04", "name": "盾兵", "hpMul": 1.15, "speedMul": 0.87, "art": "unit_s04", "scale": 1.0 },
+    - +     { "id": "S05", "name": "重甲兵", "hpMul": 1.3, "speedMul": 0.77, "art": "unit_s05", "scale": 1.0 }
+    - +   ],
+    - +   "eliteUnits": [
+    - +     { "id": "E01", "name": "山贼头目", "hpMul": 2.4, "speedMul": 1.06, "art": "unit_e01", "scale": 1.3 },
+    - +     { "id": "E02", "name": "骠骑校尉", "hpMul": 2.7, "speedMul": 0.94, "art": "unit_e02", "scale": 1.3 },
+    - +     { "id": "E03", "name": "披甲将军", "hpMul": 3.0, "speedMul": 0.85, "art": "unit_e03", "scale": 1.3 },
+    - +     { "id": "E04", "name": "玄甲统领", "hpMul": 3.3, "speedMul": 0.77, "art": "unit_e04", "scale": 1.3 },
+    - +     { "id": "E05", "name": "铁甲巨兽", "hpMul": 3.6, "speedMul": 0.71, "art": "unit_e05", "scale": 1.8 }
+    - +   ],
+    - +   "wavePlan": [
+    - +     { "group": "A", "from": 1, "to": 4, "smallId": "S01", "eliteId": "E01" },
+    - +     { "group": "B", "from": 5, "to": 8, "smallId": "S02", "eliteId": "E02" },
+    - +     { "group": "C", "from": 9, "to": 12, "smallId": "S03", "eliteId": "E03" },
+    - +     { "group": "D", "from": 13, "to": 16, "smallId": "S04", "eliteId": "E04" },
+    - +     { "group": "E", "from": 17, "to": 20, "smallId": "S05", "eliteId": "E05" }
+    - +   ]
+    - + }
+  - `.ui-preview-ZixITS/assets/resources/ui/rules.json`（+19 −0）
+    - + {
+    - +   "fixedStep": 0.016666666666666666,
+    - +   "maxFrameDelta": 0.1,
+    - +   "visibilityGraceSeconds": 0.1,
+    - +   "slowRecoverySeconds": 0.3,
+    - +   "meaningSeconds": 0.8,
+    - +   "tileFlySeconds": 0.15,
+    - +   "toastSeconds": 2.4,
+    - +   "mergePickDefaultMs": 300,
+    - +   "discardLongPressMs": 600,
+    - +   "speedUnlockLevel": 1,
+    - +   "speeds": [1, 2],
+    - +   "stages": [
+    - +     { "name": "初出茅庐", "subtitle": "提笔成词，落字为兵", "from": 1, "to": 4 },
+    - +     { "name": "群英荟萃", "subtitle": "集结群英，巧布阵局", "from": 5, "to": 12 },
+    - +     { "name": "运筹帷幄", "subtitle": "胸有成竹，谋定而动", "from": 13, "to": 24 },
+    - +     { "name": "一战成名", "subtitle": "以文会友，守住最后一程", "from": 25, "to": 30 }
+    - +   ]
+    - + }
+
+## 测试用例变更
+
+- 用例总数：3（test-cases.md 登记引用解析到的现存用例）
+- 本轮无
+
+## 公开接口变更
+
+- 4a3ce96 doc: UI 用例迁移后清理仅供旧测试使用的包导出入口 BUG-20261217-003
+  - package.json 入口字段 "exports" 变更 · 4a3ce96
+
+## 需求说明文档变更
+
+- 4a3ce96 doc: UI 用例迁移后清理仅供旧测试使用的包导出入口 BUG-20261217-003
+  - `agent-team-board/data/bugs/BUG-20261217-003/README.md`（修改文件）：行 +45 −7
+    - + 本项目是私有小游戏仓库，`package.json` 仍声明包导出入口 `exports["."]` 指向 `src/index.ts`。这个入口历史上只服务一类消费者：`tests/export/` 分区的 node:test 单测经包名 `idiom-defense` 导入游戏内核。该迁移现已完成：BUG-20261217-002 已合回 dev（fix 提交 098bd8e，2026-12-18），`tests/export` 目录删除、41 条 export 用例全部迁为 `tests/ui` 浏览器用例，包入口在当前 dev 上已经没有任何消费者。
+    - + 入口失去消费者后，仓库里仍有四处为它付出维护成本，这就是本单要修的问题：
+    - + - 清单声明 `exports["."]` 与门面文件 `src/index.ts` 继续留在仓库，后续维护者会误以为它仍是对外合同；
+    - + - 守护用例 `tests/config/package.test.mjs` 的 dev 版 `testPackageManifest` 仍反向强制入口必须存在（断言 `exports["."]` 等于 `./src/index.ts`），即使没有任何代码使用它；
+    - + - 根 `README.md` 的目录树（`src/index.ts` 条目与已失效的 `export/` 分区条目）与测试分区说明继续介绍这个仅供旧测试使用的入口；
+    - + - 私有仓库平白暴露一个无用途的「公开面」。
+    - + 消费者核查结论（2026-12-18 在本工作区重新盘点，工作区已合并当前 dev 607a831）：包名模块导入（`from`、动态 `import()`、`require()` 三种形式）全仓零命中；仅存的 `idiom-defense` 字符串命中是 localStorage 存档键（`idiom-defense.save.v1/v2`）、bin 命令名 `spawn('idiom-defense', …)` 与 mock 安装前缀，都不经包入口。`bin`（`idiom-defense` → `scripts/serve-preview.ts`）有真实消费者：`tests/ui/support/preview.mjs`、`preview.ts`、`tests/ui/diagnostics-prod.test.ts`、`tests/bin/` 两个命令测试共 5 个现存测试文件经虚拟 npm 安装 spawn 它，必须保留；浏览器预览（`preview/main.ts` 相对路径直连 `assets/scripts`）、构建工具（`tools/`）与 Cocos 参考组件也不经包入口引用任何模块。
+    - + 依赖 [BUG-20261217-002](../BUG-20261217-002/README.md)：已满足——002 已合回 dev，`tests/export` 清零。
+    - + 
+    - + 1. 准备：在仓库根执行 `npm install`。本单实施前置是 BUG-20261217-002 已合入（`tests/export` 目录清零）——已满足：002 于 2026-12-18 合回 dev（098bd8e），`tests/export` 七个测试文件已删除，清单 `test` 脚本不再含 export 通配。
+    - + 2. 打开 `package.json`：可见 `"exports": { ".": "./src/index.ts" }`；同一清单里 `bin` 命令（`idiom-defense` → `scripts/serve-preview.ts`）与浏览器预览都不经这个 exports 工作。
+    - + 3. 全仓检索包名模块导入（排除 node_modules，`from 'idiom-defense'` / `import('idiom-defense')` / `require('idiom-defense')` 三种形式）：当前 dev 零命中。`tests/ui`、`tests/bin` 里出现的 `idiom-defense` 是存档键与命令名（bin 调用），不是包导入。
+    - + 4. 打开 `tests/config/package.test.mjs`：dev 版 `testPackageManifest` 断言 `manifest.exports['.']` 必须等于 `./src/index.ts`，把无消费者的入口锁在仓库里（本单分析已把它改写为「不再声明入口」的红灯版本并新增两个守护用例，见 test-cases.md）；002 合回的 `testExportPartitionClearedAfterMigration` 已不再断言入口归属。
+    - + 5. 记录出现问题的位置：清单声明、门面文件 `src/index.ts`、上述 dev 版守护断言，以及根 `README.md`（第 29 行目录树 `src/index.ts` 条目、第 37 行已失效的 `export/` 分区条目、第 56 行「四分区测试」描述、第 67 行「纯 TS 内核」节的单测说明）共同维持一个无用途的公开面。
+    - + 
+    - + ### EXPECT-01 清单不再声明包导出入口
+    - + 
+    - + BUG-20261217-002 已迁移清零（已合回 dev）、本次分析在当前 dev 复核确认无消费者，`package.json` 移除 `exports` 声明。验收判定：清单守护用例断言 `manifest.exports` 为 undefined；`npm run lint` 通过。
+    - + 
+    - + ### EXPECT-02 无消费者的入口文件与包名导入清零
+    - + 
+    - + 删除 `src/index.ts`；全仓代码（.ts/.tsx/.js/.mjs/.cjs/.mts/.cts，排除 node_modules、构建产物与看板数据目录）不再有以 `from`、动态 `import()`、`require()` 三种形式引用包名 `idiom-defense` 的模块导入。若未来重新引入包名导入，必须先恢复 `exports` 声明并登记消费者证据。验收判定：全仓扫描守护用例命中清单为空、`src/index.ts` 存在性检查为不存在；`npm run typecheck` 通过（tsconfig include 的 `src/**/*.ts` 通配在目录清空后不报错，可随本单一并删除该行）。
+    - + 
+    - + ### EXPECT-03 守护断言与测试发现同步收敛
+    - + 
+    - + `tests/config/package.test.mjs` 中「入口必须存在」的断言改写为清理后的状态。本单分析阶段已随文档修订：`testPackageManifest` 改为断言无入口，并新增「`src/index.ts` 已删除」「包名导入清零」两个守护用例（当前红灯，实施后转绿；修订已落在工作区分支，dev 版「入口必须存在」断言被红灯版本替换）。002 侧收敛已完成：`testExportPartitionRetainsOnlyKernelEntries` 已随 002 合回（098bd8e）被 `testExportPartitionClearedAfterMigration` 取代且不再断言入口，`scripts.test` 的 `tests/export/*.test.ts` 通配已移除。验收判定：`npm test` 全量通过，无失效通配、无指向已删入口的断言。
+    - + 
+    - + ### EXPECT-04 运行文档同步
+    - + 
+    - + 根 `README.md` 更新四处：目录树删除 `src/index.ts` 条目与 `export/` 分区条目（后者在 002 合回后已是失效描述）；测试分区说明由「四分区」（export/ui/config/bin）改为三分区（ui/config/bin）；「纯 TS 内核」节不再把 node:test 经公开入口门面列为使用方；常用命令区的测试说明随分区数同步。验收判定：文档评审——说明与仓库实际状态一致，不再出现指向已删除入口的指引。
+    - + 
+    - + ### EXPECT-05 回归行为不受影响
+    - + 
+    - + 清理只删「无消费者」的入口，不允许波及真实功能：`idiom-defense serve` 命令帮助与启动正常（bin 独立于 exports）；浏览器首页可打开、游戏可操作；`npm test` 的发现配置覆盖保留的 ui/config/bin 三个分区。验收判定：现有护栏用例保持通过——`tests/bin/serve-preview-help-tests.mjs`（命令）、`tests/ui/home.test.ts`（首页）与 `tests/config/package.test.mjs` 的发现覆盖用例（测试发现）；本单不新登记绿灯护栏，实施后以全量 `npm test` 作为回归证据。
+    - + 
+    - + ## 验收说明
+    - + 
+    - + - 前置顺序：本单在 BUG-20261217-002 合入后实施——已满足：002 于 2026-12-18 合回 dev（098bd8e），本单工作区分支亦已合并当前 dev（607a831），合并干净、无冲突。
+    - + - 可执行判定对应 EXPECT-01/02/03 登记的三个红灯守护用例（`tests/config/package.test.mjs`，登记见 test-cases.md；2026-12-18 在合并后的当前 dev 上逐条实测为有效断言红灯），实施后全部转绿。
+    - + - 文档与回归判定对应 EXPECT-04/05：根 README 同步经评审核对；回归以全量 `npm test`、`npm run lint`、`npm run typecheck` 通过为准。
+    - + - 本单是纯清理：不新增、不修改任何游戏行为；`assets/scripts/`、`preview/`、`scripts/serve-preview.ts` 与 `bin` 声明不动。实施时若发现包入口出现新的真实消费者，按本条保留入口并登记证据，经 `atb return-analysis` 交回分析。
+    - + 
+    - + ## 界面展示
+    - + 
+    - + 本单不涉及界面改动：删除的是包导出入口（`package.json` 的 `exports` 声明与 `src/index.ts` 门面文件），浏览器预览页面、五分区布局与全部交互保持现状。界面回归沿用现有护栏用例：`tests/ui/home.test.ts` 验证首页可打开与游戏可操作，`tests/bin/serve-preview-help-tests.mjs` 验证 serve 命令说明与启动。因此无需为本单创建 ui-demo.html 演示。
+    - − 当前 package.json 的 exports["."] 指向 src/index.ts，供 tests/export 使用 idiom-defense 包名导入。浏览器游戏从 preview/index.html 启动，idiom-defense serve 通过 bin 启动。待 BUG-20261217-002 完成、tests/export 清零后，核对包入口是否还有消费者。
+    - − ### 验收条件
+    - − 1. 核查仓库内的包名引用及已知调用方，确认 exports["."] 和 src/index.ts 是否仍有用途。
+    - − 2. 若仅服务已迁移的测试，移除 exports 声明与无消费者的入口文件，并同步清单守护断言及运行文档。有实际消费者时保留入口并在条目中记录证据。
+    - − 3. 验证 idiom-defense serve、浏览器首页及测试发现正常，运行 lint、类型检查和相关测试。
+    - − 依赖 [BUG-20261217-002](../BUG-20261217-002/README.md)。
+    - − 1.
+  - `agent-team-board/data/bugs/BUG-20261217-003/design.md`（修改文件）：行 +30 −10
+    - + - 引入来源：BUG-20261217-002（编号经 `atb list` 核验真实存在，当前状态 merged，fix 提交 098bd8e 已合回 dev）
+    - + 依据：BUG-20261217-002 验收条件 3「按实际消费者决定是否保留包导出」把入口处置独立成单，本单承接该清理动作。
+    - + 
+    - + 入口不是某行写错的代码，而是测试策略迁移后没人认领的清理缺口，分三段看：
+    - + 
+    - + 1. 历史成因：`exports["."] → src/index.ts` 是 REQ-20261216-001 时代为 node:test 单测建立的公开门面——内部实现统一 `i_` 前缀，测试经包名以公开名导入内核（src/index.ts 头注释自述了这一设计）。
+    - + 2. 前提消失：BUG-20261217-001 把玩家可观察行为迁往 tests/ui 浏览器用例；BUG-20261217-002 已于 2026-12-18 合回 dev（098bd8e），把剩余 41 条 export 用例（7 个文件）全部迁走并删除 tests/export。唯一消费者消失后，入口失去存在依据。
+    - + 3. 未收敛点：清单声明、门面文件、dev 版 `testPackageManifest` 守护断言（仍强制入口存在）与根 README 的运行文档（目录树两处、四分区说明、「纯 TS 内核」节）仍在强制维护该入口。本单把这些一并收敛；002 侧的 `testExportPartitionRetainsOnlyKernelEntries` 已随其合回被 `testExportPartitionClearedAfterMigration` 取代且不再断言入口。
+    - + 
+    - + 调用链核查（四道检查·步骤四，2026-12-18 在本工作区对当前 dev 重新盘点，工作区已合并 dev 607a831）：
+    - + 
+    - + - 谁消费入口：零——全仓包名模块导入（`from` / `import()` / `require()`）零命中；旧 `tests/export` 的 13 处导入已随 002 合回清零，剩余 `idiom-defense` 字符串命中均为存档键、bin 命令名与 mock 安装前缀。
+    - + - 入口被谁引用：`package.json` 的 exports 声明；`tests/config/package.test.mjs` 的 dev 版 `testPackageManifest`（本单分析已反转为红灯版本）；根 `README.md` 第 29、37、56、67 行说明；`tsconfig.json` include 的 `src/**/*.ts` 通配（目录清空后 tsc 不报错，属可顺手清理项）。
+    - + - 必须保留的入口：`bin`（`idiom-defense` → `scripts/serve-preview.ts`）有 5 个现存测试文件消费（`tests/ui/support/preview.mjs`、`preview.ts`、`tests/ui/diagnostics-prod.test.ts`、`tests/bin/` 两个命令测试，经虚拟 npm 安装 spawn），其运行时依赖 litenvi-node、mrmime 随之保留。
+    - + - 不经入口的旁路：浏览器预览（`preview/main.ts` 相对路径导入 `assets/scripts`）；构建工具（`tools/*` 直连 assets）；Cocos 参考组件（`assets/scripts/cocos/`，由编辑器经官方类型检查消费）。旁路均不受本单影响，即 EXPECT-05 回归判定的事实依据。
+    - + 
+    - + - 删除 `package.json` 的 `exports` 字段与 `src/index.ts` 文件（README 的 EXPECT-01/02）。
+    - + - 守护收敛（EXPECT-03）：本单分析阶段已把 `testPackageManifest` 修订为「无入口」断言，并新增「src/index.ts 已删除」「包名导入清零」两个守护用例（当前红灯，实施后转绿，登记见 test-cases.md；修订已落在工作区分支，与 dev 合并后 dev 版「入口必须存在」断言被红灯版本替换）；002 侧的用例改写与 export 通配移除已随其合回完成。
+    - + - 文档同步（EXPECT-04）：根 README 目录树（`src/index.ts` 与 `export/` 两个条目）、分区说明（四分区改三分区）、「纯 TS 内核」节；可顺手删除 tsconfig.json include 里的 `src/**/*.ts` 行。
+    - + - 实施验证：`npm run lint`、`npm run typecheck`、全量 `npm test`（含本单三个转绿守护用例与 EXPECT-05 既有护栏）。
+    - + - 开源选型（REQ-20260909-015）：本单为删除性清理，不引入任何开源库，无需 licenses.md。
+    - + 
+    - + - 合入顺序：必须在 BUG-20261217-002 之后合入——已满足（002 于 2026-12-18 合回 dev，098bd8e；本单工作区分支已合并当前 dev，合并干净无冲突，合并后整文件 8 例 = 本单 3 红 + dev 既有护栏 5 绿）。
+    - + - 隐藏消费者风险：已于 2026-12-18 在当前 dev 上按复现步骤第 3 步全仓重新检索排除；微信小游戏与 Cocos 构建不经 npm 包入口（Cocos 编辑器直接消费 assets/scripts），预览与 serve 经 bin/相对路径。实施时若发现新的真实消费者，按 README 验收说明保留入口并登记证据，走 `atb return-analysis` 交回分析。
+    - + - 本单不动：`assets/scripts/`、`preview/`、`scripts/serve-preview.ts`、`bin` 声明、`eslint.config.mjs`。
+    - + - 守护用例命名保持 `testPackageManifest` 不变，便于文档引用与 `git log -S` 追溯断言反转的原因。
+    - + 
+    - + ## 环境装配备注（2026-12-18 分析阶段发现）
+    - + 
+    - + 清单声明的 `litenvi-node: 1.2.0`（npm 发布版）的 bin 执行器只认标准 Node shebang，`tests/config/package.test.mjs` 里「测试运行时放行 serve-preview 的 TypeScript bin shebang」用例在纯 `npm install` 的工作区会红灯（用例注释也自述「升级运行时依赖后本用例转绿」）。主仓能通过是因为 `node_modules/litenvi-node` 被手工软链到本地开发副本 `/Users/adichou/Documents/src/litenvi-node`（同版本号 1.2.0、自带依赖安装，含 shebang 放行能力；提交 eb88435 已把依赖方式从 `file:../litenvi-node` 改为发布版本号，软链属仓外手工状态）。分析阶段已把本工作区的 `node_modules/litenvi-node` 按主仓同款软链装配，整文件 7 例中仅本单 3 个新红灯用例失败、其余 4 例全部通过，与主仓行为一致。该依赖口径（发布版与本地副本能力不一致）是项目级事项，不属本单范围，开发实施时沿用主仓软链即可。
+    - − - 引入来源：REQ-… / BUG-…（编号需经 `atb list` 核验真实存在）
+    - − - 引入来源：未定位（排查过程：…）
+    - − - （登记时暂空：尚未排查）
+    - − **开源选型（REQ-20260909-015）**：动手自研前先评估是否有成熟、维护中的开源库，优先复用——以依赖方式引入
+    - − （Node/Web 项目走 npm，Apple 平台走 SPM / CocoaPods），禁止复制开源库源码进项目仓库；仅当库无包分发渠道
+    - − 且确需使用时才允许 vendor（内嵌源码），须在 licenses.md 标注复制范围与原因。License 只用开源友好白名单：
+    - − MIT / Apache-2.0 / BSD-2-Clause / BSD-3-Clause / ISC / 0BSD / Unlicense；GPL / LGPL / AGPL / SSPL 等
+    - − 强传染许可及 License 不明的库禁止引入。自研须写明理由（三选一）：引用了哪些库 / 无合适库的原因 /
+    - − 引入成本高于自研的原因。引入开源库须在条目目录维护 licenses.md（库名 / 版本 / 引入方式 / License / 仓库地址），
+    - − 未使用开源库的条目不创建该文件。
+## 产品文档变更
+
+- 4a3ce96 doc: UI 用例迁移后清理仅供旧测试使用的包导出入口 BUG-20261217-003
+  - `README.md`（修改文件）：行 +0 −3
+    - − src/
+    - −   index.ts           # 公开入口门面（package.json exports "."；单测经此以公开名使用内核 i_ 导出）
+    - − - node:test 单测（`tests/export/`，经公开入口门面 `src/index.ts` 使用内核）
+
+## 本次合回的文件
+
+- `.ui-preview-ZixITS/assets/favicon-BU53ib4k.svg`
+- `.ui-preview-ZixITS/assets/index-7zqm9wc7.css`
+- `.ui-preview-ZixITS/assets/index-nYalquyT.js`
+- `.ui-preview-ZixITS/assets/resources/config/balance.json`
+- `.ui-preview-ZixITS/assets/resources/config/bosses.json`
+- `.ui-preview-ZixITS/assets/resources/config/generals.json`
+- `.ui-preview-ZixITS/assets/resources/config/gridAnchors.json`
+- `.ui-preview-ZixITS/assets/resources/config/idioms.json`
+- `.ui-preview-ZixITS/assets/resources/config/levels.json`
+- `.ui-preview-ZixITS/assets/resources/config/map-templates.json`
+- `.ui-preview-ZixITS/assets/resources/config/ui-tokens.json`
+- `.ui-preview-ZixITS/assets/resources/config/units.json`
+- `.ui-preview-ZixITS/assets/resources/ui/rules.json`
+- `.ui-preview-ZixITS/index.html`
+- `assets/scripts/puzzle/PuzzleCore.ts`
+- `src/index.ts`
+- `tests/config/package.test.mjs`
+- `README.md`
+- `agent-team-board/data/bugs/BUG-20261217-003/README.md`
+- `agent-team-board/data/bugs/BUG-20261217-003/design.md`
+- `package.json`
+- `tsconfig.json`
+
+## 界面数据
+
+```dev-changes-json
+{"itemId":"BUG-20261217-003","commits":2,"excluded":0,"unreadable":[],"lineStats":{"added":152,"modified":4,"deleted":67},"timeline":[{"short":"4a3ce96","subject":"doc: UI 用例迁移后清理仅供旧测试使用的包导出入口 BUG-20261217-003","config":[{"path":"package.json","status":"M","lines":{"added":[],"removed":["  \"exports\": {","    \".\": \"./src/index.ts\"","  },"],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":4,"rows":[{"k":"ctx","t":"  \"private\": true,"},{"k":"ctx","t":"  \"type\": \"module\","},{"k":"ctx","t":"  \"description\": \"成语合战 · 合成塔防 + 成语拼词（微信小游戏，Cocos Creator 3.8.x）\","},{"k":"del","t":"  \"exports\": {"},{"k":"del","t":"    \".\": \"./src/index.ts\""},{"k":"del","t":"  },"},{"k":"ctx","t":"  \"scripts\": {"},{"k":"ctx","t":"    \"typecheck\": \"tsc --noEmit\","},{"k":"ctx","t":"    \"validate\": \"tsx tools/validateConfigs.ts\","}]}]},"deps":{"added":[],"changed":[],"removed":[]}},{"path":"tsconfig.json","status":"M","lines":{"added":[],"removed":["    \"src/**/*.ts\","],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":20,"rows":[{"k":"ctx","t":"    ]"},{"k":"ctx","t":"  },"},{"k":"ctx","t":"  \"include\": ["},{"k":"del","t":"    \"src/**/*.ts\","},{"k":"ctx","t":"    \"assets/scripts/**/*.ts\","},{"k":"ctx","t":"    \"tools/**/*.ts\","},{"k":"ctx","t":"    \"tests/**/*.ts\","}]}]}}],"tests":[],"api":[],"docs":[{"path":"agent-team-board/data/bugs/BUG-20261217-003/README.md","status":"M","lines":{"added":["本项目是私有小游戏仓库，\u0060package.json\u0060 仍声明包导出入口 \u0060exports[\".\"]\u0060 指向 \u0060src/index.ts\u0060。这个入口历史上只服务一类消费者：\u0060tests/export/\u0060 分区的 node:test 单测经包名 \u0060idiom-defense\u0060 导入游戏内核。该迁移现已完成：BUG-20261217-002 已合回 dev（fix 提交 098bd8e，2026-12-18），\u0060tests/export\u0060 目录删除、41 条 export 用例全部迁为 \u0060tests/ui\u0060 浏览器用例，包入口在当前 dev 上已经没有任何消费者。","入口失去消费者后，仓库里仍有四处为它付出维护成本，这就是本单要修的问题：","- 清单声明 \u0060exports[\".\"]\u0060 与门面文件 \u0060src/index.ts\u0060 继续留在仓库，后续维护者会误以为它仍是对外合同；","- 守护用例 \u0060tests/config/package.test.mjs\u0060 的 dev 版 \u0060testPackageManifest\u0060 仍反向强制入口必须存在（断言 \u0060exports[\".\"]\u0060 等于 \u0060./src/index.ts\u0060），即使没有任何代码使用它；","- 根 \u0060README.md\u0060 的目录树（\u0060src/index.ts\u0060 条目与已失效的 \u0060export/\u0060 分区条目）与测试分区说明继续介绍这个仅供旧测试使用的入口；","- 私有仓库平白暴露一个无用途的「公开面」。","消费者核查结论（2026-12-18 在本工作区重新盘点，工作区已合并当前 dev 607a831）：包名模块导入（\u0060from\u0060、动态 \u0060import()\u0060、\u0060require()\u0060 三种形式）全仓零命中；仅存的 \u0060idiom-defense\u0060 字符串命中是 localStorage 存档键（\u0060idiom-defense.save.v1/v2\u0060）、bin 命令名 \u0060spawn('idiom-defense', …)\u0060 与 mock 安装前缀，都不经包入口。\u0060bin\u0060（\u0060idiom-defense\u0060 → \u0060scripts/serve-preview.ts\u0060）有真实消费者：\u0060tests/ui/support/preview.mjs\u0060、\u0060preview.ts\u0060、\u0060tests/ui/diagnostics-prod.test.ts\u0060、\u0060tests/bin/\u0060 两个命令测试共 5 个现存测试文件经虚拟 npm 安装 spawn 它，必须保留；浏览器预览（\u0060preview/main.ts\u0060 相对路径直连 \u0060assets/scripts\u0060）、构建工具（\u0060tools/\u0060）与 Cocos 参考组件也不经包入口引用任何模块。","依赖 [BUG-20261217-002](../BUG-20261217-002/README.md)：已满足——002 已合回 dev，\u0060tests/export\u0060 清零。","","1. 准备：在仓库根执行 \u0060npm install\u0060。本单实施前置是 BUG-20261217-002 已合入（\u0060tests/export\u0060 目录清零）——已满足：002 于 2026-12-18 合回 dev（098bd8e），\u0060tests/export\u0060 七个测试文件已删除，清单 \u0060test\u0060 脚本不再含 export 通配。","2. 打开 \u0060package.json\u0060：可见 \u0060\"exports\": { \".\": \"./src/index.ts\" }\u0060；同一清单里 \u0060bin\u0060 命令（\u0060idiom-defense\u0060 → \u0060scripts/serve-preview.ts\u0060）与浏览器预览都不经这个 exports 工作。","3. 全仓检索包名模块导入（排除 node_modules，\u0060from 'idiom-defense'\u0060 / \u0060import('idiom-defense')\u0060 / \u0060require('idiom-defense')\u0060 三种形式）：当前 dev 零命中。\u0060tests/ui\u0060、\u0060tests/bin\u0060 里出现的 \u0060idiom-defense\u0060 是存档键与命令名（bin 调用），不是包导入。","4. 打开 \u0060tests/config/package.test.mjs\u0060：dev 版 \u0060testPackageManifest\u0060 断言 \u0060manifest.exports['.']\u0060 必须等于 \u0060./src/index.ts\u0060，把无消费者的入口锁在仓库里（本单分析已把它改写为「不再声明入口」的红灯版本并新增两个守护用例，见 test-cases.md）；002 合回的 \u0060testExportPartitionClearedAfterMigration\u0060 已不再断言入口归属。","5. 记录出现问题的位置：清单声明、门面文件 \u0060src/index.ts\u0060、上述 dev 版守护断言，以及根 \u0060README.md\u0060（第 29 行目录树 \u0060src/index.ts\u0060 条目、第 37 行已失效的 \u0060export/\u0060 分区条目、第 56 行「四分区测试」描述、第 67 行「纯 TS 内核」节的单测说明）共同维持一个无用途的公开面。","","### EXPECT-01 清单不再声明包导出入口","","BUG-20261217-002 已迁移清零（已合回 dev）、本次分析在当前 dev 复核确认无消费者，\u0060package.json\u0060 移除 \u0060exports\u0060 声明。验收判定：清单守护用例断言 \u0060manifest.exports\u0060 为 undefined；\u0060npm run lint\u0060 通过。","","### EXPECT-02 无消费者的入口文件与包名导入清零","","删除 \u0060src/index.ts\u0060；全仓代码（.ts/.tsx/.js/.mjs/.cjs/.mts/.cts，排除 node_modules、构建产物与看板数据目录）不再有以 \u0060from\u0060、动态 \u0060import()\u0060、\u0060require()\u0060 三种形式引用包名 \u0060idiom-defense\u0060 的模块导入。若未来重新引入包名导入，必须先恢复 \u0060exports\u0060 声明并登记消费者证据。验收判定：全仓扫描守护用例命中清单为空、\u0060src/index.ts\u0060 存在性检查为不存在；\u0060npm run typecheck\u0060 通过（tsconfig include 的 \u0060src/**/*.ts\u0060 通配在目录清空后不报错，可随本单一并删除该行）。","","### EXPECT-03 守护断言与测试发现同步收敛","","\u0060tests/config/package.test.mjs\u0060 中「入口必须存在」的断言改写为清理后的状态。本单分析阶段已随文档修订：\u0060testPackageManifest\u0060 改为断言无入口，并新增「\u0060src/index.ts\u0060 已删除」「包名导入清零」两个守护用例（当前红灯，实施后转绿；修订已落在工作区分支，dev 版「入口必须存在」断言被红灯版本替换）。002 侧收敛已完成：\u0060testExportPartitionRetainsOnlyKernelEntries\u0060 已随 002 合回（098bd8e）被 \u0060testExportPartitionClearedAfterMigration\u0060 取代且不再断言入口，\u0060scripts.test\u0060 的 \u0060tests/export/*.test.ts\u0060 通配已移除。验收判定：\u0060npm test\u0060 全量通过，无失效通配、无指向已删入口的断言。","","### EXPECT-04 运行文档同步","","根 \u0060README.md\u0060 更新四处：目录树删除 \u0060src/index.ts\u0060 条目与 \u0060export/\u0060 分区条目（后者在 002 合回后已是失效描述）；测试分区说明由「四分区」（export/ui/config/bin）改为三分区（ui/config/bin）；「纯 TS 内核」节不再把 node:test 经公开入口门面列为使用方；常用命令区的测试说明随分区数同步。验收判定：文档评审——说明与仓库实际状态一致，不再出现指向已删除入口的指引。","","### EXPECT-05 回归行为不受影响","","清理只删「无消费者」的入口，不允许波及真实功能：\u0060idiom-defense serve\u0060 命令帮助与启动正常（bin 独立于 exports）；浏览器首页可打开、游戏可操作；\u0060npm test\u0060 的发现配置覆盖保留的 ui/config/bin 三个分区。验收判定：现有护栏用例保持通过——\u0060tests/bin/serve-preview-help-tests.mjs\u0060（命令）、\u0060tests/ui/home.test.ts\u0060（首页）与 \u0060tests/config/package.test.mjs\u0060 的发现覆盖用例（测试发现）；本单不新登记绿灯护栏，实施后以全量 \u0060npm test\u0060 作为回归证据。","","## 验收说明","","- 前置顺序：本单在 BUG-20261217-002 合入后实施——已满足：002 于 2026-12-18 合回 dev（098bd8e），本单工作区分支亦已合并当前 dev（607a831），合并干净、无冲突。","- 可执行判定对应 EXPECT-01/02/03 登记的三个红灯守护用例（\u0060tests/config/package.test.mjs\u0060，登记见 test-cases.md；2026-12-18 在合并后的当前 dev 上逐条实测为有效断言红灯），实施后全部转绿。","- 文档与回归判定对应 EXPECT-04/05：根 README 同步经评审核对；回归以全量 \u0060npm test\u0060、\u0060npm run lint\u0060、\u0060npm run typecheck\u0060 通过为准。","- 本单是纯清理：不新增、不修改任何游戏行为；\u0060assets/scripts/\u0060、\u0060preview/\u0060、\u0060scripts/serve-preview.ts\u0060 与 \u0060bin\u0060 声明不动。实施时若发现包入口出现新的真实消费者，按本条保留入口并登记证据，经 \u0060atb return-analysis\u0060 交回分析。","","## 界面展示","","本单不涉及界面改动：删除的是包导出入口（\u0060package.json\u0060 的 \u0060exports\u0060 声明与 \u0060src/index.ts\u0060 门面文件），浏览器预览页面、五分区布局与全部交互保持现状。界面回归沿用现有护栏用例：\u0060tests/ui/home.test.ts\u0060 验证首页可打开与游戏可操作，\u0060tests/bin/serve-preview-help-tests.mjs\u0060 验证 serve 命令说明与启动。因此无需为本单创建 ui-demo.html 演示。"],"removed":["当前 package.json 的 exports[\".\"] 指向 src/index.ts，供 tests/export 使用 idiom-defense 包名导入。浏览器游戏从 preview/index.html 启动，idiom-defense serve 通过 bin 启动。待 BUG-20261217-002 完成、tests/export 清零后，核对包入口是否还有消费者。","### 验收条件","1. 核查仓库内的包名引用及已知调用方，确认 exports[\".\"] 和 src/index.ts 是否仍有用途。","2. 若仅服务已迁移的测试，移除 exports 声明与无消费者的入口文件，并同步清单守护断言及运行文档。有实际消费者时保留入口并在条目中记录证据。","3. 验证 idiom-defense serve、浏览器首页及测试发现正常，运行 lint、类型检查和相关测试。","依赖 [BUG-20261217-002](../BUG-20261217-002/README.md)。","1."],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":6,"rows":[{"k":"ctx","t":""},{"k":"ctx","t":"## 现象"},{"k":"ctx","t":""},{"k":"del","t":"当前 package.json 的 exports[\".\"] 指向 src/index.ts，供 tests/export 使用 idiom-defense 包名导入。浏览器游戏从 preview/index.html 启动，idiom-defense serve 通过 bin 启动。待 BUG-20261217-002 完成、tests/export 清零后，核对包入口是否还有消费者。"},{"k":"add","t":"本项目是私有小游戏仓库，\u0060package.json\u0060 仍声明包导出入口 \u0060exports[\".\"]\u0060 指向 \u0060src/index.ts\u0060。这个入口历史上只服务一类消费者：\u0060tests/export/\u0060 分区的 node:test 单测经包名 \u0060idiom-defense\u0060 导入游戏内核。该迁移现已完成：BUG-20261217-002 已合回 dev（fix 提交 098bd8e，2026-12-18），\u0060tests/export\u0060 目录删除、41 条 export 用例全部迁为 \u0060tests/ui\u0060 浏览器用例，包入口在当前 dev 上已经没有任何消费者。"},{"k":"ctx","t":""},{"k":"del","t":"### 验收条件"},{"k":"add","t":"入口失去消费者后，仓库里仍有四处为它付出维护成本，这就是本单要修的问题："},{"k":"ctx","t":""},{"k":"del","t":"1. 核查仓库内的包名引用及已知调用方，确认 exports[\".\"] 和 src/index.ts 是否仍有用途。"},{"k":"del","t":"2. 若仅服务已迁移的测试，移除 exports 声明与无消费者的入口文件，并同步清单守护断言及运行文档。有实际消费者时保留入口并在条目中记录证据。"},{"k":"del","t":"3. 验证 idiom-defense serve、浏览器首页及测试发现正常，运行 lint、类型检查和相关测试。"},{"k":"add","t":"- 清单声明 \u0060exports[\".\"]\u0060 与门面文件 \u0060src/index.ts\u0060 继续留在仓库，后续维护者会误以为它仍是对外合同；"},{"k":"add","t":"- 守护用例 \u0060tests/config/package.test.mjs\u0060 的 dev 版 \u0060testPackageManifest\u0060 仍反向强制入口必须存在（断言 \u0060exports[\".\"]\u0060 等于 \u0060./src/index.ts\u0060），即使没有任何代码使用它；"},{"k":"add","t":"- 根 \u0060README.md\u0060 的目录树（\u0060src/index.ts\u0060 条目与已失效的 \u0060export/\u0060 分区条目）与测试分区说明继续介绍这个仅供旧测试使用的入口；"},{"k":"add","t":"- 私有仓库平白暴露一个无用途的「公开面」。"},{"k":"ctx","t":""},{"k":"del","t":"依赖 [BUG-20261217-002](../BUG-20261217-002/README.md)。"},{"k":"add","t":"消费者核查结论（2026-12-18 在本工作区重新盘点，工作区已合并当前 dev 607a831）：包名模块导入（\u0060from\u0060、动态 \u0060import()\u0060、\u0060require()\u0060 三种形式）全仓零命中；仅存的 \u0060idiom-defense\u0060 字符串命中是 localStorage 存档键（\u0060idiom-defense.save.v1/v2\u0060）、bin 命令名 \u0060spawn('idiom-defense', …)\u0060 与 mock 安装前缀，都不经包入口。\u0060bin\u0060（\u0060idiom-defense\u0060 → \u0060scripts/serve-preview.ts\u0060）有真实消费者：\u0060tests/ui/support/preview.mjs\u0060、\u0060preview.ts\u0060、\u0060tests/ui/diagnostics-prod.test.ts\u0060、\u0060tests/bin/\u0060 两个命令测试共 5 个现存测试文件经虚拟 npm 安装 spawn 它，必须保留；浏览器预览（\u0060preview/main.ts\u0060 相对路径直连 \u0060assets/scripts\u0060）、构建工具（\u0060tools/\u0060）与 Cocos 参考组件也不经包入口引用任何模块。"},{"k":"ctx","t":""},{"k":"add","t":"依赖 [BUG-20261217-002](../BUG-20261217-002/README.md)：已满足——002 已合回 dev，\u0060tests/export\u0060 清零。"},{"k":"add","t":""},{"k":"ctx","t":"## 复现步骤"},{"k":"ctx","t":""},{"k":"del","t":"1."},{"k":"add","t":"1. 准备：在仓库根执行 \u0060npm install\u0060。本单实施前置是 BUG-20261217-002 已合入（\u0060tests/export\u0060 目录清零）——已满足：002 于 2026-12-18 合回 dev（098bd8e），\u0060tests/export\u0060 七个测试文件已删除，清单 \u0060test\u0060 脚本不再含 export 通配。"},{"k":"add","t":"2. 打开 \u0060package.json\u0060：可见 \u0060\"exports\": { \".\": \"./src/index.ts\" }\u0060；同一清单里 \u0060bin\u0060 命令（\u0060idiom-defense\u0060 → \u0060scripts/serve-preview.ts\u0060）与浏览器预览都不经这个 exports 工作。"},{"k":"add","t":"3. 全仓检索包名模块导入（排除 node_modules，\u0060from 'idiom-defense'\u0060 / \u0060import('idiom-defense')\u0060 / \u0060require('idiom-defense')\u0060 三种形式）：当前 dev 零命中。\u0060tests/ui\u0060、\u0060tests/bin\u0060 里出现的 \u0060idiom-defense\u0060 是存档键与命令名（bin 调用），不是包导入。"},{"k":"add","t":"4. 打开 \u0060tests/config/package.test.mjs\u0060：dev 版 \u0060testPackageManifest\u0060 断言 \u0060manifest.exports['.']\u0060 必须等于 \u0060./src/index.ts\u0060，把无消费者的入口锁在仓库里（本单分析已把它改写为「不再声明入口」的红灯版本并新增两个守护用例，见 test-cases.md）；002 合回的 \u0060testExportPartitionClearedAfterMigration\u0060 已不再断言入口归属。"},{"k":"add","t":"5. 记录出现问题的位置：清单声明、门面文件 \u0060src/index.ts\u0060、上述 dev 版守护断言，以及根 \u0060README.md\u0060（第 29 行目录树 \u0060src/index.ts\u0060 条目、第 37 行已失效的 \u0060export/\u0060 分区条目、第 56 行「四分区测试」描述、第 67 行「纯 TS 内核」节的单测说明）共同维持一个无用途的公开面。"},{"k":"ctx","t":""},{"k":"ctx","t":"## 期望行为"},{"k":"add","t":""},{"k":"add","t":"### EXPECT-01 清单不再声明包导出入口"},{"k":"add","t":""},{"k":"add","t":"BUG-20261217-002 已迁移清零（已合回 dev）、本次分析在当前 dev 复核确认无消费者，\u0060package.json\u0060 移除 \u0060exports\u0060 声明。验收判定：清单守护用例断言 \u0060manifest.exports\u0060 为 undefined；\u0060npm run lint\u0060 通过。"},{"k":"add","t":""},{"k":"add","t":"### EXPECT-02 无消费者的入口文件与包名导入清零"},{"k":"add","t":""},{"k":"add","t":"删除 \u0060src/index.ts\u0060；全仓代码（.ts/.tsx/.js/.mjs/.cjs/.mts/.cts，排除 node_modules、构建产物与看板数据目录）不再有以 \u0060from\u0060、动态 \u0060import()\u0060、\u0060require()\u0060 三种形式引用包名 \u0060idiom-defense\u0060 的模块导入。若未来重新引入包名导入，必须先恢复 \u0060exports\u0060 声明并登记消费者证据。验收判定：全仓扫描守护用例命中清单为空、\u0060src/index.ts\u0060 存在性检查为不存在；\u0060npm run typecheck\u0060 通过（tsconfig include 的 \u0060src/**/*.ts\u0060 通配在目录清空后不报错，可随本单一并删除该行）。"},{"k":"add","t":""},{"k":"add","t":"### EXPECT-03 守护断言与测试发现同步收敛"},{"k":"add","t":""},{"k":"add","t":"\u0060tests/config/package.test.mjs\u0060 中「入口必须存在」的断言改写为清理后的状态。本单分析阶段已随文档修订：\u0060testPackageManifest\u0060 改为断言无入口，并新增「\u0060src/index.ts\u0060 已删除」「包名导入清零」两个守护用例（当前红灯，实施后转绿；修订已落在工作区分支，dev 版「入口必须存在」断言被红灯版本替换）。002 侧收敛已完成：\u0060testExportPartitionRetainsOnlyKernelEntries\u0060 已随 002 合回（098bd8e）被 \u0060testExportPartitionClearedAfterMigration\u0060 取代且不再断言入口，\u0060scripts.test\u0060 的 \u0060tests/export/*.test.ts\u0060 通配已移除。验收判定：\u0060npm test\u0060 全量通过，无失效通配、无指向已删入口的断言。"},{"k":"add","t":""},{"k":"add","t":"### EXPECT-04 运行文档同步"},{"k":"add","t":""},{"k":"add","t":"根 \u0060README.md\u0060 更新四处：目录树删除 \u0060src/index.ts\u0060 条目与 \u0060export/\u0060 分区条目（后者在 002 合回后已是失效描述）；测试分区说明由「四分区」（export/ui/config/bin）改为三分区（ui/config/bin）；「纯 TS 内核」节不再把 node:test 经公开入口门面列为使用方；常用命令区的测试说明随分区数同步。验收判定：文档评审——说明与仓库实际状态一致，不再出现指向已删除入口的指引。"},{"k":"add","t":""},{"k":"add","t":"### EXPECT-05 回归行为不受影响"},{"k":"add","t":""},{"k":"add","t":"清理只删「无消费者」的入口，不允许波及真实功能：\u0060idiom-defense serve\u0060 命令帮助与启动正常（bin 独立于 exports）；浏览器首页可打开、游戏可操作；\u0060npm test\u0060 的发现配置覆盖保留的 ui/config/bin 三个分区。验收判定：现有护栏用例保持通过——\u0060tests/bin/serve-preview-help-tests.mjs\u0060（命令）、\u0060tests/ui/home.test.ts\u0060（首页）与 \u0060tests/config/package.test.mjs\u0060 的发现覆盖用例（测试发现）；本单不新登记绿灯护栏，实施后以全量 \u0060npm test\u0060 作为回归证据。"},{"k":"add","t":""},{"k":"add","t":"## 验收说明"},{"k":"add","t":""},{"k":"add","t":"- 前置顺序：本单在 BUG-20261217-002 合入后实施——已满足：002 于 2026-12-18 合回 dev（098bd8e），本单工作区分支亦已合并当前 dev（607a831），合并干净、无冲突。"},{"k":"add","t":"- 可执行判定对应 EXPECT-01/02/03 登记的三个红灯守护用例（\u0060tests/config/package.test.mjs\u0060，登记见 test-cases.md；2026-12-18 在合并后的当前 dev 上逐条实测为有效断言红灯），实施后全部转绿。"},{"k":"add","t":"- 文档与回归判定对应 EXPECT-04/05：根 README 同步经评审核对；回归以全量 \u0060npm test\u0060、\u0060npm run lint\u0060、\u0060npm run typecheck\u0060 通过为准。"},{"k":"add","t":"- 本单是纯清理：不新增、不修改任何游戏行为；\u0060assets/scripts/\u0060、\u0060preview/\u0060、\u0060scripts/serve-preview.ts\u0060 与 \u0060bin\u0060 声明不动。实施时若发现包入口出现新的真实消费者，按本条保留入口并登记证据，经 \u0060atb return-analysis\u0060 交回分析。"},{"k":"add","t":""},{"k":"add","t":"## 界面展示"},{"k":"add","t":""},{"k":"add","t":"本单不涉及界面改动：删除的是包导出入口（\u0060package.json\u0060 的 \u0060exports\u0060 声明与 \u0060src/index.ts\u0060 门面文件），浏览器预览页面、五分区布局与全部交互保持现状。界面回归沿用现有护栏用例：\u0060tests/ui/home.test.ts\u0060 验证首页可打开与游戏可操作，\u0060tests/bin/serve-preview-help-tests.mjs\u0060 验证 serve 命令说明与启动。因此无需为本单创建 ui-demo.html 演示。"}]}]}},{"path":"agent-team-board/data/bugs/BUG-20261217-003/design.md","status":"M","lines":{"added":["- 引入来源：BUG-20261217-002（编号经 \u0060atb list\u0060 核验真实存在，当前状态 merged，fix 提交 098bd8e 已合回 dev）","依据：BUG-20261217-002 验收条件 3「按实际消费者决定是否保留包导出」把入口处置独立成单，本单承接该清理动作。","","入口不是某行写错的代码，而是测试策略迁移后没人认领的清理缺口，分三段看：","","1. 历史成因：\u0060exports[\".\"] → src/index.ts\u0060 是 REQ-20261216-001 时代为 node:test 单测建立的公开门面——内部实现统一 \u0060i_\u0060 前缀，测试经包名以公开名导入内核（src/index.ts 头注释自述了这一设计）。","2. 前提消失：BUG-20261217-001 把玩家可观察行为迁往 tests/ui 浏览器用例；BUG-20261217-002 已于 2026-12-18 合回 dev（098bd8e），把剩余 41 条 export 用例（7 个文件）全部迁走并删除 tests/export。唯一消费者消失后，入口失去存在依据。","3. 未收敛点：清单声明、门面文件、dev 版 \u0060testPackageManifest\u0060 守护断言（仍强制入口存在）与根 README 的运行文档（目录树两处、四分区说明、「纯 TS 内核」节）仍在强制维护该入口。本单把这些一并收敛；002 侧的 \u0060testExportPartitionRetainsOnlyKernelEntries\u0060 已随其合回被 \u0060testExportPartitionClearedAfterMigration\u0060 取代且不再断言入口。","","调用链核查（四道检查·步骤四，2026-12-18 在本工作区对当前 dev 重新盘点，工作区已合并 dev 607a831）：","","- 谁消费入口：零——全仓包名模块导入（\u0060from\u0060 / \u0060import()\u0060 / \u0060require()\u0060）零命中；旧 \u0060tests/export\u0060 的 13 处导入已随 002 合回清零，剩余 \u0060idiom-defense\u0060 字符串命中均为存档键、bin 命令名与 mock 安装前缀。","- 入口被谁引用：\u0060package.json\u0060 的 exports 声明；\u0060tests/config/package.test.mjs\u0060 的 dev 版 \u0060testPackageManifest\u0060（本单分析已反转为红灯版本）；根 \u0060README.md\u0060 第 29、37、56、67 行说明；\u0060tsconfig.json\u0060 include 的 \u0060src/**/*.ts\u0060 通配（目录清空后 tsc 不报错，属可顺手清理项）。","- 必须保留的入口：\u0060bin\u0060（\u0060idiom-defense\u0060 → \u0060scripts/serve-preview.ts\u0060）有 5 个现存测试文件消费（\u0060tests/ui/support/preview.mjs\u0060、\u0060preview.ts\u0060、\u0060tests/ui/diagnostics-prod.test.ts\u0060、\u0060tests/bin/\u0060 两个命令测试，经虚拟 npm 安装 spawn），其运行时依赖 litenvi-node、mrmime 随之保留。","- 不经入口的旁路：浏览器预览（\u0060preview/main.ts\u0060 相对路径导入 \u0060assets/scripts\u0060）；构建工具（\u0060tools/*\u0060 直连 assets）；Cocos 参考组件（\u0060assets/scripts/cocos/\u0060，由编辑器经官方类型检查消费）。旁路均不受本单影响，即 EXPECT-05 回归判定的事实依据。","","- 删除 \u0060package.json\u0060 的 \u0060exports\u0060 字段与 \u0060src/index.ts\u0060 文件（README 的 EXPECT-01/02）。","- 守护收敛（EXPECT-03）：本单分析阶段已把 \u0060testPackageManifest\u0060 修订为「无入口」断言，并新增「src/index.ts 已删除」「包名导入清零」两个守护用例（当前红灯，实施后转绿，登记见 test-cases.md；修订已落在工作区分支，与 dev 合并后 dev 版「入口必须存在」断言被红灯版本替换）；002 侧的用例改写与 export 通配移除已随其合回完成。","- 文档同步（EXPECT-04）：根 README 目录树（\u0060src/index.ts\u0060 与 \u0060export/\u0060 两个条目）、分区说明（四分区改三分区）、「纯 TS 内核」节；可顺手删除 tsconfig.json include 里的 \u0060src/**/*.ts\u0060 行。","- 实施验证：\u0060npm run lint\u0060、\u0060npm run typecheck\u0060、全量 \u0060npm test\u0060（含本单三个转绿守护用例与 EXPECT-05 既有护栏）。","- 开源选型（REQ-20260909-015）：本单为删除性清理，不引入任何开源库，无需 licenses.md。","","- 合入顺序：必须在 BUG-20261217-002 之后合入——已满足（002 于 2026-12-18 合回 dev，098bd8e；本单工作区分支已合并当前 dev，合并干净无冲突，合并后整文件 8 例 = 本单 3 红 + dev 既有护栏 5 绿）。","- 隐藏消费者风险：已于 2026-12-18 在当前 dev 上按复现步骤第 3 步全仓重新检索排除；微信小游戏与 Cocos 构建不经 npm 包入口（Cocos 编辑器直接消费 assets/scripts），预览与 serve 经 bin/相对路径。实施时若发现新的真实消费者，按 README 验收说明保留入口并登记证据，走 \u0060atb return-analysis\u0060 交回分析。","- 本单不动：\u0060assets/scripts/\u0060、\u0060preview/\u0060、\u0060scripts/serve-preview.ts\u0060、\u0060bin\u0060 声明、\u0060eslint.config.mjs\u0060。","- 守护用例命名保持 \u0060testPackageManifest\u0060 不变，便于文档引用与 \u0060git log -S\u0060 追溯断言反转的原因。","","## 环境装配备注（2026-12-18 分析阶段发现）","","清单声明的 \u0060litenvi-node: 1.2.0\u0060（npm 发布版）的 bin 执行器只认标准 Node shebang，\u0060tests/config/package.test.mjs\u0060 里「测试运行时放行 serve-preview 的 TypeScript bin shebang」用例在纯 \u0060npm install\u0060 的工作区会红灯（用例注释也自述「升级运行时依赖后本用例转绿」）。主仓能通过是因为 \u0060node_modules/litenvi-node\u0060 被手工软链到本地开发副本 \u0060/Users/adichou/Documents/src/litenvi-node\u0060（同版本号 1.2.0、自带依赖安装，含 shebang 放行能力；提交 eb88435 已把依赖方式从 \u0060file:../litenvi-node\u0060 改为发布版本号，软链属仓外手工状态）。分析阶段已把本工作区的 \u0060node_modules/litenvi-node\u0060 按主仓同款软链装配，整文件 7 例中仅本单 3 个新红灯用例失败、其余 4 例全部通过，与主仓行为一致。该依赖口径（发布版与本地副本能力不一致）是项目级事项，不属本单范围，开发实施时沿用主仓软链即可。"],"removed":["- 引入来源：REQ-… / BUG-…（编号需经 \u0060atb list\u0060 核验真实存在）","- 引入来源：未定位（排查过程：…）","- （登记时暂空：尚未排查）","**开源选型（REQ-20260909-015）**：动手自研前先评估是否有成熟、维护中的开源库，优先复用——以依赖方式引入","（Node/Web 项目走 npm，Apple 平台走 SPM / CocoaPods），禁止复制开源库源码进项目仓库；仅当库无包分发渠道","且确需使用时才允许 vendor（内嵌源码），须在 licenses.md 标注复制范围与原因。License 只用开源友好白名单：","MIT / Apache-2.0 / BSD-2-Clause / BSD-3-Clause / ISC / 0BSD / Unlicense；GPL / LGPL / AGPL / SSPL 等","强传染许可及 License 不明的库禁止引入。自研须写明理由（三选一）：引用了哪些库 / 无合适库的原因 /","引入成本高于自研的原因。引入开源库须在条目目录维护 licenses.md（库名 / 版本 / 引入方式 / License / 仓库地址），","未使用开源库的条目不创建该文件。"],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":6,"rows":[{"k":"ctx","t":""},{"k":"ctx","t":"本 Bug 由哪个需求 / Bug 引入？登记时可暂空或写「未定位」，修复阶段必须归因（三选一，禁止编造）："},{"k":"ctx","t":""},{"k":"del","t":"- 引入来源：REQ-… / BUG-…（编号需经 \u0060atb list\u0060 核验真实存在）"},{"k":"del","t":"- 引入来源：未定位（排查过程：…）"},{"k":"del","t":"- （登记时暂空：尚未排查）"},{"k":"add","t":"- 引入来源：BUG-20261217-002（编号经 \u0060atb list\u0060 核验真实存在，当前状态 merged，fix 提交 098bd8e 已合回 dev）"},{"k":"ctx","t":""},{"k":"add","t":"依据：BUG-20261217-002 验收条件 3「按实际消费者决定是否保留包导出」把入口处置独立成单，本单承接该清理动作。"},{"k":"add","t":""},{"k":"ctx","t":"## 根因分析"},{"k":"ctx","t":""},{"k":"add","t":"入口不是某行写错的代码，而是测试策略迁移后没人认领的清理缺口，分三段看："},{"k":"add","t":""},{"k":"add","t":"1. 历史成因：\u0060exports[\".\"] → src/index.ts\u0060 是 REQ-20261216-001 时代为 node:test 单测建立的公开门面——内部实现统一 \u0060i_\u0060 前缀，测试经包名以公开名导入内核（src/index.ts 头注释自述了这一设计）。"},{"k":"add","t":"2. 前提消失：BUG-20261217-001 把玩家可观察行为迁往 tests/ui 浏览器用例；BUG-20261217-002 已于 2026-12-18 合回 dev（098bd8e），把剩余 41 条 export 用例（7 个文件）全部迁走并删除 tests/export。唯一消费者消失后，入口失去存在依据。"},{"k":"add","t":"3. 未收敛点：清单声明、门面文件、dev 版 \u0060testPackageManifest\u0060 守护断言（仍强制入口存在）与根 README 的运行文档（目录树两处、四分区说明、「纯 TS 内核」节）仍在强制维护该入口。本单把这些一并收敛；002 侧的 \u0060testExportPartitionRetainsOnlyKernelEntries\u0060 已随其合回被 \u0060testExportPartitionClearedAfterMigration\u0060 取代且不再断言入口。"},{"k":"add","t":""},{"k":"add","t":"调用链核查（四道检查·步骤四，2026-12-18 在本工作区对当前 dev 重新盘点，工作区已合并 dev 607a831）："},{"k":"add","t":""},{"k":"add","t":"- 谁消费入口：零——全仓包名模块导入（\u0060from\u0060 / \u0060import()\u0060 / \u0060require()\u0060）零命中；旧 \u0060tests/export\u0060 的 13 处导入已随 002 合回清零，剩余 \u0060idiom-defense\u0060 字符串命中均为存档键、bin 命令名与 mock 安装前缀。"},{"k":"add","t":"- 入口被谁引用：\u0060package.json\u0060 的 exports 声明；\u0060tests/config/package.test.mjs\u0060 的 dev 版 \u0060testPackageManifest\u0060（本单分析已反转为红灯版本）；根 \u0060README.md\u0060 第 29、37、56、67 行说明；\u0060tsconfig.json\u0060 include 的 \u0060src/**/*.ts\u0060 通配（目录清空后 tsc 不报错，属可顺手清理项）。"},{"k":"add","t":"- 必须保留的入口：\u0060bin\u0060（\u0060idiom-defense\u0060 → \u0060scripts/serve-preview.ts\u0060）有 5 个现存测试文件消费（\u0060tests/ui/support/preview.mjs\u0060、\u0060preview.ts\u0060、\u0060tests/ui/diagnostics-prod.test.ts\u0060、\u0060tests/bin/\u0060 两个命令测试，经虚拟 npm 安装 spawn），其运行时依赖 litenvi-node、mrmime 随之保留。"},{"k":"add","t":"- 不经入口的旁路：浏览器预览（\u0060preview/main.ts\u0060 相对路径导入 \u0060assets/scripts\u0060）；构建工具（\u0060tools/*\u0060 直连 assets）；Cocos 参考组件（\u0060assets/scripts/cocos/\u0060，由编辑器经官方类型检查消费）。旁路均不受本单影响，即 EXPECT-05 回归判定的事实依据。"},{"k":"add","t":""},{"k":"ctx","t":"## 方案"},{"k":"ctx","t":""},{"k":"del","t":"**开源选型（REQ-20260909-015）**：动手自研前先评估是否有成熟、维护中的开源库，优先复用——以依赖方式引入"},{"k":"del","t":"（Node/Web 项目走 npm，Apple 平台走 SPM / CocoaPods），禁止复制开源库源码进项目仓库；仅当库无包分发渠道"},{"k":"del","t":"且确需使用时才允许 vendor（内嵌源码），须在 licenses.md 标注复制范围与原因。License 只用开源友好白名单："},{"k":"del","t":"MIT / Apache-2.0 / BSD-2-Clause / BSD-3-Clause / ISC / 0BSD / Unlicense；GPL / LGPL / AGPL / SSPL 等"},{"k":"del","t":"强传染许可及 License 不明的库禁止引入。自研须写明理由（三选一）：引用了哪些库 / 无合适库的原因 /"},{"k":"del","t":"引入成本高于自研的原因。引入开源库须在条目目录维护 licenses.md（库名 / 版本 / 引入方式 / License / 仓库地址），"},{"k":"del","t":"未使用开源库的条目不创建该文件。"},{"k":"add","t":"- 删除 \u0060package.json\u0060 的 \u0060exports\u0060 字段与 \u0060src/index.ts\u0060 文件（README 的 EXPECT-01/02）。"},{"k":"add","t":"- 守护收敛（EXPECT-03）：本单分析阶段已把 \u0060testPackageManifest\u0060 修订为「无入口」断言，并新增「src/index.ts 已删除」「包名导入清零」两个守护用例（当前红灯，实施后转绿，登记见 test-cases.md；修订已落在工作区分支，与 dev 合并后 dev 版「入口必须存在」断言被红灯版本替换）；002 侧的用例改写与 export 通配移除已随其合回完成。"},{"k":"add","t":"- 文档同步（EXPECT-04）：根 README 目录树（\u0060src/index.ts\u0060 与 \u0060export/\u0060 两个条目）、分区说明（四分区改三分区）、「纯 TS 内核」节；可顺手删除 tsconfig.json include 里的 \u0060src/**/*.ts\u0060 行。"},{"k":"add","t":"- 实施验证：\u0060npm run lint\u0060、\u0060npm run typecheck\u0060、全量 \u0060npm test\u0060（含本单三个转绿守护用例与 EXPECT-05 既有护栏）。"},{"k":"add","t":"- 开源选型（REQ-20260909-015）：本单为删除性清理，不引入任何开源库，无需 licenses.md。"},{"k":"ctx","t":""},{"k":"ctx","t":"## 风险与边界"},{"k":"add","t":""},{"k":"add","t":"- 合入顺序：必须在 BUG-20261217-002 之后合入——已满足（002 于 2026-12-18 合回 dev，098bd8e；本单工作区分支已合并当前 dev，合并干净无冲突，合并后整文件 8 例 = 本单 3 红 + dev 既有护栏 5 绿）。"},{"k":"add","t":"- 隐藏消费者风险：已于 2026-12-18 在当前 dev 上按复现步骤第 3 步全仓重新检索排除；微信小游戏与 Cocos 构建不经 npm 包入口（Cocos 编辑器直接消费 assets/scripts），预览与 serve 经 bin/相对路径。实施时若发现新的真实消费者，按 README 验收说明保留入口并登记证据，走 \u0060atb return-analysis\u0060 交回分析。"},{"k":"add","t":"- 本单不动：\u0060assets/scripts/\u0060、\u0060preview/\u0060、\u0060scripts/serve-preview.ts\u0060、\u0060bin\u0060 声明、\u0060eslint.config.mjs\u0060。"},{"k":"add","t":"- 守护用例命名保持 \u0060testPackageManifest\u0060 不变，便于文档引用与 \u0060git log -S\u0060 追溯断言反转的原因。"},{"k":"add","t":""},{"k":"add","t":"## 环境装配备注（2026-12-18 分析阶段发现）"},{"k":"add","t":""},{"k":"add","t":"清单声明的 \u0060litenvi-node: 1.2.0\u0060（npm 发布版）的 bin 执行器只认标准 Node shebang，\u0060tests/config/package.test.mjs\u0060 里「测试运行时放行 serve-preview 的 TypeScript bin shebang」用例在纯 \u0060npm install\u0060 的工作区会红灯（用例注释也自述「升级运行时依赖后本用例转绿」）。主仓能通过是因为 \u0060node_modules/litenvi-node\u0060 被手工软链到本地开发副本 \u0060/Users/adichou/Documents/src/litenvi-node\u0060（同版本号 1.2.0、自带依赖安装，含 shebang 放行能力；提交 eb88435 已把依赖方式从 \u0060file:../litenvi-node\u0060 改为发布版本号，软链属仓外手工状态）。分析阶段已把本工作区的 \u0060node_modules/litenvi-node\u0060 按主仓同款软链装配，整文件 7 例中仅本单 3 个新红灯用例失败、其余 4 例全部通过，与主仓行为一致。该依赖口径（发布版与本地副本能力不一致）是项目级事项，不属本单范围，开发实施时沿用主仓软链即可。"}]}]}}],"productDocs":[{"path":"README.md","status":"M","lines":{"added":[],"removed":["src/","  index.ts           # 公开入口门面（package.json exports \".\"；单测经此以公开名使用内核 i_ 导出）","- node:test 单测（\u0060tests/export/\u0060，经公开入口门面 \u0060src/index.ts\u0060 使用内核）"],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":25,"rows":[{"k":"ctx","t":"    ui/             #   GameController（共享 UI 控制器）+ Tokens.ts（构建期生成）"},{"k":"ctx","t":"    cocos/          #   IdiomGame.ts（Cocos 参考组件，完整 UI 见 preview）"},{"k":"ctx","t":"  resources/config/ # idioms / generals / balance / map-templates(S_MAIN) / levels(烘焙) / bosses / gridAnchors / ui-tokens"},{"k":"del","t":"src/"},{"k":"del","t":"  index.ts           # 公开入口门面（package.json exports \".\"；单测经此以公开名使用内核 i_ 导出）"},{"k":"ctx","t":"tools/              # 构建期工具（Node）"},{"k":"ctx","t":"  validateConfigs.ts # 数据契约校验"},{"k":"ctx","t":"  genLevels.ts       # 关卡生成器（§6.2 + 终点覆盖硬校验）"}]},{"start":68,"rows":[{"k":"ctx","t":""},{"k":"ctx","t":"- 浏览器试玩运行时（UI 桥接层调用 \u0060GameSession\u0060 的命令/事件接口）"},{"k":"ctx","t":"- Node 工具链（genLevels / verifyLevels headless 模拟）"},{"k":"del","t":"- node:test 单测（\u0060tests/export/\u0060，经公开入口门面 \u0060src/index.ts\u0060 使用内核）"},{"k":"ctx","t":""},{"k":"ctx","t":"## 数值校准（V2.0 重要）"},{"k":"ctx","t":""}]}]}}],"entryFields":["\"exports\""]},{"short":"edd0f9b","subject":"fix: UI 用例迁移后清理仅供旧测试使用的包导出入口 BUG-20261217-003","config":[{"path":".ui-preview-ZixITS/assets/resources/config/balance.json","status":"A","lines":{"added":["{","  \"baseHp\": 10,","  \"stamina\": {","    \"max\": 20,","    \"init\": 20,","    \"recoverSeconds\": 480,","    \"costPerLevel\": 2","  },","  \"starAtk\": {","    \"2\": 40,","    \"3\": 60,","    \"4\": 80,","    \"5\": 100","  },","  \"starCrit\": {","    \"2\": 0.04,","    \"3\": 0.05,","    \"4\": 0.05,","    \"5\": 0.06","  },","  \"starAtkSpeed\": {","    \"2\": 1.22,","    \"3\": 1.2,","    \"4\": 1.15,","    \"5\": 1.1","  },","  \"starRangeCharge\": {","    \"2\": 260,","    \"3\": 265,","    \"4\": 270,","    \"5\": 280","  },","  \"starRangeSpell\": {","    \"2\": 300,","    \"3\": 305,","    \"4\": 310,","    \"5\": 320","  },","  \"critDamage\": 1.5,","  \"monster\": {","    \"bossSpeedMul\": 0.6","  },","  \"levelUp\": {","    \"maxLevel\": 3,","    \"lv1to2\": {","      \"atkMul\": 1.4,","      \"critAdd\": 0.2,","      \"speedMul\": 1.15","    },","    \"lv2to3\": {","      \"atkMul\": 1.6,","      \"critAdd\": 0.3,","      \"speedMul\": 1.2","    },","    \"critCap\": 0.75","  },","  \"waves\": {","    \"count\": 20,","    \"batchWaves\": [","      4,","      8,","      12,","      16","    ],","    \"waveDropWaves\": [","      1,","      2,","      3,","      5,","      6,","      7,","      9,","      10,","      11,","      13,","      14,","      15,","      17,","      18,","      19","    ],","    \"clearGapSec\": 2.5,","    \"forceGapSec\": 60,","    \"spawnIntervalBaseSec\": 0.55,","    \"spawnIntervalPerLevel\": -0.008,","    \"spawnIntervalMinSec\": 0.32,","    \"finalWaveSpawnMul\": 0.7,","    \"preRefillSpawnMul\": 1.15","  },","  \"refill\": {","    \"everyNWaves\": 4,","    \"charCount\": 10,","    \"pauseSec\": 8","  },","  \"prep\": {","    \"countdownSec\": 3","  },","  \"drop\": {","    \"normalRate\": 0,","    \"waveDropCount\": 1,","    \"slotCapacity\": 18,","    \"guidedBias\": 0.6,","    \"overflowDropPrev\": 2,","    \"guidedMaxMissing\": 3,","    \"starWeight\": {","      \"starMax\": 2,","      \"starMaxMinus1\": 1,","      \"lower\": 0.5","    }","  },","  \"puzzleSlowMotion\": 0.4,","  \"handLimit\": 8,","  \"combo\": {","    \"streakToReward\": 3,","    \"rewardLevel\": 2","  },","  \"boss\": {","    \"entranceSec\": 2,","    \"siegeBudgetSec\": 40,","    \"siegeSlowOnLowHp\": false,","    \"windupSec\": 0.5,","    \"skillGapSec\": 2,","    \"steal\": {","      \"count\": 2,","      \"intervalSec\": 8","    },","    \"hex\": {","      \"durationSec\": 3,","      \"intervalSec\": 10","    },","    \"summon\": {","      \"count\": 2,","      \"intervalSec\": 9","    },","    \"shield\": {","      \"reduce\": 0.4,","      \"durationSec\": 3,","      \"cdSec\": 12","    }","  },","  \"stars\": {","    \"hpForTwoStars\": 5,","    \"timeRatio\": 0.85","  },","  \"ad\": {","    \"generalUpgradePerLevel\": 2,","    \"rerollPerLevel\": 2,","    \"revivePerLevel\": 1,","    \"reviveBaseHp\": 5","  },","  \"monsterCurve\": {","    \"baseHp\": 88.5,","    \"growth\": 1.032","  },","  \"bossCurve\": {","    \"refBaseHp\": 215,","    \"refGrowth\": 1.011,","    \"growth\": 1.022","  }","}"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"{"},{"k":"add","t":"  \"baseHp\": 10,"},{"k":"add","t":"  \"stamina\": {"},{"k":"add","t":"    \"max\": 20,"},{"k":"add","t":"    \"init\": 20,"},{"k":"add","t":"    \"recoverSeconds\": 480,"},{"k":"add","t":"    \"costPerLevel\": 2"},{"k":"add","t":"  },"},{"k":"add","t":"  \"starAtk\": {"},{"k":"add","t":"    \"2\": 40,"},{"k":"add","t":"    \"3\": 60,"},{"k":"add","t":"    \"4\": 80,"},{"k":"add","t":"    \"5\": 100"},{"k":"add","t":"  },"},{"k":"add","t":"  \"starCrit\": {"},{"k":"add","t":"    \"2\": 0.04,"},{"k":"add","t":"    \"3\": 0.05,"},{"k":"add","t":"    \"4\": 0.05,"},{"k":"add","t":"    \"5\": 0.06"},{"k":"add","t":"  },"},{"k":"add","t":"  \"starAtkSpeed\": {"},{"k":"add","t":"    \"2\": 1.22,"},{"k":"add","t":"    \"3\": 1.2,"},{"k":"add","t":"    \"4\": 1.15,"},{"k":"add","t":"    \"5\": 1.1"},{"k":"add","t":"  },"},{"k":"add","t":"  \"starRangeCharge\": {"},{"k":"add","t":"    \"2\": 260,"},{"k":"add","t":"    \"3\": 265,"},{"k":"add","t":"    \"4\": 270,"},{"k":"add","t":"    \"5\": 280"},{"k":"add","t":"  },"},{"k":"add","t":"  \"starRangeSpell\": {"},{"k":"add","t":"    \"2\": 300,"},{"k":"add","t":"    \"3\": 305,"},{"k":"add","t":"    \"4\": 310,"},{"k":"add","t":"    \"5\": 320"},{"k":"add","t":"  },"},{"k":"add","t":"  \"critDamage\": 1.5,"},{"k":"add","t":"  \"monster\": {"},{"k":"add","t":"    \"bossSpeedMul\": 0.6"},{"k":"add","t":"  },"},{"k":"add","t":"  \"levelUp\": {"},{"k":"add","t":"    \"maxLevel\": 3,"},{"k":"add","t":"    \"lv1to2\": {"},{"k":"add","t":"      \"atkMul\": 1.4,"},{"k":"add","t":"      \"critAdd\": 0.2,"},{"k":"add","t":"      \"speedMul\": 1.15"},{"k":"add","t":"    },"},{"k":"add","t":"    \"lv2to3\": {"},{"k":"add","t":"      \"atkMul\": 1.6,"},{"k":"add","t":"      \"critAdd\": 0.3,"},{"k":"add","t":"      \"speedMul\": 1.2"},{"k":"add","t":"    },"},{"k":"add","t":"    \"critCap\": 0.75"},{"k":"add","t":"  },"},{"k":"add","t":"  \"waves\": {"},{"k":"add","t":"    \"count\": 20,"},{"k":"add","t":"    \"batchWaves\": ["},{"k":"add","t":"      4,"},{"k":"add","t":"      8,"},{"k":"add","t":"      12,"},{"k":"add","t":"      16"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"waveDropWaves\": ["},{"k":"add","t":"      1,"},{"k":"add","t":"      2,"},{"k":"add","t":"      3,"},{"k":"add","t":"      5,"},{"k":"add","t":"      6,"},{"k":"add","t":"      7,"},{"k":"add","t":"      9,"},{"k":"add","t":"      10,"},{"k":"add","t":"      11,"},{"k":"add","t":"      13,"},{"k":"add","t":"      14,"},{"k":"add","t":"      15,"},{"k":"add","t":"      17,"},{"k":"add","t":"      18,"},{"k":"add","t":"      19"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"clearGapSec\": 2.5,"},{"k":"add","t":"    \"forceGapSec\": 60,"},{"k":"add","t":"    \"spawnIntervalBaseSec\": 0.55,"},{"k":"add","t":"    \"spawnIntervalPerLevel\": -0.008,"},{"k":"add","t":"    \"spawnIntervalMinSec\": 0.32,"},{"k":"add","t":"    \"finalWaveSpawnMul\": 0.7,"},{"k":"add","t":"    \"preRefillSpawnMul\": 1.15"},{"k":"add","t":"  },"},{"k":"add","t":"  \"refill\": {"},{"k":"add","t":"    \"everyNWaves\": 4,"},{"k":"add","t":"    \"charCount\": 10,"},{"k":"add","t":"    \"pauseSec\": 8"},{"k":"add","t":"  },"},{"k":"add","t":"  \"prep\": {"},{"k":"add","t":"    \"countdownSec\": 3"},{"k":"add","t":"  },"},{"k":"add","t":"  \"drop\": {"},{"k":"add","t":"    \"normalRate\": 0,"},{"k":"add","t":"    \"waveDropCount\": 1,"},{"k":"add","t":"    \"slotCapacity\": 18,"},{"k":"add","t":"    \"guidedBias\": 0.6,"},{"k":"add","t":"    \"overflowDropPrev\": 2,"},{"k":"add","t":"    \"guidedMaxMissing\": 3,"},{"k":"add","t":"    \"starWeight\": {"},{"k":"add","t":"      \"starMax\": 2,"},{"k":"add","t":"      \"starMaxMinus1\": 1,"},{"k":"add","t":"      \"lower\": 0.5"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  \"puzzleSlowMotion\": 0.4,"},{"k":"add","t":"  \"handLimit\": 8,"},{"k":"add","t":"  \"combo\": {"},{"k":"add","t":"    \"streakToReward\": 3,"},{"k":"add","t":"    \"rewardLevel\": 2"},{"k":"add","t":"  },"},{"k":"add","t":"  \"boss\": {"},{"k":"add","t":"    \"entranceSec\": 2,"},{"k":"add","t":"    \"siegeBudgetSec\": 40,"},{"k":"add","t":"    \"siegeSlowOnLowHp\": false,"},{"k":"add","t":"    \"windupSec\": 0.5,"},{"k":"add","t":"    \"skillGapSec\": 2,"},{"k":"add","t":"    \"steal\": {"},{"k":"add","t":"      \"count\": 2,"},{"k":"add","t":"      \"intervalSec\": 8"},{"k":"add","t":"    },"},{"k":"add","t":"    \"hex\": {"},{"k":"add","t":"      \"durationSec\": 3,"},{"k":"add","t":"      \"intervalSec\": 10"},{"k":"add","t":"    },"},{"k":"add","t":"    \"summon\": {"},{"k":"add","t":"      \"count\": 2,"},{"k":"add","t":"      \"intervalSec\": 9"},{"k":"add","t":"    },"},{"k":"add","t":"    \"shield\": {"},{"k":"add","t":"      \"reduce\": 0.4,"},{"k":"add","t":"      \"durationSec\": 3,"},{"k":"add","t":"      \"cdSec\": 12"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  \"stars\": {"},{"k":"add","t":"    \"hpForTwoStars\": 5,"},{"k":"add","t":"    \"timeRatio\": 0.85"},{"k":"add","t":"  },"},{"k":"add","t":"  \"ad\": {"},{"k":"add","t":"    \"generalUpgradePerLevel\": 2,"},{"k":"add","t":"    \"rerollPerLevel\": 2,"},{"k":"add","t":"    \"revivePerLevel\": 1,"},{"k":"add","t":"    \"reviveBaseHp\": 5"},{"k":"add","t":"  },"},{"k":"add","t":"  \"monsterCurve\": {"},{"k":"add","t":"    \"baseHp\": 88.5,"},{"k":"add","t":"    \"growth\": 1.032"},{"k":"add","t":"  },"},{"k":"add","t":"  \"bossCurve\": {"},{"k":"add","t":"    \"refBaseHp\": 215,"},{"k":"add","t":"    \"refGrowth\": 1.011,"},{"k":"add","t":"    \"growth\": 1.022"},{"k":"add","t":"  }"},{"k":"add","t":"}"}]}]}},{"path":".ui-preview-ZixITS/assets/resources/config/bosses.json","status":"A","lines":{"added":["[","  {","    \"id\": \"B01\",","    \"level\": 1,","    \"name\": \"卫懿公\",","    \"dynasty\": \"春秋·卫\",","    \"tier\": 1,","    \"idiom\": \"玩物丧志\",","    \"idiomMeaning\": \"沉迷于所喜爱的事物，因而消磨掉志气。\",","    \"fact\": \"爱鹤成癖，封鹤为大夫，狄人来攻时无人愿战。\",","    \"skills\": [","      \"none\"","    ],","    \"hpMul\": 14,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_01\"","  },","  {","    \"id\": \"B02\",","    \"level\": 2,","    \"name\": \"晋灵公\",","    \"dynasty\": \"春秋·晋\",","    \"tier\": 1,","    \"idiom\": \"暴虐无道\",","    \"idiomMeaning\": \"行为凶残暴虐，行事不合正道。\",","    \"fact\": \"台上弹人取乐，因小事便重罚侍从。\",","    \"skills\": [","      \"none\"","    ],","    \"hpMul\": 14,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_02\"","  },","  {","    \"id\": \"B03\",","    \"level\": 3,","    \"name\": \"陈后主\",","    \"dynasty\": \"南朝·陈\",","    \"tier\": 1,","    \"idiom\": \"玉树后庭花\",","    \"idiomMeaning\": \"泛指靡丽的歌曲，常用来比喻亡国之音。\",","    \"fact\": \"沉溺诗酒，隋军兵临城下仍在歌舞。\",","    \"skills\": [","      \"none\"","    ],","    \"hpMul\": 14,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_03\"","  },","  {","    \"id\": \"B04\",","    \"level\": 4,","    \"name\": \"汉灵帝\",","    \"dynasty\": \"东汉\",","    \"tier\": 1,","    \"idiom\": \"卖官鬻爵\",","    \"idiomMeaning\": \"出卖官职爵位，靠官位聚敛钱财。\",","    \"fact\": \"公开标价卖官，三公九卿皆可买。\",","    \"skills\": [","      \"none\"","    ],","    \"hpMul\": 14,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_04\"","  },","  {","    \"id\": \"B05\",","    \"level\": 5,","    \"name\": \"晋惠帝\",","    \"dynasty\": \"西晋\",","    \"tier\": 1,","    \"idiom\": \"何不食肉糜\",","    \"idiomMeaning\": \"比喻对世事毫无了解，只提不切实际的空办法。\",","    \"fact\": \"天下饥荒，问「为何不吃肉粥」。\",","    \"skills\": [","      \"none\"","    ],","    \"hpMul\": 14,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_05\"","  },","  {","    \"id\": \"B06\",","    \"level\": 6,","    \"name\": \"宋徽宗\",","    \"dynasty\": \"北宋\",","    \"tier\": 1,","    \"idiom\": \"花石纲\",","    \"idiomMeaning\": \"指为搜刮奇花异石而设立的运输编队，代指扰民虐政。\",","    \"fact\": \"搜刮奇石花木，致靖康之耻。\",","    \"skills\": [","      \"none\"","    ],","    \"hpMul\": 14,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_06\"","  },","  {","    \"id\": \"B07\",","    \"level\": 7,","    \"name\": \"李林甫\",","    \"dynasty\": \"唐\",","    \"tier\": 2,","    \"idiom\": \"口蜜腹剑\",","    \"idiomMeaning\": \"嘴上说得好听，心里却暗藏害人的主意。\",","    \"fact\": \"表面和善，暗中构陷，人称「口有蜜，腹有剑」。\",","    \"skills\": [","      \"steal\"","    ],","    \"hpMul\": 15,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_07\"","  },","  {","    \"id\": \"B08\",","    \"level\": 8,","    \"name\": \"杨国忠\",","    \"dynasty\": \"唐\",","    \"tier\": 2,","    \"idiom\": \"炙手可热\",","    \"idiomMeaning\": \"手一挨近就发烫，形容权势大、气焰盛。\",","    \"fact\": \"仗杨贵妃之势专权，安史之乱的导火索之一。\",","    \"skills\": [","      \"steal\"","    ],","    \"hpMul\": 15,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_08\"","  },","  {","    \"id\": \"B09\",","    \"level\": 9,","    \"name\": \"蔡京\",","    \"dynasty\": \"北宋\",","    \"tier\": 2,","    \"idiom\": \"六贼之首\",","    \"idiomMeaning\": \"北宋末年被定为祸国「六贼」的头一名。\",","    \"fact\": \"列为「六贼」之首，贪墨误国。\",","    \"skills\": [","      \"steal\"","    ],","    \"hpMul\": 15,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_09\"","  },","  {","    \"id\": \"B10\",","    \"level\": 10,","    \"name\": \"童贯\",","    \"dynasty\": \"北宋\",","    \"tier\": 2,","    \"idiom\": \"六贼之一\",","    \"idiomMeaning\": \"位列北宋末年祸国「六贼」之中。\",","    \"fact\": \"宦官掌兵二十年，虚报战功。\",","    \"skills\": [","      \"steal\"","    ],","    \"hpMul\": 15,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_10\"","  },","  {","    \"id\": \"B11\",","    \"level\": 11,","    \"name\": \"贾似道\",","    \"dynasty\": \"南宋\",","    \"tier\": 2,","    \"idiom\": \"粉饰太平\",","    \"idiomMeaning\": \"把黑暗混乱的局面装点成太平景象。\",","    \"fact\": \"人称「蟋蟀宰相」，瞒报军情。\",","    \"skills\": [","      \"steal\"","    ],","    \"hpMul\": 15,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_11\"","  },","  {","    \"id\": \"B12\",","    \"level\": 12,","    \"name\": \"和珅\",","    \"dynasty\": \"清\",","    \"tier\": 2,","    \"idiom\": \"贪得无厌\",","    \"idiomMeaning\": \"贪心永远没有满足的时候。\",","    \"fact\": \"抄家所得抵朝廷十余年岁入。\",","    \"skills\": [","      \"steal\"","    ],","    \"hpMul\": 15,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_12\"","  },","  {","    \"id\": \"B13\",","    \"level\": 13,","    \"name\": \"张让\",","    \"dynasty\": \"东汉\",","    \"tier\": 3,","    \"idiom\": \"十常侍乱政\",","    \"idiomMeaning\": \"东汉末年十名宦官把持朝政、祸乱朝纲。\",","    \"fact\": \"宦官集团把持朝政，引发黄巾之乱。\",","    \"skills\": [","      \"hex\"","    ],","    \"hpMul\": 16,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_13\"","  },","  {","    \"id\": \"B14\",","    \"level\": 14,","    \"name\": \"黄皓\",","    \"dynasty\": \"蜀汉\",","    \"tier\": 3,","    \"idiom\": \"乐不思蜀\",","    \"idiomMeaning\": \"快乐得不再想念故国，指安于享乐而忘本。\",","    \"fact\": \"蒙蔽后主，排挤姜维。\",","    \"skills\": [","      \"hex\"","    ],","    \"hpMul\": 16,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_14\"","  },","  {","    \"id\": \"B15\",","    \"level\": 15,","    \"name\": \"刘瑾\",","    \"dynasty\": \"明\",","    \"tier\": 3,","    \"idiom\": \"立皇帝\",","    \"idiomMeaning\": \"被讽为立在皇帝身边的「皇帝」，极言其专权。\",","    \"fact\": \"人称「立皇帝」，专权敛财。\",","    \"skills\": [","      \"hex\"","    ],","    \"hpMul\": 16,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_15\"","  },","  {","    \"id\": \"B16\",","    \"level\": 16,","    \"name\": \"王振\",","    \"dynasty\": \"明\",","    \"tier\": 3,","    \"idiom\": \"土木堡之变\",","    \"idiomMeaning\": \"明军在土木堡全军覆没的著名事变。\",","    \"fact\": \"怂恿英宗亲征，致全军覆没。\",","    \"skills\": [","      \"hex\"","    ],","    \"hpMul\": 16,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_16\"","  },","  {","    \"id\": \"B17\",","    \"level\": 17,","    \"name\": \"严嵩\",","    \"dynasty\": \"明\",","    \"tier\": 3,","    \"idiom\": \"一手遮天\",","    \"idiomMeaning\": \"一只手把天都遮住，形容仗势弄权、蒙蔽众人。\",","    \"fact\": \"父子把持朝政二十年，陷害忠良。\",","    \"skills\": [","      \"hex\"","    ],","    \"hpMul\": 16,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_17\"","  },","  {","    \"id\": \"B18\",","    \"level\": 18,","    \"name\": \"魏忠贤\",","    \"dynasty\": \"明\",","    \"tier\": 3,","    \"idiom\": \"九千岁\",","    \"idiomMeaning\": \"僭用仅次于皇帝的尊号，讽其权势熏天。\",","    \"fact\": \"阉党遍天下，生祠遍州县。\",","    \"skills\": [","      \"hex\"","    ],","    \"hpMul\": 16,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_18\"","  },","  {","    \"id\": \"B19\",","    \"level\": 19,","    \"name\": \"高俅\",","    \"dynasty\": \"北宋\",","    \"tier\": 4,","    \"idiom\": \"逼上梁山\",","    \"idiomMeaning\": \"比喻被逼到走投无路，只好起来反抗。\",","    \"fact\": \"恃宠营私，逼得林冲等人家破人亡。\",","    \"skills\": [","      \"summon\"","    ],","    \"hpMul\": 17,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_19\"","  },","  {","    \"id\": \"B20\",","    \"level\": 20,","    \"name\": \"秦桧\",","    \"dynasty\": \"南宋\",","    \"tier\": 4,","    \"idiom\": \"莫须有\",","    \"idiomMeaning\": \"「也许有吧」，指凭空捏造罪名诬陷好人。\",","    \"fact\": \"以「莫须有」三字害岳飞。\",","    \"skills\": [","      \"summon\"","    ],","    \"hpMul\": 17,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_20\"","  },","  {","    \"id\": \"B21\",","    \"level\": 21,","    \"name\": \"安禄山\",","    \"dynasty\": \"唐\",","    \"tier\": 4,","    \"idiom\": \"安史之乱\",","    \"idiomMeaning\": \"安禄山、史思明发动的叛乱，使唐朝由盛转衰。\",","    \"fact\": \"起兵叛乱八年，唐由盛转衰。\",","    \"skills\": [","      \"summon\"","    ],","    \"hpMul\": 17,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_21\"","  },","  {","    \"id\": \"B22\",","    \"level\": 22,","    \"name\": \"梁冀\",","    \"dynasty\": \"东汉\",","    \"tier\": 4,","    \"idiom\": \"飞扬跋扈\",","    \"idiomMeaning\": \"骄横放肆，目中无人。\",","    \"fact\": \"挟持朝政，接连废立，专权近二十年。\",","    \"skills\": [","      \"summon\"","    ],","    \"hpMul\": 17,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_22\"","  },","  {","    \"id\": \"B23\",","    \"level\": 23,","    \"name\": \"周厉王\",","    \"dynasty\": \"西周\",","    \"tier\": 4,","    \"idiom\": \"道路以目\",","    \"idiomMeaning\": \"百姓敢怒不敢言，路上相遇只敢用眼神示意。\",","    \"fact\": \"禁止议论，百姓路上以目示意。\",","    \"skills\": [","      \"summon\"","    ],","    \"hpMul\": 17,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_23\"","  },","  {","    \"id\": \"B24\",","    \"level\": 24,","    \"name\": \"朱温\",","    \"dynasty\": \"唐末\",","    \"tier\": 4,","    \"idiom\": \"篡唐自立\",","    \"idiomMeaning\": \"篡夺唐朝政权，自己取而代之称帝。\",","    \"fact\": \"夺权篡位，残害朝臣。\",","    \"skills\": [","      \"summon\"","    ],","    \"hpMul\": 17,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_24\"","  },","  {","    \"id\": \"B25\",","    \"level\": 25,","    \"name\": \"来俊臣\",","    \"dynasty\": \"唐\",","    \"tier\": 5,","    \"idiom\": \"请君入瓮\",","    \"idiomMeaning\": \"拿某人整治别人的办法，反过来整治他自己。\",","    \"fact\": \"罗织罪名，编成《罗织经》，令百官噤声。\",","    \"skills\": [","      \"shield\",","      \"steal\"","    ],","    \"hpMul\": 18,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_25\"","  },","  {","    \"id\": \"B26\",","    \"level\": 26,","    \"name\": \"隋炀帝\",","    \"dynasty\": \"隋\",","    \"tier\": 5,","    \"idiom\": \"罄竹难书\",","    \"idiomMeaning\": \"罪行多得把竹子用完也写不完。\",","    \"fact\": \"滥用民力，三征高句丽，天下皆反。\",","    \"skills\": [","      \"shield\",","      \"summon\"","    ],","    \"hpMul\": 18,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_26\"","  },","  {","    \"id\": \"B27\",","    \"level\": 27,","    \"name\": \"赵高\",","    \"dynasty\": \"秦\",","    \"tier\": 5,","    \"idiom\": \"指鹿为马\",","    \"idiomMeaning\": \"故意颠倒黑白，混淆是非。\",","    \"fact\": \"沙丘之变篡权，指鹿为马清除异己。\",","    \"skills\": [","      \"shield\",","      \"hex\"","    ],","    \"hpMul\": 18,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_27\"","  },","  {","    \"id\": \"B28\",","    \"level\": 28,","    \"name\": \"董卓\",","    \"dynasty\": \"东汉\",","    \"tier\": 5,","    \"idiom\": \"倒行逆施\",","    \"idiomMeaning\": \"做事违背常理正道，倒着干。\",","    \"fact\": \"废立天子，焚洛阳，迁都长安。\",","    \"skills\": [","      \"shield\",","      \"summon\"","    ],","    \"hpMul\": 18,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_28\"","  },","  {","    \"id\": \"B29\",","    \"level\": 29,","    \"name\": \"夏桀\",","    \"dynasty\": \"夏\",","    \"tier\": 5,","    \"idiom\": \"荒淫无度\",","    \"idiomMeaning\": \"贪恋酒色、放纵糜乱，毫无节制。\",","    \"fact\": \"穷奢极欲，民怨沸腾，百姓宁与之同亡。\",","    \"skills\": [","      \"shield\",","      \"steal\"","    ],","    \"hpMul\": 18,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_29\"","  },","  {","    \"id\": \"B30\",","    \"level\": 30,","    \"name\": \"商纣王\",","    \"dynasty\": \"商\",","    \"tier\": 5,","    \"idiom\": \"酒池肉林\",","    \"idiomMeaning\": \"形容穷奢极欲、荒淫无度的生活。\",","    \"fact\": \"拒谏饰非，滥用刑罚，终至众叛亲离。\",","    \"skills\": [","      \"shield\",","      \"hex\"","    ],","    \"hpMul\": 18,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_30\"","  }","]"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"["},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B01\","},{"k":"add","t":"    \"level\": 1,"},{"k":"add","t":"    \"name\": \"卫懿公\","},{"k":"add","t":"    \"dynasty\": \"春秋·卫\","},{"k":"add","t":"    \"tier\": 1,"},{"k":"add","t":"    \"idiom\": \"玩物丧志\","},{"k":"add","t":"    \"idiomMeaning\": \"沉迷于所喜爱的事物，因而消磨掉志气。\","},{"k":"add","t":"    \"fact\": \"爱鹤成癖，封鹤为大夫，狄人来攻时无人愿战。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"none\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 14,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_01\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B02\","},{"k":"add","t":"    \"level\": 2,"},{"k":"add","t":"    \"name\": \"晋灵公\","},{"k":"add","t":"    \"dynasty\": \"春秋·晋\","},{"k":"add","t":"    \"tier\": 1,"},{"k":"add","t":"    \"idiom\": \"暴虐无道\","},{"k":"add","t":"    \"idiomMeaning\": \"行为凶残暴虐，行事不合正道。\","},{"k":"add","t":"    \"fact\": \"台上弹人取乐，因小事便重罚侍从。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"none\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 14,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_02\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B03\","},{"k":"add","t":"    \"level\": 3,"},{"k":"add","t":"    \"name\": \"陈后主\","},{"k":"add","t":"    \"dynasty\": \"南朝·陈\","},{"k":"add","t":"    \"tier\": 1,"},{"k":"add","t":"    \"idiom\": \"玉树后庭花\","},{"k":"add","t":"    \"idiomMeaning\": \"泛指靡丽的歌曲，常用来比喻亡国之音。\","},{"k":"add","t":"    \"fact\": \"沉溺诗酒，隋军兵临城下仍在歌舞。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"none\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 14,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_03\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B04\","},{"k":"add","t":"    \"level\": 4,"},{"k":"add","t":"    \"name\": \"汉灵帝\","},{"k":"add","t":"    \"dynasty\": \"东汉\","},{"k":"add","t":"    \"tier\": 1,"},{"k":"add","t":"    \"idiom\": \"卖官鬻爵\","},{"k":"add","t":"    \"idiomMeaning\": \"出卖官职爵位，靠官位聚敛钱财。\","},{"k":"add","t":"    \"fact\": \"公开标价卖官，三公九卿皆可买。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"none\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 14,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_04\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B05\","},{"k":"add","t":"    \"level\": 5,"},{"k":"add","t":"    \"name\": \"晋惠帝\","},{"k":"add","t":"    \"dynasty\": \"西晋\","},{"k":"add","t":"    \"tier\": 1,"},{"k":"add","t":"    \"idiom\": \"何不食肉糜\","},{"k":"add","t":"    \"idiomMeaning\": \"比喻对世事毫无了解，只提不切实际的空办法。\","},{"k":"add","t":"    \"fact\": \"天下饥荒，问「为何不吃肉粥」。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"none\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 14,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_05\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B06\","},{"k":"add","t":"    \"level\": 6,"},{"k":"add","t":"    \"name\": \"宋徽宗\","},{"k":"add","t":"    \"dynasty\": \"北宋\","},{"k":"add","t":"    \"tier\": 1,"},{"k":"add","t":"    \"idiom\": \"花石纲\","},{"k":"add","t":"    \"idiomMeaning\": \"指为搜刮奇花异石而设立的运输编队，代指扰民虐政。\","},{"k":"add","t":"    \"fact\": \"搜刮奇石花木，致靖康之耻。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"none\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 14,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_06\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B07\","},{"k":"add","t":"    \"level\": 7,"},{"k":"add","t":"    \"name\": \"李林甫\","},{"k":"add","t":"    \"dynasty\": \"唐\","},{"k":"add","t":"    \"tier\": 2,"},{"k":"add","t":"    \"idiom\": \"口蜜腹剑\","},{"k":"add","t":"    \"idiomMeaning\": \"嘴上说得好听，心里却暗藏害人的主意。\","},{"k":"add","t":"    \"fact\": \"表面和善，暗中构陷，人称「口有蜜，腹有剑」。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 15,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_07\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B08\","},{"k":"add","t":"    \"level\": 8,"},{"k":"add","t":"    \"name\": \"杨国忠\","},{"k":"add","t":"    \"dynasty\": \"唐\","},{"k":"add","t":"    \"tier\": 2,"},{"k":"add","t":"    \"idiom\": \"炙手可热\","},{"k":"add","t":"    \"idiomMeaning\": \"手一挨近就发烫，形容权势大、气焰盛。\","},{"k":"add","t":"    \"fact\": \"仗杨贵妃之势专权，安史之乱的导火索之一。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 15,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_08\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B09\","},{"k":"add","t":"    \"level\": 9,"},{"k":"add","t":"    \"name\": \"蔡京\","},{"k":"add","t":"    \"dynasty\": \"北宋\","},{"k":"add","t":"    \"tier\": 2,"},{"k":"add","t":"    \"idiom\": \"六贼之首\","},{"k":"add","t":"    \"idiomMeaning\": \"北宋末年被定为祸国「六贼」的头一名。\","},{"k":"add","t":"    \"fact\": \"列为「六贼」之首，贪墨误国。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 15,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_09\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B10\","},{"k":"add","t":"    \"level\": 10,"},{"k":"add","t":"    \"name\": \"童贯\","},{"k":"add","t":"    \"dynasty\": \"北宋\","},{"k":"add","t":"    \"tier\": 2,"},{"k":"add","t":"    \"idiom\": \"六贼之一\","},{"k":"add","t":"    \"idiomMeaning\": \"位列北宋末年祸国「六贼」之中。\","},{"k":"add","t":"    \"fact\": \"宦官掌兵二十年，虚报战功。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 15,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_10\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B11\","},{"k":"add","t":"    \"level\": 11,"},{"k":"add","t":"    \"name\": \"贾似道\","},{"k":"add","t":"    \"dynasty\": \"南宋\","},{"k":"add","t":"    \"tier\": 2,"},{"k":"add","t":"    \"idiom\": \"粉饰太平\","},{"k":"add","t":"    \"idiomMeaning\": \"把黑暗混乱的局面装点成太平景象。\","},{"k":"add","t":"    \"fact\": \"人称「蟋蟀宰相」，瞒报军情。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 15,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_11\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B12\","},{"k":"add","t":"    \"level\": 12,"},{"k":"add","t":"    \"name\": \"和珅\","},{"k":"add","t":"    \"dynasty\": \"清\","},{"k":"add","t":"    \"tier\": 2,"},{"k":"add","t":"    \"idiom\": \"贪得无厌\","},{"k":"add","t":"    \"idiomMeaning\": \"贪心永远没有满足的时候。\","},{"k":"add","t":"    \"fact\": \"抄家所得抵朝廷十余年岁入。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 15,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_12\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B13\","},{"k":"add","t":"    \"level\": 13,"},{"k":"add","t":"    \"name\": \"张让\","},{"k":"add","t":"    \"dynasty\": \"东汉\","},{"k":"add","t":"    \"tier\": 3,"},{"k":"add","t":"    \"idiom\": \"十常侍乱政\","},{"k":"add","t":"    \"idiomMeaning\": \"东汉末年十名宦官把持朝政、祸乱朝纲。\","},{"k":"add","t":"    \"fact\": \"宦官集团把持朝政，引发黄巾之乱。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 16,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_13\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B14\","},{"k":"add","t":"    \"level\": 14,"},{"k":"add","t":"    \"name\": \"黄皓\","},{"k":"add","t":"    \"dynasty\": \"蜀汉\","},{"k":"add","t":"    \"tier\": 3,"},{"k":"add","t":"    \"idiom\": \"乐不思蜀\","},{"k":"add","t":"    \"idiomMeaning\": \"快乐得不再想念故国，指安于享乐而忘本。\","},{"k":"add","t":"    \"fact\": \"蒙蔽后主，排挤姜维。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 16,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_14\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B15\","},{"k":"add","t":"    \"level\": 15,"},{"k":"add","t":"    \"name\": \"刘瑾\","},{"k":"add","t":"    \"dynasty\": \"明\","},{"k":"add","t":"    \"tier\": 3,"},{"k":"add","t":"    \"idiom\": \"立皇帝\","},{"k":"add","t":"    \"idiomMeaning\": \"被讽为立在皇帝身边的「皇帝」，极言其专权。\","},{"k":"add","t":"    \"fact\": \"人称「立皇帝」，专权敛财。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 16,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_15\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B16\","},{"k":"add","t":"    \"level\": 16,"},{"k":"add","t":"    \"name\": \"王振\","},{"k":"add","t":"    \"dynasty\": \"明\","},{"k":"add","t":"    \"tier\": 3,"},{"k":"add","t":"    \"idiom\": \"土木堡之变\","},{"k":"add","t":"    \"idiomMeaning\": \"明军在土木堡全军覆没的著名事变。\","},{"k":"add","t":"    \"fact\": \"怂恿英宗亲征，致全军覆没。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 16,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_16\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B17\","},{"k":"add","t":"    \"level\": 17,"},{"k":"add","t":"    \"name\": \"严嵩\","},{"k":"add","t":"    \"dynasty\": \"明\","},{"k":"add","t":"    \"tier\": 3,"},{"k":"add","t":"    \"idiom\": \"一手遮天\","},{"k":"add","t":"    \"idiomMeaning\": \"一只手把天都遮住，形容仗势弄权、蒙蔽众人。\","},{"k":"add","t":"    \"fact\": \"父子把持朝政二十年，陷害忠良。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 16,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_17\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B18\","},{"k":"add","t":"    \"level\": 18,"},{"k":"add","t":"    \"name\": \"魏忠贤\","},{"k":"add","t":"    \"dynasty\": \"明\","},{"k":"add","t":"    \"tier\": 3,"},{"k":"add","t":"    \"idiom\": \"九千岁\","},{"k":"add","t":"    \"idiomMeaning\": \"僭用仅次于皇帝的尊号，讽其权势熏天。\","},{"k":"add","t":"    \"fact\": \"阉党遍天下，生祠遍州县。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 16,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_18\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B19\","},{"k":"add","t":"    \"level\": 19,"},{"k":"add","t":"    \"name\": \"高俅\","},{"k":"add","t":"    \"dynasty\": \"北宋\","},{"k":"add","t":"    \"tier\": 4,"},{"k":"add","t":"    \"idiom\": \"逼上梁山\","},{"k":"add","t":"    \"idiomMeaning\": \"比喻被逼到走投无路，只好起来反抗。\","},{"k":"add","t":"    \"fact\": \"恃宠营私，逼得林冲等人家破人亡。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 17,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_19\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B20\","},{"k":"add","t":"    \"level\": 20,"},{"k":"add","t":"    \"name\": \"秦桧\","},{"k":"add","t":"    \"dynasty\": \"南宋\","},{"k":"add","t":"    \"tier\": 4,"},{"k":"add","t":"    \"idiom\": \"莫须有\","},{"k":"add","t":"    \"idiomMeaning\": \"「也许有吧」，指凭空捏造罪名诬陷好人。\","},{"k":"add","t":"    \"fact\": \"以「莫须有」三字害岳飞。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 17,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_20\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B21\","},{"k":"add","t":"    \"level\": 21,"},{"k":"add","t":"    \"name\": \"安禄山\","},{"k":"add","t":"    \"dynasty\": \"唐\","},{"k":"add","t":"    \"tier\": 4,"},{"k":"add","t":"    \"idiom\": \"安史之乱\","},{"k":"add","t":"    \"idiomMeaning\": \"安禄山、史思明发动的叛乱，使唐朝由盛转衰。\","},{"k":"add","t":"    \"fact\": \"起兵叛乱八年，唐由盛转衰。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 17,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_21\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B22\","},{"k":"add","t":"    \"level\": 22,"},{"k":"add","t":"    \"name\": \"梁冀\","},{"k":"add","t":"    \"dynasty\": \"东汉\","},{"k":"add","t":"    \"tier\": 4,"},{"k":"add","t":"    \"idiom\": \"飞扬跋扈\","},{"k":"add","t":"    \"idiomMeaning\": \"骄横放肆，目中无人。\","},{"k":"add","t":"    \"fact\": \"挟持朝政，接连废立，专权近二十年。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 17,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_22\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B23\","},{"k":"add","t":"    \"level\": 23,"},{"k":"add","t":"    \"name\": \"周厉王\","},{"k":"add","t":"    \"dynasty\": \"西周\","},{"k":"add","t":"    \"tier\": 4,"},{"k":"add","t":"    \"idiom\": \"道路以目\","},{"k":"add","t":"    \"idiomMeaning\": \"百姓敢怒不敢言，路上相遇只敢用眼神示意。\","},{"k":"add","t":"    \"fact\": \"禁止议论，百姓路上以目示意。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 17,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_23\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B24\","},{"k":"add","t":"    \"level\": 24,"},{"k":"add","t":"    \"name\": \"朱温\","},{"k":"add","t":"    \"dynasty\": \"唐末\","},{"k":"add","t":"    \"tier\": 4,"},{"k":"add","t":"    \"idiom\": \"篡唐自立\","},{"k":"add","t":"    \"idiomMeaning\": \"篡夺唐朝政权，自己取而代之称帝。\","},{"k":"add","t":"    \"fact\": \"夺权篡位，残害朝臣。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 17,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_24\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B25\","},{"k":"add","t":"    \"level\": 25,"},{"k":"add","t":"    \"name\": \"来俊臣\","},{"k":"add","t":"    \"dynasty\": \"唐\","},{"k":"add","t":"    \"tier\": 5,"},{"k":"add","t":"    \"idiom\": \"请君入瓮\","},{"k":"add","t":"    \"idiomMeaning\": \"拿某人整治别人的办法，反过来整治他自己。\","},{"k":"add","t":"    \"fact\": \"罗织罪名，编成《罗织经》，令百官噤声。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"shield\","},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 18,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_25\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B26\","},{"k":"add","t":"    \"level\": 26,"},{"k":"add","t":"    \"name\": \"隋炀帝\","},{"k":"add","t":"    \"dynasty\": \"隋\","},{"k":"add","t":"    \"tier\": 5,"},{"k":"add","t":"    \"idiom\": \"罄竹难书\","},{"k":"add","t":"    \"idiomMeaning\": \"罪行多得把竹子用完也写不完。\","},{"k":"add","t":"    \"fact\": \"滥用民力，三征高句丽，天下皆反。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"shield\","},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 18,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_26\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B27\","},{"k":"add","t":"    \"level\": 27,"},{"k":"add","t":"    \"name\": \"赵高\","},{"k":"add","t":"    \"dynasty\": \"秦\","},{"k":"add","t":"    \"tier\": 5,"},{"k":"add","t":"    \"idiom\": \"指鹿为马\","},{"k":"add","t":"    \"idiomMeaning\": \"故意颠倒黑白，混淆是非。\","},{"k":"add","t":"    \"fact\": \"沙丘之变篡权，指鹿为马清除异己。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"shield\","},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 18,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_27\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B28\","},{"k":"add","t":"    \"level\": 28,"},{"k":"add","t":"    \"name\": \"董卓\","},{"k":"add","t":"    \"dynasty\": \"东汉\","},{"k":"add","t":"    \"tier\": 5,"},{"k":"add","t":"    \"idiom\": \"倒行逆施\","},{"k":"add","t":"    \"idiomMeaning\": \"做事违背常理正道，倒着干。\","},{"k":"add","t":"    \"fact\": \"废立天子，焚洛阳，迁都长安。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"shield\","},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 18,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_28\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B29\","},{"k":"add","t":"    \"level\": 29,"},{"k":"add","t":"    \"name\": \"夏桀\","},{"k":"add","t":"    \"dynasty\": \"夏\","},{"k":"add","t":"    \"tier\": 5,"},{"k":"add","t":"    \"idiom\": \"荒淫无度\","},{"k":"add","t":"    \"idiomMeaning\": \"贪恋酒色、放纵糜乱，毫无节制。\","},{"k":"add","t":"    \"fact\": \"穷奢极欲，民怨沸腾，百姓宁与之同亡。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"shield\","},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 18,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_29\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B30\","},{"k":"add","t":"    \"level\": 30,"},{"k":"add","t":"    \"name\": \"商纣王\","},{"k":"add","t":"    \"dynasty\": \"商\","},{"k":"add","t":"    \"tier\": 5,"},{"k":"add","t":"    \"idiom\": \"酒池肉林\","},{"k":"add","t":"    \"idiomMeaning\": \"形容穷奢极欲、荒淫无度的生活。\","},{"k":"add","t":"    \"fact\": \"拒谏饰非，滥用刑罚，终至众叛亲离。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"shield\","},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 18,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_30\""},{"k":"add","t":"  }"},{"k":"add","t":"]"}]}]}},{"path":".ui-preview-ZixITS/assets/resources/config/generals.json","status":"A","lines":{"added":["[","  {","    \"id\": \"G_GUANYU\",","    \"name\": \"关羽\",","    \"star\": 5,","    \"starMode\": \"dynamic\",","    \"starCurve\": [","      { \"fromLevel\": 1, \"star\": 2 },","      { \"fromLevel\": 6, \"star\": 3 },","      { \"fromLevel\": 16, \"star\": 4 },","      { \"fromLevel\": 23, \"star\": 5 }","    ],","    \"baseAtkByStar\": { \"2\": 40, \"3\": 60, \"4\": 80, \"5\": 100 },","    \"rangeByStar\": { \"2\": 260, \"3\": 265, \"4\": 270, \"5\": 280 },","    \"camp\": \"三国\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 1,","    \"baseAtk\": 40,","    \"baseCritRate\": 0.04,","    \"baseAtkSpeed\": 1.22,","    \"range\": 260,","    \"projectileType\": \"melee\",","    \"desc\": \"武圣关公，第 1 关即随主公出征，星级随战局成长。\"","  },","  {","    \"id\": \"G_LUXUN\",","    \"name\": \"陆逊\",","    \"star\": 2,","    \"camp\": \"三国\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 2,","    \"baseAtk\": 40,","    \"baseCritRate\": 0.04,","    \"baseAtkSpeed\": 1.22,","    \"range\": 300,","    \"projectileType\": \"spell\",","    \"desc\": \"东吴儒将，书生拜将，一把火烧出夷陵名局。\"","  },","  {","    \"id\": \"G_JINGKE\",","    \"name\": \"荆轲\",","    \"star\": 2,","    \"camp\": \"战国\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 4,","    \"baseAtk\": 40,","    \"baseCritRate\": 0.04,","    \"baseAtkSpeed\": 1.22,","    \"range\": 260,","    \"projectileType\": \"melee\",","    \"desc\": \"易水悲歌的刺客，风萧萧兮壮士一去。\"","  },","  {","    \"id\": \"G_HUAMULAN\",","    \"name\": \"花木兰\",","    \"star\": 2,","    \"camp\": \"北魏\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 5,","    \"baseAtk\": 40,","    \"baseCritRate\": 0.04,","    \"baseAtkSpeed\": 1.22,","    \"range\": 260,","    \"projectileType\": \"melee\",","    \"desc\": \"替父从军的巾帼英雄，《木兰诗》传唱千年。\"","  },","  {","    \"id\": \"G_ZHOUYU\",","    \"name\": \"周瑜\",","    \"star\": 3,","    \"camp\": \"三国\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 6,","    \"baseAtk\": 60,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.20,","    \"range\": 305,","    \"projectileType\": \"spell\",","    \"desc\": \"火烧赤壁，谈笑间樯橹灰飞烟灭。\"","  },","  {","    \"id\": \"G_SUNBIN\",","    \"name\": \"孙膑\",","    \"star\": 3,","    \"camp\": \"战国\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 8,","    \"baseAtk\": 60,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.20,","    \"range\": 305,","    \"projectileType\": \"spell\",","    \"desc\": \"围魏救赵的兵法大家，著有《孙膑兵法》。\"","  },","  {","    \"id\": \"G_LIANPO\",","    \"name\": \"廉颇\",","    \"star\": 3,","    \"camp\": \"战国\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 9,","    \"baseAtk\": 60,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.20,","    \"range\": 265,","    \"projectileType\": \"melee\",","    \"desc\": \"负荆请罪的老将，将相和的佳话主角。\"","  },","  {","    \"id\": \"G_HUANGZHONG\",","    \"name\": \"黄忠\",","    \"star\": 3,","    \"camp\": \"三国\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 10,","    \"baseAtk\": 60,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.20,","    \"range\": 265,","    \"projectileType\": \"melee\",","    \"desc\": \"宝刀未老的老将，定军山一战成名。\"","  },","  {","    \"id\": \"G_LVMENG\",","    \"name\": \"吕蒙\",","    \"star\": 3,","    \"camp\": \"三国\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 11,","    \"baseAtk\": 60,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.20,","    \"range\": 305,","    \"projectileType\": \"spell\",","    \"desc\": \"士别三日刮目相看，吴下阿蒙的逆袭名将。\"","  },","  {","    \"id\": \"G_HUOQUBING\",","    \"name\": \"霍去病\",","    \"star\": 3,","    \"camp\": \"西汉\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 12,","    \"baseAtk\": 60,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.20,","    \"range\": 265,","    \"projectileType\": \"melee\",","    \"desc\": \"封狼居胥的少年冠军侯，饮马瀚海。\"","  },","  {","    \"id\": \"G_WUZIXU\",","    \"name\": \"伍子胥\",","    \"star\": 3,","    \"camp\": \"春秋\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 13,","    \"baseAtk\": 60,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.20,","    \"range\": 305,","    \"projectileType\": \"spell\",","    \"desc\": \"过昭关一夜白头的复仇者，助吴称霸。\"","  },","  {","    \"id\": \"G_YUEFEI\",","    \"name\": \"岳飞\",","    \"star\": 4,","    \"camp\": \"南宋\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 16,","    \"baseAtk\": 80,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.15,","    \"range\": 310,","    \"projectileType\": \"spell\",","    \"desc\": \"精忠报国的民族英雄，直捣黄龙的岳家军统帅。\"","  },","  {","    \"id\": \"G_ZHAOYUN\",","    \"name\": \"赵云\",","    \"star\": 4,","    \"camp\": \"三国\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 17,","    \"baseAtk\": 80,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.15,","    \"range\": 270,","    \"projectileType\": \"melee\",","    \"desc\": \"长坂坡单骑救主，一身是胆的常山赵子龙。\"","  },","  {","    \"id\": \"G_ZHANGFEI\",","    \"name\": \"张飞\",","    \"star\": 4,","    \"camp\": \"三国\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 18,","    \"baseAtk\": 80,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.15,","    \"range\": 270,","    \"projectileType\": \"melee\",","    \"desc\": \"据水断桥喝退曹军，粗中有细的万人敌。\"","  },","  {","    \"id\": \"G_LVBU\",","    \"name\": \"吕布\",","    \"star\": 4,","    \"camp\": \"三国\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 19,","    \"baseAtk\": 80,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.15,","    \"range\": 270,","    \"projectileType\": \"melee\",","    \"desc\": \"辕门射戟的飞将，人中吕布马中赤兔。\"","  },","  {","    \"id\": \"G_CAOCAO\",","    \"name\": \"曹操\",","    \"star\": 4,","    \"camp\": \"三国\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 20,","    \"baseAtk\": 80,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.15,","    \"range\": 310,","    \"projectileType\": \"spell\",","    \"desc\": \"横槊赋诗的枭雄，唯才是举的乱世雄主。\"","  },","  {","    \"id\": \"G_HANXIN\",","    \"name\": \"韩信\",","    \"star\": 4,","    \"camp\": \"楚汉\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 21,","    \"baseAtk\": 80,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.15,","    \"range\": 310,","    \"projectileType\": \"spell\",","    \"desc\": \"国士无双的兵仙，背水一战、十面埋伏皆出其手。\"","  },","  {","    \"id\": \"G_ZHANGLIANG\",","    \"name\": \"张良\",","    \"star\": 4,","    \"camp\": \"楚汉\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 22,","    \"baseAtk\": 80,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.15,","    \"range\": 310,","    \"projectileType\": \"spell\",","    \"desc\": \"运筹帷幄之中，决胜千里之外的帝师。\"","  },","  {","    \"id\": \"G_XIANGYU\",","    \"name\": \"项羽\",","    \"star\": 5,","    \"camp\": \"楚汉\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 23,","    \"baseAtk\": 100,","    \"baseCritRate\": 0.06,","    \"baseAtkSpeed\": 1.10,","    \"range\": 280,","    \"projectileType\": \"melee\",","    \"desc\": \"破釜沉舟的西楚霸王，羽之神勇千古无二。\"","  },","  {","    \"id\": \"G_ZHUGE\",","    \"name\": \"诸葛亮\",","    \"star\": 5,","    \"camp\": \"三国\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 25,","    \"baseAtk\": 100,","    \"baseCritRate\": 0.06,","    \"baseAtkSpeed\": 1.10,","    \"range\": 320,","    \"projectileType\": \"spell\",","    \"desc\": \"鞠躬尽瘁的卧龙军师，神机妙算天下无双。\"","  }","]"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"["},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_GUANYU\","},{"k":"add","t":"    \"name\": \"关羽\","},{"k":"add","t":"    \"star\": 5,"},{"k":"add","t":"    \"starMode\": \"dynamic\","},{"k":"add","t":"    \"starCurve\": ["},{"k":"add","t":"      { \"fromLevel\": 1, \"star\": 2 },"},{"k":"add","t":"      { \"fromLevel\": 6, \"star\": 3 },"},{"k":"add","t":"      { \"fromLevel\": 16, \"star\": 4 },"},{"k":"add","t":"      { \"fromLevel\": 23, \"star\": 5 }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"baseAtkByStar\": { \"2\": 40, \"3\": 60, \"4\": 80, \"5\": 100 },"},{"k":"add","t":"    \"rangeByStar\": { \"2\": 260, \"3\": 265, \"4\": 270, \"5\": 280 },"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 1,"},{"k":"add","t":"    \"baseAtk\": 40,"},{"k":"add","t":"    \"baseCritRate\": 0.04,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.22,"},{"k":"add","t":"    \"range\": 260,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"武圣关公，第 1 关即随主公出征，星级随战局成长。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_LUXUN\","},{"k":"add","t":"    \"name\": \"陆逊\","},{"k":"add","t":"    \"star\": 2,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 2,"},{"k":"add","t":"    \"baseAtk\": 40,"},{"k":"add","t":"    \"baseCritRate\": 0.04,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.22,"},{"k":"add","t":"    \"range\": 300,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"东吴儒将，书生拜将，一把火烧出夷陵名局。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_JINGKE\","},{"k":"add","t":"    \"name\": \"荆轲\","},{"k":"add","t":"    \"star\": 2,"},{"k":"add","t":"    \"camp\": \"战国\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 4,"},{"k":"add","t":"    \"baseAtk\": 40,"},{"k":"add","t":"    \"baseCritRate\": 0.04,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.22,"},{"k":"add","t":"    \"range\": 260,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"易水悲歌的刺客，风萧萧兮壮士一去。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_HUAMULAN\","},{"k":"add","t":"    \"name\": \"花木兰\","},{"k":"add","t":"    \"star\": 2,"},{"k":"add","t":"    \"camp\": \"北魏\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 5,"},{"k":"add","t":"    \"baseAtk\": 40,"},{"k":"add","t":"    \"baseCritRate\": 0.04,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.22,"},{"k":"add","t":"    \"range\": 260,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"替父从军的巾帼英雄，《木兰诗》传唱千年。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_ZHOUYU\","},{"k":"add","t":"    \"name\": \"周瑜\","},{"k":"add","t":"    \"star\": 3,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 6,"},{"k":"add","t":"    \"baseAtk\": 60,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.20,"},{"k":"add","t":"    \"range\": 305,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"火烧赤壁，谈笑间樯橹灰飞烟灭。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_SUNBIN\","},{"k":"add","t":"    \"name\": \"孙膑\","},{"k":"add","t":"    \"star\": 3,"},{"k":"add","t":"    \"camp\": \"战国\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 8,"},{"k":"add","t":"    \"baseAtk\": 60,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.20,"},{"k":"add","t":"    \"range\": 305,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"围魏救赵的兵法大家，著有《孙膑兵法》。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_LIANPO\","},{"k":"add","t":"    \"name\": \"廉颇\","},{"k":"add","t":"    \"star\": 3,"},{"k":"add","t":"    \"camp\": \"战国\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 9,"},{"k":"add","t":"    \"baseAtk\": 60,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.20,"},{"k":"add","t":"    \"range\": 265,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"负荆请罪的老将，将相和的佳话主角。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_HUANGZHONG\","},{"k":"add","t":"    \"name\": \"黄忠\","},{"k":"add","t":"    \"star\": 3,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 10,"},{"k":"add","t":"    \"baseAtk\": 60,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.20,"},{"k":"add","t":"    \"range\": 265,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"宝刀未老的老将，定军山一战成名。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_LVMENG\","},{"k":"add","t":"    \"name\": \"吕蒙\","},{"k":"add","t":"    \"star\": 3,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 11,"},{"k":"add","t":"    \"baseAtk\": 60,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.20,"},{"k":"add","t":"    \"range\": 305,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"士别三日刮目相看，吴下阿蒙的逆袭名将。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_HUOQUBING\","},{"k":"add","t":"    \"name\": \"霍去病\","},{"k":"add","t":"    \"star\": 3,"},{"k":"add","t":"    \"camp\": \"西汉\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 12,"},{"k":"add","t":"    \"baseAtk\": 60,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.20,"},{"k":"add","t":"    \"range\": 265,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"封狼居胥的少年冠军侯，饮马瀚海。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_WUZIXU\","},{"k":"add","t":"    \"name\": \"伍子胥\","},{"k":"add","t":"    \"star\": 3,"},{"k":"add","t":"    \"camp\": \"春秋\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 13,"},{"k":"add","t":"    \"baseAtk\": 60,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.20,"},{"k":"add","t":"    \"range\": 305,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"过昭关一夜白头的复仇者，助吴称霸。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_YUEFEI\","},{"k":"add","t":"    \"name\": \"岳飞\","},{"k":"add","t":"    \"star\": 4,"},{"k":"add","t":"    \"camp\": \"南宋\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 16,"},{"k":"add","t":"    \"baseAtk\": 80,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.15,"},{"k":"add","t":"    \"range\": 310,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"精忠报国的民族英雄，直捣黄龙的岳家军统帅。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_ZHAOYUN\","},{"k":"add","t":"    \"name\": \"赵云\","},{"k":"add","t":"    \"star\": 4,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 17,"},{"k":"add","t":"    \"baseAtk\": 80,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.15,"},{"k":"add","t":"    \"range\": 270,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"长坂坡单骑救主，一身是胆的常山赵子龙。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_ZHANGFEI\","},{"k":"add","t":"    \"name\": \"张飞\","},{"k":"add","t":"    \"star\": 4,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 18,"},{"k":"add","t":"    \"baseAtk\": 80,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.15,"},{"k":"add","t":"    \"range\": 270,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"据水断桥喝退曹军，粗中有细的万人敌。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_LVBU\","},{"k":"add","t":"    \"name\": \"吕布\","},{"k":"add","t":"    \"star\": 4,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 19,"},{"k":"add","t":"    \"baseAtk\": 80,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.15,"},{"k":"add","t":"    \"range\": 270,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"辕门射戟的飞将，人中吕布马中赤兔。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_CAOCAO\","},{"k":"add","t":"    \"name\": \"曹操\","},{"k":"add","t":"    \"star\": 4,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 20,"},{"k":"add","t":"    \"baseAtk\": 80,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.15,"},{"k":"add","t":"    \"range\": 310,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"横槊赋诗的枭雄，唯才是举的乱世雄主。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_HANXIN\","},{"k":"add","t":"    \"name\": \"韩信\","},{"k":"add","t":"    \"star\": 4,"},{"k":"add","t":"    \"camp\": \"楚汉\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 21,"},{"k":"add","t":"    \"baseAtk\": 80,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.15,"},{"k":"add","t":"    \"range\": 310,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"国士无双的兵仙，背水一战、十面埋伏皆出其手。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_ZHANGLIANG\","},{"k":"add","t":"    \"name\": \"张良\","},{"k":"add","t":"    \"star\": 4,"},{"k":"add","t":"    \"camp\": \"楚汉\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 22,"},{"k":"add","t":"    \"baseAtk\": 80,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.15,"},{"k":"add","t":"    \"range\": 310,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"运筹帷幄之中，决胜千里之外的帝师。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_XIANGYU\","},{"k":"add","t":"    \"name\": \"项羽\","},{"k":"add","t":"    \"star\": 5,"},{"k":"add","t":"    \"camp\": \"楚汉\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 23,"},{"k":"add","t":"    \"baseAtk\": 100,"},{"k":"add","t":"    \"baseCritRate\": 0.06,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.10,"},{"k":"add","t":"    \"range\": 280,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"破釜沉舟的西楚霸王，羽之神勇千古无二。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_ZHUGE\","},{"k":"add","t":"    \"name\": \"诸葛亮\","},{"k":"add","t":"    \"star\": 5,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 25,"},{"k":"add","t":"    \"baseAtk\": 100,"},{"k":"add","t":"    \"baseCritRate\": 0.06,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.10,"},{"k":"add","t":"    \"range\": 320,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"鞠躬尽瘁的卧龙军师，神机妙算天下无双。\""},{"k":"add","t":"  }"},{"k":"add","t":"]"}]}]}},{"path":".ui-preview-ZixITS/assets/resources/config/gridAnchors.json","status":"A","lines":{"added":["[","  {","    \"id\": \"A01\",","    \"x\": 130,","    \"y\": 128,","    \"rangeCover\": [","      0,","      0.144","    ]","  },","  {","    \"id\": \"A02\",","    \"x\": 311.6,","    \"y\": 128,","    \"rangeCover\": [","      0,","      0.242","    ]","  },","  {","    \"id\": \"A03\",","    \"x\": 493.3,","    \"y\": 128,","    \"rangeCover\": [","      0.052,","      0.333","    ]","  },","  {","    \"id\": \"A04\",","    \"x\": 654.3,","    \"y\": 135.9,","    \"rangeCover\": [","      0.137,","      0.353","    ]","  },","  {","    \"id\": \"A05\",","    \"x\": 130,","    \"y\": 272,","    \"rangeCover\": [","      0,","      0.654","    ]","  },","  {","    \"id\": \"A06\",","    \"x\": 311.6,","    \"y\": 272,","    \"rangeCover\": [","      0,","      0.621","    ]","  },","  {","    \"id\": \"A07\",","    \"x\": 493.3,","    \"y\": 272,","    \"rangeCover\": [","      0.052,","      0.542","    ]","  },","  {","    \"id\": \"A08\",","    \"x\": 692,","    \"y\": 293.6,","    \"rangeCover\": [","      0.163,","      0.444","    ]","  },","  {","    \"id\": \"A09\",","    \"x\": 204.6,","    \"y\": 386.7,","    \"rangeCover\": [","      0,","      0.712","    ]","  },","  {","    \"id\": \"A10\",","    \"x\": 540.2,","    \"y\": 394.9,","    \"rangeCover\": [","      0.118,","      0.556","    ]","  },","  {","    \"id\": \"A11\",","    \"x\": 394.5,","    \"y\": 398,","    \"rangeCover\": [","      0.039,","      0.634","    ]","  },","  {","    \"id\": \"A12\",","    \"x\": 66.8,","    \"y\": 434.7,","    \"rangeCover\": [","      0,","      0.739","    ]","  },","  {","    \"id\": \"A13\",","    \"x\": 394.5,","    \"y\": 542,","    \"rangeCover\": [","      0.34,","      0.98","    ]","  },","  {","    \"id\": \"A14\",","    \"x\": 619.4,","    \"y\": 543.1,","    \"rangeCover\": [","      0.281,","      1","    ]","  },","  {","    \"id\": \"A15\",","    \"x\": 221.1,","    \"y\": 553.9,","    \"rangeCover\": [","      0.444,","      0.889","    ]","  },","  {","    \"id\": \"A16\",","    \"x\": 58,","    \"y\": 607.5,","    \"rangeCover\": [","      0.542,","      0.817","    ]","  },","  {","    \"id\": \"A17\",","    \"x\": 490,","    \"y\": 638,","    \"rangeCover\": [","      0.346,","      1","    ]","  },","  {","    \"id\": \"A18\",","    \"x\": 692,","    \"y\": 732.9,","    \"rangeCover\": [","      0.876,","      1","    ]","  }","]"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"["},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A01\","},{"k":"add","t":"    \"x\": 130,"},{"k":"add","t":"    \"y\": 128,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0,"},{"k":"add","t":"      0.144"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A02\","},{"k":"add","t":"    \"x\": 311.6,"},{"k":"add","t":"    \"y\": 128,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0,"},{"k":"add","t":"      0.242"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A03\","},{"k":"add","t":"    \"x\": 493.3,"},{"k":"add","t":"    \"y\": 128,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.052,"},{"k":"add","t":"      0.333"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A04\","},{"k":"add","t":"    \"x\": 654.3,"},{"k":"add","t":"    \"y\": 135.9,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.137,"},{"k":"add","t":"      0.353"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A05\","},{"k":"add","t":"    \"x\": 130,"},{"k":"add","t":"    \"y\": 272,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0,"},{"k":"add","t":"      0.654"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A06\","},{"k":"add","t":"    \"x\": 311.6,"},{"k":"add","t":"    \"y\": 272,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0,"},{"k":"add","t":"      0.621"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A07\","},{"k":"add","t":"    \"x\": 493.3,"},{"k":"add","t":"    \"y\": 272,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.052,"},{"k":"add","t":"      0.542"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A08\","},{"k":"add","t":"    \"x\": 692,"},{"k":"add","t":"    \"y\": 293.6,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.163,"},{"k":"add","t":"      0.444"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A09\","},{"k":"add","t":"    \"x\": 204.6,"},{"k":"add","t":"    \"y\": 386.7,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0,"},{"k":"add","t":"      0.712"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A10\","},{"k":"add","t":"    \"x\": 540.2,"},{"k":"add","t":"    \"y\": 394.9,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.118,"},{"k":"add","t":"      0.556"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A11\","},{"k":"add","t":"    \"x\": 394.5,"},{"k":"add","t":"    \"y\": 398,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.039,"},{"k":"add","t":"      0.634"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A12\","},{"k":"add","t":"    \"x\": 66.8,"},{"k":"add","t":"    \"y\": 434.7,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0,"},{"k":"add","t":"      0.739"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A13\","},{"k":"add","t":"    \"x\": 394.5,"},{"k":"add","t":"    \"y\": 542,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.34,"},{"k":"add","t":"      0.98"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A14\","},{"k":"add","t":"    \"x\": 619.4,"},{"k":"add","t":"    \"y\": 543.1,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.281,"},{"k":"add","t":"      1"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A15\","},{"k":"add","t":"    \"x\": 221.1,"},{"k":"add","t":"    \"y\": 553.9,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.444,"},{"k":"add","t":"      0.889"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A16\","},{"k":"add","t":"    \"x\": 58,"},{"k":"add","t":"    \"y\": 607.5,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.542,"},{"k":"add","t":"      0.817"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A17\","},{"k":"add","t":"    \"x\": 490,"},{"k":"add","t":"    \"y\": 638,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.346,"},{"k":"add","t":"      1"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A18\","},{"k":"add","t":"    \"x\": 692,"},{"k":"add","t":"    \"y\": 732.9,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.876,"},{"k":"add","t":"      1"},{"k":"add","t":"    ]"},{"k":"add","t":"  }"},{"k":"add","t":"]"}]}]}},{"path":".ui-preview-ZixITS/assets/resources/config/idioms.json","status":"A","lines":{"added":["[","  {","    \"id\": \"GY01\",","    \"word\": \"桃园结义\",","    \"difficulty\": 1,","    \"generalId\": \"G_GUANYU\",","    \"chars\": [\"桃\", \"园\", \"结\", \"义\"],","    \"pinyin\": \"táo yuán jié yì\",","    \"meaning\": \"刘备、关羽、张飞在桃园结拜为兄弟，誓言同心协力。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"GY02\",","    \"word\": \"单刀赴会\",","    \"difficulty\": 2,","    \"generalId\": \"G_GUANYU\",","    \"chars\": [\"单\", \"刀\", \"赴\", \"会\"],","    \"pinyin\": \"dān dāo fù huì\",","    \"meaning\": \"关羽只带一口刀和少数随从去赴宴，形容胆识过人。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"GY03\",","    \"word\": \"水淹七军\",","    \"difficulty\": 2,","    \"generalId\": \"G_GUANYU\",","    \"chars\": [\"水\", \"淹\", \"七\", \"军\"],","    \"pinyin\": \"shuǐ yān qī jūn\",","    \"meaning\": \"关羽借汉水泛滥淹没于禁七军，形容善于借助天时地利。\",","    \"source\": \"《三国志》\"","  },","  {","    \"id\": \"GY04\",","    \"word\": \"败走麦城\",","    \"difficulty\": 2,","    \"generalId\": \"G_GUANYU\",","    \"chars\": [\"败\", \"走\", \"麦\", \"城\"],","    \"pinyin\": \"bài zǒu mài chéng\",","    \"meaning\": \"从顺利转为失败、陷入绝境。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"GY05\",","    \"word\": \"大意失荆州\",","    \"difficulty\": 2,","    \"generalId\": \"G_GUANYU\",","    \"chars\": [\"大\", \"意\", \"失\", \"荆\", \"州\"],","    \"pinyin\": \"dà yì shī jīng zhōu\",","    \"meaning\": \"因疏忽大意而丢失重要的东西或遭受失败。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"GY06\",","    \"word\": \"刮骨疗毒\",","    \"difficulty\": 3,","    \"generalId\": \"G_GUANYU\",","    \"chars\": [\"刮\", \"骨\", \"疗\", \"毒\"],","    \"pinyin\": \"guā gǔ liáo dú\",","    \"meaning\": \"用刀刮净骨头上的毒，形容意志坚强、忍痛从根本上解决问题。\",","    \"source\": \"《三国演义》（正史见《三国志·关羽传》）\"","  },","  {","    \"id\": \"GY07\",","    \"word\": \"过五关斩六将\",","    \"difficulty\": 3,","    \"generalId\": \"G_GUANYU\",","    \"chars\": [\"过\", \"五\", \"关\", \"斩\", \"六\", \"将\"],","    \"pinyin\": \"guò wǔ guān zhǎn liù jiàng\",","    \"meaning\": \"闯过五道关口、斩杀六员守将，形容克服重重阻难。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"XY01\",","    \"word\": \"破釜沉舟\",","    \"difficulty\": 2,","    \"generalId\": \"G_XIANGYU\",","    \"chars\": [\"破\", \"釜\", \"沉\", \"舟\"],","    \"pinyin\": \"pò fǔ chén zhōu\",","    \"meaning\": \"砸破锅、凿沉船，下定决心、不留退路。\",","    \"source\": \"《史记·项羽本纪》\"","  },","  {","    \"id\": \"XY02\",","    \"word\": \"四面楚歌\",","    \"difficulty\": 1,","    \"generalId\": \"G_XIANGYU\",","    \"chars\": [\"四\", \"面\", \"楚\", \"歌\"],","    \"pinyin\": \"sì miàn chǔ gē\",","    \"meaning\": \"四面都是楚地歌声，比喻陷入四面受敌的孤立境地。\",","    \"source\": \"《史记·项羽本纪》\"","  },","  {","    \"id\": \"XY03\",","    \"word\": \"取而代之\",","    \"difficulty\": 1,","    \"generalId\": \"G_XIANGYU\",","    \"chars\": [\"取\", \"而\", \"代\", \"之\"],","    \"pinyin\": \"qǔ ér dài zhī\",","    \"meaning\": \"夺取别人的地位而代替他，也指用一样东西代替另一样。\",","    \"source\": \"《史记·项羽本纪》\"","  },","  {","    \"id\": \"XY04\",","    \"word\": \"作壁上观\",","    \"difficulty\": 3,","    \"generalId\": \"G_XIANGYU\",","    \"chars\": [\"作\", \"壁\", \"上\", \"观\"],","    \"pinyin\": \"zuò bì shàng guān\",","    \"meaning\": \"人家交战，自己站在营垒上观看，比喻袖手旁观。\",","    \"source\": \"《史记·项羽本纪》\"","  },","  {","    \"id\": \"XY05\",","    \"word\": \"沐猴而冠\",","    \"difficulty\": 3,","    \"generalId\": \"G_XIANGYU\",","    \"chars\": [\"沐\", \"猴\", \"而\", \"冠\"],","    \"pinyin\": \"mù hóu ér guān\",","    \"meaning\": \"猴子戴上帽子装扮成人，比喻虚有其表、成不了大事。\",","    \"source\": \"《史记·项羽本纪》\"","  },","  {","    \"id\": \"XY06\",","    \"word\": \"所向披靡\",","    \"difficulty\": 2,","    \"generalId\": \"G_XIANGYU\",","    \"chars\": [\"所\", \"向\", \"披\", \"靡\"],","    \"pinyin\": \"suǒ xiàng pī mǐ\",","    \"meaning\": \"力量所到之处，敌人纷纷溃退，一切障碍都被扫除。\",","    \"source\": \"《史记·项羽本纪》\"","  },","  {","    \"id\": \"XY07\",","    \"word\": \"衣锦还乡\",","    \"difficulty\": 2,","    \"generalId\": \"G_XIANGYU\",","    \"chars\": [\"衣\", \"锦\", \"还\", \"乡\"],","    \"pinyin\": \"yì jǐn huán xiāng\",","    \"meaning\": \"富贵后穿着锦绣衣服回故乡，向亲友炫耀。\",","    \"source\": \"《史记·项羽本纪》\"","  },","  {","    \"id\": \"ZG01\",","    \"word\": \"草船借箭\",","    \"difficulty\": 1,","    \"generalId\": \"G_ZHUGE\",","    \"chars\": [\"草\", \"船\", \"借\", \"箭\"],","    \"pinyin\": \"cǎo chuán jiè jiàn\",","    \"meaning\": \"用扎满草人的船「借」来十万支箭，形容善用巧计达成目标。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"ZG02\",","    \"word\": \"三顾茅庐\",","    \"difficulty\": 1,","    \"generalId\": \"G_ZHUGE\",","    \"chars\": [\"三\", \"顾\", \"茅\", \"庐\"],","    \"pinyin\": \"sān gù máo lú\",","    \"meaning\": \"刘备三次到草庐拜访诸葛亮，形容诚心诚意邀请贤才。\",","    \"source\": \"《三国志·诸葛亮传》（出师表）\"","  },","  {","    \"id\": \"ZG03\",","    \"word\": \"鞠躬尽瘁\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHUGE\",","    \"chars\": [\"鞠\", \"躬\", \"尽\", \"瘁\"],","    \"pinyin\": \"jū gōng jìn cuì\",","    \"meaning\": \"勤勤恳恳，竭尽心力，为事业奋斗到最后一刻。\",","    \"source\": \"《三国志·诸葛亮传》\"","  },","  {","    \"id\": \"ZG04\",","    \"word\": \"锦囊妙计\",","    \"difficulty\": 1,","    \"generalId\": \"G_ZHUGE\",","    \"chars\": [\"锦\", \"囊\", \"妙\", \"计\"],","    \"pinyin\": \"jǐn náng miào jì\",","    \"meaning\": \"装在锦囊里的计策，比喻能及时解决危机的巧妙办法。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"ZG05\",","    \"word\": \"七擒七纵\",","    \"difficulty\": 3,","    \"generalId\": \"G_ZHUGE\",","    \"chars\": [\"七\", \"擒\", \"七\", \"纵\"],","    \"pinyin\": \"qī qín qī zòng\",","    \"meaning\": \"七次抓住又七次放走，指善于攻心、使对方真心归服。\",","    \"source\": \"《汉晋春秋》\"","  },","  {","    \"id\": \"ZG06\",","    \"word\": \"挥泪斩马谡\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHUGE\",","    \"chars\": [\"挥\", \"泪\", \"斩\", \"马\", \"谡\"],","    \"pinyin\": \"huī lèi zhǎn mǎ sù\",","    \"meaning\": \"忍着悲痛按制度处理亲近的人，形容执法无私。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"ZG07\",","    \"word\": \"神机妙算\",","    \"difficulty\": 1,","    \"generalId\": \"G_ZHUGE\",","    \"chars\": [\"神\", \"机\", \"妙\", \"算\"],","    \"pinyin\": \"shén jī miào suàn\",","    \"meaning\": \"惊人的机智、巧妙的谋划，形容善于估计形势、料事如神。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"HX01\",","    \"word\": \"背水一战\",","    \"difficulty\": 2,","    \"generalId\": \"G_HANXIN\",","    \"chars\": [\"背\", \"水\", \"一\", \"战\"],","    \"pinyin\": \"bèi shuǐ yī zhàn\",","    \"meaning\": \"背靠水边列阵，断绝退路、决一死战。\",","    \"source\": \"《史记·淮阴侯列传》\"","  },","  {","    \"id\": \"HX02\",","    \"word\": \"多多益善\",","    \"difficulty\": 1,","    \"generalId\": \"G_HANXIN\",","    \"chars\": [\"多\", \"多\", \"益\", \"善\"],","    \"pinyin\": \"duō duō yì shàn\",","    \"meaning\": \"越多越好，不嫌多。\",","    \"source\": \"《史记·淮阴侯列传》\"","  },","  {","    \"id\": \"HX03\",","    \"word\": \"十面埋伏\",","    \"difficulty\": 2,","    \"generalId\": \"G_HANXIN\",","    \"chars\": [\"十\", \"面\", \"埋\", \"伏\"],","    \"pinyin\": \"shí miàn mái fú\",","    \"meaning\": \"在十个方向设下伏兵，把敌人团团围住。\",","    \"source\": \"楚汉垓下之战典故\"","  },","  {","    \"id\": \"HX04\",","    \"word\": \"国士无双\",","    \"difficulty\": 2,","    \"generalId\": \"G_HANXIN\",","    \"chars\": [\"国\", \"士\", \"无\", \"双\"],","    \"pinyin\": \"guó shì wú shuāng\",","    \"meaning\": \"一国之中独一无二的人才。\",","    \"source\": \"《史记·淮阴侯列传》\"","  },","  {","    \"id\": \"HX05\",","    \"word\": \"胯下之辱\",","    \"difficulty\": 3,","    \"generalId\": \"G_HANXIN\",","    \"chars\": [\"胯\", \"下\", \"之\", \"辱\"],","    \"pinyin\": \"kuà xià zhī rǔ\",","    \"meaning\": \"韩信忍辱从别人胯下钻过，指能忍受常人不能忍的屈辱、成就大业。\",","    \"source\": \"《史记·淮阴侯列传》\"","  },","  {","    \"id\": \"HX06\",","    \"word\": \"一饭千金\",","    \"difficulty\": 3,","    \"generalId\": \"G_HANXIN\",","    \"chars\": [\"一\", \"饭\", \"千\", \"金\"],","    \"pinyin\": \"yī fàn qiān jīn\",","    \"meaning\": \"受人小小的恩惠，日后重重报答，形容知恩图报。\",","    \"source\": \"《史记·淮阴侯列传》\"","  },","  {","    \"id\": \"HX07\",","    \"word\": \"暗度陈仓\",","    \"difficulty\": 2,","    \"generalId\": \"G_HANXIN\",","    \"chars\": [\"暗\", \"度\", \"陈\", \"仓\"],","    \"pinyin\": \"àn dù chén cāng\",","    \"meaning\": \"表面上迷惑对方，暗中采取真正的行动、出其不意。\",","    \"source\": \"《史记·淮阴侯列传》\"","  },","  {","    \"id\": \"CC01\",","    \"word\": \"望梅止渴\",","    \"difficulty\": 1,","    \"generalId\": \"G_CAOCAO\",","    \"chars\": [\"望\", \"梅\", \"止\", \"渴\"],","    \"pinyin\": \"wàng méi zhǐ kě\",","    \"meaning\": \"想到梅子的酸味就流口水，比喻用空想安慰自己。\",","    \"source\": \"《世说新语》\"","  },","  {","    \"id\": \"CC02\",","    \"word\": \"老骥伏枥\",","    \"difficulty\": 2,","    \"generalId\": \"G_CAOCAO\",","    \"chars\": [\"老\", \"骥\", \"伏\", \"枥\"],","    \"pinyin\": \"lǎo jì fú lì\",","    \"meaning\": \"老马躺在马棚里仍想驰骋千里，比喻有志之士虽老仍有雄心。\",","    \"source\": \"曹操《龟虽寿》\"","  },","  {","    \"id\": \"CC03\",","    \"word\": \"对酒当歌\",","    \"difficulty\": 2,","    \"generalId\": \"G_CAOCAO\",","    \"chars\": [\"对\", \"酒\", \"当\", \"歌\"],","    \"pinyin\": \"duì jiǔ dāng gē\",","    \"meaning\": \"对着酒和歌声抒发情怀，感慨人生。\",","    \"source\": \"曹操《短歌行》\"","  },","  {","    \"id\": \"CC04\",","    \"word\": \"唯才是举\",","    \"difficulty\": 3,","    \"generalId\": \"G_CAOCAO\",","    \"chars\": [\"唯\", \"才\", \"是\", \"举\"],","    \"pinyin\": \"wéi cái shì jǔ\",","    \"meaning\": \"只要是有才能的人就予以任用。\",","    \"source\": \"曹操《求贤令》\"","  },","  {","    \"id\": \"CC05\",","    \"word\": \"割发代首\",","    \"difficulty\": 3,","    \"generalId\": \"G_CAOCAO\",","    \"chars\": [\"割\", \"发\", \"代\", \"首\"],","    \"pinyin\": \"gē fà dài shǒu\",","    \"meaning\": \"用剪下头发代替砍头受罚，比喻以身作则、严于律己。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"CC06\",","    \"word\": \"横槊赋诗\",","    \"difficulty\": 3,","    \"generalId\": \"G_CAOCAO\",","    \"chars\": [\"横\", \"槊\", \"赋\", \"诗\"],","    \"pinyin\": \"héng shuò fù shī\",","    \"meaning\": \"横握长矛吟诗作赋，形容能文能武的豪迈气概。\",","    \"source\": \"苏轼《前赤壁赋》（咏曹操）\"","  },","  {","    \"id\": \"CC07\",","    \"word\": \"说曹操曹操到\",","    \"difficulty\": 3,","    \"generalId\": \"G_CAOCAO\",","    \"chars\": [\"说\", \"曹\", \"操\", \"曹\", \"操\", \"到\"],","    \"pinyin\": \"shuō cáo cāo cáo cāo dào\",","    \"meaning\": \"正说起某人，某人恰好就到了。\",","    \"source\": \"民间俗语\"","  },","  {","    \"id\": \"ZL01\",","    \"word\": \"运筹帷幄\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHANGLIANG\",","    \"chars\": [\"运\", \"筹\", \"帷\", \"幄\"],","    \"pinyin\": \"yùn chóu wéi wò\",","    \"meaning\": \"在军帐中谋划全局，比喻从容指挥、制定作战策略。\",","    \"source\": \"《史记·留侯世家》\"","  },","  {","    \"id\": \"ZL02\",","    \"word\": \"孺子可教\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHANGLIANG\",","    \"chars\": [\"孺\", \"子\", \"可\", \"教\"],","    \"pinyin\": \"rú zǐ kě jiào\",","    \"meaning\": \"年轻人有出息、谦虚好学，值得教导。\",","    \"source\": \"《史记·留侯世家》\"","  },","  {","    \"id\": \"ZL03\",","    \"word\": \"借箸代筹\",","    \"difficulty\": 3,","    \"generalId\": \"G_ZHANGLIANG\",","    \"chars\": [\"借\", \"箸\", \"代\", \"筹\"],","    \"pinyin\": \"jiè zhù dài chóu\",","    \"meaning\": \"借筷子来比画天下大势，比喻替人出谋划策。\",","    \"source\": \"《史记·留侯世家》\"","  },","  {","    \"id\": \"ZL04\",","    \"word\": \"功成身退\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHANGLIANG\",","    \"chars\": [\"功\", \"成\", \"身\", \"退\"],","    \"pinyin\": \"gōng chéng shēn tuì\",","    \"meaning\": \"事情成功之后便不再贪恋权位、主动隐退，不居功自傲。\",","    \"source\": \"《道德经》（张良功成不居为其典范）\"","  },","  {","    \"id\": \"LX01\",","    \"word\": \"火烧连营\",","    \"difficulty\": 2,","    \"generalId\": \"G_LUXUN\",","    \"chars\": [\"火\", \"烧\", \"连\", \"营\"],","    \"pinyin\": \"huǒ shāo lián yíng\",","    \"meaning\": \"用火攻烧毁连成一片的敌军营寨，形容以智取胜。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"LX02\",","    \"word\": \"忍辱负重\",","    \"difficulty\": 2,","    \"generalId\": \"G_LUXUN\",","    \"chars\": [\"忍\", \"辱\", \"负\", \"重\"],","    \"pinyin\": \"rěn rǔ fù zhòng\",","    \"meaning\": \"忍受屈辱，承担重任。\",","    \"source\": \"《三国志·陆逊传》\"","  },","  {","    \"id\": \"JK01\",","    \"word\": \"图穷匕见\",","    \"difficulty\": 2,","    \"generalId\": \"G_JINGKE\",","    \"chars\": [\"图\", \"穷\", \"匕\", \"见\"],","    \"pinyin\": \"tú qióng xiǎ xiàn\",","    \"meaning\": \"地图展开到尽头，匕首露了出来，比喻事情发展到最后、真相显露。\",","    \"source\": \"《战国策·燕策三》\"","  },","  {","    \"id\": \"JK02\",","    \"word\": \"白虹贯日\",","    \"difficulty\": 3,","    \"generalId\": \"G_JINGKE\",","    \"chars\": [\"白\", \"虹\", \"贯\", \"日\"],","    \"pinyin\": \"bái hóng guàn rì\",","    \"meaning\": \"白色长虹穿过太阳，古人认为这是精诚感天的大事将发生的征兆。\",","    \"source\": \"《史记·鲁仲连邹阳列传》\"","  },","  {","    \"id\": \"JK03\",","    \"word\": \"悲歌击筑\",","    \"difficulty\": 3,","    \"generalId\": \"G_JINGKE\",","    \"chars\": [\"悲\", \"歌\", \"击\", \"筑\"],","    \"pinyin\": \"bēi gē jī zhù\",","    \"meaning\": \"荆轲在易水边击筑悲歌，形容悲壮慷慨的送别场面。\",","    \"source\": \"《史记·刺客列传》\"","  },","  {","    \"id\": \"HML01\",","    \"word\": \"替父从军\",","    \"difficulty\": 2,","    \"generalId\": \"G_HUAMULAN\",","    \"chars\": [\"替\", \"父\", \"从\", \"军\"],","    \"pinyin\": \"tì fù cóng jūn\",","    \"meaning\": \"代替年迈的父亲参军打仗，形容勇敢孝顺。\",","    \"source\": \"《木兰诗》\"","  },","  {","    \"id\": \"HML02\",","    \"word\": \"巾帼英雄\",","    \"difficulty\": 1,","    \"generalId\": \"G_HUAMULAN\",","    \"chars\": [\"巾\", \"帼\", \"英\", \"雄\"],","    \"pinyin\": \"jīn guó yīng xióng\",","    \"meaning\": \"女中豪杰，指勇敢有作为的女性。\",","    \"source\": \"花木兰典故\"","  },","  {","    \"id\": \"HML03\",","    \"word\": \"扑朔迷离\",","    \"difficulty\": 2,","    \"generalId\": \"G_HUAMULAN\",","    \"chars\": [\"扑\", \"朔\", \"迷\", \"离\"],","    \"pinyin\": \"pū shuò mí lí\",","    \"meaning\": \"雄兔脚扑朔、雌兔眼迷离，分不清雌雄，形容事物错综复杂、难以辨别。\",","    \"source\": \"《木兰诗》\"","  },","  {","    \"id\": \"ZYU01\",","    \"word\": \"万事俱备\",","    \"difficulty\": 1,","    \"generalId\": \"G_ZHOUYU\",","    \"chars\": [\"万\", \"事\", \"俱\", \"备\"],","    \"pinyin\": \"wàn shì jù bèi\",","    \"meaning\": \"所有事情都准备好了，只差最后一个关键条件。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"ZYU02\",","    \"word\": \"羽扇纶巾\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHOUYU\",","    \"chars\": [\"羽\", \"扇\", \"纶\", \"巾\"],","    \"pinyin\": \"yǔ shàn guān jīn\",","    \"meaning\": \"手摇羽扇、头戴纶巾，形容儒雅从容的儒将风度。\",","    \"source\": \"苏轼《念奴娇·赤壁怀古》\"","  },","  {","    \"id\": \"ZYU03\",","    \"word\": \"顾曲周郎\",","    \"difficulty\": 3,","    \"generalId\": \"G_ZHOUYU\",","    \"chars\": [\"顾\", \"曲\", \"周\", \"郎\"],","    \"pinyin\": \"gù qǔ zhōu láng\",","    \"meaning\": \"周瑜精通音乐，宴席上乐曲有误他必回头看，指精通音律的人。\",","    \"source\": \"《三国志·吴书·周瑜传》\"","  },","  {","    \"id\": \"ZYU04\",","    \"word\": \"雅量高致\",","    \"difficulty\": 3,","    \"generalId\": \"G_ZHOUYU\",","    \"chars\": [\"雅\", \"量\", \"高\", \"致\"],","    \"pinyin\": \"yǎ liàng gāo zhì\",","    \"meaning\": \"气度宽宏、情趣高尚，形容人品格不凡。\",","    \"source\": \"《三国志·吴书·周瑜传》\"","  },","  {","    \"id\": \"SB01\",","    \"word\": \"围魏救赵\",","    \"difficulty\": 1,","    \"generalId\": \"G_SUNBIN\",","    \"chars\": [\"围\", \"魏\", \"救\", \"赵\"],","    \"pinyin\": \"wéi wèi jiù zhào\",","    \"meaning\": \"不直接救援，而是围攻敌人的老巢，迫使敌人撤兵回救。\",","    \"source\": \"《史记·孙子吴起列传》\"","  },","  {","    \"id\": \"SB02\",","    \"word\": \"因势利导\",","    \"difficulty\": 2,","    \"generalId\": \"G_SUNBIN\",","    \"chars\": [\"因\", \"势\", \"利\", \"导\"],","    \"pinyin\": \"yīn shì lì dǎo\",","    \"meaning\": \"顺着事物发展的趋势加以引导，把事情引向有利的方向。\",","    \"source\": \"《史记·孙子吴起列传》\"","  },","  {","    \"id\": \"SB03\",","    \"word\": \"增兵减灶\",","    \"difficulty\": 3,","    \"generalId\": \"G_SUNBIN\",","    \"chars\": [\"增\", \"兵\", \"减\", \"灶\"],","    \"pinyin\": \"zēng bīng jiǎn zào\",","    \"meaning\": \"对外示弱迷惑敌人，暗中增强实力的计策。\",","    \"source\": \"《史记·孙子吴起列传》\"","  },","  {","    \"id\": \"SB04\",","    \"word\": \"批亢捣虚\",","    \"difficulty\": 3,","    \"generalId\": \"G_SUNBIN\",","    \"chars\": [\"批\", \"亢\", \"捣\", \"虚\"],","    \"pinyin\": \"pī kàng dǎo xū\",","    \"meaning\": \"抓住要害，打击敌人防备空虚之处。\",","    \"source\": \"《史记·孙子吴起列传》\"","  },","  {","    \"id\": \"LP01\",","    \"word\": \"负荆请罪\",","    \"difficulty\": 2,","    \"generalId\": \"G_LIANPO\",","    \"chars\": [\"负\", \"荆\", \"请\", \"罪\"],","    \"pinyin\": \"fù jīng qǐng zuì\",","    \"meaning\": \"背着荆条向对方请罪，形容主动认错、诚恳赔礼。\",","    \"source\": \"《史记·廉颇蔺相如列传》\"","  },","  {","    \"id\": \"LP02\",","    \"word\": \"肉袒负荆\",","    \"difficulty\": 3,","    \"generalId\": \"G_LIANPO\",","    \"chars\": [\"肉\", \"袒\", \"负\", \"荆\"],","    \"pinyin\": \"ròu tǎn fù jīng\",","    \"meaning\": \"光着上身、背着荆条，表示完全认错、任凭责罚。\",","    \"source\": \"《史记·廉颇蔺相如列传》\"","  },","  {","    \"id\": \"LP03\",","    \"word\": \"廉颇老矣\",","    \"difficulty\": 3,","    \"generalId\": \"G_LIANPO\",","    \"chars\": [\"廉\", \"颇\", \"老\", \"矣\"],","    \"pinyin\": \"lián pō lǎo yǐ\",","    \"meaning\": \"老将廉颇还能不能上阵？比喻人虽年老、壮志不减。\",","    \"source\": \"辛弃疾《永遇乐·京口北固亭怀古》\"","  },","  {","    \"id\": \"HZ01\",","    \"word\": \"宝刀未老\",","    \"difficulty\": 2,","    \"generalId\": \"G_HUANGZHONG\",","    \"chars\": [\"宝\", \"刀\", \"未\", \"老\"],","    \"pinyin\": \"bǎo dāo wèi lǎo\",","    \"meaning\": \"年纪虽大但本领一点没减。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"HZ02\",","    \"word\": \"箭无虚发\",","    \"difficulty\": 2,","    \"generalId\": \"G_HUANGZHONG\",","    \"chars\": [\"箭\", \"无\", \"虚\", \"发\"],","    \"pinyin\": \"jiàn wú xū fā\",","    \"meaning\": \"每一箭都射中目标，形容箭术高超。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"HZ03\",","    \"word\": \"先登陷阵\",","    \"difficulty\": 3,","    \"generalId\": \"G_HUANGZHONG\",","    \"chars\": [\"先\", \"登\", \"陷\", \"阵\"],","    \"pinyin\": \"xiān dēng xiàn zhèn\",","    \"meaning\": \"作战时总是最先冲锋攻入敌阵，形容作战勇猛。\",","    \"source\": \"《三国志·蜀书·黄忠传》\"","  },","  {","    \"id\": \"LM01\",","    \"word\": \"手不释卷\",","    \"difficulty\": 1,","    \"generalId\": \"G_LVMENG\",","    \"chars\": [\"手\", \"不\", \"释\", \"卷\"],","    \"pinyin\": \"shǒu bù shì juàn\",","    \"meaning\": \"书本不离手，形容勤奋好学。\",","    \"source\": \"《三国志》注引《江表传》\"","  },","  {","    \"id\": \"LM02\",","    \"word\": \"吴下阿蒙\",","    \"difficulty\": 2,","    \"generalId\": \"G_LVMENG\",","    \"chars\": [\"吴\", \"下\", \"阿\", \"蒙\"],","    \"pinyin\": \"wú xià ā méng\",","    \"meaning\": \"吕蒙没学习时的样子，比喻学识尚浅、进步空间很大的人。\",","    \"source\": \"《三国志》注引《江表传》\"","  },","  {","    \"id\": \"LM03\",","    \"word\": \"刮目相看\",","    \"difficulty\": 1,","    \"generalId\": \"G_LVMENG\",","    \"chars\": [\"刮\", \"目\", \"相\", \"看\"],","    \"pinyin\": \"guā mù xiāng kàn\",","    \"meaning\": \"擦亮眼睛、用新的眼光看待进步明显的人。\",","    \"source\": \"《三国志》注引《江表传》\"","  },","  {","    \"id\": \"LM04\",","    \"word\": \"士别三日\",","    \"difficulty\": 2,","    \"generalId\": \"G_LVMENG\",","    \"chars\": [\"士\", \"别\", \"三\", \"日\"],","    \"pinyin\": \"shì bié sān rì\",","    \"meaning\": \"读书人分别几天后再见面，就大有长进，要用新眼光看待。\",","    \"source\": \"《三国志》注引《江表传》\"","  },","  {","    \"id\": \"HQB01\",","    \"word\": \"勇冠三军\",","    \"difficulty\": 2,","    \"generalId\": \"G_HUOQUBING\",","    \"chars\": [\"勇\", \"冠\", \"三\", \"军\"],","    \"pinyin\": \"yǒng guàn sān jūn\",","    \"meaning\": \"勇猛居全军第一。霍去病因战功受封「冠军侯」，意即功冠全军。\",","    \"source\": \"《史记·卫将军骠骑列传》\"","  },","  {","    \"id\": \"HQB02\",","    \"word\": \"封狼居胥\",","    \"difficulty\": 3,","    \"generalId\": \"G_HUOQUBING\",","    \"chars\": [\"封\", \"狼\", \"居\", \"胥\"],","    \"pinyin\": \"fēng láng jū xū\",","    \"meaning\": \"霍去病大胜后在狼居胥山祭天，后来指建立显赫战功。\",","    \"source\": \"《史记·卫将军骠骑列传》\"","  },","  {","    \"id\": \"HQB03\",","    \"word\": \"饮马瀚海\",","    \"difficulty\": 3,","    \"generalId\": \"G_HUOQUBING\",","    \"chars\": [\"饮\", \"马\", \"瀚\", \"海\"],","    \"pinyin\": \"yǐn mǎ hàn hǎi\",","    \"meaning\": \"让战马喝到远方大湖的水，形容征战到达极远之地。\",","    \"source\": \"《史记》（「登临翰海」衍生）\"","  },","  {","    \"id\": \"WZX01\",","    \"word\": \"日暮途穷\",","    \"difficulty\": 2,","    \"generalId\": \"G_WUZIXU\",","    \"chars\": [\"日\", \"暮\", \"途\", \"穷\"],","    \"pinyin\": \"rì mù tú qióng\",","    \"meaning\": \"太阳落山、路到了尽头，比喻处境艰难、接近末日。\",","    \"source\": \"《史记·伍子胥列传》\"","  },","  {","    \"id\": \"WZX02\",","    \"word\": \"倒行逆施\",","    \"difficulty\": 3,","    \"generalId\": \"G_WUZIXU\",","    \"chars\": [\"倒\", \"行\", \"逆\", \"施\"],","    \"pinyin\": \"dào xíng nì shī\",","    \"meaning\": \"做事违反常理、不择手段，多指胡作非为。\",","    \"source\": \"《史记·伍子胥列传》\"","  },","  {","    \"id\": \"WZX03\",","    \"word\": \"同病相怜\",","    \"difficulty\": 2,","    \"generalId\": \"G_WUZIXU\",","    \"chars\": [\"同\", \"病\", \"相\", \"怜\"],","    \"pinyin\": \"tóng bìng xiāng lián\",","    \"meaning\": \"有同样不幸遭遇的人互相同情、互相帮助。\",","    \"source\": \"《吴越春秋》\"","  },","  {","    \"id\": \"WZX04\",","    \"word\": \"吴市吹箫\",","    \"difficulty\": 3,","    \"generalId\": \"G_WUZIXU\",","    \"chars\": [\"吴\", \"市\", \"吹\", \"箫\"],","    \"pinyin\": \"wú shì chuī xiāo\",","    \"meaning\": \"伍子胥落难时在吴国街头吹箫乞食，指英雄落魄、流落他乡。\",","    \"source\": \"《史记·伍子胥列传》\"","  },","  {","    \"id\": \"YF01\",","    \"word\": \"精忠报国\",","    \"difficulty\": 1,","    \"generalId\": \"G_YUEFEI\",","    \"chars\": [\"精\", \"忠\", \"报\", \"国\"],","    \"pinyin\": \"jīng zhōng bào guó\",","    \"meaning\": \"竭尽忠诚报效国家。\",","    \"source\": \"《宋史·岳飞传》（岳母刺字）\"","  },","  {","    \"id\": \"YF02\",","    \"word\": \"怒发冲冠\",","    \"difficulty\": 2,","    \"generalId\": \"G_YUEFEI\",","    \"chars\": [\"怒\", \"发\", \"冲\", \"冠\"],","    \"pinyin\": \"nù fà chōng guān\",","    \"meaning\": \"愤怒得头发竖起、顶起了帽子，形容愤怒到极点。\",","    \"source\": \"岳飞《满江红》\"","  },","  {","    \"id\": \"YF03\",","    \"word\": \"直捣黄龙\",","    \"difficulty\": 3,","    \"generalId\": \"G_YUEFEI\",","    \"chars\": [\"直\", \"捣\", \"黄\", \"龙\"],","    \"pinyin\": \"zhí dǎo huáng lóng\",","    \"meaning\": \"一直攻打到敌人腹地的老巢，比喻直接摧毁敌方根本。\",","    \"source\": \"《宋史·岳飞传》\"","  },","  {","    \"id\": \"YF04\",","    \"word\": \"还我河山\",","    \"difficulty\": 2,","    \"generalId\": \"G_YUEFEI\",","    \"chars\": [\"还\", \"我\", \"河\", \"山\"],","    \"pinyin\": \"huán wǒ hé shān\",","    \"meaning\": \"收复被侵占的国土，表达坚定的爱国决心。\",","    \"source\": \"岳飞题字\"","  },","  {","    \"id\": \"ZYN01\",","    \"word\": \"一身是胆\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHAOYUN\",","    \"chars\": [\"一\", \"身\", \"是\", \"胆\"],","    \"pinyin\": \"yī shēn shì dǎn\",","    \"meaning\": \"刘备赞赵云「子龙一身都是胆」，形容极其英勇无畏。\",","    \"source\": \"《三国志·赵云传》注引《云别传》\"","  },","  {","    \"id\": \"ZYN02\",","    \"word\": \"偃旗息鼓\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHAOYUN\",","    \"chars\": [\"偃\", \"旗\", \"息\", \"鼓\"],","    \"pinyin\": \"yǎn qí xī gǔ\",","    \"meaning\": \"放倒军旗、停止擂鼓，指隐藏行踪或不声张地行动。\",","    \"source\": \"《三国志·赵云传》注引《云别传》\"","  },","  {","    \"id\": \"ZYN03\",","    \"word\": \"单骑救主\",","    \"difficulty\": 3,","    \"generalId\": \"G_ZHAOYUN\",","    \"chars\": [\"单\", \"骑\", \"救\", \"主\"],","    \"pinyin\": \"dān qí jiù zhǔ\",","    \"meaning\": \"赵云长坂坡单枪匹马救出幼主，形容忠勇过人。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"ZF01\",","    \"word\": \"万夫不当\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHANGFEI\",","    \"chars\": [\"万\", \"夫\", \"不\", \"当\"],","    \"pinyin\": \"wàn fū bù dāng\",","    \"meaning\": \"一万人也抵挡不住，形容非常勇猛。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"ZF02\",","    \"word\": \"据水断桥\",","    \"difficulty\": 3,","    \"generalId\": \"G_ZHANGFEI\",","    \"chars\": [\"据\", \"水\", \"断\", \"桥\"],","    \"pinyin\": \"jù shuǐ duàn qiáo\",","    \"meaning\": \"张飞据守河水、拆断桥梁，一人吓退曹军追兵，形容勇猛镇敌。\",","    \"source\": \"《三国志·蜀书·张飞传》\"","  },","  {","    \"id\": \"ZF03\",","    \"word\": \"义释严颜\",","    \"difficulty\": 3,","    \"generalId\": \"G_ZHANGFEI\",","    \"chars\": [\"义\", \"释\", \"严\", \"颜\"],","    \"pinyin\": \"yì shì yán yán\",","    \"meaning\": \"张飞敬佩老将严颜的气节，义释放了他，形容待人宽宏有义气。\",","    \"source\": \"《三国志·蜀书·张飞传》\"","  },","  {","    \"id\": \"ZF04\",","    \"word\": \"粗中有细\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHANGFEI\",","    \"chars\": [\"粗\", \"中\", \"有\", \"细\"],","    \"pinyin\": \"cū zhōng yǒu xì\",","    \"meaning\": \"看似粗鲁的人其实也有细心周到的一面。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"LB01\",","    \"word\": \"人中吕布\",","    \"difficulty\": 3,","    \"generalId\": \"G_LVBU\",","    \"chars\": [\"人\", \"中\", \"吕\", \"布\"],","    \"pinyin\": \"rén zhōng lǚ bù\",","    \"meaning\": \"人中吕布、马中赤兔，指出类拔萃的人才。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"LB02\",","    \"word\": \"辕门射戟\",","    \"difficulty\": 3,","    \"generalId\": \"G_LVBU\",","    \"chars\": [\"辕\", \"门\", \"射\", \"戟\"],","    \"pinyin\": \"yuán mén shè jǐ\",","    \"meaning\": \"吕布在营门远处一箭射中小戟，化解了一场战事，形容箭术精湛、善于调停。\",","    \"source\": \"《三国志·吕布传》\"","  },","  {","    \"id\": \"LB03\",","    \"word\": \"三姓家奴\",","    \"difficulty\": 3,","    \"generalId\": \"G_LVBU\",","    \"chars\": [\"三\", \"姓\", \"家\", \"奴\"],","    \"pinyin\": \"sān xìng jiā nú\",","    \"meaning\": \"讥讽吕布反复无常、屡换主人，提醒人要有气节、珍惜自己的名声。\",","    \"source\": \"《三国演义》\"","  }","]"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"["},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"GY01\","},{"k":"add","t":"    \"word\": \"桃园结义\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_GUANYU\","},{"k":"add","t":"    \"chars\": [\"桃\", \"园\", \"结\", \"义\"],"},{"k":"add","t":"    \"pinyin\": \"táo yuán jié yì\","},{"k":"add","t":"    \"meaning\": \"刘备、关羽、张飞在桃园结拜为兄弟，誓言同心协力。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"GY02\","},{"k":"add","t":"    \"word\": \"单刀赴会\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_GUANYU\","},{"k":"add","t":"    \"chars\": [\"单\", \"刀\", \"赴\", \"会\"],"},{"k":"add","t":"    \"pinyin\": \"dān dāo fù huì\","},{"k":"add","t":"    \"meaning\": \"关羽只带一口刀和少数随从去赴宴，形容胆识过人。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"GY03\","},{"k":"add","t":"    \"word\": \"水淹七军\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_GUANYU\","},{"k":"add","t":"    \"chars\": [\"水\", \"淹\", \"七\", \"军\"],"},{"k":"add","t":"    \"pinyin\": \"shuǐ yān qī jūn\","},{"k":"add","t":"    \"meaning\": \"关羽借汉水泛滥淹没于禁七军，形容善于借助天时地利。\","},{"k":"add","t":"    \"source\": \"《三国志》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"GY04\","},{"k":"add","t":"    \"word\": \"败走麦城\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_GUANYU\","},{"k":"add","t":"    \"chars\": [\"败\", \"走\", \"麦\", \"城\"],"},{"k":"add","t":"    \"pinyin\": \"bài zǒu mài chéng\","},{"k":"add","t":"    \"meaning\": \"从顺利转为失败、陷入绝境。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"GY05\","},{"k":"add","t":"    \"word\": \"大意失荆州\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_GUANYU\","},{"k":"add","t":"    \"chars\": [\"大\", \"意\", \"失\", \"荆\", \"州\"],"},{"k":"add","t":"    \"pinyin\": \"dà yì shī jīng zhōu\","},{"k":"add","t":"    \"meaning\": \"因疏忽大意而丢失重要的东西或遭受失败。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"GY06\","},{"k":"add","t":"    \"word\": \"刮骨疗毒\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_GUANYU\","},{"k":"add","t":"    \"chars\": [\"刮\", \"骨\", \"疗\", \"毒\"],"},{"k":"add","t":"    \"pinyin\": \"guā gǔ liáo dú\","},{"k":"add","t":"    \"meaning\": \"用刀刮净骨头上的毒，形容意志坚强、忍痛从根本上解决问题。\","},{"k":"add","t":"    \"source\": \"《三国演义》（正史见《三国志·关羽传》）\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"GY07\","},{"k":"add","t":"    \"word\": \"过五关斩六将\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_GUANYU\","},{"k":"add","t":"    \"chars\": [\"过\", \"五\", \"关\", \"斩\", \"六\", \"将\"],"},{"k":"add","t":"    \"pinyin\": \"guò wǔ guān zhǎn liù jiàng\","},{"k":"add","t":"    \"meaning\": \"闯过五道关口、斩杀六员守将，形容克服重重阻难。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"XY01\","},{"k":"add","t":"    \"word\": \"破釜沉舟\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_XIANGYU\","},{"k":"add","t":"    \"chars\": [\"破\", \"釜\", \"沉\", \"舟\"],"},{"k":"add","t":"    \"pinyin\": \"pò fǔ chén zhōu\","},{"k":"add","t":"    \"meaning\": \"砸破锅、凿沉船，下定决心、不留退路。\","},{"k":"add","t":"    \"source\": \"《史记·项羽本纪》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"XY02\","},{"k":"add","t":"    \"word\": \"四面楚歌\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_XIANGYU\","},{"k":"add","t":"    \"chars\": [\"四\", \"面\", \"楚\", \"歌\"],"},{"k":"add","t":"    \"pinyin\": \"sì miàn chǔ gē\","},{"k":"add","t":"    \"meaning\": \"四面都是楚地歌声，比喻陷入四面受敌的孤立境地。\","},{"k":"add","t":"    \"source\": \"《史记·项羽本纪》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"XY03\","},{"k":"add","t":"    \"word\": \"取而代之\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_XIANGYU\","},{"k":"add","t":"    \"chars\": [\"取\", \"而\", \"代\", \"之\"],"},{"k":"add","t":"    \"pinyin\": \"qǔ ér dài zhī\","},{"k":"add","t":"    \"meaning\": \"夺取别人的地位而代替他，也指用一样东西代替另一样。\","},{"k":"add","t":"    \"source\": \"《史记·项羽本纪》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"XY04\","},{"k":"add","t":"    \"word\": \"作壁上观\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_XIANGYU\","},{"k":"add","t":"    \"chars\": [\"作\", \"壁\", \"上\", \"观\"],"},{"k":"add","t":"    \"pinyin\": \"zuò bì shàng guān\","},{"k":"add","t":"    \"meaning\": \"人家交战，自己站在营垒上观看，比喻袖手旁观。\","},{"k":"add","t":"    \"source\": \"《史记·项羽本纪》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"XY05\","},{"k":"add","t":"    \"word\": \"沐猴而冠\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_XIANGYU\","},{"k":"add","t":"    \"chars\": [\"沐\", \"猴\", \"而\", \"冠\"],"},{"k":"add","t":"    \"pinyin\": \"mù hóu ér guān\","},{"k":"add","t":"    \"meaning\": \"猴子戴上帽子装扮成人，比喻虚有其表、成不了大事。\","},{"k":"add","t":"    \"source\": \"《史记·项羽本纪》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"XY06\","},{"k":"add","t":"    \"word\": \"所向披靡\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_XIANGYU\","},{"k":"add","t":"    \"chars\": [\"所\", \"向\", \"披\", \"靡\"],"},{"k":"add","t":"    \"pinyin\": \"suǒ xiàng pī mǐ\","},{"k":"add","t":"    \"meaning\": \"力量所到之处，敌人纷纷溃退，一切障碍都被扫除。\","},{"k":"add","t":"    \"source\": \"《史记·项羽本纪》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"XY07\","},{"k":"add","t":"    \"word\": \"衣锦还乡\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_XIANGYU\","},{"k":"add","t":"    \"chars\": [\"衣\", \"锦\", \"还\", \"乡\"],"},{"k":"add","t":"    \"pinyin\": \"yì jǐn huán xiāng\","},{"k":"add","t":"    \"meaning\": \"富贵后穿着锦绣衣服回故乡，向亲友炫耀。\","},{"k":"add","t":"    \"source\": \"《史记·项羽本纪》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZG01\","},{"k":"add","t":"    \"word\": \"草船借箭\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_ZHUGE\","},{"k":"add","t":"    \"chars\": [\"草\", \"船\", \"借\", \"箭\"],"},{"k":"add","t":"    \"pinyin\": \"cǎo chuán jiè jiàn\","},{"k":"add","t":"    \"meaning\": \"用扎满草人的船「借」来十万支箭，形容善用巧计达成目标。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZG02\","},{"k":"add","t":"    \"word\": \"三顾茅庐\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_ZHUGE\","},{"k":"add","t":"    \"chars\": [\"三\", \"顾\", \"茅\", \"庐\"],"},{"k":"add","t":"    \"pinyin\": \"sān gù máo lú\","},{"k":"add","t":"    \"meaning\": \"刘备三次到草庐拜访诸葛亮，形容诚心诚意邀请贤才。\","},{"k":"add","t":"    \"source\": \"《三国志·诸葛亮传》（出师表）\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZG03\","},{"k":"add","t":"    \"word\": \"鞠躬尽瘁\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHUGE\","},{"k":"add","t":"    \"chars\": [\"鞠\", \"躬\", \"尽\", \"瘁\"],"},{"k":"add","t":"    \"pinyin\": \"jū gōng jìn cuì\","},{"k":"add","t":"    \"meaning\": \"勤勤恳恳，竭尽心力，为事业奋斗到最后一刻。\","},{"k":"add","t":"    \"source\": \"《三国志·诸葛亮传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZG04\","},{"k":"add","t":"    \"word\": \"锦囊妙计\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_ZHUGE\","},{"k":"add","t":"    \"chars\": [\"锦\", \"囊\", \"妙\", \"计\"],"},{"k":"add","t":"    \"pinyin\": \"jǐn náng miào jì\","},{"k":"add","t":"    \"meaning\": \"装在锦囊里的计策，比喻能及时解决危机的巧妙办法。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZG05\","},{"k":"add","t":"    \"word\": \"七擒七纵\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_ZHUGE\","},{"k":"add","t":"    \"chars\": [\"七\", \"擒\", \"七\", \"纵\"],"},{"k":"add","t":"    \"pinyin\": \"qī qín qī zòng\","},{"k":"add","t":"    \"meaning\": \"七次抓住又七次放走，指善于攻心、使对方真心归服。\","},{"k":"add","t":"    \"source\": \"《汉晋春秋》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZG06\","},{"k":"add","t":"    \"word\": \"挥泪斩马谡\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHUGE\","},{"k":"add","t":"    \"chars\": [\"挥\", \"泪\", \"斩\", \"马\", \"谡\"],"},{"k":"add","t":"    \"pinyin\": \"huī lèi zhǎn mǎ sù\","},{"k":"add","t":"    \"meaning\": \"忍着悲痛按制度处理亲近的人，形容执法无私。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZG07\","},{"k":"add","t":"    \"word\": \"神机妙算\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_ZHUGE\","},{"k":"add","t":"    \"chars\": [\"神\", \"机\", \"妙\", \"算\"],"},{"k":"add","t":"    \"pinyin\": \"shén jī miào suàn\","},{"k":"add","t":"    \"meaning\": \"惊人的机智、巧妙的谋划，形容善于估计形势、料事如神。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HX01\","},{"k":"add","t":"    \"word\": \"背水一战\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HANXIN\","},{"k":"add","t":"    \"chars\": [\"背\", \"水\", \"一\", \"战\"],"},{"k":"add","t":"    \"pinyin\": \"bèi shuǐ yī zhàn\","},{"k":"add","t":"    \"meaning\": \"背靠水边列阵，断绝退路、决一死战。\","},{"k":"add","t":"    \"source\": \"《史记·淮阴侯列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HX02\","},{"k":"add","t":"    \"word\": \"多多益善\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_HANXIN\","},{"k":"add","t":"    \"chars\": [\"多\", \"多\", \"益\", \"善\"],"},{"k":"add","t":"    \"pinyin\": \"duō duō yì shàn\","},{"k":"add","t":"    \"meaning\": \"越多越好，不嫌多。\","},{"k":"add","t":"    \"source\": \"《史记·淮阴侯列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HX03\","},{"k":"add","t":"    \"word\": \"十面埋伏\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HANXIN\","},{"k":"add","t":"    \"chars\": [\"十\", \"面\", \"埋\", \"伏\"],"},{"k":"add","t":"    \"pinyin\": \"shí miàn mái fú\","},{"k":"add","t":"    \"meaning\": \"在十个方向设下伏兵，把敌人团团围住。\","},{"k":"add","t":"    \"source\": \"楚汉垓下之战典故\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HX04\","},{"k":"add","t":"    \"word\": \"国士无双\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HANXIN\","},{"k":"add","t":"    \"chars\": [\"国\", \"士\", \"无\", \"双\"],"},{"k":"add","t":"    \"pinyin\": \"guó shì wú shuāng\","},{"k":"add","t":"    \"meaning\": \"一国之中独一无二的人才。\","},{"k":"add","t":"    \"source\": \"《史记·淮阴侯列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HX05\","},{"k":"add","t":"    \"word\": \"胯下之辱\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_HANXIN\","},{"k":"add","t":"    \"chars\": [\"胯\", \"下\", \"之\", \"辱\"],"},{"k":"add","t":"    \"pinyin\": \"kuà xià zhī rǔ\","},{"k":"add","t":"    \"meaning\": \"韩信忍辱从别人胯下钻过，指能忍受常人不能忍的屈辱、成就大业。\","},{"k":"add","t":"    \"source\": \"《史记·淮阴侯列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HX06\","},{"k":"add","t":"    \"word\": \"一饭千金\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_HANXIN\","},{"k":"add","t":"    \"chars\": [\"一\", \"饭\", \"千\", \"金\"],"},{"k":"add","t":"    \"pinyin\": \"yī fàn qiān jīn\","},{"k":"add","t":"    \"meaning\": \"受人小小的恩惠，日后重重报答，形容知恩图报。\","},{"k":"add","t":"    \"source\": \"《史记·淮阴侯列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HX07\","},{"k":"add","t":"    \"word\": \"暗度陈仓\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HANXIN\","},{"k":"add","t":"    \"chars\": [\"暗\", \"度\", \"陈\", \"仓\"],"},{"k":"add","t":"    \"pinyin\": \"àn dù chén cāng\","},{"k":"add","t":"    \"meaning\": \"表面上迷惑对方，暗中采取真正的行动、出其不意。\","},{"k":"add","t":"    \"source\": \"《史记·淮阴侯列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"CC01\","},{"k":"add","t":"    \"word\": \"望梅止渴\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_CAOCAO\","},{"k":"add","t":"    \"chars\": [\"望\", \"梅\", \"止\", \"渴\"],"},{"k":"add","t":"    \"pinyin\": \"wàng méi zhǐ kě\","},{"k":"add","t":"    \"meaning\": \"想到梅子的酸味就流口水，比喻用空想安慰自己。\","},{"k":"add","t":"    \"source\": \"《世说新语》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"CC02\","},{"k":"add","t":"    \"word\": \"老骥伏枥\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_CAOCAO\","},{"k":"add","t":"    \"chars\": [\"老\", \"骥\", \"伏\", \"枥\"],"},{"k":"add","t":"    \"pinyin\": \"lǎo jì fú lì\","},{"k":"add","t":"    \"meaning\": \"老马躺在马棚里仍想驰骋千里，比喻有志之士虽老仍有雄心。\","},{"k":"add","t":"    \"source\": \"曹操《龟虽寿》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"CC03\","},{"k":"add","t":"    \"word\": \"对酒当歌\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_CAOCAO\","},{"k":"add","t":"    \"chars\": [\"对\", \"酒\", \"当\", \"歌\"],"},{"k":"add","t":"    \"pinyin\": \"duì jiǔ dāng gē\","},{"k":"add","t":"    \"meaning\": \"对着酒和歌声抒发情怀，感慨人生。\","},{"k":"add","t":"    \"source\": \"曹操《短歌行》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"CC04\","},{"k":"add","t":"    \"word\": \"唯才是举\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_CAOCAO\","},{"k":"add","t":"    \"chars\": [\"唯\", \"才\", \"是\", \"举\"],"},{"k":"add","t":"    \"pinyin\": \"wéi cái shì jǔ\","},{"k":"add","t":"    \"meaning\": \"只要是有才能的人就予以任用。\","},{"k":"add","t":"    \"source\": \"曹操《求贤令》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"CC05\","},{"k":"add","t":"    \"word\": \"割发代首\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_CAOCAO\","},{"k":"add","t":"    \"chars\": [\"割\", \"发\", \"代\", \"首\"],"},{"k":"add","t":"    \"pinyin\": \"gē fà dài shǒu\","},{"k":"add","t":"    \"meaning\": \"用剪下头发代替砍头受罚，比喻以身作则、严于律己。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"CC06\","},{"k":"add","t":"    \"word\": \"横槊赋诗\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_CAOCAO\","},{"k":"add","t":"    \"chars\": [\"横\", \"槊\", \"赋\", \"诗\"],"},{"k":"add","t":"    \"pinyin\": \"héng shuò fù shī\","},{"k":"add","t":"    \"meaning\": \"横握长矛吟诗作赋，形容能文能武的豪迈气概。\","},{"k":"add","t":"    \"source\": \"苏轼《前赤壁赋》（咏曹操）\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"CC07\","},{"k":"add","t":"    \"word\": \"说曹操曹操到\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_CAOCAO\","},{"k":"add","t":"    \"chars\": [\"说\", \"曹\", \"操\", \"曹\", \"操\", \"到\"],"},{"k":"add","t":"    \"pinyin\": \"shuō cáo cāo cáo cāo dào\","},{"k":"add","t":"    \"meaning\": \"正说起某人，某人恰好就到了。\","},{"k":"add","t":"    \"source\": \"民间俗语\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZL01\","},{"k":"add","t":"    \"word\": \"运筹帷幄\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGLIANG\","},{"k":"add","t":"    \"chars\": [\"运\", \"筹\", \"帷\", \"幄\"],"},{"k":"add","t":"    \"pinyin\": \"yùn chóu wéi wò\","},{"k":"add","t":"    \"meaning\": \"在军帐中谋划全局，比喻从容指挥、制定作战策略。\","},{"k":"add","t":"    \"source\": \"《史记·留侯世家》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZL02\","},{"k":"add","t":"    \"word\": \"孺子可教\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGLIANG\","},{"k":"add","t":"    \"chars\": [\"孺\", \"子\", \"可\", \"教\"],"},{"k":"add","t":"    \"pinyin\": \"rú zǐ kě jiào\","},{"k":"add","t":"    \"meaning\": \"年轻人有出息、谦虚好学，值得教导。\","},{"k":"add","t":"    \"source\": \"《史记·留侯世家》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZL03\","},{"k":"add","t":"    \"word\": \"借箸代筹\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGLIANG\","},{"k":"add","t":"    \"chars\": [\"借\", \"箸\", \"代\", \"筹\"],"},{"k":"add","t":"    \"pinyin\": \"jiè zhù dài chóu\","},{"k":"add","t":"    \"meaning\": \"借筷子来比画天下大势，比喻替人出谋划策。\","},{"k":"add","t":"    \"source\": \"《史记·留侯世家》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZL04\","},{"k":"add","t":"    \"word\": \"功成身退\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGLIANG\","},{"k":"add","t":"    \"chars\": [\"功\", \"成\", \"身\", \"退\"],"},{"k":"add","t":"    \"pinyin\": \"gōng chéng shēn tuì\","},{"k":"add","t":"    \"meaning\": \"事情成功之后便不再贪恋权位、主动隐退，不居功自傲。\","},{"k":"add","t":"    \"source\": \"《道德经》（张良功成不居为其典范）\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LX01\","},{"k":"add","t":"    \"word\": \"火烧连营\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_LUXUN\","},{"k":"add","t":"    \"chars\": [\"火\", \"烧\", \"连\", \"营\"],"},{"k":"add","t":"    \"pinyin\": \"huǒ shāo lián yíng\","},{"k":"add","t":"    \"meaning\": \"用火攻烧毁连成一片的敌军营寨，形容以智取胜。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LX02\","},{"k":"add","t":"    \"word\": \"忍辱负重\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_LUXUN\","},{"k":"add","t":"    \"chars\": [\"忍\", \"辱\", \"负\", \"重\"],"},{"k":"add","t":"    \"pinyin\": \"rěn rǔ fù zhòng\","},{"k":"add","t":"    \"meaning\": \"忍受屈辱，承担重任。\","},{"k":"add","t":"    \"source\": \"《三国志·陆逊传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"JK01\","},{"k":"add","t":"    \"word\": \"图穷匕见\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_JINGKE\","},{"k":"add","t":"    \"chars\": [\"图\", \"穷\", \"匕\", \"见\"],"},{"k":"add","t":"    \"pinyin\": \"tú qióng xiǎ xiàn\","},{"k":"add","t":"    \"meaning\": \"地图展开到尽头，匕首露了出来，比喻事情发展到最后、真相显露。\","},{"k":"add","t":"    \"source\": \"《战国策·燕策三》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"JK02\","},{"k":"add","t":"    \"word\": \"白虹贯日\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_JINGKE\","},{"k":"add","t":"    \"chars\": [\"白\", \"虹\", \"贯\", \"日\"],"},{"k":"add","t":"    \"pinyin\": \"bái hóng guàn rì\","},{"k":"add","t":"    \"meaning\": \"白色长虹穿过太阳，古人认为这是精诚感天的大事将发生的征兆。\","},{"k":"add","t":"    \"source\": \"《史记·鲁仲连邹阳列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"JK03\","},{"k":"add","t":"    \"word\": \"悲歌击筑\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_JINGKE\","},{"k":"add","t":"    \"chars\": [\"悲\", \"歌\", \"击\", \"筑\"],"},{"k":"add","t":"    \"pinyin\": \"bēi gē jī zhù\","},{"k":"add","t":"    \"meaning\": \"荆轲在易水边击筑悲歌，形容悲壮慷慨的送别场面。\","},{"k":"add","t":"    \"source\": \"《史记·刺客列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HML01\","},{"k":"add","t":"    \"word\": \"替父从军\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HUAMULAN\","},{"k":"add","t":"    \"chars\": [\"替\", \"父\", \"从\", \"军\"],"},{"k":"add","t":"    \"pinyin\": \"tì fù cóng jūn\","},{"k":"add","t":"    \"meaning\": \"代替年迈的父亲参军打仗，形容勇敢孝顺。\","},{"k":"add","t":"    \"source\": \"《木兰诗》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HML02\","},{"k":"add","t":"    \"word\": \"巾帼英雄\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_HUAMULAN\","},{"k":"add","t":"    \"chars\": [\"巾\", \"帼\", \"英\", \"雄\"],"},{"k":"add","t":"    \"pinyin\": \"jīn guó yīng xióng\","},{"k":"add","t":"    \"meaning\": \"女中豪杰，指勇敢有作为的女性。\","},{"k":"add","t":"    \"source\": \"花木兰典故\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HML03\","},{"k":"add","t":"    \"word\": \"扑朔迷离\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HUAMULAN\","},{"k":"add","t":"    \"chars\": [\"扑\", \"朔\", \"迷\", \"离\"],"},{"k":"add","t":"    \"pinyin\": \"pū shuò mí lí\","},{"k":"add","t":"    \"meaning\": \"雄兔脚扑朔、雌兔眼迷离，分不清雌雄，形容事物错综复杂、难以辨别。\","},{"k":"add","t":"    \"source\": \"《木兰诗》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZYU01\","},{"k":"add","t":"    \"word\": \"万事俱备\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_ZHOUYU\","},{"k":"add","t":"    \"chars\": [\"万\", \"事\", \"俱\", \"备\"],"},{"k":"add","t":"    \"pinyin\": \"wàn shì jù bèi\","},{"k":"add","t":"    \"meaning\": \"所有事情都准备好了，只差最后一个关键条件。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZYU02\","},{"k":"add","t":"    \"word\": \"羽扇纶巾\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHOUYU\","},{"k":"add","t":"    \"chars\": [\"羽\", \"扇\", \"纶\", \"巾\"],"},{"k":"add","t":"    \"pinyin\": \"yǔ shàn guān jīn\","},{"k":"add","t":"    \"meaning\": \"手摇羽扇、头戴纶巾，形容儒雅从容的儒将风度。\","},{"k":"add","t":"    \"source\": \"苏轼《念奴娇·赤壁怀古》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZYU03\","},{"k":"add","t":"    \"word\": \"顾曲周郎\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_ZHOUYU\","},{"k":"add","t":"    \"chars\": [\"顾\", \"曲\", \"周\", \"郎\"],"},{"k":"add","t":"    \"pinyin\": \"gù qǔ zhōu láng\","},{"k":"add","t":"    \"meaning\": \"周瑜精通音乐，宴席上乐曲有误他必回头看，指精通音律的人。\","},{"k":"add","t":"    \"source\": \"《三国志·吴书·周瑜传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZYU04\","},{"k":"add","t":"    \"word\": \"雅量高致\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_ZHOUYU\","},{"k":"add","t":"    \"chars\": [\"雅\", \"量\", \"高\", \"致\"],"},{"k":"add","t":"    \"pinyin\": \"yǎ liàng gāo zhì\","},{"k":"add","t":"    \"meaning\": \"气度宽宏、情趣高尚，形容人品格不凡。\","},{"k":"add","t":"    \"source\": \"《三国志·吴书·周瑜传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"SB01\","},{"k":"add","t":"    \"word\": \"围魏救赵\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_SUNBIN\","},{"k":"add","t":"    \"chars\": [\"围\", \"魏\", \"救\", \"赵\"],"},{"k":"add","t":"    \"pinyin\": \"wéi wèi jiù zhào\","},{"k":"add","t":"    \"meaning\": \"不直接救援，而是围攻敌人的老巢，迫使敌人撤兵回救。\","},{"k":"add","t":"    \"source\": \"《史记·孙子吴起列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"SB02\","},{"k":"add","t":"    \"word\": \"因势利导\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_SUNBIN\","},{"k":"add","t":"    \"chars\": [\"因\", \"势\", \"利\", \"导\"],"},{"k":"add","t":"    \"pinyin\": \"yīn shì lì dǎo\","},{"k":"add","t":"    \"meaning\": \"顺着事物发展的趋势加以引导，把事情引向有利的方向。\","},{"k":"add","t":"    \"source\": \"《史记·孙子吴起列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"SB03\","},{"k":"add","t":"    \"word\": \"增兵减灶\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_SUNBIN\","},{"k":"add","t":"    \"chars\": [\"增\", \"兵\", \"减\", \"灶\"],"},{"k":"add","t":"    \"pinyin\": \"zēng bīng jiǎn zào\","},{"k":"add","t":"    \"meaning\": \"对外示弱迷惑敌人，暗中增强实力的计策。\","},{"k":"add","t":"    \"source\": \"《史记·孙子吴起列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"SB04\","},{"k":"add","t":"    \"word\": \"批亢捣虚\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_SUNBIN\","},{"k":"add","t":"    \"chars\": [\"批\", \"亢\", \"捣\", \"虚\"],"},{"k":"add","t":"    \"pinyin\": \"pī kàng dǎo xū\","},{"k":"add","t":"    \"meaning\": \"抓住要害，打击敌人防备空虚之处。\","},{"k":"add","t":"    \"source\": \"《史记·孙子吴起列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LP01\","},{"k":"add","t":"    \"word\": \"负荆请罪\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_LIANPO\","},{"k":"add","t":"    \"chars\": [\"负\", \"荆\", \"请\", \"罪\"],"},{"k":"add","t":"    \"pinyin\": \"fù jīng qǐng zuì\","},{"k":"add","t":"    \"meaning\": \"背着荆条向对方请罪，形容主动认错、诚恳赔礼。\","},{"k":"add","t":"    \"source\": \"《史记·廉颇蔺相如列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LP02\","},{"k":"add","t":"    \"word\": \"肉袒负荆\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_LIANPO\","},{"k":"add","t":"    \"chars\": [\"肉\", \"袒\", \"负\", \"荆\"],"},{"k":"add","t":"    \"pinyin\": \"ròu tǎn fù jīng\","},{"k":"add","t":"    \"meaning\": \"光着上身、背着荆条，表示完全认错、任凭责罚。\","},{"k":"add","t":"    \"source\": \"《史记·廉颇蔺相如列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LP03\","},{"k":"add","t":"    \"word\": \"廉颇老矣\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_LIANPO\","},{"k":"add","t":"    \"chars\": [\"廉\", \"颇\", \"老\", \"矣\"],"},{"k":"add","t":"    \"pinyin\": \"lián pō lǎo yǐ\","},{"k":"add","t":"    \"meaning\": \"老将廉颇还能不能上阵？比喻人虽年老、壮志不减。\","},{"k":"add","t":"    \"source\": \"辛弃疾《永遇乐·京口北固亭怀古》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HZ01\","},{"k":"add","t":"    \"word\": \"宝刀未老\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HUANGZHONG\","},{"k":"add","t":"    \"chars\": [\"宝\", \"刀\", \"未\", \"老\"],"},{"k":"add","t":"    \"pinyin\": \"bǎo dāo wèi lǎo\","},{"k":"add","t":"    \"meaning\": \"年纪虽大但本领一点没减。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HZ02\","},{"k":"add","t":"    \"word\": \"箭无虚发\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HUANGZHONG\","},{"k":"add","t":"    \"chars\": [\"箭\", \"无\", \"虚\", \"发\"],"},{"k":"add","t":"    \"pinyin\": \"jiàn wú xū fā\","},{"k":"add","t":"    \"meaning\": \"每一箭都射中目标，形容箭术高超。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HZ03\","},{"k":"add","t":"    \"word\": \"先登陷阵\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_HUANGZHONG\","},{"k":"add","t":"    \"chars\": [\"先\", \"登\", \"陷\", \"阵\"],"},{"k":"add","t":"    \"pinyin\": \"xiān dēng xiàn zhèn\","},{"k":"add","t":"    \"meaning\": \"作战时总是最先冲锋攻入敌阵，形容作战勇猛。\","},{"k":"add","t":"    \"source\": \"《三国志·蜀书·黄忠传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LM01\","},{"k":"add","t":"    \"word\": \"手不释卷\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_LVMENG\","},{"k":"add","t":"    \"chars\": [\"手\", \"不\", \"释\", \"卷\"],"},{"k":"add","t":"    \"pinyin\": \"shǒu bù shì juàn\","},{"k":"add","t":"    \"meaning\": \"书本不离手，形容勤奋好学。\","},{"k":"add","t":"    \"source\": \"《三国志》注引《江表传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LM02\","},{"k":"add","t":"    \"word\": \"吴下阿蒙\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_LVMENG\","},{"k":"add","t":"    \"chars\": [\"吴\", \"下\", \"阿\", \"蒙\"],"},{"k":"add","t":"    \"pinyin\": \"wú xià ā méng\","},{"k":"add","t":"    \"meaning\": \"吕蒙没学习时的样子，比喻学识尚浅、进步空间很大的人。\","},{"k":"add","t":"    \"source\": \"《三国志》注引《江表传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LM03\","},{"k":"add","t":"    \"word\": \"刮目相看\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_LVMENG\","},{"k":"add","t":"    \"chars\": [\"刮\", \"目\", \"相\", \"看\"],"},{"k":"add","t":"    \"pinyin\": \"guā mù xiāng kàn\","},{"k":"add","t":"    \"meaning\": \"擦亮眼睛、用新的眼光看待进步明显的人。\","},{"k":"add","t":"    \"source\": \"《三国志》注引《江表传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LM04\","},{"k":"add","t":"    \"word\": \"士别三日\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_LVMENG\","},{"k":"add","t":"    \"chars\": [\"士\", \"别\", \"三\", \"日\"],"},{"k":"add","t":"    \"pinyin\": \"shì bié sān rì\","},{"k":"add","t":"    \"meaning\": \"读书人分别几天后再见面，就大有长进，要用新眼光看待。\","},{"k":"add","t":"    \"source\": \"《三国志》注引《江表传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HQB01\","},{"k":"add","t":"    \"word\": \"勇冠三军\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HUOQUBING\","},{"k":"add","t":"    \"chars\": [\"勇\", \"冠\", \"三\", \"军\"],"},{"k":"add","t":"    \"pinyin\": \"yǒng guàn sān jūn\","},{"k":"add","t":"    \"meaning\": \"勇猛居全军第一。霍去病因战功受封「冠军侯」，意即功冠全军。\","},{"k":"add","t":"    \"source\": \"《史记·卫将军骠骑列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HQB02\","},{"k":"add","t":"    \"word\": \"封狼居胥\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_HUOQUBING\","},{"k":"add","t":"    \"chars\": [\"封\", \"狼\", \"居\", \"胥\"],"},{"k":"add","t":"    \"pinyin\": \"fēng láng jū xū\","},{"k":"add","t":"    \"meaning\": \"霍去病大胜后在狼居胥山祭天，后来指建立显赫战功。\","},{"k":"add","t":"    \"source\": \"《史记·卫将军骠骑列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HQB03\","},{"k":"add","t":"    \"word\": \"饮马瀚海\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_HUOQUBING\","},{"k":"add","t":"    \"chars\": [\"饮\", \"马\", \"瀚\", \"海\"],"},{"k":"add","t":"    \"pinyin\": \"yǐn mǎ hàn hǎi\","},{"k":"add","t":"    \"meaning\": \"让战马喝到远方大湖的水，形容征战到达极远之地。\","},{"k":"add","t":"    \"source\": \"《史记》（「登临翰海」衍生）\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"WZX01\","},{"k":"add","t":"    \"word\": \"日暮途穷\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_WUZIXU\","},{"k":"add","t":"    \"chars\": [\"日\", \"暮\", \"途\", \"穷\"],"},{"k":"add","t":"    \"pinyin\": \"rì mù tú qióng\","},{"k":"add","t":"    \"meaning\": \"太阳落山、路到了尽头，比喻处境艰难、接近末日。\","},{"k":"add","t":"    \"source\": \"《史记·伍子胥列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"WZX02\","},{"k":"add","t":"    \"word\": \"倒行逆施\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_WUZIXU\","},{"k":"add","t":"    \"chars\": [\"倒\", \"行\", \"逆\", \"施\"],"},{"k":"add","t":"    \"pinyin\": \"dào xíng nì shī\","},{"k":"add","t":"    \"meaning\": \"做事违反常理、不择手段，多指胡作非为。\","},{"k":"add","t":"    \"source\": \"《史记·伍子胥列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"WZX03\","},{"k":"add","t":"    \"word\": \"同病相怜\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_WUZIXU\","},{"k":"add","t":"    \"chars\": [\"同\", \"病\", \"相\", \"怜\"],"},{"k":"add","t":"    \"pinyin\": \"tóng bìng xiāng lián\","},{"k":"add","t":"    \"meaning\": \"有同样不幸遭遇的人互相同情、互相帮助。\","},{"k":"add","t":"    \"source\": \"《吴越春秋》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"WZX04\","},{"k":"add","t":"    \"word\": \"吴市吹箫\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_WUZIXU\","},{"k":"add","t":"    \"chars\": [\"吴\", \"市\", \"吹\", \"箫\"],"},{"k":"add","t":"    \"pinyin\": \"wú shì chuī xiāo\","},{"k":"add","t":"    \"meaning\": \"伍子胥落难时在吴国街头吹箫乞食，指英雄落魄、流落他乡。\","},{"k":"add","t":"    \"source\": \"《史记·伍子胥列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"YF01\","},{"k":"add","t":"    \"word\": \"精忠报国\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_YUEFEI\","},{"k":"add","t":"    \"chars\": [\"精\", \"忠\", \"报\", \"国\"],"},{"k":"add","t":"    \"pinyin\": \"jīng zhōng bào guó\","},{"k":"add","t":"    \"meaning\": \"竭尽忠诚报效国家。\","},{"k":"add","t":"    \"source\": \"《宋史·岳飞传》（岳母刺字）\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"YF02\","},{"k":"add","t":"    \"word\": \"怒发冲冠\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_YUEFEI\","},{"k":"add","t":"    \"chars\": [\"怒\", \"发\", \"冲\", \"冠\"],"},{"k":"add","t":"    \"pinyin\": \"nù fà chōng guān\","},{"k":"add","t":"    \"meaning\": \"愤怒得头发竖起、顶起了帽子，形容愤怒到极点。\","},{"k":"add","t":"    \"source\": \"岳飞《满江红》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"YF03\","},{"k":"add","t":"    \"word\": \"直捣黄龙\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_YUEFEI\","},{"k":"add","t":"    \"chars\": [\"直\", \"捣\", \"黄\", \"龙\"],"},{"k":"add","t":"    \"pinyin\": \"zhí dǎo huáng lóng\","},{"k":"add","t":"    \"meaning\": \"一直攻打到敌人腹地的老巢，比喻直接摧毁敌方根本。\","},{"k":"add","t":"    \"source\": \"《宋史·岳飞传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"YF04\","},{"k":"add","t":"    \"word\": \"还我河山\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_YUEFEI\","},{"k":"add","t":"    \"chars\": [\"还\", \"我\", \"河\", \"山\"],"},{"k":"add","t":"    \"pinyin\": \"huán wǒ hé shān\","},{"k":"add","t":"    \"meaning\": \"收复被侵占的国土，表达坚定的爱国决心。\","},{"k":"add","t":"    \"source\": \"岳飞题字\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZYN01\","},{"k":"add","t":"    \"word\": \"一身是胆\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHAOYUN\","},{"k":"add","t":"    \"chars\": [\"一\", \"身\", \"是\", \"胆\"],"},{"k":"add","t":"    \"pinyin\": \"yī shēn shì dǎn\","},{"k":"add","t":"    \"meaning\": \"刘备赞赵云「子龙一身都是胆」，形容极其英勇无畏。\","},{"k":"add","t":"    \"source\": \"《三国志·赵云传》注引《云别传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZYN02\","},{"k":"add","t":"    \"word\": \"偃旗息鼓\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHAOYUN\","},{"k":"add","t":"    \"chars\": [\"偃\", \"旗\", \"息\", \"鼓\"],"},{"k":"add","t":"    \"pinyin\": \"yǎn qí xī gǔ\","},{"k":"add","t":"    \"meaning\": \"放倒军旗、停止擂鼓，指隐藏行踪或不声张地行动。\","},{"k":"add","t":"    \"source\": \"《三国志·赵云传》注引《云别传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZYN03\","},{"k":"add","t":"    \"word\": \"单骑救主\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_ZHAOYUN\","},{"k":"add","t":"    \"chars\": [\"单\", \"骑\", \"救\", \"主\"],"},{"k":"add","t":"    \"pinyin\": \"dān qí jiù zhǔ\","},{"k":"add","t":"    \"meaning\": \"赵云长坂坡单枪匹马救出幼主，形容忠勇过人。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZF01\","},{"k":"add","t":"    \"word\": \"万夫不当\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGFEI\","},{"k":"add","t":"    \"chars\": [\"万\", \"夫\", \"不\", \"当\"],"},{"k":"add","t":"    \"pinyin\": \"wàn fū bù dāng\","},{"k":"add","t":"    \"meaning\": \"一万人也抵挡不住，形容非常勇猛。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZF02\","},{"k":"add","t":"    \"word\": \"据水断桥\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGFEI\","},{"k":"add","t":"    \"chars\": [\"据\", \"水\", \"断\", \"桥\"],"},{"k":"add","t":"    \"pinyin\": \"jù shuǐ duàn qiáo\","},{"k":"add","t":"    \"meaning\": \"张飞据守河水、拆断桥梁，一人吓退曹军追兵，形容勇猛镇敌。\","},{"k":"add","t":"    \"source\": \"《三国志·蜀书·张飞传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZF03\","},{"k":"add","t":"    \"word\": \"义释严颜\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGFEI\","},{"k":"add","t":"    \"chars\": [\"义\", \"释\", \"严\", \"颜\"],"},{"k":"add","t":"    \"pinyin\": \"yì shì yán yán\","},{"k":"add","t":"    \"meaning\": \"张飞敬佩老将严颜的气节，义释放了他，形容待人宽宏有义气。\","},{"k":"add","t":"    \"source\": \"《三国志·蜀书·张飞传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZF04\","},{"k":"add","t":"    \"word\": \"粗中有细\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGFEI\","},{"k":"add","t":"    \"chars\": [\"粗\", \"中\", \"有\", \"细\"],"},{"k":"add","t":"    \"pinyin\": \"cū zhōng yǒu xì\","},{"k":"add","t":"    \"meaning\": \"看似粗鲁的人其实也有细心周到的一面。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LB01\","},{"k":"add","t":"    \"word\": \"人中吕布\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_LVBU\","},{"k":"add","t":"    \"chars\": [\"人\", \"中\", \"吕\", \"布\"],"},{"k":"add","t":"    \"pinyin\": \"rén zhōng lǚ bù\","},{"k":"add","t":"    \"meaning\": \"人中吕布、马中赤兔，指出类拔萃的人才。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LB02\","},{"k":"add","t":"    \"word\": \"辕门射戟\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_LVBU\","},{"k":"add","t":"    \"chars\": [\"辕\", \"门\", \"射\", \"戟\"],"},{"k":"add","t":"    \"pinyin\": \"yuán mén shè jǐ\","},{"k":"add","t":"    \"meaning\": \"吕布在营门远处一箭射中小戟，化解了一场战事，形容箭术精湛、善于调停。\","},{"k":"add","t":"    \"source\": \"《三国志·吕布传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LB03\","},{"k":"add","t":"    \"word\": \"三姓家奴\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_LVBU\","},{"k":"add","t":"    \"chars\": [\"三\", \"姓\", \"家\", \"奴\"],"},{"k":"add","t":"    \"pinyin\": \"sān xìng jiā nú\","},{"k":"add","t":"    \"meaning\": \"讥讽吕布反复无常、屡换主人，提醒人要有气节、珍惜自己的名声。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  }"},{"k":"add","t":"]"}]}]}},{"path":".ui-preview-ZixITS/assets/resources/config/levels.json","status":"A","lines":{"added":["[","  {","    \"level\": 1,","    \"bossId\": \"B01\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 6,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A01\",","        \"x\": 130,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.144","        ]","      },","      {","        \"anchorId\": \"A02\",","        \"x\": 311.6,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.242","        ]","      },","      {","        \"anchorId\": \"A04\",","        \"x\": 654.3,","        \"y\": 135.9,","        \"rangeCover\": [","          0.137,","          0.353","        ]","      },","      {","        \"anchorId\": \"A07\",","        \"x\": 493.3,","        \"y\": 272,","        \"rangeCover\": [","          0.052,","          0.542","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A16\",","        \"x\": 58,","        \"y\": 607.5,","        \"rangeCover\": [","          0.542,","          0.817","        ]","      }","    ],","    \"gridSeed\": 7919,","    \"unlockGeneral\": \"G_GUANYU\",","    \"baseHpPerMonster\": 89,","    \"monsterSpeed\": 43,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.55,","    \"bossHp\": 3010,","    \"openingChars\": [","      \"义\",","      \"水\",","      \"走\",","      \"桃\",","      \"军\",","      \"淹\",","      \"败\",","      \"结\",","      \"园\",","      \"七\"","    ],","    \"openingIdioms\": [","      \"GY01\",","      \"GY03\"","    ],","    \"refillChars\": [","      [","        \"单\",","        \"军\",","        \"走\",","        \"麦\",","        \"赴\",","        \"会\",","        \"刀\",","        \"水\",","        \"城\",","        \"七\"","      ],","      [","        \"义\",","        \"麦\",","        \"失\",","        \"淹\",","        \"城\",","        \"单\",","        \"走\",","        \"单\",","        \"败\",","        \"城\"","      ],","      [","        \"意\",","        \"州\",","        \"失\",","        \"州\",","        \"义\",","        \"淹\",","        \"桃\",","        \"失\",","        \"荆\",","        \"大\"","      ],","      [","        \"军\",","        \"淹\",","        \"走\",","        \"园\",","        \"园\",","        \"荆\",","        \"走\",","        \"水\",","        \"七\",","        \"麦\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY02\"","      ],","      [","        \"GY04\"","      ],","      [","        \"GY05\"","      ],","      [","        \"GY03\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 1,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1","    },","    \"starMax\": 2,","    \"targetSec\": 352,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 2,","    \"bossId\": \"B02\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 6,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A01\",","        \"x\": 130,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.144","        ]","      },","      {","        \"anchorId\": \"A02\",","        \"x\": 311.6,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.242","        ]","      },","      {","        \"anchorId\": \"A06\",","        \"x\": 311.6,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.621","        ]","      },","      {","        \"anchorId\": \"A05\",","        \"x\": 130,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.654","        ]","      },","      {","        \"anchorId\": \"A12\",","        \"x\": 66.8,","        \"y\": 434.7,","        \"rangeCover\": [","          0,","          0.739","        ]","      },","      {","        \"anchorId\": \"A18\",","        \"x\": 692,","        \"y\": 732.9,","        \"rangeCover\": [","          0.876,","          1","        ]","      }","    ],","    \"gridSeed\": 15838,","    \"unlockGeneral\": \"G_LUXUN\",","    \"baseHpPerMonster\": 91,","    \"monsterSpeed\": 44,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.54,","    \"bossHp\": 3105,","    \"openingChars\": [","      \"麦\",","      \"败\",","      \"结\",","      \"会\",","      \"桃\",","      \"州\",","      \"走\",","      \"城\",","      \"园\",","      \"义\"","    ],","    \"openingIdioms\": [","      \"GY04\",","      \"GY01\"","    ],","    \"refillChars\": [","      [","        \"连\",","        \"荆\",","        \"失\",","        \"意\",","        \"烧\",","        \"单\",","        \"会\",","        \"营\",","        \"大\",","        \"州\"","      ],","      [","        \"荆\",","        \"赴\",","        \"刀\",","        \"烧\",","        \"营\",","        \"刀\",","        \"连\",","        \"单\",","        \"会\",","        \"火\"","      ],","      [","        \"营\",","        \"淹\",","        \"连\",","        \"水\",","        \"麦\",","        \"荆\",","        \"七\",","        \"烧\",","        \"火\",","        \"军\"","      ],","      [","        \"义\",","        \"州\",","        \"负\",","        \"重\",","        \"荆\",","        \"会\",","        \"败\",","        \"单\",","        \"辱\",","        \"忍\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY05\"","      ],","      [","        \"GY02\"","      ],","      [","        \"LX01\"","      ],","      [","        \"LX02\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 1,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 1,","      \"重\": 1","    },","    \"starMax\": 2,","    \"targetSec\": 355,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 3,","    \"bossId\": \"B03\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 6,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A01\",","        \"x\": 130,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.144","        ]","      },","      {","        \"anchorId\": \"A07\",","        \"x\": 493.3,","        \"y\": 272,","        \"rangeCover\": [","          0.052,","          0.542","        ]","      },","      {","        \"anchorId\": \"A06\",","        \"x\": 311.6,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.621","        ]","      },","      {","        \"anchorId\": \"A05\",","        \"x\": 130,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.654","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A18\",","        \"x\": 692,","        \"y\": 732.9,","        \"rangeCover\": [","          0.876,","          1","        ]","      }","    ],","    \"gridSeed\": 23757,","    \"unlockGeneral\": null,","    \"baseHpPerMonster\": 94,","    \"monsterSpeed\": 45,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.53,","    \"bossHp\": 3217,","    \"openingChars\": [","      \"重\",","      \"辱\",","      \"桃\",","      \"火\",","      \"义\",","      \"负\",","      \"忍\",","      \"园\",","      \"结\",","      \"营\"","    ],","    \"openingIdioms\": [","      \"LX02\",","      \"GY01\"","    ],","    \"refillChars\": [","      [","        \"单\",","        \"营\",","        \"连\",","        \"烧\",","        \"刀\",","        \"七\",","        \"刀\",","        \"赴\",","        \"会\",","        \"水\"","      ],","      [","        \"水\",","        \"七\",","        \"军\",","        \"刀\",","        \"淹\",","        \"军\",","        \"连\",","        \"荆\",","        \"水\",","        \"水\"","      ],","      [","        \"营\",","        \"麦\",","        \"结\",","        \"火\",","        \"烧\",","        \"城\",","        \"败\",","        \"连\",","        \"义\",","        \"水\"","      ],","      [","        \"麦\",","        \"意\",","        \"赴\",","        \"大\",","        \"走\",","        \"败\",","        \"城\",","        \"州\",","        \"失\",","        \"败\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY02\"","      ],","      [","        \"GY03\"","      ],","      [","        \"LX01\"","      ],","      [","        \"GY04\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 1,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 1,","      \"重\": 1","    },","    \"starMax\": 2,","    \"targetSec\": 357,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 4,","    \"bossId\": \"B04\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 6,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A03\",","        \"x\": 493.3,","        \"y\": 128,","        \"rangeCover\": [","          0.052,","          0.333","        ]","      },","      {","        \"anchorId\": \"A04\",","        \"x\": 654.3,","        \"y\": 135.9,","        \"rangeCover\": [","          0.137,","          0.353","        ]","      },","      {","        \"anchorId\": \"A08\",","        \"x\": 692,","        \"y\": 293.6,","        \"rangeCover\": [","          0.163,","          0.444","        ]","      },","      {","        \"anchorId\": \"A09\",","        \"x\": 204.6,","        \"y\": 386.7,","        \"rangeCover\": [","          0,","          0.712","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A15\",","        \"x\": 221.1,","        \"y\": 553.9,","        \"rangeCover\": [","          0.444,","          0.889","        ]","      }","    ],","    \"gridSeed\": 31676,","    \"unlockGeneral\": \"G_JINGKE\",","    \"baseHpPerMonster\": 97,","    \"monsterSpeed\": 47,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.53,","    \"bossHp\": 3318,","    \"openingChars\": [","      \"营\",","      \"军\",","      \"结\",","      \"淹\",","      \"烧\",","      \"火\",","      \"刀\",","      \"连\",","      \"七\",","      \"水\"","    ],","    \"openingIdioms\": [","      \"GY03\",","      \"LX01\"","    ],","    \"refillChars\": [","      [","        \"会\",","        \"单\",","        \"荆\",","        \"单\",","        \"义\",","        \"园\",","        \"火\",","        \"赴\",","        \"桃\",","        \"刀\"","      ],","      [","        \"麦\",","        \"穷\",","        \"重\",","        \"败\",","        \"负\",","        \"城\",","        \"走\",","        \"匕\",","        \"见\",","        \"图\"","      ],","      [","        \"火\",","        \"重\",","        \"连\",","        \"刀\",","        \"走\",","        \"辱\",","        \"麦\",","        \"城\",","        \"忍\",","        \"败\"","      ],","      [","        \"辱\",","        \"忍\",","        \"负\",","        \"荆\",","        \"州\",","        \"淹\",","        \"重\",","        \"负\",","        \"忍\",","        \"忍\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY02\"","      ],","      [","        \"JK01\"","      ],","      [","        \"GY04\"","      ],","      [","        \"LX02\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\",","      \"JK01\",","      \"JK02\",","      \"JK03\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 1,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 1,","      \"重\": 1,","      \"图\": 1,","      \"穷\": 1,","      \"匕\": 1,","      \"见\": 1","    },","    \"starMax\": 2,","    \"targetSec\": 360,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 5,","    \"bossId\": \"B05\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 6,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A04\",","        \"x\": 654.3,","        \"y\": 135.9,","        \"rangeCover\": [","          0.137,","          0.353","        ]","      },","      {","        \"anchorId\": \"A08\",","        \"x\": 692,","        \"y\": 293.6,","        \"rangeCover\": [","          0.163,","          0.444","        ]","      },","      {","        \"anchorId\": \"A05\",","        \"x\": 130,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.654","        ]","      },","      {","        \"anchorId\": \"A10\",","        \"x\": 540.2,","        \"y\": 394.9,","        \"rangeCover\": [","          0.118,","          0.556","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A16\",","        \"x\": 58,","        \"y\": 607.5,","        \"rangeCover\": [","          0.542,","          0.817","        ]","      }","    ],","    \"gridSeed\": 39595,","    \"unlockGeneral\": \"G_HUAMULAN\",","    \"baseHpPerMonster\": 100,","    \"monsterSpeed\": 48,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.52,","    \"bossHp\": 3436,","    \"openingChars\": [","      \"义\",","      \"单\",","      \"刀\",","      \"军\",","      \"赴\",","      \"迷\",","      \"会\",","      \"结\",","      \"园\",","      \"桃\"","    ],","    \"openingIdioms\": [","      \"GY01\",","      \"GY02\"","    ],","    \"refillChars\": [","      [","        \"迷\",","        \"淹\",","        \"刀\",","        \"连\",","        \"营\",","        \"水\",","        \"从\",","        \"烧\",","        \"负\",","        \"火\"","      ],","      [","        \"父\",","        \"替\",","        \"离\",","        \"淹\",","        \"军\",","        \"赴\",","        \"朔\",","        \"迷\",","        \"扑\",","        \"从\"","      ],","      [","        \"结\",","        \"军\",","        \"水\",","        \"负\",","        \"淹\",","        \"忍\",","        \"七\",","        \"负\",","        \"重\",","        \"朔\"","      ],","      [","        \"麦\",","        \"失\",","        \"城\",","        \"州\",","        \"走\",","        \"大\",","        \"重\",","        \"意\",","        \"荆\",","        \"负\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"LX01\"","      ],","      [","        \"HML03\"","      ],","      [","        \"GY03\"","      ],","      [","        \"GY05\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\",","      \"JK01\",","      \"JK02\",","      \"JK03\",","      \"HML01\",","      \"HML02\",","      \"HML03\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 2,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 1,","      \"重\": 1,","      \"图\": 1,","      \"穷\": 1,","      \"匕\": 1,","      \"见\": 1,","      \"替\": 1,","      \"父\": 1,","      \"从\": 1,","      \"巾\": 1,","      \"帼\": 1,","      \"英\": 1,","      \"雄\": 1,","      \"扑\": 1,","      \"朔\": 1,","      \"迷\": 1,","      \"离\": 1","    },","    \"starMax\": 2,","    \"targetSec\": 362,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 6,","    \"bossId\": \"B06\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 6,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A02\",","        \"x\": 311.6,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.242","        ]","      },","      {","        \"anchorId\": \"A07\",","        \"x\": 493.3,","        \"y\": 272,","        \"rangeCover\": [","          0.052,","          0.542","        ]","      },","      {","        \"anchorId\": \"A08\",","        \"x\": 692,","        \"y\": 293.6,","        \"rangeCover\": [","          0.163,","          0.444","        ]","      },","      {","        \"anchorId\": \"A11\",","        \"x\": 394.5,","        \"y\": 398,","        \"rangeCover\": [","          0.039,","          0.634","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A13\",","        \"x\": 394.5,","        \"y\": 542,","        \"rangeCover\": [","          0.34,","          0.98","        ]","      }","    ],","    \"gridSeed\": 47514,","    \"unlockGeneral\": \"G_ZHOUYU\",","    \"baseHpPerMonster\": 104,","    \"monsterSpeed\": 49,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.51,","    \"bossHp\": 3543,","    \"openingChars\": [","      \"州\",","      \"大\",","      \"败\",","      \"失\",","      \"意\",","      \"荆\",","      \"城\",","      \"败\",","      \"走\",","      \"麦\"","    ],","    \"openingIdioms\": [","      \"GY04\",","      \"GY05\"","    ],","    \"refillChars\": [","      [","        \"军\",","        \"水\",","        \"会\",","        \"七\",","        \"单\",","        \"替\",","        \"从\",","        \"父\",","        \"败\",","        \"淹\"","      ],","      [","        \"会\",","        \"迷\",","        \"朔\",","        \"扑\",","        \"单\",","        \"离\",","        \"刀\",","        \"城\",","        \"赴\",","        \"水\"","      ],","      [","        \"羽\",","        \"见\",","        \"巾\",","        \"纶\",","        \"图\",","        \"匕\",","        \"帼\",","        \"扇\",","        \"穷\",","        \"结\"","      ],","      [","        \"烧\",","        \"俱\",","        \"穷\",","        \"事\",","        \"火\",","        \"园\",","        \"连\",","        \"万\",","        \"替\",","        \"备\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY03\"","      ],","      [","        \"GY02\"","      ],","      [","        \"ZYU02\"","      ],","      [","        \"ZYU01\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\",","      \"JK01\",","      \"JK02\",","      \"JK03\",","      \"HML01\",","      \"HML02\",","      \"HML03\",","      \"ZYU01\",","      \"ZYU02\",","      \"ZYU03\",","      \"ZYU04\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 2,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 1,","      \"重\": 1,","      \"图\": 1,","      \"穷\": 1,","      \"匕\": 1,","      \"见\": 1,","      \"替\": 1,","      \"父\": 1,","      \"从\": 1,","      \"巾\": 2,","      \"帼\": 1,","      \"英\": 1,","      \"雄\": 1,","      \"扑\": 1,","      \"朔\": 1,","      \"迷\": 1,","      \"离\": 1,","      \"万\": 1,","      \"事\": 1,","      \"俱\": 1,","      \"备\": 1,","      \"羽\": 1,","      \"扇\": 1,","      \"纶\": 1","    },","    \"starMax\": 3,","    \"targetSec\": 365,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 7,","    \"bossId\": \"B07\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 7,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A01\",","        \"x\": 130,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.144","        ]","      },","      {","        \"anchorId\": \"A02\",","        \"x\": 311.6,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.242","        ]","      },","      {","        \"anchorId\": \"A04\",","        \"x\": 654.3,","        \"y\": 135.9,","        \"rangeCover\": [","          0.137,","          0.353","        ]","      },","      {","        \"anchorId\": \"A07\",","        \"x\": 493.3,","        \"y\": 272,","        \"rangeCover\": [","          0.052,","          0.542","        ]","      },","      {","        \"anchorId\": \"A05\",","        \"x\": 130,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.654","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A18\",","        \"x\": 692,","        \"y\": 732.9,","        \"rangeCover\": [","          0.876,","          1","        ]","      }","    ],","    \"gridSeed\": 55433,","    \"unlockGeneral\": null,","    \"baseHpPerMonster\": 107,","    \"monsterSpeed\": 50,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.5,","    \"bossHp\": 3931,","    \"openingChars\": [","      \"单\",","      \"会\",","      \"桃\",","      \"园\",","      \"七\",","      \"事\",","      \"刀\",","      \"结\",","      \"赴\",","      \"义\"","    ],","    \"openingIdioms\": [","      \"GY02\",","      \"GY01\"","    ],","    \"refillChars\": [","      [","        \"备\",","        \"父\",","        \"荆\",","        \"州\",","        \"意\",","        \"失\",","        \"大\",","        \"俱\",","        \"替\",","        \"大\"","      ],","      [","        \"军\",","        \"水\",","        \"纶\",","        \"扑\",","        \"淹\",","        \"离\",","        \"军\",","        \"俱\",","        \"七\",","        \"烧\"","      ],","      [","        \"备\",","        \"城\",","        \"扇\",","        \"麦\",","        \"离\",","        \"城\",","        \"败\",","        \"纶\",","        \"万\",","        \"走\"","      ],","      [","        \"万\",","        \"备\",","        \"七\",","        \"烧\",","        \"园\",","        \"替\",","        \"父\",","        \"俱\",","        \"事\",","        \"朔\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY05\"","      ],","      [","        \"GY03\"","      ],","      [","        \"GY04\"","      ],","      [","        \"ZYU01\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\",","      \"JK01\",","      \"JK02\",","      \"JK03\",","      \"HML01\",","      \"HML02\",","      \"HML03\",","      \"ZYU01\",","      \"ZYU02\",","      \"ZYU03\",","      \"ZYU04\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 2,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 1,","      \"重\": 1,","      \"图\": 1,","      \"穷\": 1,","      \"匕\": 1,","      \"见\": 1,","      \"替\": 1,","      \"父\": 1,","      \"从\": 1,","      \"巾\": 2,","      \"帼\": 1,","      \"英\": 1,","      \"雄\": 1,","      \"扑\": 1,","      \"朔\": 1,","      \"迷\": 1,","      \"离\": 1,","      \"万\": 1,","      \"事\": 1,","      \"俱\": 1,","      \"备\": 1,","      \"羽\": 1,","      \"扇\": 1,","      \"纶\": 1","    },","    \"starMax\": 3,","    \"targetSec\": 367,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 8,","    \"bossId\": \"B08\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 7,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A04\",","        \"x\": 654.3,","        \"y\": 135.9,","        \"rangeCover\": [","          0.137,","          0.353","        ]","      },","      {","        \"anchorId\": \"A07\",","        \"x\": 493.3,","        \"y\": 272,","        \"rangeCover\": [","          0.052,","          0.542","        ]","      },","      {","        \"anchorId\": \"A08\",","        \"x\": 692,","        \"y\": 293.6,","        \"rangeCover\": [","          0.163,","          0.444","        ]","      },","      {","        \"anchorId\": \"A06\",","        \"x\": 311.6,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.621","        ]","      },","      {","        \"anchorId\": \"A10\",","        \"x\": 540.2,","        \"y\": 394.9,","        \"rangeCover\": [","          0.118,","          0.556","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A13\",","        \"x\": 394.5,","        \"y\": 542,","        \"rangeCover\": [","          0.34,","          0.98","        ]","      }","    ],","    \"gridSeed\": 63352,","    \"unlockGeneral\": \"G_SUNBIN\",","    \"baseHpPerMonster\": 110,","    \"monsterSpeed\": 51,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.49,","    \"bossHp\": 4053,","    \"openingChars\": [","      \"会\",","      \"单\",","      \"扇\",","      \"纶\",","      \"淹\",","      \"羽\",","      \"刀\",","      \"巾\",","      \"赴\",","      \"英\"","    ],","    \"openingIdioms\": [","      \"GY02\",","      \"ZYU02\"","    ],","    \"refillChars\": [","      [","        \"荆\",","        \"淹\",","        \"雄\",","        \"赴\",","        \"七\",","        \"图\",","        \"军\",","        \"替\",","        \"从\",","        \"水\"","      ],","      [","        \"赴\",","        \"事\",","        \"导\",","        \"从\",","        \"势\",","        \"因\",","        \"利\",","        \"万\",","        \"围\",","        \"巾\"","      ],","      [","        \"从\",","        \"俱\",","        \"帼\",","        \"巾\",","        \"事\",","        \"穷\",","        \"因\",","        \"利\",","        \"备\",","        \"万\"","      ],","      [","        \"穷\",","        \"围\",","        \"园\",","        \"园\",","        \"义\",","        \"魏\",","        \"桃\",","        \"结\",","        \"军\",","        \"失\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY03\"","      ],","      [","        \"SB02\"","      ],","      [","        \"ZYU01\"","      ],","      [","        \"GY01\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\",","      \"JK01\",","      \"JK02\",","      \"JK03\",","      \"HML01\",","      \"HML02\",","      \"HML03\",","      \"ZYU01\",","      \"ZYU02\",","      \"ZYU03\",","      \"ZYU04\",","      \"SB01\",","      \"SB02\",","      \"SB03\",","      \"SB04\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 2,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 1,","      \"重\": 1,","      \"图\": 1,","      \"穷\": 1,","      \"匕\": 1,","      \"见\": 1,","      \"替\": 1,","      \"父\": 1,","      \"从\": 1,","      \"巾\": 2,","      \"帼\": 1,","      \"英\": 1,","      \"雄\": 1,","      \"扑\": 1,","      \"朔\": 1,","      \"迷\": 1,","      \"离\": 1,","      \"万\": 1,","      \"事\": 1,","      \"俱\": 1,","      \"备\": 1,","      \"羽\": 1,","      \"扇\": 1,","      \"纶\": 1,","      \"围\": 1,","      \"魏\": 1,","      \"救\": 1,","      \"赵\": 1,","      \"因\": 1,","      \"势\": 1,","      \"利\": 1,","      \"导\": 1","    },","    \"starMax\": 3,","    \"targetSec\": 370,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 9,","    \"bossId\": \"B09\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 7,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A02\",","        \"x\": 311.6,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.242","        ]","      },","      {","        \"anchorId\": \"A03\",","        \"x\": 493.3,","        \"y\": 128,","        \"rangeCover\": [","          0.052,","          0.333","        ]","      },","      {","        \"anchorId\": \"A04\",","        \"x\": 654.3,","        \"y\": 135.9,","        \"rangeCover\": [","          0.137,","          0.353","        ]","      },","      {","        \"anchorId\": \"A06\",","        \"x\": 311.6,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.621","        ]","      },","      {","        \"anchorId\": \"A09\",","        \"x\": 204.6,","        \"y\": 386.7,","        \"rangeCover\": [","          0,","          0.712","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A13\",","        \"x\": 394.5,","        \"y\": 542,","        \"rangeCover\": [","          0.34,","          0.98","        ]","      }","    ],","    \"gridSeed\": 71271,","    \"unlockGeneral\": \"G_LIANPO\",","    \"baseHpPerMonster\": 114,","    \"monsterSpeed\": 53,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.49,","    \"bossHp\": 4195,","    \"openingChars\": [","      \"荆\",","      \"大\",","      \"失\",","      \"因\",","      \"势\",","      \"负\",","      \"导\",","      \"州\",","      \"利\",","      \"意\"","    ],","    \"openingIdioms\": [","      \"SB02\",","      \"GY05\"","    ],","    \"refillChars\": [","      [","        \"麦\",","        \"走\",","        \"离\",","        \"利\",","        \"城\",","        \"扑\",","        \"重\",","        \"负\",","        \"败\",","        \"荆\"","      ],","      [","        \"罪\",","        \"水\",","        \"请\",","        \"七\",","        \"英\",","        \"替\",","        \"淹\",","        \"重\",","        \"军\",","        \"父\"","      ],","      [","        \"俱\",","        \"万\",","        \"从\",","        \"备\",","        \"朔\",","        \"离\",","        \"因\",","        \"迷\",","        \"事\",","        \"朔\"","      ],","      [","        \"负\",","        \"负\",","        \"请\",","        \"罪\",","        \"请\",","        \"忍\",","        \"离\",","        \"荆\",","        \"大\",","        \"辱\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY04\"","      ],","      [","        \"GY03\"","      ],","      [","        \"ZYU01\"","      ],","      [","        \"LP01\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\",","      \"JK01\",","      \"JK02\",","      \"JK03\",","      \"HML01\",","      \"HML02\",","      \"HML03\",","      \"ZYU01\",","      \"ZYU02\",","      \"ZYU03\",","      \"ZYU04\",","      \"SB01\",","      \"SB02\",","      \"SB03\",","      \"SB04\",","      \"LP01\",","      \"LP02\",","      \"LP03\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 2,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 2,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 2,","      \"重\": 1,","      \"图\": 1,","      \"穷\": 1,","      \"匕\": 1,","      \"见\": 1,","      \"替\": 1,","      \"父\": 1,","      \"从\": 1,","      \"巾\": 2,","      \"帼\": 1,","      \"英\": 1,","      \"雄\": 1,","      \"扑\": 1,","      \"朔\": 1,","      \"迷\": 1,","      \"离\": 1,","      \"万\": 1,","      \"事\": 1,","      \"俱\": 1,","      \"备\": 1,","      \"羽\": 1,","      \"扇\": 1,","      \"纶\": 1,","      \"围\": 1,","      \"魏\": 1,","      \"救\": 1,","      \"赵\": 1,","      \"因\": 1,"],"removed":[],"addedOmitted":8055,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"["},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 1,"},{"k":"add","t":"    \"bossId\": \"B01\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 6,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A01\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.144"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A02\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.242"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A04\","},{"k":"add","t":"        \"x\": 654.3,"},{"k":"add","t":"        \"y\": 135.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.137,"},{"k":"add","t":"          0.353"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A07\","},{"k":"add","t":"        \"x\": 493.3,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.052,"},{"k":"add","t":"          0.542"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A16\","},{"k":"add","t":"        \"x\": 58,"},{"k":"add","t":"        \"y\": 607.5,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.542,"},{"k":"add","t":"          0.817"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 7919,"},{"k":"add","t":"    \"unlockGeneral\": \"G_GUANYU\","},{"k":"add","t":"    \"baseHpPerMonster\": 89,"},{"k":"add","t":"    \"monsterSpeed\": 43,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.55,"},{"k":"add","t":"    \"bossHp\": 3010,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"义\","},{"k":"add","t":"      \"水\","},{"k":"add","t":"      \"走\","},{"k":"add","t":"      \"桃\","},{"k":"add","t":"      \"军\","},{"k":"add","t":"      \"淹\","},{"k":"add","t":"      \"败\","},{"k":"add","t":"      \"结\","},{"k":"add","t":"      \"园\","},{"k":"add","t":"      \"七\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY03\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"七\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"义\","},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"失\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"城\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"意\","},{"k":"add","t":"        \"州\","},{"k":"add","t":"        \"失\","},{"k":"add","t":"        \"州\","},{"k":"add","t":"        \"义\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"桃\","},{"k":"add","t":"        \"失\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"大\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"园\","},{"k":"add","t":"        \"园\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"麦\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY02\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY04\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY05\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY03\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 1,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 2,"},{"k":"add","t":"    \"targetSec\": 352,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 2,"},{"k":"add","t":"    \"bossId\": \"B02\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 6,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A01\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.144"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A02\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.242"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A06\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.621"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A05\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.654"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A12\","},{"k":"add","t":"        \"x\": 66.8,"},{"k":"add","t":"        \"y\": 434.7,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.739"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A18\","},{"k":"add","t":"        \"x\": 692,"},{"k":"add","t":"        \"y\": 732.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.876,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 15838,"},{"k":"add","t":"    \"unlockGeneral\": \"G_LUXUN\","},{"k":"add","t":"    \"baseHpPerMonster\": 91,"},{"k":"add","t":"    \"monsterSpeed\": 44,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.54,"},{"k":"add","t":"    \"bossHp\": 3105,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"麦\","},{"k":"add","t":"      \"败\","},{"k":"add","t":"      \"结\","},{"k":"add","t":"      \"会\","},{"k":"add","t":"      \"桃\","},{"k":"add","t":"      \"州\","},{"k":"add","t":"      \"走\","},{"k":"add","t":"      \"城\","},{"k":"add","t":"      \"园\","},{"k":"add","t":"      \"义\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY01\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"失\","},{"k":"add","t":"        \"意\","},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"营\","},{"k":"add","t":"        \"大\","},{"k":"add","t":"        \"州\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"营\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"火\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"营\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"火\","},{"k":"add","t":"        \"军\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"义\","},{"k":"add","t":"        \"州\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"辱\","},{"k":"add","t":"        \"忍\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY05\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY02\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"LX01\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"LX02\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 1,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 1,"},{"k":"add","t":"      \"重\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 2,"},{"k":"add","t":"    \"targetSec\": 355,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 3,"},{"k":"add","t":"    \"bossId\": \"B03\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 6,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A01\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.144"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A07\","},{"k":"add","t":"        \"x\": 493.3,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.052,"},{"k":"add","t":"          0.542"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A06\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.621"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A05\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.654"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A18\","},{"k":"add","t":"        \"x\": 692,"},{"k":"add","t":"        \"y\": 732.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.876,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 23757,"},{"k":"add","t":"    \"unlockGeneral\": null,"},{"k":"add","t":"    \"baseHpPerMonster\": 94,"},{"k":"add","t":"    \"monsterSpeed\": 45,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.53,"},{"k":"add","t":"    \"bossHp\": 3217,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"重\","},{"k":"add","t":"      \"辱\","},{"k":"add","t":"      \"桃\","},{"k":"add","t":"      \"火\","},{"k":"add","t":"      \"义\","},{"k":"add","t":"      \"负\","},{"k":"add","t":"      \"忍\","},{"k":"add","t":"      \"园\","},{"k":"add","t":"      \"结\","},{"k":"add","t":"      \"营\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"LX02\","},{"k":"add","t":"      \"GY01\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"营\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"水\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"水\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"营\","},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"结\","},{"k":"add","t":"        \"火\","},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"义\","},{"k":"add","t":"        \"水\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"意\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"大\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"州\","},{"k":"add","t":"        \"失\","},{"k":"add","t":"        \"败\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY02\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY03\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"LX01\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY04\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 1,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 1,"},{"k":"add","t":"      \"重\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 2,"},{"k":"add","t":"    \"targetSec\": 357,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 4,"},{"k":"add","t":"    \"bossId\": \"B04\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 6,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A03\","},{"k":"add","t":"        \"x\": 493.3,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.052,"},{"k":"add","t":"          0.333"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A04\","},{"k":"add","t":"        \"x\": 654.3,"},{"k":"add","t":"        \"y\": 135.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.137,"},{"k":"add","t":"          0.353"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A08\","},{"k":"add","t":"        \"x\": 692,"},{"k":"add","t":"        \"y\": 293.6,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.163,"},{"k":"add","t":"          0.444"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A09\","},{"k":"add","t":"        \"x\": 204.6,"},{"k":"add","t":"        \"y\": 386.7,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.712"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A15\","},{"k":"add","t":"        \"x\": 221.1,"},{"k":"add","t":"        \"y\": 553.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.444,"},{"k":"add","t":"          0.889"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 31676,"},{"k":"add","t":"    \"unlockGeneral\": \"G_JINGKE\","},{"k":"add","t":"    \"baseHpPerMonster\": 97,"},{"k":"add","t":"    \"monsterSpeed\": 47,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.53,"},{"k":"add","t":"    \"bossHp\": 3318,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"营\","},{"k":"add","t":"      \"军\","},{"k":"add","t":"      \"结\","},{"k":"add","t":"      \"淹\","},{"k":"add","t":"      \"烧\","},{"k":"add","t":"      \"火\","},{"k":"add","t":"      \"刀\","},{"k":"add","t":"      \"连\","},{"k":"add","t":"      \"七\","},{"k":"add","t":"      \"水\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"LX01\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"义\","},{"k":"add","t":"        \"园\","},{"k":"add","t":"        \"火\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"桃\","},{"k":"add","t":"        \"刀\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"穷\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"匕\","},{"k":"add","t":"        \"见\","},{"k":"add","t":"        \"图\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"火\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"辱\","},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"忍\","},{"k":"add","t":"        \"败\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"辱\","},{"k":"add","t":"        \"忍\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"州\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"忍\","},{"k":"add","t":"        \"忍\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY02\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"JK01\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY04\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"LX02\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\","},{"k":"add","t":"      \"JK01\","},{"k":"add","t":"      \"JK02\","},{"k":"add","t":"      \"JK03\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 1,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 1,"},{"k":"add","t":"      \"重\": 1,"},{"k":"add","t":"      \"图\": 1,"},{"k":"add","t":"      \"穷\": 1,"},{"k":"add","t":"      \"匕\": 1,"},{"k":"add","t":"      \"见\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 2,"},{"k":"add","t":"    \"targetSec\": 360,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 5,"},{"k":"add","t":"    \"bossId\": \"B05\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 6,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A04\","},{"k":"add","t":"        \"x\": 654.3,"},{"k":"add","t":"        \"y\": 135.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.137,"},{"k":"add","t":"          0.353"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A08\","},{"k":"add","t":"        \"x\": 692,"},{"k":"add","t":"        \"y\": 293.6,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.163,"},{"k":"add","t":"          0.444"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A05\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.654"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A10\","},{"k":"add","t":"        \"x\": 540.2,"},{"k":"add","t":"        \"y\": 394.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.118,"},{"k":"add","t":"          0.556"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A16\","},{"k":"add","t":"        \"x\": 58,"},{"k":"add","t":"        \"y\": 607.5,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.542,"},{"k":"add","t":"          0.817"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 39595,"},{"k":"add","t":"    \"unlockGeneral\": \"G_HUAMULAN\","},{"k":"add","t":"    \"baseHpPerMonster\": 100,"},{"k":"add","t":"    \"monsterSpeed\": 48,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.52,"},{"k":"add","t":"    \"bossHp\": 3436,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"义\","},{"k":"add","t":"      \"单\","},{"k":"add","t":"      \"刀\","},{"k":"add","t":"      \"军\","},{"k":"add","t":"      \"赴\","},{"k":"add","t":"      \"迷\","},{"k":"add","t":"      \"会\","},{"k":"add","t":"      \"结\","},{"k":"add","t":"      \"园\","},{"k":"add","t":"      \"桃\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"迷\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"营\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"从\","},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"火\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"父\","},{"k":"add","t":"        \"替\","},{"k":"add","t":"        \"离\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"朔\","},{"k":"add","t":"        \"迷\","},{"k":"add","t":"        \"扑\","},{"k":"add","t":"        \"从\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"结\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"忍\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"朔\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"失\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"州\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"大\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"意\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"负\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"LX01\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"HML03\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY03\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY05\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\","},{"k":"add","t":"      \"JK01\","},{"k":"add","t":"      \"JK02\","},{"k":"add","t":"      \"JK03\","},{"k":"add","t":"      \"HML01\","},{"k":"add","t":"      \"HML02\","},{"k":"add","t":"      \"HML03\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 2,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 1,"},{"k":"add","t":"      \"重\": 1,"},{"k":"add","t":"      \"图\": 1,"},{"k":"add","t":"      \"穷\": 1,"},{"k":"add","t":"      \"匕\": 1,"},{"k":"add","t":"      \"见\": 1,"},{"k":"add","t":"      \"替\": 1,"},{"k":"add","t":"      \"父\": 1,"},{"k":"add","t":"      \"从\": 1,"},{"k":"add","t":"      \"巾\": 1,"},{"k":"add","t":"      \"帼\": 1,"},{"k":"add","t":"      \"英\": 1,"},{"k":"add","t":"      \"雄\": 1,"},{"k":"add","t":"      \"扑\": 1,"},{"k":"add","t":"      \"朔\": 1,"},{"k":"add","t":"      \"迷\": 1,"},{"k":"add","t":"      \"离\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 2,"},{"k":"add","t":"    \"targetSec\": 362,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 6,"},{"k":"add","t":"    \"bossId\": \"B06\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 6,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A02\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.242"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A07\","},{"k":"add","t":"        \"x\": 493.3,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.052,"},{"k":"add","t":"          0.542"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A08\","},{"k":"add","t":"        \"x\": 692,"},{"k":"add","t":"        \"y\": 293.6,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.163,"},{"k":"add","t":"          0.444"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A11\","},{"k":"add","t":"        \"x\": 394.5,"},{"k":"add","t":"        \"y\": 398,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.039,"},{"k":"add","t":"          0.634"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A13\","},{"k":"add","t":"        \"x\": 394.5,"},{"k":"add","t":"        \"y\": 542,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.34,"},{"k":"add","t":"          0.98"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 47514,"},{"k":"add","t":"    \"unlockGeneral\": \"G_ZHOUYU\","},{"k":"add","t":"    \"baseHpPerMonster\": 104,"},{"k":"add","t":"    \"monsterSpeed\": 49,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.51,"},{"k":"add","t":"    \"bossHp\": 3543,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"州\","},{"k":"add","t":"      \"大\","},{"k":"add","t":"      \"败\","},{"k":"add","t":"      \"失\","},{"k":"add","t":"      \"意\","},{"k":"add","t":"      \"荆\","},{"k":"add","t":"      \"城\","},{"k":"add","t":"      \"败\","},{"k":"add","t":"      \"走\","},{"k":"add","t":"      \"麦\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"替\","},{"k":"add","t":"        \"从\","},{"k":"add","t":"        \"父\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"淹\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"迷\","},{"k":"add","t":"        \"朔\","},{"k":"add","t":"        \"扑\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"离\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"水\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"羽\","},{"k":"add","t":"        \"见\","},{"k":"add","t":"        \"巾\","},{"k":"add","t":"        \"纶\","},{"k":"add","t":"        \"图\","},{"k":"add","t":"        \"匕\","},{"k":"add","t":"        \"帼\","},{"k":"add","t":"        \"扇\","},{"k":"add","t":"        \"穷\","},{"k":"add","t":"        \"结\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"俱\","},{"k":"add","t":"        \"穷\","},{"k":"add","t":"        \"事\","},{"k":"add","t":"        \"火\","},{"k":"add","t":"        \"园\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"万\","},{"k":"add","t":"        \"替\","},{"k":"add","t":"        \"备\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY03\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY02\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"ZYU02\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"ZYU01\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\","},{"k":"add","t":"      \"JK01\","},{"k":"add","t":"      \"JK02\","},{"k":"add","t":"      \"JK03\","},{"k":"add","t":"      \"HML01\","},{"k":"add","t":"      \"HML02\","},{"k":"add","t":"      \"HML03\","},{"k":"add","t":"      \"ZYU01\","},{"k":"add","t":"      \"ZYU02\","},{"k":"add","t":"      \"ZYU03\","},{"k":"add","t":"      \"ZYU04\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 2,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 1,"},{"k":"add","t":"      \"重\": 1,"},{"k":"add","t":"      \"图\": 1,"},{"k":"add","t":"      \"穷\": 1,"},{"k":"add","t":"      \"匕\": 1,"},{"k":"add","t":"      \"见\": 1,"},{"k":"add","t":"      \"替\": 1,"},{"k":"add","t":"      \"父\": 1,"},{"k":"add","t":"      \"从\": 1,"},{"k":"add","t":"      \"巾\": 2,"},{"k":"add","t":"      \"帼\": 1,"},{"k":"add","t":"      \"英\": 1,"},{"k":"add","t":"      \"雄\": 1,"},{"k":"add","t":"      \"扑\": 1,"},{"k":"add","t":"      \"朔\": 1,"},{"k":"add","t":"      \"迷\": 1,"},{"k":"add","t":"      \"离\": 1,"},{"k":"add","t":"      \"万\": 1,"},{"k":"add","t":"      \"事\": 1,"},{"k":"add","t":"      \"俱\": 1,"},{"k":"add","t":"      \"备\": 1,"},{"k":"add","t":"      \"羽\": 1,"},{"k":"add","t":"      \"扇\": 1,"},{"k":"add","t":"      \"纶\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 3,"},{"k":"add","t":"    \"targetSec\": 365,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 7,"},{"k":"add","t":"    \"bossId\": \"B07\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 7,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A01\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.144"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A02\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.242"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A04\","},{"k":"add","t":"        \"x\": 654.3,"},{"k":"add","t":"        \"y\": 135.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.137,"},{"k":"add","t":"          0.353"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A07\","},{"k":"add","t":"        \"x\": 493.3,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.052,"},{"k":"add","t":"          0.542"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A05\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.654"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A18\","},{"k":"add","t":"        \"x\": 692,"},{"k":"add","t":"        \"y\": 732.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.876,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 55433,"},{"k":"add","t":"    \"unlockGeneral\": null,"},{"k":"add","t":"    \"baseHpPerMonster\": 107,"},{"k":"add","t":"    \"monsterSpeed\": 50,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.5,"},{"k":"add","t":"    \"bossHp\": 3931,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"单\","},{"k":"add","t":"      \"会\","},{"k":"add","t":"      \"桃\","},{"k":"add","t":"      \"园\","},{"k":"add","t":"      \"七\","},{"k":"add","t":"      \"事\","},{"k":"add","t":"      \"刀\","},{"k":"add","t":"      \"结\","},{"k":"add","t":"      \"赴\","},{"k":"add","t":"      \"义\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY01\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"备\","},{"k":"add","t":"        \"父\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"州\","},{"k":"add","t":"        \"意\","},{"k":"add","t":"        \"失\","},{"k":"add","t":"        \"大\","},{"k":"add","t":"        \"俱\","},{"k":"add","t":"        \"替\","},{"k":"add","t":"        \"大\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"纶\","},{"k":"add","t":"        \"扑\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"离\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"俱\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"烧\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"备\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"扇\","},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"离\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"纶\","},{"k":"add","t":"        \"万\","},{"k":"add","t":"        \"走\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"万\","},{"k":"add","t":"        \"备\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"园\","},{"k":"add","t":"        \"替\","},{"k":"add","t":"        \"父\","},{"k":"add","t":"        \"俱\","},{"k":"add","t":"        \"事\","},{"k":"add","t":"        \"朔\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY05\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY03\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY04\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"ZYU01\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\","},{"k":"add","t":"      \"JK01\","},{"k":"add","t":"      \"JK02\","},{"k":"add","t":"      \"JK03\","},{"k":"add","t":"      \"HML01\","},{"k":"add","t":"      \"HML02\","},{"k":"add","t":"      \"HML03\","},{"k":"add","t":"      \"ZYU01\","},{"k":"add","t":"      \"ZYU02\","},{"k":"add","t":"      \"ZYU03\","},{"k":"add","t":"      \"ZYU04\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 2,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 1,"},{"k":"add","t":"      \"重\": 1,"},{"k":"add","t":"      \"图\": 1,"},{"k":"add","t":"      \"穷\": 1,"},{"k":"add","t":"      \"匕\": 1,"},{"k":"add","t":"      \"见\": 1,"},{"k":"add","t":"      \"替\": 1,"},{"k":"add","t":"      \"父\": 1,"},{"k":"add","t":"      \"从\": 1,"},{"k":"add","t":"      \"巾\": 2,"},{"k":"add","t":"      \"帼\": 1,"},{"k":"add","t":"      \"英\": 1,"},{"k":"add","t":"      \"雄\": 1,"},{"k":"add","t":"      \"扑\": 1,"},{"k":"add","t":"      \"朔\": 1,"},{"k":"add","t":"      \"迷\": 1,"},{"k":"add","t":"      \"离\": 1,"},{"k":"add","t":"      \"万\": 1,"},{"k":"add","t":"      \"事\": 1,"},{"k":"add","t":"      \"俱\": 1,"},{"k":"add","t":"      \"备\": 1,"},{"k":"add","t":"      \"羽\": 1,"},{"k":"add","t":"      \"扇\": 1,"},{"k":"add","t":"      \"纶\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 3,"},{"k":"add","t":"    \"targetSec\": 367,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 8,"},{"k":"add","t":"    \"bossId\": \"B08\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 7,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A04\","},{"k":"add","t":"        \"x\": 654.3,"},{"k":"add","t":"        \"y\": 135.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.137,"},{"k":"add","t":"          0.353"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A07\","},{"k":"add","t":"        \"x\": 493.3,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.052,"},{"k":"add","t":"          0.542"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A08\","},{"k":"add","t":"        \"x\": 692,"},{"k":"add","t":"        \"y\": 293.6,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.163,"},{"k":"add","t":"          0.444"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A06\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.621"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A10\","},{"k":"add","t":"        \"x\": 540.2,"},{"k":"add","t":"        \"y\": 394.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.118,"},{"k":"add","t":"          0.556"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A13\","},{"k":"add","t":"        \"x\": 394.5,"},{"k":"add","t":"        \"y\": 542,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.34,"},{"k":"add","t":"          0.98"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 63352,"},{"k":"add","t":"    \"unlockGeneral\": \"G_SUNBIN\","},{"k":"add","t":"    \"baseHpPerMonster\": 110,"},{"k":"add","t":"    \"monsterSpeed\": 51,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.49,"},{"k":"add","t":"    \"bossHp\": 4053,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"会\","},{"k":"add","t":"      \"单\","},{"k":"add","t":"      \"扇\","},{"k":"add","t":"      \"纶\","},{"k":"add","t":"      \"淹\","},{"k":"add","t":"      \"羽\","},{"k":"add","t":"      \"刀\","},{"k":"add","t":"      \"巾\","},{"k":"add","t":"      \"赴\","},{"k":"add","t":"      \"英\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"ZYU02\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"雄\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"图\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"替\","},{"k":"add","t":"        \"从\","},{"k":"add","t":"        \"水\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"事\","},{"k":"add","t":"        \"导\","},{"k":"add","t":"        \"从\","},{"k":"add","t":"        \"势\","},{"k":"add","t":"        \"因\","},{"k":"add","t":"        \"利\","},{"k":"add","t":"        \"万\","},{"k":"add","t":"        \"围\","},{"k":"add","t":"        \"巾\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"从\","},{"k":"add","t":"        \"俱\","},{"k":"add","t":"        \"帼\","},{"k":"add","t":"        \"巾\","},{"k":"add","t":"        \"事\","},{"k":"add","t":"        \"穷\","},{"k":"add","t":"        \"因\","},{"k":"add","t":"        \"利\","},{"k":"add","t":"        \"备\","},{"k":"add","t":"        \"万\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"穷\","},{"k":"add","t":"        \"围\","},{"k":"add","t":"        \"园\","},{"k":"add","t":"        \"园\","},{"k":"add","t":"        \"义\","},{"k":"add","t":"        \"魏\","},{"k":"add","t":"        \"桃\","},{"k":"add","t":"        \"结\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"失\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY03\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"SB02\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"ZYU01\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY01\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\","},{"k":"add","t":"      \"JK01\","},{"k":"add","t":"      \"JK02\","},{"k":"add","t":"      \"JK03\","},{"k":"add","t":"      \"HML01\","},{"k":"add","t":"      \"HML02\","},{"k":"add","t":"      \"HML03\","},{"k":"add","t":"      \"ZYU01\","},{"k":"add","t":"      \"ZYU02\","},{"k":"add","t":"      \"ZYU03\","},{"k":"add","t":"      \"ZYU04\","},{"k":"add","t":"      \"SB01\","},{"k":"add","t":"      \"SB02\","},{"k":"add","t":"      \"SB03\","},{"k":"add","t":"      \"SB04\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 2,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 1,"},{"k":"add","t":"      \"重\": 1,"},{"k":"add","t":"      \"图\": 1,"},{"k":"add","t":"      \"穷\": 1,"},{"k":"add","t":"      \"匕\": 1,"},{"k":"add","t":"      \"见\": 1,"},{"k":"add","t":"      \"替\": 1,"},{"k":"add","t":"      \"父\": 1,"},{"k":"add","t":"      \"从\": 1,"},{"k":"add","t":"      \"巾\": 2,"},{"k":"add","t":"      \"帼\": 1,"},{"k":"add","t":"      \"英\": 1,"},{"k":"add","t":"      \"雄\": 1,"},{"k":"add","t":"      \"扑\": 1,"},{"k":"add","t":"      \"朔\": 1,"},{"k":"add","t":"      \"迷\": 1,"},{"k":"add","t":"      \"离\": 1,"},{"k":"add","t":"      \"万\": 1,"},{"k":"add","t":"      \"事\": 1,"},{"k":"add","t":"      \"俱\": 1,"},{"k":"add","t":"      \"备\": 1,"},{"k":"add","t":"      \"羽\": 1,"},{"k":"add","t":"      \"扇\": 1,"},{"k":"add","t":"      \"纶\": 1,"},{"k":"add","t":"      \"围\": 1,"},{"k":"add","t":"      \"魏\": 1,"},{"k":"add","t":"      \"救\": 1,"},{"k":"add","t":"      \"赵\": 1,"},{"k":"add","t":"      \"因\": 1,"},{"k":"add","t":"      \"势\": 1,"},{"k":"add","t":"      \"利\": 1,"},{"k":"add","t":"      \"导\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 3,"},{"k":"add","t":"    \"targetSec\": 370,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 9,"},{"k":"add","t":"    \"bossId\": \"B09\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 7,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A02\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.242"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A03\","},{"k":"add","t":"        \"x\": 493.3,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.052,"},{"k":"add","t":"          0.333"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A04\","},{"k":"add","t":"        \"x\": 654.3,"},{"k":"add","t":"        \"y\": 135.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.137,"},{"k":"add","t":"          0.353"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A06\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.621"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A09\","},{"k":"add","t":"        \"x\": 204.6,"},{"k":"add","t":"        \"y\": 386.7,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.712"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A13\","},{"k":"add","t":"        \"x\": 394.5,"},{"k":"add","t":"        \"y\": 542,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.34,"},{"k":"add","t":"          0.98"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 71271,"},{"k":"add","t":"    \"unlockGeneral\": \"G_LIANPO\","},{"k":"add","t":"    \"baseHpPerMonster\": 114,"},{"k":"add","t":"    \"monsterSpeed\": 53,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.49,"},{"k":"add","t":"    \"bossHp\": 4195,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"荆\","},{"k":"add","t":"      \"大\","},{"k":"add","t":"      \"失\","},{"k":"add","t":"      \"因\","},{"k":"add","t":"      \"势\","},{"k":"add","t":"      \"负\","},{"k":"add","t":"      \"导\","},{"k":"add","t":"      \"州\","},{"k":"add","t":"      \"利\","},{"k":"add","t":"      \"意\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"SB02\","},{"k":"add","t":"      \"GY05\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"离\","},{"k":"add","t":"        \"利\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"扑\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"荆\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"罪\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"请\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"英\","},{"k":"add","t":"        \"替\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"父\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"俱\","},{"k":"add","t":"        \"万\","},{"k":"add","t":"        \"从\","},{"k":"add","t":"        \"备\","},{"k":"add","t":"        \"朔\","},{"k":"add","t":"        \"离\","},{"k":"add","t":"        \"因\","},{"k":"add","t":"        \"迷\","},{"k":"add","t":"        \"事\","},{"k":"add","t":"        \"朔\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"请\","},{"k":"add","t":"        \"罪\","},{"k":"add","t":"        \"请\","},{"k":"add","t":"        \"忍\","},{"k":"add","t":"        \"离\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"大\","},{"k":"add","t":"        \"辱\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY04\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY03\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"ZYU01\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"LP01\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\","},{"k":"add","t":"      \"JK01\","},{"k":"add","t":"      \"JK02\","},{"k":"add","t":"      \"JK03\","},{"k":"add","t":"      \"HML01\","},{"k":"add","t":"      \"HML02\","},{"k":"add","t":"      \"HML03\","},{"k":"add","t":"      \"ZYU01\","},{"k":"add","t":"      \"ZYU02\","},{"k":"add","t":"      \"ZYU03\","},{"k":"add","t":"      \"ZYU04\","},{"k":"add","t":"      \"SB01\","},{"k":"add","t":"      \"SB02\","},{"k":"add","t":"      \"SB03\","},{"k":"add","t":"      \"SB04\","},{"k":"add","t":"      \"LP01\","},{"k":"add","t":"      \"LP02\","},{"k":"add","t":"      \"LP03\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 2,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 2,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 2,"},{"k":"add","t":"      \"重\": 1,"},{"k":"add","t":"      \"图\": 1,"},{"k":"add","t":"      \"穷\": 1,"},{"k":"add","t":"      \"匕\": 1,"},{"k":"add","t":"      \"见\": 1,"},{"k":"add","t":"      \"替\": 1,"},{"k":"add","t":"      \"父\": 1,"},{"k":"add","t":"      \"从\": 1,"},{"k":"add","t":"      \"巾\": 2,"},{"k":"add","t":"      \"帼\": 1,"},{"k":"add","t":"      \"英\": 1,"},{"k":"add","t":"      \"雄\": 1,"},{"k":"add","t":"      \"扑\": 1,"},{"k":"add","t":"      \"朔\": 1,"},{"k":"add","t":"      \"迷\": 1,"},{"k":"add","t":"      \"离\": 1,"},{"k":"add","t":"      \"万\": 1,"},{"k":"add","t":"      \"事\": 1,"},{"k":"add","t":"      \"俱\": 1,"},{"k":"add","t":"      \"备\": 1,"},{"k":"add","t":"      \"羽\": 1,"},{"k":"add","t":"      \"扇\": 1,"},{"k":"add","t":"      \"纶\": 1,"},{"k":"add","t":"      \"围\": 1,"},{"k":"add","t":"      \"魏\": 1,"},{"k":"add","t":"      \"救\": 1,"},{"k":"add","t":"      \"赵\": 1,"},{"k":"add","t":"      \"因\": 1,"}]}]}},{"path":".ui-preview-ZixITS/assets/resources/config/map-templates.json","status":"A","lines":{"added":["[","  {","    \"id\": \"S_MAIN\",","    \"name\": \"三横两竖 S 形主道\",","    \"points\": [","      { \"x\": 130, \"y\": 200 },","      { \"x\": 620, \"y\": 200 },","      { \"x\": 620, \"y\": 470 },","      { \"x\": 130, \"y\": 470 },","      { \"x\": 130, \"y\": 710 },","      { \"x\": 620, \"y\": 710 },","      { \"x\": 620, \"y\": 745 }","    ],","    \"cornerRadius\": 90,","    \"band\": { \"minY\": 110, \"maxY\": 780 }","  }","]"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"["},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"S_MAIN\","},{"k":"add","t":"    \"name\": \"三横两竖 S 形主道\","},{"k":"add","t":"    \"points\": ["},{"k":"add","t":"      { \"x\": 130, \"y\": 200 },"},{"k":"add","t":"      { \"x\": 620, \"y\": 200 },"},{"k":"add","t":"      { \"x\": 620, \"y\": 470 },"},{"k":"add","t":"      { \"x\": 130, \"y\": 470 },"},{"k":"add","t":"      { \"x\": 130, \"y\": 710 },"},{"k":"add","t":"      { \"x\": 620, \"y\": 710 },"},{"k":"add","t":"      { \"x\": 620, \"y\": 745 }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"cornerRadius\": 90,"},{"k":"add","t":"    \"band\": { \"minY\": 110, \"maxY\": 780 }"},{"k":"add","t":"  }"},{"k":"add","t":"]"}]}]}},{"path":".ui-preview-ZixITS/assets/resources/config/ui-tokens.json","status":"A","lines":{"added":["{","  \"version\": \"2.2.0\",","  \"color\": {","    \"brand\": {","      \"red\": \"#C8322B\",","      \"redDark\": \"#A82620\",","      \"blue\": \"#2C4A6E\",","      \"blueLight\": \"#3D6291\",","      \"gold\": \"#C9A227\",","      \"goldBright\": \"#E0BE55\",","      \"green\": \"#2F7047\",","      \"greenBright\": \"#3E8E5A\"","    },","    \"surface\": {","      \"cream\": \"#F5EFE0\",","      \"paper\": \"#FFFCF2\",","      \"field\": \"#EFE7CE\",","      \"fieldSky\": \"#E8F0F2\",","      \"fieldGrass\": \"#E2EBD8\",","      \"hand\": \"#E7DCC0\",","      \"tileArea\": \"#EDE4CB\",","      \"road\": \"#E6DCC0\",","      \"roadEdge\": \"#CBBE9A\"","    },","    \"text\": {","      \"ink\": \"#2B2B2B\",","      \"muted\": \"#635C48\",","      \"onRed\": \"#FFFFFF\",","      \"onBlue\": \"#FFFFFF\",","      \"onGold\": \"#3A2C00\",","      \"hp\": \"#FF8A80\"","    },","    \"tier\": [\"#9DB4C4\", \"#6FA98A\", \"#D0A93E\", \"#D0752E\", \"#C8322B\"],","    \"accent\": {","      \"sky\": \"#8FB8D8\",","      \"meadow\": \"#A8C68A\",","      \"earth\": \"#B08E5E\",","      \"plum\": \"#7A5C8C\",","      \"coral\": \"#E08A6B\",","      \"lily\": \"#F0D98C\"","    },","    \"camp\": {","      \"canvas\": \"#C9B08A\",","      \"wood\": \"#7A5C3A\",","      \"shadow\": \"#9C875F\"","    }","  },","  \"font\": {","    \"family\": \"'PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif\",","    \"familyKai\": \"'STKaiti','KaiTi','楷体',serif\",","    \"size\": {","      \"xs\": 20,","      \"sm\": 24,","      \"md\": 28,","      \"lg\": 32,","      \"xl\": 40,","      \"2xl\": 48,","      \"3xl\": 60,","      \"tile\": 92","    }","  },","  \"spacing\": [4, 8, 12, 16, 24, 32, 48],","  \"radius\": { \"sm\": 6, \"md\": 10, \"lg\": 16 },","  \"shadow\": {","    \"card\": \"0 2px 0 #CBBE9A\",","    \"panel\": \"0 8px 24px rgba(0,0,0,.35)\"","  },","  \"motion\": {","    \"tileFlyMs\": 150,","    \"hitFlashMs\": 100,","    \"meaningCardMs\": 800,","    \"panelPopMs\": 300,","    \"mergeRingMs\": 400,","    \"mergePickMs\": 300,","    \"breathMs\": 800,","    \"baseHitMs\": 200,","    \"bossEntranceMs\": 2000,","    \"recycleFadeMs\": 240,","    \"easingStandard\": \"ease-out\",","    \"easingBounce\": \"cubic-bezier(.34,1.56,.64,1)\"","  },","  \"hotzone\": { \"min\": 88 },","  \"layout\": {","    \"design\": { \"width\": 750, \"height\": 1334 },","    \"safe\": { \"top\": 68, \"bottom\": 52, \"horizontal\": 24 },","    \"zones\": {","      \"hud\": { \"y\": 68, \"h\": 84 },","      \"field\": { \"y\": 152, \"h\": 642 },","      \"hand\": { \"y\": 794, \"h\": 104 },","      \"puzzle\": { \"y\": 898, \"h\": 64 },","      \"tiles\": { \"y\": 962, \"h\": 320 }","    },","    \"tile\": { \"cols\": 6, \"rows\": 3, \"w\": 104, \"h\": 96, \"gapX\": 10, \"gapY\": 8, \"padX\": 12, \"padY\": 7 },","    \"handCard\": { \"w\": 84, \"h\": 92, \"gap\": 4, \"hitW\": 88, \"hitH\": 88 },","    \"puzzleCell\": { \"w\": 88, \"h\": 72, \"hitW\": 88, \"hitH\": 88 },","    \"base\": { \"w\": 160, \"h\": 100, \"anchorRelativeToField\": { \"xRatio\": 0.88, \"yRatio\": 0.91 } }","  },","  \"zindex\": { \"decor\": 5, \"road\": 10, \"slot\": 20, \"camp\": 28, \"hero\": 30, \"fx\": 40, \"overlay\": 50 },","  \"a11y\": {","    \"verifiedPairs\": [","      { \"fg\": \"text.ink\", \"bg\": \"surface.cream\", \"ratio\": 12.34 },","      { \"fg\": \"text.muted\", \"bg\": \"surface.cream\", \"ratio\": 5.8 },","      { \"fg\": \"text.muted\", \"bg\": \"surface.tileArea\", \"ratio\": 5.25 },","      { \"fg\": \"text.muted\", \"bg\": \"surface.hand\", \"ratio\": 4.88 },","      { \"fg\": \"text.onRed\", \"bg\": \"brand.red\", \"ratio\": 5.32 },","      { \"fg\": \"text.onBlue\", \"bg\": \"brand.blue\", \"ratio\": 9.08 },","      { \"fg\": \"brand.goldBright\", \"bg\": \"brand.blue\", \"ratio\": 5.05 },","      { \"fg\": \"brand.green\", \"bg\": \"surface.cream\", \"ratio\": 5.19 }","    ]","  }","}"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"{"},{"k":"add","t":"  \"version\": \"2.2.0\","},{"k":"add","t":"  \"color\": {"},{"k":"add","t":"    \"brand\": {"},{"k":"add","t":"      \"red\": \"#C8322B\","},{"k":"add","t":"      \"redDark\": \"#A82620\","},{"k":"add","t":"      \"blue\": \"#2C4A6E\","},{"k":"add","t":"      \"blueLight\": \"#3D6291\","},{"k":"add","t":"      \"gold\": \"#C9A227\","},{"k":"add","t":"      \"goldBright\": \"#E0BE55\","},{"k":"add","t":"      \"green\": \"#2F7047\","},{"k":"add","t":"      \"greenBright\": \"#3E8E5A\""},{"k":"add","t":"    },"},{"k":"add","t":"    \"surface\": {"},{"k":"add","t":"      \"cream\": \"#F5EFE0\","},{"k":"add","t":"      \"paper\": \"#FFFCF2\","},{"k":"add","t":"      \"field\": \"#EFE7CE\","},{"k":"add","t":"      \"fieldSky\": \"#E8F0F2\","},{"k":"add","t":"      \"fieldGrass\": \"#E2EBD8\","},{"k":"add","t":"      \"hand\": \"#E7DCC0\","},{"k":"add","t":"      \"tileArea\": \"#EDE4CB\","},{"k":"add","t":"      \"road\": \"#E6DCC0\","},{"k":"add","t":"      \"roadEdge\": \"#CBBE9A\""},{"k":"add","t":"    },"},{"k":"add","t":"    \"text\": {"},{"k":"add","t":"      \"ink\": \"#2B2B2B\","},{"k":"add","t":"      \"muted\": \"#635C48\","},{"k":"add","t":"      \"onRed\": \"#FFFFFF\","},{"k":"add","t":"      \"onBlue\": \"#FFFFFF\","},{"k":"add","t":"      \"onGold\": \"#3A2C00\","},{"k":"add","t":"      \"hp\": \"#FF8A80\""},{"k":"add","t":"    },"},{"k":"add","t":"    \"tier\": [\"#9DB4C4\", \"#6FA98A\", \"#D0A93E\", \"#D0752E\", \"#C8322B\"],"},{"k":"add","t":"    \"accent\": {"},{"k":"add","t":"      \"sky\": \"#8FB8D8\","},{"k":"add","t":"      \"meadow\": \"#A8C68A\","},{"k":"add","t":"      \"earth\": \"#B08E5E\","},{"k":"add","t":"      \"plum\": \"#7A5C8C\","},{"k":"add","t":"      \"coral\": \"#E08A6B\","},{"k":"add","t":"      \"lily\": \"#F0D98C\""},{"k":"add","t":"    },"},{"k":"add","t":"    \"camp\": {"},{"k":"add","t":"      \"canvas\": \"#C9B08A\","},{"k":"add","t":"      \"wood\": \"#7A5C3A\","},{"k":"add","t":"      \"shadow\": \"#9C875F\""},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  \"font\": {"},{"k":"add","t":"    \"family\": \"'PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif\","},{"k":"add","t":"    \"familyKai\": \"'STKaiti','KaiTi','楷体',serif\","},{"k":"add","t":"    \"size\": {"},{"k":"add","t":"      \"xs\": 20,"},{"k":"add","t":"      \"sm\": 24,"},{"k":"add","t":"      \"md\": 28,"},{"k":"add","t":"      \"lg\": 32,"},{"k":"add","t":"      \"xl\": 40,"},{"k":"add","t":"      \"2xl\": 48,"},{"k":"add","t":"      \"3xl\": 60,"},{"k":"add","t":"      \"tile\": 92"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  \"spacing\": [4, 8, 12, 16, 24, 32, 48],"},{"k":"add","t":"  \"radius\": { \"sm\": 6, \"md\": 10, \"lg\": 16 },"},{"k":"add","t":"  \"shadow\": {"},{"k":"add","t":"    \"card\": \"0 2px 0 #CBBE9A\","},{"k":"add","t":"    \"panel\": \"0 8px 24px rgba(0,0,0,.35)\""},{"k":"add","t":"  },"},{"k":"add","t":"  \"motion\": {"},{"k":"add","t":"    \"tileFlyMs\": 150,"},{"k":"add","t":"    \"hitFlashMs\": 100,"},{"k":"add","t":"    \"meaningCardMs\": 800,"},{"k":"add","t":"    \"panelPopMs\": 300,"},{"k":"add","t":"    \"mergeRingMs\": 400,"},{"k":"add","t":"    \"mergePickMs\": 300,"},{"k":"add","t":"    \"breathMs\": 800,"},{"k":"add","t":"    \"baseHitMs\": 200,"},{"k":"add","t":"    \"bossEntranceMs\": 2000,"},{"k":"add","t":"    \"recycleFadeMs\": 240,"},{"k":"add","t":"    \"easingStandard\": \"ease-out\","},{"k":"add","t":"    \"easingBounce\": \"cubic-bezier(.34,1.56,.64,1)\""},{"k":"add","t":"  },"},{"k":"add","t":"  \"hotzone\": { \"min\": 88 },"},{"k":"add","t":"  \"layout\": {"},{"k":"add","t":"    \"design\": { \"width\": 750, \"height\": 1334 },"},{"k":"add","t":"    \"safe\": { \"top\": 68, \"bottom\": 52, \"horizontal\": 24 },"},{"k":"add","t":"    \"zones\": {"},{"k":"add","t":"      \"hud\": { \"y\": 68, \"h\": 84 },"},{"k":"add","t":"      \"field\": { \"y\": 152, \"h\": 642 },"},{"k":"add","t":"      \"hand\": { \"y\": 794, \"h\": 104 },"},{"k":"add","t":"      \"puzzle\": { \"y\": 898, \"h\": 64 },"},{"k":"add","t":"      \"tiles\": { \"y\": 962, \"h\": 320 }"},{"k":"add","t":"    },"},{"k":"add","t":"    \"tile\": { \"cols\": 6, \"rows\": 3, \"w\": 104, \"h\": 96, \"gapX\": 10, \"gapY\": 8, \"padX\": 12, \"padY\": 7 },"},{"k":"add","t":"    \"handCard\": { \"w\": 84, \"h\": 92, \"gap\": 4, \"hitW\": 88, \"hitH\": 88 },"},{"k":"add","t":"    \"puzzleCell\": { \"w\": 88, \"h\": 72, \"hitW\": 88, \"hitH\": 88 },"},{"k":"add","t":"    \"base\": { \"w\": 160, \"h\": 100, \"anchorRelativeToField\": { \"xRatio\": 0.88, \"yRatio\": 0.91 } }"},{"k":"add","t":"  },"},{"k":"add","t":"  \"zindex\": { \"decor\": 5, \"road\": 10, \"slot\": 20, \"camp\": 28, \"hero\": 30, \"fx\": 40, \"overlay\": 50 },"},{"k":"add","t":"  \"a11y\": {"},{"k":"add","t":"    \"verifiedPairs\": ["},{"k":"add","t":"      { \"fg\": \"text.ink\", \"bg\": \"surface.cream\", \"ratio\": 12.34 },"},{"k":"add","t":"      { \"fg\": \"text.muted\", \"bg\": \"surface.cream\", \"ratio\": 5.8 },"},{"k":"add","t":"      { \"fg\": \"text.muted\", \"bg\": \"surface.tileArea\", \"ratio\": 5.25 },"},{"k":"add","t":"      { \"fg\": \"text.muted\", \"bg\": \"surface.hand\", \"ratio\": 4.88 },"},{"k":"add","t":"      { \"fg\": \"text.onRed\", \"bg\": \"brand.red\", \"ratio\": 5.32 },"},{"k":"add","t":"      { \"fg\": \"text.onBlue\", \"bg\": \"brand.blue\", \"ratio\": 9.08 },"},{"k":"add","t":"      { \"fg\": \"brand.goldBright\", \"bg\": \"brand.blue\", \"ratio\": 5.05 },"},{"k":"add","t":"      { \"fg\": \"brand.green\", \"bg\": \"surface.cream\", \"ratio\": 5.19 }"},{"k":"add","t":"    ]"},{"k":"add","t":"  }"},{"k":"add","t":"}"}]}]}},{"path":".ui-preview-ZixITS/assets/resources/config/units.json","status":"A","lines":{"added":["{","  \"smallUnits\": [","    { \"id\": \"S01\", \"name\": \"斥候\", \"hpMul\": 0.75, \"speedMul\": 1.33, \"art\": \"unit_s01\", \"scale\": 1.0 },","    { \"id\": \"S02\", \"name\": \"弓手\", \"hpMul\": 0.88, \"speedMul\": 1.14, \"art\": \"unit_s02\", \"scale\": 1.0 },","    { \"id\": \"S03\", \"name\": \"枪兵\", \"hpMul\": 1.0, \"speedMul\": 1.0, \"art\": \"unit_s03\", \"scale\": 1.0 },","    { \"id\": \"S04\", \"name\": \"盾兵\", \"hpMul\": 1.15, \"speedMul\": 0.87, \"art\": \"unit_s04\", \"scale\": 1.0 },","    { \"id\": \"S05\", \"name\": \"重甲兵\", \"hpMul\": 1.3, \"speedMul\": 0.77, \"art\": \"unit_s05\", \"scale\": 1.0 }","  ],","  \"eliteUnits\": [","    { \"id\": \"E01\", \"name\": \"山贼头目\", \"hpMul\": 2.4, \"speedMul\": 1.06, \"art\": \"unit_e01\", \"scale\": 1.3 },","    { \"id\": \"E02\", \"name\": \"骠骑校尉\", \"hpMul\": 2.7, \"speedMul\": 0.94, \"art\": \"unit_e02\", \"scale\": 1.3 },","    { \"id\": \"E03\", \"name\": \"披甲将军\", \"hpMul\": 3.0, \"speedMul\": 0.85, \"art\": \"unit_e03\", \"scale\": 1.3 },","    { \"id\": \"E04\", \"name\": \"玄甲统领\", \"hpMul\": 3.3, \"speedMul\": 0.77, \"art\": \"unit_e04\", \"scale\": 1.3 },","    { \"id\": \"E05\", \"name\": \"铁甲巨兽\", \"hpMul\": 3.6, \"speedMul\": 0.71, \"art\": \"unit_e05\", \"scale\": 1.8 }","  ],","  \"wavePlan\": [","    { \"group\": \"A\", \"from\": 1, \"to\": 4, \"smallId\": \"S01\", \"eliteId\": \"E01\" },","    { \"group\": \"B\", \"from\": 5, \"to\": 8, \"smallId\": \"S02\", \"eliteId\": \"E02\" },","    { \"group\": \"C\", \"from\": 9, \"to\": 12, \"smallId\": \"S03\", \"eliteId\": \"E03\" },","    { \"group\": \"D\", \"from\": 13, \"to\": 16, \"smallId\": \"S04\", \"eliteId\": \"E04\" },","    { \"group\": \"E\", \"from\": 17, \"to\": 20, \"smallId\": \"S05\", \"eliteId\": \"E05\" }","  ]","}"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"{"},{"k":"add","t":"  \"smallUnits\": ["},{"k":"add","t":"    { \"id\": \"S01\", \"name\": \"斥候\", \"hpMul\": 0.75, \"speedMul\": 1.33, \"art\": \"unit_s01\", \"scale\": 1.0 },"},{"k":"add","t":"    { \"id\": \"S02\", \"name\": \"弓手\", \"hpMul\": 0.88, \"speedMul\": 1.14, \"art\": \"unit_s02\", \"scale\": 1.0 },"},{"k":"add","t":"    { \"id\": \"S03\", \"name\": \"枪兵\", \"hpMul\": 1.0, \"speedMul\": 1.0, \"art\": \"unit_s03\", \"scale\": 1.0 },"},{"k":"add","t":"    { \"id\": \"S04\", \"name\": \"盾兵\", \"hpMul\": 1.15, \"speedMul\": 0.87, \"art\": \"unit_s04\", \"scale\": 1.0 },"},{"k":"add","t":"    { \"id\": \"S05\", \"name\": \"重甲兵\", \"hpMul\": 1.3, \"speedMul\": 0.77, \"art\": \"unit_s05\", \"scale\": 1.0 }"},{"k":"add","t":"  ],"},{"k":"add","t":"  \"eliteUnits\": ["},{"k":"add","t":"    { \"id\": \"E01\", \"name\": \"山贼头目\", \"hpMul\": 2.4, \"speedMul\": 1.06, \"art\": \"unit_e01\", \"scale\": 1.3 },"},{"k":"add","t":"    { \"id\": \"E02\", \"name\": \"骠骑校尉\", \"hpMul\": 2.7, \"speedMul\": 0.94, \"art\": \"unit_e02\", \"scale\": 1.3 },"},{"k":"add","t":"    { \"id\": \"E03\", \"name\": \"披甲将军\", \"hpMul\": 3.0, \"speedMul\": 0.85, \"art\": \"unit_e03\", \"scale\": 1.3 },"},{"k":"add","t":"    { \"id\": \"E04\", \"name\": \"玄甲统领\", \"hpMul\": 3.3, \"speedMul\": 0.77, \"art\": \"unit_e04\", \"scale\": 1.3 },"},{"k":"add","t":"    { \"id\": \"E05\", \"name\": \"铁甲巨兽\", \"hpMul\": 3.6, \"speedMul\": 0.71, \"art\": \"unit_e05\", \"scale\": 1.8 }"},{"k":"add","t":"  ],"},{"k":"add","t":"  \"wavePlan\": ["},{"k":"add","t":"    { \"group\": \"A\", \"from\": 1, \"to\": 4, \"smallId\": \"S01\", \"eliteId\": \"E01\" },"},{"k":"add","t":"    { \"group\": \"B\", \"from\": 5, \"to\": 8, \"smallId\": \"S02\", \"eliteId\": \"E02\" },"},{"k":"add","t":"    { \"group\": \"C\", \"from\": 9, \"to\": 12, \"smallId\": \"S03\", \"eliteId\": \"E03\" },"},{"k":"add","t":"    { \"group\": \"D\", \"from\": 13, \"to\": 16, \"smallId\": \"S04\", \"eliteId\": \"E04\" },"},{"k":"add","t":"    { \"group\": \"E\", \"from\": 17, \"to\": 20, \"smallId\": \"S05\", \"eliteId\": \"E05\" }"},{"k":"add","t":"  ]"},{"k":"add","t":"}"}]}]}},{"path":".ui-preview-ZixITS/assets/resources/ui/rules.json","status":"A","lines":{"added":["{","  \"fixedStep\": 0.016666666666666666,","  \"maxFrameDelta\": 0.1,","  \"visibilityGraceSeconds\": 0.1,","  \"slowRecoverySeconds\": 0.3,","  \"meaningSeconds\": 0.8,","  \"tileFlySeconds\": 0.15,","  \"toastSeconds\": 2.4,","  \"mergePickDefaultMs\": 300,","  \"discardLongPressMs\": 600,","  \"speedUnlockLevel\": 1,","  \"speeds\": [1, 2],","  \"stages\": [","    { \"name\": \"初出茅庐\", \"subtitle\": \"提笔成词，落字为兵\", \"from\": 1, \"to\": 4 },","    { \"name\": \"群英荟萃\", \"subtitle\": \"集结群英，巧布阵局\", \"from\": 5, \"to\": 12 },","    { \"name\": \"运筹帷幄\", \"subtitle\": \"胸有成竹，谋定而动\", \"from\": 13, \"to\": 24 },","    { \"name\": \"一战成名\", \"subtitle\": \"以文会友，守住最后一程\", \"from\": 25, \"to\": 30 }","  ]","}"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"{"},{"k":"add","t":"  \"fixedStep\": 0.016666666666666666,"},{"k":"add","t":"  \"maxFrameDelta\": 0.1,"},{"k":"add","t":"  \"visibilityGraceSeconds\": 0.1,"},{"k":"add","t":"  \"slowRecoverySeconds\": 0.3,"},{"k":"add","t":"  \"meaningSeconds\": 0.8,"},{"k":"add","t":"  \"tileFlySeconds\": 0.15,"},{"k":"add","t":"  \"toastSeconds\": 2.4,"},{"k":"add","t":"  \"mergePickDefaultMs\": 300,"},{"k":"add","t":"  \"discardLongPressMs\": 600,"},{"k":"add","t":"  \"speedUnlockLevel\": 1,"},{"k":"add","t":"  \"speeds\": [1, 2],"},{"k":"add","t":"  \"stages\": ["},{"k":"add","t":"    { \"name\": \"初出茅庐\", \"subtitle\": \"提笔成词，落字为兵\", \"from\": 1, \"to\": 4 },"},{"k":"add","t":"    { \"name\": \"群英荟萃\", \"subtitle\": \"集结群英，巧布阵局\", \"from\": 5, \"to\": 12 },"},{"k":"add","t":"    { \"name\": \"运筹帷幄\", \"subtitle\": \"胸有成竹，谋定而动\", \"from\": 13, \"to\": 24 },"},{"k":"add","t":"    { \"name\": \"一战成名\", \"subtitle\": \"以文会友，守住最后一程\", \"from\": 25, \"to\": 30 }"},{"k":"add","t":"  ]"},{"k":"add","t":"}"}]}]}}],"tests":[],"api":[],"docs":[],"productDocs":[],"entryFields":[]}],"config":[{"path":".ui-preview-ZixITS/assets/resources/config/balance.json","status":"A","added":["{","  \"baseHp\": 10,","  \"stamina\": {","    \"max\": 20,","    \"init\": 20,","    \"recoverSeconds\": 480,","    \"costPerLevel\": 2","  },","  \"starAtk\": {","    \"2\": 40,","    \"3\": 60,","    \"4\": 80,","    \"5\": 100","  },","  \"starCrit\": {","    \"2\": 0.04,","    \"3\": 0.05,","    \"4\": 0.05,","    \"5\": 0.06","  },","  \"starAtkSpeed\": {","    \"2\": 1.22,","    \"3\": 1.2,","    \"4\": 1.15,","    \"5\": 1.1","  },","  \"starRangeCharge\": {","    \"2\": 260,","    \"3\": 265,","    \"4\": 270,","    \"5\": 280","  },","  \"starRangeSpell\": {","    \"2\": 300,","    \"3\": 305,","    \"4\": 310,","    \"5\": 320","  },","  \"critDamage\": 1.5,","  \"monster\": {","    \"bossSpeedMul\": 0.6","  },","  \"levelUp\": {","    \"maxLevel\": 3,","    \"lv1to2\": {","      \"atkMul\": 1.4,","      \"critAdd\": 0.2,","      \"speedMul\": 1.15","    },","    \"lv2to3\": {","      \"atkMul\": 1.6,","      \"critAdd\": 0.3,","      \"speedMul\": 1.2","    },","    \"critCap\": 0.75","  },","  \"waves\": {","    \"count\": 20,","    \"batchWaves\": [","      4,","      8,","      12,","      16","    ],","    \"waveDropWaves\": [","      1,","      2,","      3,","      5,","      6,","      7,","      9,","      10,","      11,","      13,","      14,","      15,","      17,","      18,","      19","    ],","    \"clearGapSec\": 2.5,","    \"forceGapSec\": 60,","    \"spawnIntervalBaseSec\": 0.55,","    \"spawnIntervalPerLevel\": -0.008,","    \"spawnIntervalMinSec\": 0.32,","    \"finalWaveSpawnMul\": 0.7,","    \"preRefillSpawnMul\": 1.15","  },","  \"refill\": {","    \"everyNWaves\": 4,","    \"charCount\": 10,","    \"pauseSec\": 8","  },","  \"prep\": {","    \"countdownSec\": 3","  },","  \"drop\": {","    \"normalRate\": 0,","    \"waveDropCount\": 1,","    \"slotCapacity\": 18,","    \"guidedBias\": 0.6,","    \"overflowDropPrev\": 2,","    \"guidedMaxMissing\": 3,","    \"starWeight\": {","      \"starMax\": 2,","      \"starMaxMinus1\": 1,","      \"lower\": 0.5","    }","  },","  \"puzzleSlowMotion\": 0.4,","  \"handLimit\": 8,","  \"combo\": {","    \"streakToReward\": 3,","    \"rewardLevel\": 2","  },","  \"boss\": {","    \"entranceSec\": 2,","    \"siegeBudgetSec\": 40,","    \"siegeSlowOnLowHp\": false,","    \"windupSec\": 0.5,","    \"skillGapSec\": 2,","    \"steal\": {","      \"count\": 2,","      \"intervalSec\": 8","    },","    \"hex\": {","      \"durationSec\": 3,","      \"intervalSec\": 10","    },","    \"summon\": {","      \"count\": 2,","      \"intervalSec\": 9","    },","    \"shield\": {","      \"reduce\": 0.4,","      \"durationSec\": 3,","      \"cdSec\": 12","    }","  },","  \"stars\": {","    \"hpForTwoStars\": 5,","    \"timeRatio\": 0.85","  },","  \"ad\": {","    \"generalUpgradePerLevel\": 2,","    \"rerollPerLevel\": 2,","    \"revivePerLevel\": 1,","    \"reviveBaseHp\": 5","  },","  \"monsterCurve\": {","    \"baseHp\": 88.5,","    \"growth\": 1.032","  },","  \"bossCurve\": {","    \"refBaseHp\": 215,","    \"refGrowth\": 1.011,","    \"growth\": 1.022","  }","}"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"{"},{"k":"add","t":"  \"baseHp\": 10,"},{"k":"add","t":"  \"stamina\": {"},{"k":"add","t":"    \"max\": 20,"},{"k":"add","t":"    \"init\": 20,"},{"k":"add","t":"    \"recoverSeconds\": 480,"},{"k":"add","t":"    \"costPerLevel\": 2"},{"k":"add","t":"  },"},{"k":"add","t":"  \"starAtk\": {"},{"k":"add","t":"    \"2\": 40,"},{"k":"add","t":"    \"3\": 60,"},{"k":"add","t":"    \"4\": 80,"},{"k":"add","t":"    \"5\": 100"},{"k":"add","t":"  },"},{"k":"add","t":"  \"starCrit\": {"},{"k":"add","t":"    \"2\": 0.04,"},{"k":"add","t":"    \"3\": 0.05,"},{"k":"add","t":"    \"4\": 0.05,"},{"k":"add","t":"    \"5\": 0.06"},{"k":"add","t":"  },"},{"k":"add","t":"  \"starAtkSpeed\": {"},{"k":"add","t":"    \"2\": 1.22,"},{"k":"add","t":"    \"3\": 1.2,"},{"k":"add","t":"    \"4\": 1.15,"},{"k":"add","t":"    \"5\": 1.1"},{"k":"add","t":"  },"},{"k":"add","t":"  \"starRangeCharge\": {"},{"k":"add","t":"    \"2\": 260,"},{"k":"add","t":"    \"3\": 265,"},{"k":"add","t":"    \"4\": 270,"},{"k":"add","t":"    \"5\": 280"},{"k":"add","t":"  },"},{"k":"add","t":"  \"starRangeSpell\": {"},{"k":"add","t":"    \"2\": 300,"},{"k":"add","t":"    \"3\": 305,"},{"k":"add","t":"    \"4\": 310,"},{"k":"add","t":"    \"5\": 320"},{"k":"add","t":"  },"},{"k":"add","t":"  \"critDamage\": 1.5,"},{"k":"add","t":"  \"monster\": {"},{"k":"add","t":"    \"bossSpeedMul\": 0.6"},{"k":"add","t":"  },"},{"k":"add","t":"  \"levelUp\": {"},{"k":"add","t":"    \"maxLevel\": 3,"},{"k":"add","t":"    \"lv1to2\": {"},{"k":"add","t":"      \"atkMul\": 1.4,"},{"k":"add","t":"      \"critAdd\": 0.2,"},{"k":"add","t":"      \"speedMul\": 1.15"},{"k":"add","t":"    },"},{"k":"add","t":"    \"lv2to3\": {"},{"k":"add","t":"      \"atkMul\": 1.6,"},{"k":"add","t":"      \"critAdd\": 0.3,"},{"k":"add","t":"      \"speedMul\": 1.2"},{"k":"add","t":"    },"},{"k":"add","t":"    \"critCap\": 0.75"},{"k":"add","t":"  },"},{"k":"add","t":"  \"waves\": {"},{"k":"add","t":"    \"count\": 20,"},{"k":"add","t":"    \"batchWaves\": ["},{"k":"add","t":"      4,"},{"k":"add","t":"      8,"},{"k":"add","t":"      12,"},{"k":"add","t":"      16"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"waveDropWaves\": ["},{"k":"add","t":"      1,"},{"k":"add","t":"      2,"},{"k":"add","t":"      3,"},{"k":"add","t":"      5,"},{"k":"add","t":"      6,"},{"k":"add","t":"      7,"},{"k":"add","t":"      9,"},{"k":"add","t":"      10,"},{"k":"add","t":"      11,"},{"k":"add","t":"      13,"},{"k":"add","t":"      14,"},{"k":"add","t":"      15,"},{"k":"add","t":"      17,"},{"k":"add","t":"      18,"},{"k":"add","t":"      19"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"clearGapSec\": 2.5,"},{"k":"add","t":"    \"forceGapSec\": 60,"},{"k":"add","t":"    \"spawnIntervalBaseSec\": 0.55,"},{"k":"add","t":"    \"spawnIntervalPerLevel\": -0.008,"},{"k":"add","t":"    \"spawnIntervalMinSec\": 0.32,"},{"k":"add","t":"    \"finalWaveSpawnMul\": 0.7,"},{"k":"add","t":"    \"preRefillSpawnMul\": 1.15"},{"k":"add","t":"  },"},{"k":"add","t":"  \"refill\": {"},{"k":"add","t":"    \"everyNWaves\": 4,"},{"k":"add","t":"    \"charCount\": 10,"},{"k":"add","t":"    \"pauseSec\": 8"},{"k":"add","t":"  },"},{"k":"add","t":"  \"prep\": {"},{"k":"add","t":"    \"countdownSec\": 3"},{"k":"add","t":"  },"},{"k":"add","t":"  \"drop\": {"},{"k":"add","t":"    \"normalRate\": 0,"},{"k":"add","t":"    \"waveDropCount\": 1,"},{"k":"add","t":"    \"slotCapacity\": 18,"},{"k":"add","t":"    \"guidedBias\": 0.6,"},{"k":"add","t":"    \"overflowDropPrev\": 2,"},{"k":"add","t":"    \"guidedMaxMissing\": 3,"},{"k":"add","t":"    \"starWeight\": {"},{"k":"add","t":"      \"starMax\": 2,"},{"k":"add","t":"      \"starMaxMinus1\": 1,"},{"k":"add","t":"      \"lower\": 0.5"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  \"puzzleSlowMotion\": 0.4,"},{"k":"add","t":"  \"handLimit\": 8,"},{"k":"add","t":"  \"combo\": {"},{"k":"add","t":"    \"streakToReward\": 3,"},{"k":"add","t":"    \"rewardLevel\": 2"},{"k":"add","t":"  },"},{"k":"add","t":"  \"boss\": {"},{"k":"add","t":"    \"entranceSec\": 2,"},{"k":"add","t":"    \"siegeBudgetSec\": 40,"},{"k":"add","t":"    \"siegeSlowOnLowHp\": false,"},{"k":"add","t":"    \"windupSec\": 0.5,"},{"k":"add","t":"    \"skillGapSec\": 2,"},{"k":"add","t":"    \"steal\": {"},{"k":"add","t":"      \"count\": 2,"},{"k":"add","t":"      \"intervalSec\": 8"},{"k":"add","t":"    },"},{"k":"add","t":"    \"hex\": {"},{"k":"add","t":"      \"durationSec\": 3,"},{"k":"add","t":"      \"intervalSec\": 10"},{"k":"add","t":"    },"},{"k":"add","t":"    \"summon\": {"},{"k":"add","t":"      \"count\": 2,"},{"k":"add","t":"      \"intervalSec\": 9"},{"k":"add","t":"    },"},{"k":"add","t":"    \"shield\": {"},{"k":"add","t":"      \"reduce\": 0.4,"},{"k":"add","t":"      \"durationSec\": 3,"},{"k":"add","t":"      \"cdSec\": 12"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  \"stars\": {"},{"k":"add","t":"    \"hpForTwoStars\": 5,"},{"k":"add","t":"    \"timeRatio\": 0.85"},{"k":"add","t":"  },"},{"k":"add","t":"  \"ad\": {"},{"k":"add","t":"    \"generalUpgradePerLevel\": 2,"},{"k":"add","t":"    \"rerollPerLevel\": 2,"},{"k":"add","t":"    \"revivePerLevel\": 1,"},{"k":"add","t":"    \"reviveBaseHp\": 5"},{"k":"add","t":"  },"},{"k":"add","t":"  \"monsterCurve\": {"},{"k":"add","t":"    \"baseHp\": 88.5,"},{"k":"add","t":"    \"growth\": 1.032"},{"k":"add","t":"  },"},{"k":"add","t":"  \"bossCurve\": {"},{"k":"add","t":"    \"refBaseHp\": 215,"},{"k":"add","t":"    \"refGrowth\": 1.011,"},{"k":"add","t":"    \"growth\": 1.022"},{"k":"add","t":"  }"},{"k":"add","t":"}"}]}]},{"path":".ui-preview-ZixITS/assets/resources/config/bosses.json","status":"A","added":["[","  {","    \"id\": \"B01\",","    \"level\": 1,","    \"name\": \"卫懿公\",","    \"dynasty\": \"春秋·卫\",","    \"tier\": 1,","    \"idiom\": \"玩物丧志\",","    \"idiomMeaning\": \"沉迷于所喜爱的事物，因而消磨掉志气。\",","    \"fact\": \"爱鹤成癖，封鹤为大夫，狄人来攻时无人愿战。\",","    \"skills\": [","      \"none\"","    ],","    \"hpMul\": 14,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_01\"","  },","  {","    \"id\": \"B02\",","    \"level\": 2,","    \"name\": \"晋灵公\",","    \"dynasty\": \"春秋·晋\",","    \"tier\": 1,","    \"idiom\": \"暴虐无道\",","    \"idiomMeaning\": \"行为凶残暴虐，行事不合正道。\",","    \"fact\": \"台上弹人取乐，因小事便重罚侍从。\",","    \"skills\": [","      \"none\"","    ],","    \"hpMul\": 14,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_02\"","  },","  {","    \"id\": \"B03\",","    \"level\": 3,","    \"name\": \"陈后主\",","    \"dynasty\": \"南朝·陈\",","    \"tier\": 1,","    \"idiom\": \"玉树后庭花\",","    \"idiomMeaning\": \"泛指靡丽的歌曲，常用来比喻亡国之音。\",","    \"fact\": \"沉溺诗酒，隋军兵临城下仍在歌舞。\",","    \"skills\": [","      \"none\"","    ],","    \"hpMul\": 14,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_03\"","  },","  {","    \"id\": \"B04\",","    \"level\": 4,","    \"name\": \"汉灵帝\",","    \"dynasty\": \"东汉\",","    \"tier\": 1,","    \"idiom\": \"卖官鬻爵\",","    \"idiomMeaning\": \"出卖官职爵位，靠官位聚敛钱财。\",","    \"fact\": \"公开标价卖官，三公九卿皆可买。\",","    \"skills\": [","      \"none\"","    ],","    \"hpMul\": 14,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_04\"","  },","  {","    \"id\": \"B05\",","    \"level\": 5,","    \"name\": \"晋惠帝\",","    \"dynasty\": \"西晋\",","    \"tier\": 1,","    \"idiom\": \"何不食肉糜\",","    \"idiomMeaning\": \"比喻对世事毫无了解，只提不切实际的空办法。\",","    \"fact\": \"天下饥荒，问「为何不吃肉粥」。\",","    \"skills\": [","      \"none\"","    ],","    \"hpMul\": 14,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_05\"","  },","  {","    \"id\": \"B06\",","    \"level\": 6,","    \"name\": \"宋徽宗\",","    \"dynasty\": \"北宋\",","    \"tier\": 1,","    \"idiom\": \"花石纲\",","    \"idiomMeaning\": \"指为搜刮奇花异石而设立的运输编队，代指扰民虐政。\",","    \"fact\": \"搜刮奇石花木，致靖康之耻。\",","    \"skills\": [","      \"none\"","    ],","    \"hpMul\": 14,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_06\"","  },","  {","    \"id\": \"B07\",","    \"level\": 7,","    \"name\": \"李林甫\",","    \"dynasty\": \"唐\",","    \"tier\": 2,","    \"idiom\": \"口蜜腹剑\",","    \"idiomMeaning\": \"嘴上说得好听，心里却暗藏害人的主意。\",","    \"fact\": \"表面和善，暗中构陷，人称「口有蜜，腹有剑」。\",","    \"skills\": [","      \"steal\"","    ],","    \"hpMul\": 15,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_07\"","  },","  {","    \"id\": \"B08\",","    \"level\": 8,","    \"name\": \"杨国忠\",","    \"dynasty\": \"唐\",","    \"tier\": 2,","    \"idiom\": \"炙手可热\",","    \"idiomMeaning\": \"手一挨近就发烫，形容权势大、气焰盛。\",","    \"fact\": \"仗杨贵妃之势专权，安史之乱的导火索之一。\",","    \"skills\": [","      \"steal\"","    ],","    \"hpMul\": 15,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_08\"","  },","  {","    \"id\": \"B09\",","    \"level\": 9,","    \"name\": \"蔡京\",","    \"dynasty\": \"北宋\",","    \"tier\": 2,","    \"idiom\": \"六贼之首\",","    \"idiomMeaning\": \"北宋末年被定为祸国「六贼」的头一名。\",","    \"fact\": \"列为「六贼」之首，贪墨误国。\",","    \"skills\": [","      \"steal\"","    ],","    \"hpMul\": 15,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_09\"","  },","  {","    \"id\": \"B10\",","    \"level\": 10,","    \"name\": \"童贯\",","    \"dynasty\": \"北宋\",","    \"tier\": 2,","    \"idiom\": \"六贼之一\",","    \"idiomMeaning\": \"位列北宋末年祸国「六贼」之中。\",","    \"fact\": \"宦官掌兵二十年，虚报战功。\",","    \"skills\": [","      \"steal\"","    ],","    \"hpMul\": 15,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_10\"","  },","  {","    \"id\": \"B11\",","    \"level\": 11,","    \"name\": \"贾似道\",","    \"dynasty\": \"南宋\",","    \"tier\": 2,","    \"idiom\": \"粉饰太平\",","    \"idiomMeaning\": \"把黑暗混乱的局面装点成太平景象。\",","    \"fact\": \"人称「蟋蟀宰相」，瞒报军情。\",","    \"skills\": [","      \"steal\"","    ],","    \"hpMul\": 15,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_11\"","  },","  {","    \"id\": \"B12\",","    \"level\": 12,","    \"name\": \"和珅\",","    \"dynasty\": \"清\",","    \"tier\": 2,","    \"idiom\": \"贪得无厌\",","    \"idiomMeaning\": \"贪心永远没有满足的时候。\",","    \"fact\": \"抄家所得抵朝廷十余年岁入。\",","    \"skills\": [","      \"steal\"","    ],","    \"hpMul\": 15,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_12\"","  },","  {","    \"id\": \"B13\",","    \"level\": 13,","    \"name\": \"张让\",","    \"dynasty\": \"东汉\",","    \"tier\": 3,","    \"idiom\": \"十常侍乱政\",","    \"idiomMeaning\": \"东汉末年十名宦官把持朝政、祸乱朝纲。\",","    \"fact\": \"宦官集团把持朝政，引发黄巾之乱。\",","    \"skills\": [","      \"hex\"","    ],","    \"hpMul\": 16,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_13\"","  },","  {","    \"id\": \"B14\",","    \"level\": 14,","    \"name\": \"黄皓\",","    \"dynasty\": \"蜀汉\",","    \"tier\": 3,","    \"idiom\": \"乐不思蜀\",","    \"idiomMeaning\": \"快乐得不再想念故国，指安于享乐而忘本。\",","    \"fact\": \"蒙蔽后主，排挤姜维。\",","    \"skills\": [","      \"hex\"","    ],","    \"hpMul\": 16,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_14\"","  },","  {","    \"id\": \"B15\",","    \"level\": 15,","    \"name\": \"刘瑾\",","    \"dynasty\": \"明\",","    \"tier\": 3,","    \"idiom\": \"立皇帝\",","    \"idiomMeaning\": \"被讽为立在皇帝身边的「皇帝」，极言其专权。\",","    \"fact\": \"人称「立皇帝」，专权敛财。\",","    \"skills\": [","      \"hex\"","    ],","    \"hpMul\": 16,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_15\"","  },","  {","    \"id\": \"B16\",","    \"level\": 16,","    \"name\": \"王振\",","    \"dynasty\": \"明\",","    \"tier\": 3,","    \"idiom\": \"土木堡之变\",","    \"idiomMeaning\": \"明军在土木堡全军覆没的著名事变。\",","    \"fact\": \"怂恿英宗亲征，致全军覆没。\",","    \"skills\": [","      \"hex\"","    ],","    \"hpMul\": 16,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_16\"","  },","  {","    \"id\": \"B17\",","    \"level\": 17,","    \"name\": \"严嵩\",","    \"dynasty\": \"明\",","    \"tier\": 3,","    \"idiom\": \"一手遮天\",","    \"idiomMeaning\": \"一只手把天都遮住，形容仗势弄权、蒙蔽众人。\",","    \"fact\": \"父子把持朝政二十年，陷害忠良。\",","    \"skills\": [","      \"hex\"","    ],","    \"hpMul\": 16,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_17\"","  },","  {","    \"id\": \"B18\",","    \"level\": 18,","    \"name\": \"魏忠贤\",","    \"dynasty\": \"明\",","    \"tier\": 3,","    \"idiom\": \"九千岁\",","    \"idiomMeaning\": \"僭用仅次于皇帝的尊号，讽其权势熏天。\",","    \"fact\": \"阉党遍天下，生祠遍州县。\",","    \"skills\": [","      \"hex\"","    ],","    \"hpMul\": 16,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_18\"","  },","  {","    \"id\": \"B19\",","    \"level\": 19,","    \"name\": \"高俅\",","    \"dynasty\": \"北宋\",","    \"tier\": 4,","    \"idiom\": \"逼上梁山\",","    \"idiomMeaning\": \"比喻被逼到走投无路，只好起来反抗。\",","    \"fact\": \"恃宠营私，逼得林冲等人家破人亡。\",","    \"skills\": [","      \"summon\"","    ],","    \"hpMul\": 17,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_19\"","  },","  {","    \"id\": \"B20\",","    \"level\": 20,","    \"name\": \"秦桧\",","    \"dynasty\": \"南宋\",","    \"tier\": 4,","    \"idiom\": \"莫须有\",","    \"idiomMeaning\": \"「也许有吧」，指凭空捏造罪名诬陷好人。\",","    \"fact\": \"以「莫须有」三字害岳飞。\",","    \"skills\": [","      \"summon\"","    ],","    \"hpMul\": 17,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_20\"","  },","  {","    \"id\": \"B21\",","    \"level\": 21,","    \"name\": \"安禄山\",","    \"dynasty\": \"唐\",","    \"tier\": 4,","    \"idiom\": \"安史之乱\",","    \"idiomMeaning\": \"安禄山、史思明发动的叛乱，使唐朝由盛转衰。\",","    \"fact\": \"起兵叛乱八年，唐由盛转衰。\",","    \"skills\": [","      \"summon\"","    ],","    \"hpMul\": 17,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_21\"","  },","  {","    \"id\": \"B22\",","    \"level\": 22,","    \"name\": \"梁冀\",","    \"dynasty\": \"东汉\",","    \"tier\": 4,","    \"idiom\": \"飞扬跋扈\",","    \"idiomMeaning\": \"骄横放肆，目中无人。\",","    \"fact\": \"挟持朝政，接连废立，专权近二十年。\",","    \"skills\": [","      \"summon\"","    ],","    \"hpMul\": 17,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_22\"","  },","  {","    \"id\": \"B23\",","    \"level\": 23,","    \"name\": \"周厉王\",","    \"dynasty\": \"西周\",","    \"tier\": 4,","    \"idiom\": \"道路以目\",","    \"idiomMeaning\": \"百姓敢怒不敢言，路上相遇只敢用眼神示意。\",","    \"fact\": \"禁止议论，百姓路上以目示意。\",","    \"skills\": [","      \"summon\"","    ],","    \"hpMul\": 17,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_23\"","  },","  {","    \"id\": \"B24\",","    \"level\": 24,","    \"name\": \"朱温\",","    \"dynasty\": \"唐末\",","    \"tier\": 4,","    \"idiom\": \"篡唐自立\",","    \"idiomMeaning\": \"篡夺唐朝政权，自己取而代之称帝。\",","    \"fact\": \"夺权篡位，残害朝臣。\",","    \"skills\": [","      \"summon\"","    ],","    \"hpMul\": 17,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_24\"","  },","  {","    \"id\": \"B25\",","    \"level\": 25,","    \"name\": \"来俊臣\",","    \"dynasty\": \"唐\",","    \"tier\": 5,","    \"idiom\": \"请君入瓮\",","    \"idiomMeaning\": \"拿某人整治别人的办法，反过来整治他自己。\",","    \"fact\": \"罗织罪名，编成《罗织经》，令百官噤声。\",","    \"skills\": [","      \"shield\",","      \"steal\"","    ],","    \"hpMul\": 18,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_25\"","  },","  {","    \"id\": \"B26\",","    \"level\": 26,","    \"name\": \"隋炀帝\",","    \"dynasty\": \"隋\",","    \"tier\": 5,","    \"idiom\": \"罄竹难书\",","    \"idiomMeaning\": \"罪行多得把竹子用完也写不完。\",","    \"fact\": \"滥用民力，三征高句丽，天下皆反。\",","    \"skills\": [","      \"shield\",","      \"summon\"","    ],","    \"hpMul\": 18,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_26\"","  },","  {","    \"id\": \"B27\",","    \"level\": 27,","    \"name\": \"赵高\",","    \"dynasty\": \"秦\",","    \"tier\": 5,","    \"idiom\": \"指鹿为马\",","    \"idiomMeaning\": \"故意颠倒黑白，混淆是非。\",","    \"fact\": \"沙丘之变篡权，指鹿为马清除异己。\",","    \"skills\": [","      \"shield\",","      \"hex\"","    ],","    \"hpMul\": 18,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_27\"","  },","  {","    \"id\": \"B28\",","    \"level\": 28,","    \"name\": \"董卓\",","    \"dynasty\": \"东汉\",","    \"tier\": 5,","    \"idiom\": \"倒行逆施\",","    \"idiomMeaning\": \"做事违背常理正道，倒着干。\",","    \"fact\": \"废立天子，焚洛阳，迁都长安。\",","    \"skills\": [","      \"shield\",","      \"summon\"","    ],","    \"hpMul\": 18,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_28\"","  },","  {","    \"id\": \"B29\",","    \"level\": 29,","    \"name\": \"夏桀\",","    \"dynasty\": \"夏\",","    \"tier\": 5,","    \"idiom\": \"荒淫无度\",","    \"idiomMeaning\": \"贪恋酒色、放纵糜乱，毫无节制。\",","    \"fact\": \"穷奢极欲，民怨沸腾，百姓宁与之同亡。\",","    \"skills\": [","      \"shield\",","      \"steal\"","    ],","    \"hpMul\": 18,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_29\"","  },","  {","    \"id\": \"B30\",","    \"level\": 30,","    \"name\": \"商纣王\",","    \"dynasty\": \"商\",","    \"tier\": 5,","    \"idiom\": \"酒池肉林\",","    \"idiomMeaning\": \"形容穷奢极欲、荒淫无度的生活。\",","    \"fact\": \"拒谏饰非，滥用刑罚，终至众叛亲离。\",","    \"skills\": [","      \"shield\",","      \"hex\"","    ],","    \"hpMul\": 18,","    \"speedMul\": 0.6,","    \"baseHpPerSec\": 0.25,","    \"art\": \"boss_30\"","  }","]"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"["},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B01\","},{"k":"add","t":"    \"level\": 1,"},{"k":"add","t":"    \"name\": \"卫懿公\","},{"k":"add","t":"    \"dynasty\": \"春秋·卫\","},{"k":"add","t":"    \"tier\": 1,"},{"k":"add","t":"    \"idiom\": \"玩物丧志\","},{"k":"add","t":"    \"idiomMeaning\": \"沉迷于所喜爱的事物，因而消磨掉志气。\","},{"k":"add","t":"    \"fact\": \"爱鹤成癖，封鹤为大夫，狄人来攻时无人愿战。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"none\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 14,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_01\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B02\","},{"k":"add","t":"    \"level\": 2,"},{"k":"add","t":"    \"name\": \"晋灵公\","},{"k":"add","t":"    \"dynasty\": \"春秋·晋\","},{"k":"add","t":"    \"tier\": 1,"},{"k":"add","t":"    \"idiom\": \"暴虐无道\","},{"k":"add","t":"    \"idiomMeaning\": \"行为凶残暴虐，行事不合正道。\","},{"k":"add","t":"    \"fact\": \"台上弹人取乐，因小事便重罚侍从。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"none\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 14,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_02\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B03\","},{"k":"add","t":"    \"level\": 3,"},{"k":"add","t":"    \"name\": \"陈后主\","},{"k":"add","t":"    \"dynasty\": \"南朝·陈\","},{"k":"add","t":"    \"tier\": 1,"},{"k":"add","t":"    \"idiom\": \"玉树后庭花\","},{"k":"add","t":"    \"idiomMeaning\": \"泛指靡丽的歌曲，常用来比喻亡国之音。\","},{"k":"add","t":"    \"fact\": \"沉溺诗酒，隋军兵临城下仍在歌舞。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"none\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 14,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_03\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B04\","},{"k":"add","t":"    \"level\": 4,"},{"k":"add","t":"    \"name\": \"汉灵帝\","},{"k":"add","t":"    \"dynasty\": \"东汉\","},{"k":"add","t":"    \"tier\": 1,"},{"k":"add","t":"    \"idiom\": \"卖官鬻爵\","},{"k":"add","t":"    \"idiomMeaning\": \"出卖官职爵位，靠官位聚敛钱财。\","},{"k":"add","t":"    \"fact\": \"公开标价卖官，三公九卿皆可买。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"none\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 14,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_04\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B05\","},{"k":"add","t":"    \"level\": 5,"},{"k":"add","t":"    \"name\": \"晋惠帝\","},{"k":"add","t":"    \"dynasty\": \"西晋\","},{"k":"add","t":"    \"tier\": 1,"},{"k":"add","t":"    \"idiom\": \"何不食肉糜\","},{"k":"add","t":"    \"idiomMeaning\": \"比喻对世事毫无了解，只提不切实际的空办法。\","},{"k":"add","t":"    \"fact\": \"天下饥荒，问「为何不吃肉粥」。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"none\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 14,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_05\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B06\","},{"k":"add","t":"    \"level\": 6,"},{"k":"add","t":"    \"name\": \"宋徽宗\","},{"k":"add","t":"    \"dynasty\": \"北宋\","},{"k":"add","t":"    \"tier\": 1,"},{"k":"add","t":"    \"idiom\": \"花石纲\","},{"k":"add","t":"    \"idiomMeaning\": \"指为搜刮奇花异石而设立的运输编队，代指扰民虐政。\","},{"k":"add","t":"    \"fact\": \"搜刮奇石花木，致靖康之耻。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"none\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 14,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_06\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B07\","},{"k":"add","t":"    \"level\": 7,"},{"k":"add","t":"    \"name\": \"李林甫\","},{"k":"add","t":"    \"dynasty\": \"唐\","},{"k":"add","t":"    \"tier\": 2,"},{"k":"add","t":"    \"idiom\": \"口蜜腹剑\","},{"k":"add","t":"    \"idiomMeaning\": \"嘴上说得好听，心里却暗藏害人的主意。\","},{"k":"add","t":"    \"fact\": \"表面和善，暗中构陷，人称「口有蜜，腹有剑」。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 15,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_07\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B08\","},{"k":"add","t":"    \"level\": 8,"},{"k":"add","t":"    \"name\": \"杨国忠\","},{"k":"add","t":"    \"dynasty\": \"唐\","},{"k":"add","t":"    \"tier\": 2,"},{"k":"add","t":"    \"idiom\": \"炙手可热\","},{"k":"add","t":"    \"idiomMeaning\": \"手一挨近就发烫，形容权势大、气焰盛。\","},{"k":"add","t":"    \"fact\": \"仗杨贵妃之势专权，安史之乱的导火索之一。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 15,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_08\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B09\","},{"k":"add","t":"    \"level\": 9,"},{"k":"add","t":"    \"name\": \"蔡京\","},{"k":"add","t":"    \"dynasty\": \"北宋\","},{"k":"add","t":"    \"tier\": 2,"},{"k":"add","t":"    \"idiom\": \"六贼之首\","},{"k":"add","t":"    \"idiomMeaning\": \"北宋末年被定为祸国「六贼」的头一名。\","},{"k":"add","t":"    \"fact\": \"列为「六贼」之首，贪墨误国。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 15,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_09\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B10\","},{"k":"add","t":"    \"level\": 10,"},{"k":"add","t":"    \"name\": \"童贯\","},{"k":"add","t":"    \"dynasty\": \"北宋\","},{"k":"add","t":"    \"tier\": 2,"},{"k":"add","t":"    \"idiom\": \"六贼之一\","},{"k":"add","t":"    \"idiomMeaning\": \"位列北宋末年祸国「六贼」之中。\","},{"k":"add","t":"    \"fact\": \"宦官掌兵二十年，虚报战功。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 15,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_10\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B11\","},{"k":"add","t":"    \"level\": 11,"},{"k":"add","t":"    \"name\": \"贾似道\","},{"k":"add","t":"    \"dynasty\": \"南宋\","},{"k":"add","t":"    \"tier\": 2,"},{"k":"add","t":"    \"idiom\": \"粉饰太平\","},{"k":"add","t":"    \"idiomMeaning\": \"把黑暗混乱的局面装点成太平景象。\","},{"k":"add","t":"    \"fact\": \"人称「蟋蟀宰相」，瞒报军情。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 15,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_11\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B12\","},{"k":"add","t":"    \"level\": 12,"},{"k":"add","t":"    \"name\": \"和珅\","},{"k":"add","t":"    \"dynasty\": \"清\","},{"k":"add","t":"    \"tier\": 2,"},{"k":"add","t":"    \"idiom\": \"贪得无厌\","},{"k":"add","t":"    \"idiomMeaning\": \"贪心永远没有满足的时候。\","},{"k":"add","t":"    \"fact\": \"抄家所得抵朝廷十余年岁入。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 15,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_12\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B13\","},{"k":"add","t":"    \"level\": 13,"},{"k":"add","t":"    \"name\": \"张让\","},{"k":"add","t":"    \"dynasty\": \"东汉\","},{"k":"add","t":"    \"tier\": 3,"},{"k":"add","t":"    \"idiom\": \"十常侍乱政\","},{"k":"add","t":"    \"idiomMeaning\": \"东汉末年十名宦官把持朝政、祸乱朝纲。\","},{"k":"add","t":"    \"fact\": \"宦官集团把持朝政，引发黄巾之乱。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 16,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_13\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B14\","},{"k":"add","t":"    \"level\": 14,"},{"k":"add","t":"    \"name\": \"黄皓\","},{"k":"add","t":"    \"dynasty\": \"蜀汉\","},{"k":"add","t":"    \"tier\": 3,"},{"k":"add","t":"    \"idiom\": \"乐不思蜀\","},{"k":"add","t":"    \"idiomMeaning\": \"快乐得不再想念故国，指安于享乐而忘本。\","},{"k":"add","t":"    \"fact\": \"蒙蔽后主，排挤姜维。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 16,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_14\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B15\","},{"k":"add","t":"    \"level\": 15,"},{"k":"add","t":"    \"name\": \"刘瑾\","},{"k":"add","t":"    \"dynasty\": \"明\","},{"k":"add","t":"    \"tier\": 3,"},{"k":"add","t":"    \"idiom\": \"立皇帝\","},{"k":"add","t":"    \"idiomMeaning\": \"被讽为立在皇帝身边的「皇帝」，极言其专权。\","},{"k":"add","t":"    \"fact\": \"人称「立皇帝」，专权敛财。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 16,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_15\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B16\","},{"k":"add","t":"    \"level\": 16,"},{"k":"add","t":"    \"name\": \"王振\","},{"k":"add","t":"    \"dynasty\": \"明\","},{"k":"add","t":"    \"tier\": 3,"},{"k":"add","t":"    \"idiom\": \"土木堡之变\","},{"k":"add","t":"    \"idiomMeaning\": \"明军在土木堡全军覆没的著名事变。\","},{"k":"add","t":"    \"fact\": \"怂恿英宗亲征，致全军覆没。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 16,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_16\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B17\","},{"k":"add","t":"    \"level\": 17,"},{"k":"add","t":"    \"name\": \"严嵩\","},{"k":"add","t":"    \"dynasty\": \"明\","},{"k":"add","t":"    \"tier\": 3,"},{"k":"add","t":"    \"idiom\": \"一手遮天\","},{"k":"add","t":"    \"idiomMeaning\": \"一只手把天都遮住，形容仗势弄权、蒙蔽众人。\","},{"k":"add","t":"    \"fact\": \"父子把持朝政二十年，陷害忠良。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 16,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_17\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B18\","},{"k":"add","t":"    \"level\": 18,"},{"k":"add","t":"    \"name\": \"魏忠贤\","},{"k":"add","t":"    \"dynasty\": \"明\","},{"k":"add","t":"    \"tier\": 3,"},{"k":"add","t":"    \"idiom\": \"九千岁\","},{"k":"add","t":"    \"idiomMeaning\": \"僭用仅次于皇帝的尊号，讽其权势熏天。\","},{"k":"add","t":"    \"fact\": \"阉党遍天下，生祠遍州县。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 16,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_18\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B19\","},{"k":"add","t":"    \"level\": 19,"},{"k":"add","t":"    \"name\": \"高俅\","},{"k":"add","t":"    \"dynasty\": \"北宋\","},{"k":"add","t":"    \"tier\": 4,"},{"k":"add","t":"    \"idiom\": \"逼上梁山\","},{"k":"add","t":"    \"idiomMeaning\": \"比喻被逼到走投无路，只好起来反抗。\","},{"k":"add","t":"    \"fact\": \"恃宠营私，逼得林冲等人家破人亡。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 17,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_19\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B20\","},{"k":"add","t":"    \"level\": 20,"},{"k":"add","t":"    \"name\": \"秦桧\","},{"k":"add","t":"    \"dynasty\": \"南宋\","},{"k":"add","t":"    \"tier\": 4,"},{"k":"add","t":"    \"idiom\": \"莫须有\","},{"k":"add","t":"    \"idiomMeaning\": \"「也许有吧」，指凭空捏造罪名诬陷好人。\","},{"k":"add","t":"    \"fact\": \"以「莫须有」三字害岳飞。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 17,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_20\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B21\","},{"k":"add","t":"    \"level\": 21,"},{"k":"add","t":"    \"name\": \"安禄山\","},{"k":"add","t":"    \"dynasty\": \"唐\","},{"k":"add","t":"    \"tier\": 4,"},{"k":"add","t":"    \"idiom\": \"安史之乱\","},{"k":"add","t":"    \"idiomMeaning\": \"安禄山、史思明发动的叛乱，使唐朝由盛转衰。\","},{"k":"add","t":"    \"fact\": \"起兵叛乱八年，唐由盛转衰。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 17,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_21\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B22\","},{"k":"add","t":"    \"level\": 22,"},{"k":"add","t":"    \"name\": \"梁冀\","},{"k":"add","t":"    \"dynasty\": \"东汉\","},{"k":"add","t":"    \"tier\": 4,"},{"k":"add","t":"    \"idiom\": \"飞扬跋扈\","},{"k":"add","t":"    \"idiomMeaning\": \"骄横放肆，目中无人。\","},{"k":"add","t":"    \"fact\": \"挟持朝政，接连废立，专权近二十年。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 17,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_22\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B23\","},{"k":"add","t":"    \"level\": 23,"},{"k":"add","t":"    \"name\": \"周厉王\","},{"k":"add","t":"    \"dynasty\": \"西周\","},{"k":"add","t":"    \"tier\": 4,"},{"k":"add","t":"    \"idiom\": \"道路以目\","},{"k":"add","t":"    \"idiomMeaning\": \"百姓敢怒不敢言，路上相遇只敢用眼神示意。\","},{"k":"add","t":"    \"fact\": \"禁止议论，百姓路上以目示意。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 17,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_23\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B24\","},{"k":"add","t":"    \"level\": 24,"},{"k":"add","t":"    \"name\": \"朱温\","},{"k":"add","t":"    \"dynasty\": \"唐末\","},{"k":"add","t":"    \"tier\": 4,"},{"k":"add","t":"    \"idiom\": \"篡唐自立\","},{"k":"add","t":"    \"idiomMeaning\": \"篡夺唐朝政权，自己取而代之称帝。\","},{"k":"add","t":"    \"fact\": \"夺权篡位，残害朝臣。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 17,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_24\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B25\","},{"k":"add","t":"    \"level\": 25,"},{"k":"add","t":"    \"name\": \"来俊臣\","},{"k":"add","t":"    \"dynasty\": \"唐\","},{"k":"add","t":"    \"tier\": 5,"},{"k":"add","t":"    \"idiom\": \"请君入瓮\","},{"k":"add","t":"    \"idiomMeaning\": \"拿某人整治别人的办法，反过来整治他自己。\","},{"k":"add","t":"    \"fact\": \"罗织罪名，编成《罗织经》，令百官噤声。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"shield\","},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 18,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_25\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B26\","},{"k":"add","t":"    \"level\": 26,"},{"k":"add","t":"    \"name\": \"隋炀帝\","},{"k":"add","t":"    \"dynasty\": \"隋\","},{"k":"add","t":"    \"tier\": 5,"},{"k":"add","t":"    \"idiom\": \"罄竹难书\","},{"k":"add","t":"    \"idiomMeaning\": \"罪行多得把竹子用完也写不完。\","},{"k":"add","t":"    \"fact\": \"滥用民力，三征高句丽，天下皆反。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"shield\","},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 18,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_26\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B27\","},{"k":"add","t":"    \"level\": 27,"},{"k":"add","t":"    \"name\": \"赵高\","},{"k":"add","t":"    \"dynasty\": \"秦\","},{"k":"add","t":"    \"tier\": 5,"},{"k":"add","t":"    \"idiom\": \"指鹿为马\","},{"k":"add","t":"    \"idiomMeaning\": \"故意颠倒黑白，混淆是非。\","},{"k":"add","t":"    \"fact\": \"沙丘之变篡权，指鹿为马清除异己。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"shield\","},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 18,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_27\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B28\","},{"k":"add","t":"    \"level\": 28,"},{"k":"add","t":"    \"name\": \"董卓\","},{"k":"add","t":"    \"dynasty\": \"东汉\","},{"k":"add","t":"    \"tier\": 5,"},{"k":"add","t":"    \"idiom\": \"倒行逆施\","},{"k":"add","t":"    \"idiomMeaning\": \"做事违背常理正道，倒着干。\","},{"k":"add","t":"    \"fact\": \"废立天子，焚洛阳，迁都长安。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"shield\","},{"k":"add","t":"      \"summon\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 18,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_28\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B29\","},{"k":"add","t":"    \"level\": 29,"},{"k":"add","t":"    \"name\": \"夏桀\","},{"k":"add","t":"    \"dynasty\": \"夏\","},{"k":"add","t":"    \"tier\": 5,"},{"k":"add","t":"    \"idiom\": \"荒淫无度\","},{"k":"add","t":"    \"idiomMeaning\": \"贪恋酒色、放纵糜乱，毫无节制。\","},{"k":"add","t":"    \"fact\": \"穷奢极欲，民怨沸腾，百姓宁与之同亡。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"shield\","},{"k":"add","t":"      \"steal\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 18,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_29\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"B30\","},{"k":"add","t":"    \"level\": 30,"},{"k":"add","t":"    \"name\": \"商纣王\","},{"k":"add","t":"    \"dynasty\": \"商\","},{"k":"add","t":"    \"tier\": 5,"},{"k":"add","t":"    \"idiom\": \"酒池肉林\","},{"k":"add","t":"    \"idiomMeaning\": \"形容穷奢极欲、荒淫无度的生活。\","},{"k":"add","t":"    \"fact\": \"拒谏饰非，滥用刑罚，终至众叛亲离。\","},{"k":"add","t":"    \"skills\": ["},{"k":"add","t":"      \"shield\","},{"k":"add","t":"      \"hex\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"hpMul\": 18,"},{"k":"add","t":"    \"speedMul\": 0.6,"},{"k":"add","t":"    \"baseHpPerSec\": 0.25,"},{"k":"add","t":"    \"art\": \"boss_30\""},{"k":"add","t":"  }"},{"k":"add","t":"]"}]}]},{"path":".ui-preview-ZixITS/assets/resources/config/generals.json","status":"A","added":["[","  {","    \"id\": \"G_GUANYU\",","    \"name\": \"关羽\",","    \"star\": 5,","    \"starMode\": \"dynamic\",","    \"starCurve\": [","      { \"fromLevel\": 1, \"star\": 2 },","      { \"fromLevel\": 6, \"star\": 3 },","      { \"fromLevel\": 16, \"star\": 4 },","      { \"fromLevel\": 23, \"star\": 5 }","    ],","    \"baseAtkByStar\": { \"2\": 40, \"3\": 60, \"4\": 80, \"5\": 100 },","    \"rangeByStar\": { \"2\": 260, \"3\": 265, \"4\": 270, \"5\": 280 },","    \"camp\": \"三国\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 1,","    \"baseAtk\": 40,","    \"baseCritRate\": 0.04,","    \"baseAtkSpeed\": 1.22,","    \"range\": 260,","    \"projectileType\": \"melee\",","    \"desc\": \"武圣关公，第 1 关即随主公出征，星级随战局成长。\"","  },","  {","    \"id\": \"G_LUXUN\",","    \"name\": \"陆逊\",","    \"star\": 2,","    \"camp\": \"三国\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 2,","    \"baseAtk\": 40,","    \"baseCritRate\": 0.04,","    \"baseAtkSpeed\": 1.22,","    \"range\": 300,","    \"projectileType\": \"spell\",","    \"desc\": \"东吴儒将，书生拜将，一把火烧出夷陵名局。\"","  },","  {","    \"id\": \"G_JINGKE\",","    \"name\": \"荆轲\",","    \"star\": 2,","    \"camp\": \"战国\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 4,","    \"baseAtk\": 40,","    \"baseCritRate\": 0.04,","    \"baseAtkSpeed\": 1.22,","    \"range\": 260,","    \"projectileType\": \"melee\",","    \"desc\": \"易水悲歌的刺客，风萧萧兮壮士一去。\"","  },","  {","    \"id\": \"G_HUAMULAN\",","    \"name\": \"花木兰\",","    \"star\": 2,","    \"camp\": \"北魏\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 5,","    \"baseAtk\": 40,","    \"baseCritRate\": 0.04,","    \"baseAtkSpeed\": 1.22,","    \"range\": 260,","    \"projectileType\": \"melee\",","    \"desc\": \"替父从军的巾帼英雄，《木兰诗》传唱千年。\"","  },","  {","    \"id\": \"G_ZHOUYU\",","    \"name\": \"周瑜\",","    \"star\": 3,","    \"camp\": \"三国\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 6,","    \"baseAtk\": 60,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.20,","    \"range\": 305,","    \"projectileType\": \"spell\",","    \"desc\": \"火烧赤壁，谈笑间樯橹灰飞烟灭。\"","  },","  {","    \"id\": \"G_SUNBIN\",","    \"name\": \"孙膑\",","    \"star\": 3,","    \"camp\": \"战国\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 8,","    \"baseAtk\": 60,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.20,","    \"range\": 305,","    \"projectileType\": \"spell\",","    \"desc\": \"围魏救赵的兵法大家，著有《孙膑兵法》。\"","  },","  {","    \"id\": \"G_LIANPO\",","    \"name\": \"廉颇\",","    \"star\": 3,","    \"camp\": \"战国\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 9,","    \"baseAtk\": 60,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.20,","    \"range\": 265,","    \"projectileType\": \"melee\",","    \"desc\": \"负荆请罪的老将，将相和的佳话主角。\"","  },","  {","    \"id\": \"G_HUANGZHONG\",","    \"name\": \"黄忠\",","    \"star\": 3,","    \"camp\": \"三国\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 10,","    \"baseAtk\": 60,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.20,","    \"range\": 265,","    \"projectileType\": \"melee\",","    \"desc\": \"宝刀未老的老将，定军山一战成名。\"","  },","  {","    \"id\": \"G_LVMENG\",","    \"name\": \"吕蒙\",","    \"star\": 3,","    \"camp\": \"三国\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 11,","    \"baseAtk\": 60,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.20,","    \"range\": 305,","    \"projectileType\": \"spell\",","    \"desc\": \"士别三日刮目相看，吴下阿蒙的逆袭名将。\"","  },","  {","    \"id\": \"G_HUOQUBING\",","    \"name\": \"霍去病\",","    \"star\": 3,","    \"camp\": \"西汉\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 12,","    \"baseAtk\": 60,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.20,","    \"range\": 265,","    \"projectileType\": \"melee\",","    \"desc\": \"封狼居胥的少年冠军侯，饮马瀚海。\"","  },","  {","    \"id\": \"G_WUZIXU\",","    \"name\": \"伍子胥\",","    \"star\": 3,","    \"camp\": \"春秋\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 13,","    \"baseAtk\": 60,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.20,","    \"range\": 305,","    \"projectileType\": \"spell\",","    \"desc\": \"过昭关一夜白头的复仇者，助吴称霸。\"","  },","  {","    \"id\": \"G_YUEFEI\",","    \"name\": \"岳飞\",","    \"star\": 4,","    \"camp\": \"南宋\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 16,","    \"baseAtk\": 80,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.15,","    \"range\": 310,","    \"projectileType\": \"spell\",","    \"desc\": \"精忠报国的民族英雄，直捣黄龙的岳家军统帅。\"","  },","  {","    \"id\": \"G_ZHAOYUN\",","    \"name\": \"赵云\",","    \"star\": 4,","    \"camp\": \"三国\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 17,","    \"baseAtk\": 80,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.15,","    \"range\": 270,","    \"projectileType\": \"melee\",","    \"desc\": \"长坂坡单骑救主，一身是胆的常山赵子龙。\"","  },","  {","    \"id\": \"G_ZHANGFEI\",","    \"name\": \"张飞\",","    \"star\": 4,","    \"camp\": \"三国\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 18,","    \"baseAtk\": 80,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.15,","    \"range\": 270,","    \"projectileType\": \"melee\",","    \"desc\": \"据水断桥喝退曹军，粗中有细的万人敌。\"","  },","  {","    \"id\": \"G_LVBU\",","    \"name\": \"吕布\",","    \"star\": 4,","    \"camp\": \"三国\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 19,","    \"baseAtk\": 80,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.15,","    \"range\": 270,","    \"projectileType\": \"melee\",","    \"desc\": \"辕门射戟的飞将，人中吕布马中赤兔。\"","  },","  {","    \"id\": \"G_CAOCAO\",","    \"name\": \"曹操\",","    \"star\": 4,","    \"camp\": \"三国\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 20,","    \"baseAtk\": 80,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.15,","    \"range\": 310,","    \"projectileType\": \"spell\",","    \"desc\": \"横槊赋诗的枭雄，唯才是举的乱世雄主。\"","  },","  {","    \"id\": \"G_HANXIN\",","    \"name\": \"韩信\",","    \"star\": 4,","    \"camp\": \"楚汉\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 21,","    \"baseAtk\": 80,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.15,","    \"range\": 310,","    \"projectileType\": \"spell\",","    \"desc\": \"国士无双的兵仙，背水一战、十面埋伏皆出其手。\"","  },","  {","    \"id\": \"G_ZHANGLIANG\",","    \"name\": \"张良\",","    \"star\": 4,","    \"camp\": \"楚汉\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 22,","    \"baseAtk\": 80,","    \"baseCritRate\": 0.05,","    \"baseAtkSpeed\": 1.15,","    \"range\": 310,","    \"projectileType\": \"spell\",","    \"desc\": \"运筹帷幄之中，决胜千里之外的帝师。\"","  },","  {","    \"id\": \"G_XIANGYU\",","    \"name\": \"项羽\",","    \"star\": 5,","    \"camp\": \"楚汉\",","    \"attackType\": \"charge\",","    \"unlockLevel\": 23,","    \"baseAtk\": 100,","    \"baseCritRate\": 0.06,","    \"baseAtkSpeed\": 1.10,","    \"range\": 280,","    \"projectileType\": \"melee\",","    \"desc\": \"破釜沉舟的西楚霸王，羽之神勇千古无二。\"","  },","  {","    \"id\": \"G_ZHUGE\",","    \"name\": \"诸葛亮\",","    \"star\": 5,","    \"camp\": \"三国\",","    \"attackType\": \"spell\",","    \"unlockLevel\": 25,","    \"baseAtk\": 100,","    \"baseCritRate\": 0.06,","    \"baseAtkSpeed\": 1.10,","    \"range\": 320,","    \"projectileType\": \"spell\",","    \"desc\": \"鞠躬尽瘁的卧龙军师，神机妙算天下无双。\"","  }","]"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"["},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_GUANYU\","},{"k":"add","t":"    \"name\": \"关羽\","},{"k":"add","t":"    \"star\": 5,"},{"k":"add","t":"    \"starMode\": \"dynamic\","},{"k":"add","t":"    \"starCurve\": ["},{"k":"add","t":"      { \"fromLevel\": 1, \"star\": 2 },"},{"k":"add","t":"      { \"fromLevel\": 6, \"star\": 3 },"},{"k":"add","t":"      { \"fromLevel\": 16, \"star\": 4 },"},{"k":"add","t":"      { \"fromLevel\": 23, \"star\": 5 }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"baseAtkByStar\": { \"2\": 40, \"3\": 60, \"4\": 80, \"5\": 100 },"},{"k":"add","t":"    \"rangeByStar\": { \"2\": 260, \"3\": 265, \"4\": 270, \"5\": 280 },"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 1,"},{"k":"add","t":"    \"baseAtk\": 40,"},{"k":"add","t":"    \"baseCritRate\": 0.04,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.22,"},{"k":"add","t":"    \"range\": 260,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"武圣关公，第 1 关即随主公出征，星级随战局成长。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_LUXUN\","},{"k":"add","t":"    \"name\": \"陆逊\","},{"k":"add","t":"    \"star\": 2,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 2,"},{"k":"add","t":"    \"baseAtk\": 40,"},{"k":"add","t":"    \"baseCritRate\": 0.04,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.22,"},{"k":"add","t":"    \"range\": 300,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"东吴儒将，书生拜将，一把火烧出夷陵名局。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_JINGKE\","},{"k":"add","t":"    \"name\": \"荆轲\","},{"k":"add","t":"    \"star\": 2,"},{"k":"add","t":"    \"camp\": \"战国\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 4,"},{"k":"add","t":"    \"baseAtk\": 40,"},{"k":"add","t":"    \"baseCritRate\": 0.04,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.22,"},{"k":"add","t":"    \"range\": 260,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"易水悲歌的刺客，风萧萧兮壮士一去。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_HUAMULAN\","},{"k":"add","t":"    \"name\": \"花木兰\","},{"k":"add","t":"    \"star\": 2,"},{"k":"add","t":"    \"camp\": \"北魏\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 5,"},{"k":"add","t":"    \"baseAtk\": 40,"},{"k":"add","t":"    \"baseCritRate\": 0.04,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.22,"},{"k":"add","t":"    \"range\": 260,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"替父从军的巾帼英雄，《木兰诗》传唱千年。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_ZHOUYU\","},{"k":"add","t":"    \"name\": \"周瑜\","},{"k":"add","t":"    \"star\": 3,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 6,"},{"k":"add","t":"    \"baseAtk\": 60,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.20,"},{"k":"add","t":"    \"range\": 305,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"火烧赤壁，谈笑间樯橹灰飞烟灭。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_SUNBIN\","},{"k":"add","t":"    \"name\": \"孙膑\","},{"k":"add","t":"    \"star\": 3,"},{"k":"add","t":"    \"camp\": \"战国\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 8,"},{"k":"add","t":"    \"baseAtk\": 60,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.20,"},{"k":"add","t":"    \"range\": 305,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"围魏救赵的兵法大家，著有《孙膑兵法》。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_LIANPO\","},{"k":"add","t":"    \"name\": \"廉颇\","},{"k":"add","t":"    \"star\": 3,"},{"k":"add","t":"    \"camp\": \"战国\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 9,"},{"k":"add","t":"    \"baseAtk\": 60,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.20,"},{"k":"add","t":"    \"range\": 265,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"负荆请罪的老将，将相和的佳话主角。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_HUANGZHONG\","},{"k":"add","t":"    \"name\": \"黄忠\","},{"k":"add","t":"    \"star\": 3,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 10,"},{"k":"add","t":"    \"baseAtk\": 60,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.20,"},{"k":"add","t":"    \"range\": 265,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"宝刀未老的老将，定军山一战成名。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_LVMENG\","},{"k":"add","t":"    \"name\": \"吕蒙\","},{"k":"add","t":"    \"star\": 3,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 11,"},{"k":"add","t":"    \"baseAtk\": 60,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.20,"},{"k":"add","t":"    \"range\": 305,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"士别三日刮目相看，吴下阿蒙的逆袭名将。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_HUOQUBING\","},{"k":"add","t":"    \"name\": \"霍去病\","},{"k":"add","t":"    \"star\": 3,"},{"k":"add","t":"    \"camp\": \"西汉\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 12,"},{"k":"add","t":"    \"baseAtk\": 60,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.20,"},{"k":"add","t":"    \"range\": 265,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"封狼居胥的少年冠军侯，饮马瀚海。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_WUZIXU\","},{"k":"add","t":"    \"name\": \"伍子胥\","},{"k":"add","t":"    \"star\": 3,"},{"k":"add","t":"    \"camp\": \"春秋\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 13,"},{"k":"add","t":"    \"baseAtk\": 60,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.20,"},{"k":"add","t":"    \"range\": 305,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"过昭关一夜白头的复仇者，助吴称霸。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_YUEFEI\","},{"k":"add","t":"    \"name\": \"岳飞\","},{"k":"add","t":"    \"star\": 4,"},{"k":"add","t":"    \"camp\": \"南宋\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 16,"},{"k":"add","t":"    \"baseAtk\": 80,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.15,"},{"k":"add","t":"    \"range\": 310,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"精忠报国的民族英雄，直捣黄龙的岳家军统帅。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_ZHAOYUN\","},{"k":"add","t":"    \"name\": \"赵云\","},{"k":"add","t":"    \"star\": 4,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 17,"},{"k":"add","t":"    \"baseAtk\": 80,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.15,"},{"k":"add","t":"    \"range\": 270,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"长坂坡单骑救主，一身是胆的常山赵子龙。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_ZHANGFEI\","},{"k":"add","t":"    \"name\": \"张飞\","},{"k":"add","t":"    \"star\": 4,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 18,"},{"k":"add","t":"    \"baseAtk\": 80,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.15,"},{"k":"add","t":"    \"range\": 270,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"据水断桥喝退曹军，粗中有细的万人敌。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_LVBU\","},{"k":"add","t":"    \"name\": \"吕布\","},{"k":"add","t":"    \"star\": 4,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 19,"},{"k":"add","t":"    \"baseAtk\": 80,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.15,"},{"k":"add","t":"    \"range\": 270,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"辕门射戟的飞将，人中吕布马中赤兔。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_CAOCAO\","},{"k":"add","t":"    \"name\": \"曹操\","},{"k":"add","t":"    \"star\": 4,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 20,"},{"k":"add","t":"    \"baseAtk\": 80,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.15,"},{"k":"add","t":"    \"range\": 310,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"横槊赋诗的枭雄，唯才是举的乱世雄主。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_HANXIN\","},{"k":"add","t":"    \"name\": \"韩信\","},{"k":"add","t":"    \"star\": 4,"},{"k":"add","t":"    \"camp\": \"楚汉\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 21,"},{"k":"add","t":"    \"baseAtk\": 80,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.15,"},{"k":"add","t":"    \"range\": 310,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"国士无双的兵仙，背水一战、十面埋伏皆出其手。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_ZHANGLIANG\","},{"k":"add","t":"    \"name\": \"张良\","},{"k":"add","t":"    \"star\": 4,"},{"k":"add","t":"    \"camp\": \"楚汉\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 22,"},{"k":"add","t":"    \"baseAtk\": 80,"},{"k":"add","t":"    \"baseCritRate\": 0.05,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.15,"},{"k":"add","t":"    \"range\": 310,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"运筹帷幄之中，决胜千里之外的帝师。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_XIANGYU\","},{"k":"add","t":"    \"name\": \"项羽\","},{"k":"add","t":"    \"star\": 5,"},{"k":"add","t":"    \"camp\": \"楚汉\","},{"k":"add","t":"    \"attackType\": \"charge\","},{"k":"add","t":"    \"unlockLevel\": 23,"},{"k":"add","t":"    \"baseAtk\": 100,"},{"k":"add","t":"    \"baseCritRate\": 0.06,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.10,"},{"k":"add","t":"    \"range\": 280,"},{"k":"add","t":"    \"projectileType\": \"melee\","},{"k":"add","t":"    \"desc\": \"破釜沉舟的西楚霸王，羽之神勇千古无二。\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"G_ZHUGE\","},{"k":"add","t":"    \"name\": \"诸葛亮\","},{"k":"add","t":"    \"star\": 5,"},{"k":"add","t":"    \"camp\": \"三国\","},{"k":"add","t":"    \"attackType\": \"spell\","},{"k":"add","t":"    \"unlockLevel\": 25,"},{"k":"add","t":"    \"baseAtk\": 100,"},{"k":"add","t":"    \"baseCritRate\": 0.06,"},{"k":"add","t":"    \"baseAtkSpeed\": 1.10,"},{"k":"add","t":"    \"range\": 320,"},{"k":"add","t":"    \"projectileType\": \"spell\","},{"k":"add","t":"    \"desc\": \"鞠躬尽瘁的卧龙军师，神机妙算天下无双。\""},{"k":"add","t":"  }"},{"k":"add","t":"]"}]}]},{"path":".ui-preview-ZixITS/assets/resources/config/gridAnchors.json","status":"A","added":["[","  {","    \"id\": \"A01\",","    \"x\": 130,","    \"y\": 128,","    \"rangeCover\": [","      0,","      0.144","    ]","  },","  {","    \"id\": \"A02\",","    \"x\": 311.6,","    \"y\": 128,","    \"rangeCover\": [","      0,","      0.242","    ]","  },","  {","    \"id\": \"A03\",","    \"x\": 493.3,","    \"y\": 128,","    \"rangeCover\": [","      0.052,","      0.333","    ]","  },","  {","    \"id\": \"A04\",","    \"x\": 654.3,","    \"y\": 135.9,","    \"rangeCover\": [","      0.137,","      0.353","    ]","  },","  {","    \"id\": \"A05\",","    \"x\": 130,","    \"y\": 272,","    \"rangeCover\": [","      0,","      0.654","    ]","  },","  {","    \"id\": \"A06\",","    \"x\": 311.6,","    \"y\": 272,","    \"rangeCover\": [","      0,","      0.621","    ]","  },","  {","    \"id\": \"A07\",","    \"x\": 493.3,","    \"y\": 272,","    \"rangeCover\": [","      0.052,","      0.542","    ]","  },","  {","    \"id\": \"A08\",","    \"x\": 692,","    \"y\": 293.6,","    \"rangeCover\": [","      0.163,","      0.444","    ]","  },","  {","    \"id\": \"A09\",","    \"x\": 204.6,","    \"y\": 386.7,","    \"rangeCover\": [","      0,","      0.712","    ]","  },","  {","    \"id\": \"A10\",","    \"x\": 540.2,","    \"y\": 394.9,","    \"rangeCover\": [","      0.118,","      0.556","    ]","  },","  {","    \"id\": \"A11\",","    \"x\": 394.5,","    \"y\": 398,","    \"rangeCover\": [","      0.039,","      0.634","    ]","  },","  {","    \"id\": \"A12\",","    \"x\": 66.8,","    \"y\": 434.7,","    \"rangeCover\": [","      0,","      0.739","    ]","  },","  {","    \"id\": \"A13\",","    \"x\": 394.5,","    \"y\": 542,","    \"rangeCover\": [","      0.34,","      0.98","    ]","  },","  {","    \"id\": \"A14\",","    \"x\": 619.4,","    \"y\": 543.1,","    \"rangeCover\": [","      0.281,","      1","    ]","  },","  {","    \"id\": \"A15\",","    \"x\": 221.1,","    \"y\": 553.9,","    \"rangeCover\": [","      0.444,","      0.889","    ]","  },","  {","    \"id\": \"A16\",","    \"x\": 58,","    \"y\": 607.5,","    \"rangeCover\": [","      0.542,","      0.817","    ]","  },","  {","    \"id\": \"A17\",","    \"x\": 490,","    \"y\": 638,","    \"rangeCover\": [","      0.346,","      1","    ]","  },","  {","    \"id\": \"A18\",","    \"x\": 692,","    \"y\": 732.9,","    \"rangeCover\": [","      0.876,","      1","    ]","  }","]"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"["},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A01\","},{"k":"add","t":"    \"x\": 130,"},{"k":"add","t":"    \"y\": 128,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0,"},{"k":"add","t":"      0.144"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A02\","},{"k":"add","t":"    \"x\": 311.6,"},{"k":"add","t":"    \"y\": 128,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0,"},{"k":"add","t":"      0.242"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A03\","},{"k":"add","t":"    \"x\": 493.3,"},{"k":"add","t":"    \"y\": 128,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.052,"},{"k":"add","t":"      0.333"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A04\","},{"k":"add","t":"    \"x\": 654.3,"},{"k":"add","t":"    \"y\": 135.9,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.137,"},{"k":"add","t":"      0.353"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A05\","},{"k":"add","t":"    \"x\": 130,"},{"k":"add","t":"    \"y\": 272,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0,"},{"k":"add","t":"      0.654"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A06\","},{"k":"add","t":"    \"x\": 311.6,"},{"k":"add","t":"    \"y\": 272,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0,"},{"k":"add","t":"      0.621"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A07\","},{"k":"add","t":"    \"x\": 493.3,"},{"k":"add","t":"    \"y\": 272,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.052,"},{"k":"add","t":"      0.542"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A08\","},{"k":"add","t":"    \"x\": 692,"},{"k":"add","t":"    \"y\": 293.6,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.163,"},{"k":"add","t":"      0.444"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A09\","},{"k":"add","t":"    \"x\": 204.6,"},{"k":"add","t":"    \"y\": 386.7,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0,"},{"k":"add","t":"      0.712"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A10\","},{"k":"add","t":"    \"x\": 540.2,"},{"k":"add","t":"    \"y\": 394.9,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.118,"},{"k":"add","t":"      0.556"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A11\","},{"k":"add","t":"    \"x\": 394.5,"},{"k":"add","t":"    \"y\": 398,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.039,"},{"k":"add","t":"      0.634"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A12\","},{"k":"add","t":"    \"x\": 66.8,"},{"k":"add","t":"    \"y\": 434.7,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0,"},{"k":"add","t":"      0.739"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A13\","},{"k":"add","t":"    \"x\": 394.5,"},{"k":"add","t":"    \"y\": 542,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.34,"},{"k":"add","t":"      0.98"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A14\","},{"k":"add","t":"    \"x\": 619.4,"},{"k":"add","t":"    \"y\": 543.1,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.281,"},{"k":"add","t":"      1"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A15\","},{"k":"add","t":"    \"x\": 221.1,"},{"k":"add","t":"    \"y\": 553.9,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.444,"},{"k":"add","t":"      0.889"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A16\","},{"k":"add","t":"    \"x\": 58,"},{"k":"add","t":"    \"y\": 607.5,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.542,"},{"k":"add","t":"      0.817"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A17\","},{"k":"add","t":"    \"x\": 490,"},{"k":"add","t":"    \"y\": 638,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.346,"},{"k":"add","t":"      1"},{"k":"add","t":"    ]"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"A18\","},{"k":"add","t":"    \"x\": 692,"},{"k":"add","t":"    \"y\": 732.9,"},{"k":"add","t":"    \"rangeCover\": ["},{"k":"add","t":"      0.876,"},{"k":"add","t":"      1"},{"k":"add","t":"    ]"},{"k":"add","t":"  }"},{"k":"add","t":"]"}]}]},{"path":".ui-preview-ZixITS/assets/resources/config/idioms.json","status":"A","added":["[","  {","    \"id\": \"GY01\",","    \"word\": \"桃园结义\",","    \"difficulty\": 1,","    \"generalId\": \"G_GUANYU\",","    \"chars\": [\"桃\", \"园\", \"结\", \"义\"],","    \"pinyin\": \"táo yuán jié yì\",","    \"meaning\": \"刘备、关羽、张飞在桃园结拜为兄弟，誓言同心协力。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"GY02\",","    \"word\": \"单刀赴会\",","    \"difficulty\": 2,","    \"generalId\": \"G_GUANYU\",","    \"chars\": [\"单\", \"刀\", \"赴\", \"会\"],","    \"pinyin\": \"dān dāo fù huì\",","    \"meaning\": \"关羽只带一口刀和少数随从去赴宴，形容胆识过人。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"GY03\",","    \"word\": \"水淹七军\",","    \"difficulty\": 2,","    \"generalId\": \"G_GUANYU\",","    \"chars\": [\"水\", \"淹\", \"七\", \"军\"],","    \"pinyin\": \"shuǐ yān qī jūn\",","    \"meaning\": \"关羽借汉水泛滥淹没于禁七军，形容善于借助天时地利。\",","    \"source\": \"《三国志》\"","  },","  {","    \"id\": \"GY04\",","    \"word\": \"败走麦城\",","    \"difficulty\": 2,","    \"generalId\": \"G_GUANYU\",","    \"chars\": [\"败\", \"走\", \"麦\", \"城\"],","    \"pinyin\": \"bài zǒu mài chéng\",","    \"meaning\": \"从顺利转为失败、陷入绝境。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"GY05\",","    \"word\": \"大意失荆州\",","    \"difficulty\": 2,","    \"generalId\": \"G_GUANYU\",","    \"chars\": [\"大\", \"意\", \"失\", \"荆\", \"州\"],","    \"pinyin\": \"dà yì shī jīng zhōu\",","    \"meaning\": \"因疏忽大意而丢失重要的东西或遭受失败。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"GY06\",","    \"word\": \"刮骨疗毒\",","    \"difficulty\": 3,","    \"generalId\": \"G_GUANYU\",","    \"chars\": [\"刮\", \"骨\", \"疗\", \"毒\"],","    \"pinyin\": \"guā gǔ liáo dú\",","    \"meaning\": \"用刀刮净骨头上的毒，形容意志坚强、忍痛从根本上解决问题。\",","    \"source\": \"《三国演义》（正史见《三国志·关羽传》）\"","  },","  {","    \"id\": \"GY07\",","    \"word\": \"过五关斩六将\",","    \"difficulty\": 3,","    \"generalId\": \"G_GUANYU\",","    \"chars\": [\"过\", \"五\", \"关\", \"斩\", \"六\", \"将\"],","    \"pinyin\": \"guò wǔ guān zhǎn liù jiàng\",","    \"meaning\": \"闯过五道关口、斩杀六员守将，形容克服重重阻难。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"XY01\",","    \"word\": \"破釜沉舟\",","    \"difficulty\": 2,","    \"generalId\": \"G_XIANGYU\",","    \"chars\": [\"破\", \"釜\", \"沉\", \"舟\"],","    \"pinyin\": \"pò fǔ chén zhōu\",","    \"meaning\": \"砸破锅、凿沉船，下定决心、不留退路。\",","    \"source\": \"《史记·项羽本纪》\"","  },","  {","    \"id\": \"XY02\",","    \"word\": \"四面楚歌\",","    \"difficulty\": 1,","    \"generalId\": \"G_XIANGYU\",","    \"chars\": [\"四\", \"面\", \"楚\", \"歌\"],","    \"pinyin\": \"sì miàn chǔ gē\",","    \"meaning\": \"四面都是楚地歌声，比喻陷入四面受敌的孤立境地。\",","    \"source\": \"《史记·项羽本纪》\"","  },","  {","    \"id\": \"XY03\",","    \"word\": \"取而代之\",","    \"difficulty\": 1,","    \"generalId\": \"G_XIANGYU\",","    \"chars\": [\"取\", \"而\", \"代\", \"之\"],","    \"pinyin\": \"qǔ ér dài zhī\",","    \"meaning\": \"夺取别人的地位而代替他，也指用一样东西代替另一样。\",","    \"source\": \"《史记·项羽本纪》\"","  },","  {","    \"id\": \"XY04\",","    \"word\": \"作壁上观\",","    \"difficulty\": 3,","    \"generalId\": \"G_XIANGYU\",","    \"chars\": [\"作\", \"壁\", \"上\", \"观\"],","    \"pinyin\": \"zuò bì shàng guān\",","    \"meaning\": \"人家交战，自己站在营垒上观看，比喻袖手旁观。\",","    \"source\": \"《史记·项羽本纪》\"","  },","  {","    \"id\": \"XY05\",","    \"word\": \"沐猴而冠\",","    \"difficulty\": 3,","    \"generalId\": \"G_XIANGYU\",","    \"chars\": [\"沐\", \"猴\", \"而\", \"冠\"],","    \"pinyin\": \"mù hóu ér guān\",","    \"meaning\": \"猴子戴上帽子装扮成人，比喻虚有其表、成不了大事。\",","    \"source\": \"《史记·项羽本纪》\"","  },","  {","    \"id\": \"XY06\",","    \"word\": \"所向披靡\",","    \"difficulty\": 2,","    \"generalId\": \"G_XIANGYU\",","    \"chars\": [\"所\", \"向\", \"披\", \"靡\"],","    \"pinyin\": \"suǒ xiàng pī mǐ\",","    \"meaning\": \"力量所到之处，敌人纷纷溃退，一切障碍都被扫除。\",","    \"source\": \"《史记·项羽本纪》\"","  },","  {","    \"id\": \"XY07\",","    \"word\": \"衣锦还乡\",","    \"difficulty\": 2,","    \"generalId\": \"G_XIANGYU\",","    \"chars\": [\"衣\", \"锦\", \"还\", \"乡\"],","    \"pinyin\": \"yì jǐn huán xiāng\",","    \"meaning\": \"富贵后穿着锦绣衣服回故乡，向亲友炫耀。\",","    \"source\": \"《史记·项羽本纪》\"","  },","  {","    \"id\": \"ZG01\",","    \"word\": \"草船借箭\",","    \"difficulty\": 1,","    \"generalId\": \"G_ZHUGE\",","    \"chars\": [\"草\", \"船\", \"借\", \"箭\"],","    \"pinyin\": \"cǎo chuán jiè jiàn\",","    \"meaning\": \"用扎满草人的船「借」来十万支箭，形容善用巧计达成目标。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"ZG02\",","    \"word\": \"三顾茅庐\",","    \"difficulty\": 1,","    \"generalId\": \"G_ZHUGE\",","    \"chars\": [\"三\", \"顾\", \"茅\", \"庐\"],","    \"pinyin\": \"sān gù máo lú\",","    \"meaning\": \"刘备三次到草庐拜访诸葛亮，形容诚心诚意邀请贤才。\",","    \"source\": \"《三国志·诸葛亮传》（出师表）\"","  },","  {","    \"id\": \"ZG03\",","    \"word\": \"鞠躬尽瘁\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHUGE\",","    \"chars\": [\"鞠\", \"躬\", \"尽\", \"瘁\"],","    \"pinyin\": \"jū gōng jìn cuì\",","    \"meaning\": \"勤勤恳恳，竭尽心力，为事业奋斗到最后一刻。\",","    \"source\": \"《三国志·诸葛亮传》\"","  },","  {","    \"id\": \"ZG04\",","    \"word\": \"锦囊妙计\",","    \"difficulty\": 1,","    \"generalId\": \"G_ZHUGE\",","    \"chars\": [\"锦\", \"囊\", \"妙\", \"计\"],","    \"pinyin\": \"jǐn náng miào jì\",","    \"meaning\": \"装在锦囊里的计策，比喻能及时解决危机的巧妙办法。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"ZG05\",","    \"word\": \"七擒七纵\",","    \"difficulty\": 3,","    \"generalId\": \"G_ZHUGE\",","    \"chars\": [\"七\", \"擒\", \"七\", \"纵\"],","    \"pinyin\": \"qī qín qī zòng\",","    \"meaning\": \"七次抓住又七次放走，指善于攻心、使对方真心归服。\",","    \"source\": \"《汉晋春秋》\"","  },","  {","    \"id\": \"ZG06\",","    \"word\": \"挥泪斩马谡\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHUGE\",","    \"chars\": [\"挥\", \"泪\", \"斩\", \"马\", \"谡\"],","    \"pinyin\": \"huī lèi zhǎn mǎ sù\",","    \"meaning\": \"忍着悲痛按制度处理亲近的人，形容执法无私。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"ZG07\",","    \"word\": \"神机妙算\",","    \"difficulty\": 1,","    \"generalId\": \"G_ZHUGE\",","    \"chars\": [\"神\", \"机\", \"妙\", \"算\"],","    \"pinyin\": \"shén jī miào suàn\",","    \"meaning\": \"惊人的机智、巧妙的谋划，形容善于估计形势、料事如神。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"HX01\",","    \"word\": \"背水一战\",","    \"difficulty\": 2,","    \"generalId\": \"G_HANXIN\",","    \"chars\": [\"背\", \"水\", \"一\", \"战\"],","    \"pinyin\": \"bèi shuǐ yī zhàn\",","    \"meaning\": \"背靠水边列阵，断绝退路、决一死战。\",","    \"source\": \"《史记·淮阴侯列传》\"","  },","  {","    \"id\": \"HX02\",","    \"word\": \"多多益善\",","    \"difficulty\": 1,","    \"generalId\": \"G_HANXIN\",","    \"chars\": [\"多\", \"多\", \"益\", \"善\"],","    \"pinyin\": \"duō duō yì shàn\",","    \"meaning\": \"越多越好，不嫌多。\",","    \"source\": \"《史记·淮阴侯列传》\"","  },","  {","    \"id\": \"HX03\",","    \"word\": \"十面埋伏\",","    \"difficulty\": 2,","    \"generalId\": \"G_HANXIN\",","    \"chars\": [\"十\", \"面\", \"埋\", \"伏\"],","    \"pinyin\": \"shí miàn mái fú\",","    \"meaning\": \"在十个方向设下伏兵，把敌人团团围住。\",","    \"source\": \"楚汉垓下之战典故\"","  },","  {","    \"id\": \"HX04\",","    \"word\": \"国士无双\",","    \"difficulty\": 2,","    \"generalId\": \"G_HANXIN\",","    \"chars\": [\"国\", \"士\", \"无\", \"双\"],","    \"pinyin\": \"guó shì wú shuāng\",","    \"meaning\": \"一国之中独一无二的人才。\",","    \"source\": \"《史记·淮阴侯列传》\"","  },","  {","    \"id\": \"HX05\",","    \"word\": \"胯下之辱\",","    \"difficulty\": 3,","    \"generalId\": \"G_HANXIN\",","    \"chars\": [\"胯\", \"下\", \"之\", \"辱\"],","    \"pinyin\": \"kuà xià zhī rǔ\",","    \"meaning\": \"韩信忍辱从别人胯下钻过，指能忍受常人不能忍的屈辱、成就大业。\",","    \"source\": \"《史记·淮阴侯列传》\"","  },","  {","    \"id\": \"HX06\",","    \"word\": \"一饭千金\",","    \"difficulty\": 3,","    \"generalId\": \"G_HANXIN\",","    \"chars\": [\"一\", \"饭\", \"千\", \"金\"],","    \"pinyin\": \"yī fàn qiān jīn\",","    \"meaning\": \"受人小小的恩惠，日后重重报答，形容知恩图报。\",","    \"source\": \"《史记·淮阴侯列传》\"","  },","  {","    \"id\": \"HX07\",","    \"word\": \"暗度陈仓\",","    \"difficulty\": 2,","    \"generalId\": \"G_HANXIN\",","    \"chars\": [\"暗\", \"度\", \"陈\", \"仓\"],","    \"pinyin\": \"àn dù chén cāng\",","    \"meaning\": \"表面上迷惑对方，暗中采取真正的行动、出其不意。\",","    \"source\": \"《史记·淮阴侯列传》\"","  },","  {","    \"id\": \"CC01\",","    \"word\": \"望梅止渴\",","    \"difficulty\": 1,","    \"generalId\": \"G_CAOCAO\",","    \"chars\": [\"望\", \"梅\", \"止\", \"渴\"],","    \"pinyin\": \"wàng méi zhǐ kě\",","    \"meaning\": \"想到梅子的酸味就流口水，比喻用空想安慰自己。\",","    \"source\": \"《世说新语》\"","  },","  {","    \"id\": \"CC02\",","    \"word\": \"老骥伏枥\",","    \"difficulty\": 2,","    \"generalId\": \"G_CAOCAO\",","    \"chars\": [\"老\", \"骥\", \"伏\", \"枥\"],","    \"pinyin\": \"lǎo jì fú lì\",","    \"meaning\": \"老马躺在马棚里仍想驰骋千里，比喻有志之士虽老仍有雄心。\",","    \"source\": \"曹操《龟虽寿》\"","  },","  {","    \"id\": \"CC03\",","    \"word\": \"对酒当歌\",","    \"difficulty\": 2,","    \"generalId\": \"G_CAOCAO\",","    \"chars\": [\"对\", \"酒\", \"当\", \"歌\"],","    \"pinyin\": \"duì jiǔ dāng gē\",","    \"meaning\": \"对着酒和歌声抒发情怀，感慨人生。\",","    \"source\": \"曹操《短歌行》\"","  },","  {","    \"id\": \"CC04\",","    \"word\": \"唯才是举\",","    \"difficulty\": 3,","    \"generalId\": \"G_CAOCAO\",","    \"chars\": [\"唯\", \"才\", \"是\", \"举\"],","    \"pinyin\": \"wéi cái shì jǔ\",","    \"meaning\": \"只要是有才能的人就予以任用。\",","    \"source\": \"曹操《求贤令》\"","  },","  {","    \"id\": \"CC05\",","    \"word\": \"割发代首\",","    \"difficulty\": 3,","    \"generalId\": \"G_CAOCAO\",","    \"chars\": [\"割\", \"发\", \"代\", \"首\"],","    \"pinyin\": \"gē fà dài shǒu\",","    \"meaning\": \"用剪下头发代替砍头受罚，比喻以身作则、严于律己。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"CC06\",","    \"word\": \"横槊赋诗\",","    \"difficulty\": 3,","    \"generalId\": \"G_CAOCAO\",","    \"chars\": [\"横\", \"槊\", \"赋\", \"诗\"],","    \"pinyin\": \"héng shuò fù shī\",","    \"meaning\": \"横握长矛吟诗作赋，形容能文能武的豪迈气概。\",","    \"source\": \"苏轼《前赤壁赋》（咏曹操）\"","  },","  {","    \"id\": \"CC07\",","    \"word\": \"说曹操曹操到\",","    \"difficulty\": 3,","    \"generalId\": \"G_CAOCAO\",","    \"chars\": [\"说\", \"曹\", \"操\", \"曹\", \"操\", \"到\"],","    \"pinyin\": \"shuō cáo cāo cáo cāo dào\",","    \"meaning\": \"正说起某人，某人恰好就到了。\",","    \"source\": \"民间俗语\"","  },","  {","    \"id\": \"ZL01\",","    \"word\": \"运筹帷幄\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHANGLIANG\",","    \"chars\": [\"运\", \"筹\", \"帷\", \"幄\"],","    \"pinyin\": \"yùn chóu wéi wò\",","    \"meaning\": \"在军帐中谋划全局，比喻从容指挥、制定作战策略。\",","    \"source\": \"《史记·留侯世家》\"","  },","  {","    \"id\": \"ZL02\",","    \"word\": \"孺子可教\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHANGLIANG\",","    \"chars\": [\"孺\", \"子\", \"可\", \"教\"],","    \"pinyin\": \"rú zǐ kě jiào\",","    \"meaning\": \"年轻人有出息、谦虚好学，值得教导。\",","    \"source\": \"《史记·留侯世家》\"","  },","  {","    \"id\": \"ZL03\",","    \"word\": \"借箸代筹\",","    \"difficulty\": 3,","    \"generalId\": \"G_ZHANGLIANG\",","    \"chars\": [\"借\", \"箸\", \"代\", \"筹\"],","    \"pinyin\": \"jiè zhù dài chóu\",","    \"meaning\": \"借筷子来比画天下大势，比喻替人出谋划策。\",","    \"source\": \"《史记·留侯世家》\"","  },","  {","    \"id\": \"ZL04\",","    \"word\": \"功成身退\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHANGLIANG\",","    \"chars\": [\"功\", \"成\", \"身\", \"退\"],","    \"pinyin\": \"gōng chéng shēn tuì\",","    \"meaning\": \"事情成功之后便不再贪恋权位、主动隐退，不居功自傲。\",","    \"source\": \"《道德经》（张良功成不居为其典范）\"","  },","  {","    \"id\": \"LX01\",","    \"word\": \"火烧连营\",","    \"difficulty\": 2,","    \"generalId\": \"G_LUXUN\",","    \"chars\": [\"火\", \"烧\", \"连\", \"营\"],","    \"pinyin\": \"huǒ shāo lián yíng\",","    \"meaning\": \"用火攻烧毁连成一片的敌军营寨，形容以智取胜。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"LX02\",","    \"word\": \"忍辱负重\",","    \"difficulty\": 2,","    \"generalId\": \"G_LUXUN\",","    \"chars\": [\"忍\", \"辱\", \"负\", \"重\"],","    \"pinyin\": \"rěn rǔ fù zhòng\",","    \"meaning\": \"忍受屈辱，承担重任。\",","    \"source\": \"《三国志·陆逊传》\"","  },","  {","    \"id\": \"JK01\",","    \"word\": \"图穷匕见\",","    \"difficulty\": 2,","    \"generalId\": \"G_JINGKE\",","    \"chars\": [\"图\", \"穷\", \"匕\", \"见\"],","    \"pinyin\": \"tú qióng xiǎ xiàn\",","    \"meaning\": \"地图展开到尽头，匕首露了出来，比喻事情发展到最后、真相显露。\",","    \"source\": \"《战国策·燕策三》\"","  },","  {","    \"id\": \"JK02\",","    \"word\": \"白虹贯日\",","    \"difficulty\": 3,","    \"generalId\": \"G_JINGKE\",","    \"chars\": [\"白\", \"虹\", \"贯\", \"日\"],","    \"pinyin\": \"bái hóng guàn rì\",","    \"meaning\": \"白色长虹穿过太阳，古人认为这是精诚感天的大事将发生的征兆。\",","    \"source\": \"《史记·鲁仲连邹阳列传》\"","  },","  {","    \"id\": \"JK03\",","    \"word\": \"悲歌击筑\",","    \"difficulty\": 3,","    \"generalId\": \"G_JINGKE\",","    \"chars\": [\"悲\", \"歌\", \"击\", \"筑\"],","    \"pinyin\": \"bēi gē jī zhù\",","    \"meaning\": \"荆轲在易水边击筑悲歌，形容悲壮慷慨的送别场面。\",","    \"source\": \"《史记·刺客列传》\"","  },","  {","    \"id\": \"HML01\",","    \"word\": \"替父从军\",","    \"difficulty\": 2,","    \"generalId\": \"G_HUAMULAN\",","    \"chars\": [\"替\", \"父\", \"从\", \"军\"],","    \"pinyin\": \"tì fù cóng jūn\",","    \"meaning\": \"代替年迈的父亲参军打仗，形容勇敢孝顺。\",","    \"source\": \"《木兰诗》\"","  },","  {","    \"id\": \"HML02\",","    \"word\": \"巾帼英雄\",","    \"difficulty\": 1,","    \"generalId\": \"G_HUAMULAN\",","    \"chars\": [\"巾\", \"帼\", \"英\", \"雄\"],","    \"pinyin\": \"jīn guó yīng xióng\",","    \"meaning\": \"女中豪杰，指勇敢有作为的女性。\",","    \"source\": \"花木兰典故\"","  },","  {","    \"id\": \"HML03\",","    \"word\": \"扑朔迷离\",","    \"difficulty\": 2,","    \"generalId\": \"G_HUAMULAN\",","    \"chars\": [\"扑\", \"朔\", \"迷\", \"离\"],","    \"pinyin\": \"pū shuò mí lí\",","    \"meaning\": \"雄兔脚扑朔、雌兔眼迷离，分不清雌雄，形容事物错综复杂、难以辨别。\",","    \"source\": \"《木兰诗》\"","  },","  {","    \"id\": \"ZYU01\",","    \"word\": \"万事俱备\",","    \"difficulty\": 1,","    \"generalId\": \"G_ZHOUYU\",","    \"chars\": [\"万\", \"事\", \"俱\", \"备\"],","    \"pinyin\": \"wàn shì jù bèi\",","    \"meaning\": \"所有事情都准备好了，只差最后一个关键条件。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"ZYU02\",","    \"word\": \"羽扇纶巾\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHOUYU\",","    \"chars\": [\"羽\", \"扇\", \"纶\", \"巾\"],","    \"pinyin\": \"yǔ shàn guān jīn\",","    \"meaning\": \"手摇羽扇、头戴纶巾，形容儒雅从容的儒将风度。\",","    \"source\": \"苏轼《念奴娇·赤壁怀古》\"","  },","  {","    \"id\": \"ZYU03\",","    \"word\": \"顾曲周郎\",","    \"difficulty\": 3,","    \"generalId\": \"G_ZHOUYU\",","    \"chars\": [\"顾\", \"曲\", \"周\", \"郎\"],","    \"pinyin\": \"gù qǔ zhōu láng\",","    \"meaning\": \"周瑜精通音乐，宴席上乐曲有误他必回头看，指精通音律的人。\",","    \"source\": \"《三国志·吴书·周瑜传》\"","  },","  {","    \"id\": \"ZYU04\",","    \"word\": \"雅量高致\",","    \"difficulty\": 3,","    \"generalId\": \"G_ZHOUYU\",","    \"chars\": [\"雅\", \"量\", \"高\", \"致\"],","    \"pinyin\": \"yǎ liàng gāo zhì\",","    \"meaning\": \"气度宽宏、情趣高尚，形容人品格不凡。\",","    \"source\": \"《三国志·吴书·周瑜传》\"","  },","  {","    \"id\": \"SB01\",","    \"word\": \"围魏救赵\",","    \"difficulty\": 1,","    \"generalId\": \"G_SUNBIN\",","    \"chars\": [\"围\", \"魏\", \"救\", \"赵\"],","    \"pinyin\": \"wéi wèi jiù zhào\",","    \"meaning\": \"不直接救援，而是围攻敌人的老巢，迫使敌人撤兵回救。\",","    \"source\": \"《史记·孙子吴起列传》\"","  },","  {","    \"id\": \"SB02\",","    \"word\": \"因势利导\",","    \"difficulty\": 2,","    \"generalId\": \"G_SUNBIN\",","    \"chars\": [\"因\", \"势\", \"利\", \"导\"],","    \"pinyin\": \"yīn shì lì dǎo\",","    \"meaning\": \"顺着事物发展的趋势加以引导，把事情引向有利的方向。\",","    \"source\": \"《史记·孙子吴起列传》\"","  },","  {","    \"id\": \"SB03\",","    \"word\": \"增兵减灶\",","    \"difficulty\": 3,","    \"generalId\": \"G_SUNBIN\",","    \"chars\": [\"增\", \"兵\", \"减\", \"灶\"],","    \"pinyin\": \"zēng bīng jiǎn zào\",","    \"meaning\": \"对外示弱迷惑敌人，暗中增强实力的计策。\",","    \"source\": \"《史记·孙子吴起列传》\"","  },","  {","    \"id\": \"SB04\",","    \"word\": \"批亢捣虚\",","    \"difficulty\": 3,","    \"generalId\": \"G_SUNBIN\",","    \"chars\": [\"批\", \"亢\", \"捣\", \"虚\"],","    \"pinyin\": \"pī kàng dǎo xū\",","    \"meaning\": \"抓住要害，打击敌人防备空虚之处。\",","    \"source\": \"《史记·孙子吴起列传》\"","  },","  {","    \"id\": \"LP01\",","    \"word\": \"负荆请罪\",","    \"difficulty\": 2,","    \"generalId\": \"G_LIANPO\",","    \"chars\": [\"负\", \"荆\", \"请\", \"罪\"],","    \"pinyin\": \"fù jīng qǐng zuì\",","    \"meaning\": \"背着荆条向对方请罪，形容主动认错、诚恳赔礼。\",","    \"source\": \"《史记·廉颇蔺相如列传》\"","  },","  {","    \"id\": \"LP02\",","    \"word\": \"肉袒负荆\",","    \"difficulty\": 3,","    \"generalId\": \"G_LIANPO\",","    \"chars\": [\"肉\", \"袒\", \"负\", \"荆\"],","    \"pinyin\": \"ròu tǎn fù jīng\",","    \"meaning\": \"光着上身、背着荆条，表示完全认错、任凭责罚。\",","    \"source\": \"《史记·廉颇蔺相如列传》\"","  },","  {","    \"id\": \"LP03\",","    \"word\": \"廉颇老矣\",","    \"difficulty\": 3,","    \"generalId\": \"G_LIANPO\",","    \"chars\": [\"廉\", \"颇\", \"老\", \"矣\"],","    \"pinyin\": \"lián pō lǎo yǐ\",","    \"meaning\": \"老将廉颇还能不能上阵？比喻人虽年老、壮志不减。\",","    \"source\": \"辛弃疾《永遇乐·京口北固亭怀古》\"","  },","  {","    \"id\": \"HZ01\",","    \"word\": \"宝刀未老\",","    \"difficulty\": 2,","    \"generalId\": \"G_HUANGZHONG\",","    \"chars\": [\"宝\", \"刀\", \"未\", \"老\"],","    \"pinyin\": \"bǎo dāo wèi lǎo\",","    \"meaning\": \"年纪虽大但本领一点没减。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"HZ02\",","    \"word\": \"箭无虚发\",","    \"difficulty\": 2,","    \"generalId\": \"G_HUANGZHONG\",","    \"chars\": [\"箭\", \"无\", \"虚\", \"发\"],","    \"pinyin\": \"jiàn wú xū fā\",","    \"meaning\": \"每一箭都射中目标，形容箭术高超。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"HZ03\",","    \"word\": \"先登陷阵\",","    \"difficulty\": 3,","    \"generalId\": \"G_HUANGZHONG\",","    \"chars\": [\"先\", \"登\", \"陷\", \"阵\"],","    \"pinyin\": \"xiān dēng xiàn zhèn\",","    \"meaning\": \"作战时总是最先冲锋攻入敌阵，形容作战勇猛。\",","    \"source\": \"《三国志·蜀书·黄忠传》\"","  },","  {","    \"id\": \"LM01\",","    \"word\": \"手不释卷\",","    \"difficulty\": 1,","    \"generalId\": \"G_LVMENG\",","    \"chars\": [\"手\", \"不\", \"释\", \"卷\"],","    \"pinyin\": \"shǒu bù shì juàn\",","    \"meaning\": \"书本不离手，形容勤奋好学。\",","    \"source\": \"《三国志》注引《江表传》\"","  },","  {","    \"id\": \"LM02\",","    \"word\": \"吴下阿蒙\",","    \"difficulty\": 2,","    \"generalId\": \"G_LVMENG\",","    \"chars\": [\"吴\", \"下\", \"阿\", \"蒙\"],","    \"pinyin\": \"wú xià ā méng\",","    \"meaning\": \"吕蒙没学习时的样子，比喻学识尚浅、进步空间很大的人。\",","    \"source\": \"《三国志》注引《江表传》\"","  },","  {","    \"id\": \"LM03\",","    \"word\": \"刮目相看\",","    \"difficulty\": 1,","    \"generalId\": \"G_LVMENG\",","    \"chars\": [\"刮\", \"目\", \"相\", \"看\"],","    \"pinyin\": \"guā mù xiāng kàn\",","    \"meaning\": \"擦亮眼睛、用新的眼光看待进步明显的人。\",","    \"source\": \"《三国志》注引《江表传》\"","  },","  {","    \"id\": \"LM04\",","    \"word\": \"士别三日\",","    \"difficulty\": 2,","    \"generalId\": \"G_LVMENG\",","    \"chars\": [\"士\", \"别\", \"三\", \"日\"],","    \"pinyin\": \"shì bié sān rì\",","    \"meaning\": \"读书人分别几天后再见面，就大有长进，要用新眼光看待。\",","    \"source\": \"《三国志》注引《江表传》\"","  },","  {","    \"id\": \"HQB01\",","    \"word\": \"勇冠三军\",","    \"difficulty\": 2,","    \"generalId\": \"G_HUOQUBING\",","    \"chars\": [\"勇\", \"冠\", \"三\", \"军\"],","    \"pinyin\": \"yǒng guàn sān jūn\",","    \"meaning\": \"勇猛居全军第一。霍去病因战功受封「冠军侯」，意即功冠全军。\",","    \"source\": \"《史记·卫将军骠骑列传》\"","  },","  {","    \"id\": \"HQB02\",","    \"word\": \"封狼居胥\",","    \"difficulty\": 3,","    \"generalId\": \"G_HUOQUBING\",","    \"chars\": [\"封\", \"狼\", \"居\", \"胥\"],","    \"pinyin\": \"fēng láng jū xū\",","    \"meaning\": \"霍去病大胜后在狼居胥山祭天，后来指建立显赫战功。\",","    \"source\": \"《史记·卫将军骠骑列传》\"","  },","  {","    \"id\": \"HQB03\",","    \"word\": \"饮马瀚海\",","    \"difficulty\": 3,","    \"generalId\": \"G_HUOQUBING\",","    \"chars\": [\"饮\", \"马\", \"瀚\", \"海\"],","    \"pinyin\": \"yǐn mǎ hàn hǎi\",","    \"meaning\": \"让战马喝到远方大湖的水，形容征战到达极远之地。\",","    \"source\": \"《史记》（「登临翰海」衍生）\"","  },","  {","    \"id\": \"WZX01\",","    \"word\": \"日暮途穷\",","    \"difficulty\": 2,","    \"generalId\": \"G_WUZIXU\",","    \"chars\": [\"日\", \"暮\", \"途\", \"穷\"],","    \"pinyin\": \"rì mù tú qióng\",","    \"meaning\": \"太阳落山、路到了尽头，比喻处境艰难、接近末日。\",","    \"source\": \"《史记·伍子胥列传》\"","  },","  {","    \"id\": \"WZX02\",","    \"word\": \"倒行逆施\",","    \"difficulty\": 3,","    \"generalId\": \"G_WUZIXU\",","    \"chars\": [\"倒\", \"行\", \"逆\", \"施\"],","    \"pinyin\": \"dào xíng nì shī\",","    \"meaning\": \"做事违反常理、不择手段，多指胡作非为。\",","    \"source\": \"《史记·伍子胥列传》\"","  },","  {","    \"id\": \"WZX03\",","    \"word\": \"同病相怜\",","    \"difficulty\": 2,","    \"generalId\": \"G_WUZIXU\",","    \"chars\": [\"同\", \"病\", \"相\", \"怜\"],","    \"pinyin\": \"tóng bìng xiāng lián\",","    \"meaning\": \"有同样不幸遭遇的人互相同情、互相帮助。\",","    \"source\": \"《吴越春秋》\"","  },","  {","    \"id\": \"WZX04\",","    \"word\": \"吴市吹箫\",","    \"difficulty\": 3,","    \"generalId\": \"G_WUZIXU\",","    \"chars\": [\"吴\", \"市\", \"吹\", \"箫\"],","    \"pinyin\": \"wú shì chuī xiāo\",","    \"meaning\": \"伍子胥落难时在吴国街头吹箫乞食，指英雄落魄、流落他乡。\",","    \"source\": \"《史记·伍子胥列传》\"","  },","  {","    \"id\": \"YF01\",","    \"word\": \"精忠报国\",","    \"difficulty\": 1,","    \"generalId\": \"G_YUEFEI\",","    \"chars\": [\"精\", \"忠\", \"报\", \"国\"],","    \"pinyin\": \"jīng zhōng bào guó\",","    \"meaning\": \"竭尽忠诚报效国家。\",","    \"source\": \"《宋史·岳飞传》（岳母刺字）\"","  },","  {","    \"id\": \"YF02\",","    \"word\": \"怒发冲冠\",","    \"difficulty\": 2,","    \"generalId\": \"G_YUEFEI\",","    \"chars\": [\"怒\", \"发\", \"冲\", \"冠\"],","    \"pinyin\": \"nù fà chōng guān\",","    \"meaning\": \"愤怒得头发竖起、顶起了帽子，形容愤怒到极点。\",","    \"source\": \"岳飞《满江红》\"","  },","  {","    \"id\": \"YF03\",","    \"word\": \"直捣黄龙\",","    \"difficulty\": 3,","    \"generalId\": \"G_YUEFEI\",","    \"chars\": [\"直\", \"捣\", \"黄\", \"龙\"],","    \"pinyin\": \"zhí dǎo huáng lóng\",","    \"meaning\": \"一直攻打到敌人腹地的老巢，比喻直接摧毁敌方根本。\",","    \"source\": \"《宋史·岳飞传》\"","  },","  {","    \"id\": \"YF04\",","    \"word\": \"还我河山\",","    \"difficulty\": 2,","    \"generalId\": \"G_YUEFEI\",","    \"chars\": [\"还\", \"我\", \"河\", \"山\"],","    \"pinyin\": \"huán wǒ hé shān\",","    \"meaning\": \"收复被侵占的国土，表达坚定的爱国决心。\",","    \"source\": \"岳飞题字\"","  },","  {","    \"id\": \"ZYN01\",","    \"word\": \"一身是胆\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHAOYUN\",","    \"chars\": [\"一\", \"身\", \"是\", \"胆\"],","    \"pinyin\": \"yī shēn shì dǎn\",","    \"meaning\": \"刘备赞赵云「子龙一身都是胆」，形容极其英勇无畏。\",","    \"source\": \"《三国志·赵云传》注引《云别传》\"","  },","  {","    \"id\": \"ZYN02\",","    \"word\": \"偃旗息鼓\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHAOYUN\",","    \"chars\": [\"偃\", \"旗\", \"息\", \"鼓\"],","    \"pinyin\": \"yǎn qí xī gǔ\",","    \"meaning\": \"放倒军旗、停止擂鼓，指隐藏行踪或不声张地行动。\",","    \"source\": \"《三国志·赵云传》注引《云别传》\"","  },","  {","    \"id\": \"ZYN03\",","    \"word\": \"单骑救主\",","    \"difficulty\": 3,","    \"generalId\": \"G_ZHAOYUN\",","    \"chars\": [\"单\", \"骑\", \"救\", \"主\"],","    \"pinyin\": \"dān qí jiù zhǔ\",","    \"meaning\": \"赵云长坂坡单枪匹马救出幼主，形容忠勇过人。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"ZF01\",","    \"word\": \"万夫不当\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHANGFEI\",","    \"chars\": [\"万\", \"夫\", \"不\", \"当\"],","    \"pinyin\": \"wàn fū bù dāng\",","    \"meaning\": \"一万人也抵挡不住，形容非常勇猛。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"ZF02\",","    \"word\": \"据水断桥\",","    \"difficulty\": 3,","    \"generalId\": \"G_ZHANGFEI\",","    \"chars\": [\"据\", \"水\", \"断\", \"桥\"],","    \"pinyin\": \"jù shuǐ duàn qiáo\",","    \"meaning\": \"张飞据守河水、拆断桥梁，一人吓退曹军追兵，形容勇猛镇敌。\",","    \"source\": \"《三国志·蜀书·张飞传》\"","  },","  {","    \"id\": \"ZF03\",","    \"word\": \"义释严颜\",","    \"difficulty\": 3,","    \"generalId\": \"G_ZHANGFEI\",","    \"chars\": [\"义\", \"释\", \"严\", \"颜\"],","    \"pinyin\": \"yì shì yán yán\",","    \"meaning\": \"张飞敬佩老将严颜的气节，义释放了他，形容待人宽宏有义气。\",","    \"source\": \"《三国志·蜀书·张飞传》\"","  },","  {","    \"id\": \"ZF04\",","    \"word\": \"粗中有细\",","    \"difficulty\": 2,","    \"generalId\": \"G_ZHANGFEI\",","    \"chars\": [\"粗\", \"中\", \"有\", \"细\"],","    \"pinyin\": \"cū zhōng yǒu xì\",","    \"meaning\": \"看似粗鲁的人其实也有细心周到的一面。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"LB01\",","    \"word\": \"人中吕布\",","    \"difficulty\": 3,","    \"generalId\": \"G_LVBU\",","    \"chars\": [\"人\", \"中\", \"吕\", \"布\"],","    \"pinyin\": \"rén zhōng lǚ bù\",","    \"meaning\": \"人中吕布、马中赤兔，指出类拔萃的人才。\",","    \"source\": \"《三国演义》\"","  },","  {","    \"id\": \"LB02\",","    \"word\": \"辕门射戟\",","    \"difficulty\": 3,","    \"generalId\": \"G_LVBU\",","    \"chars\": [\"辕\", \"门\", \"射\", \"戟\"],","    \"pinyin\": \"yuán mén shè jǐ\",","    \"meaning\": \"吕布在营门远处一箭射中小戟，化解了一场战事，形容箭术精湛、善于调停。\",","    \"source\": \"《三国志·吕布传》\"","  },","  {","    \"id\": \"LB03\",","    \"word\": \"三姓家奴\",","    \"difficulty\": 3,","    \"generalId\": \"G_LVBU\",","    \"chars\": [\"三\", \"姓\", \"家\", \"奴\"],","    \"pinyin\": \"sān xìng jiā nú\",","    \"meaning\": \"讥讽吕布反复无常、屡换主人，提醒人要有气节、珍惜自己的名声。\",","    \"source\": \"《三国演义》\"","  }","]"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"["},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"GY01\","},{"k":"add","t":"    \"word\": \"桃园结义\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_GUANYU\","},{"k":"add","t":"    \"chars\": [\"桃\", \"园\", \"结\", \"义\"],"},{"k":"add","t":"    \"pinyin\": \"táo yuán jié yì\","},{"k":"add","t":"    \"meaning\": \"刘备、关羽、张飞在桃园结拜为兄弟，誓言同心协力。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"GY02\","},{"k":"add","t":"    \"word\": \"单刀赴会\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_GUANYU\","},{"k":"add","t":"    \"chars\": [\"单\", \"刀\", \"赴\", \"会\"],"},{"k":"add","t":"    \"pinyin\": \"dān dāo fù huì\","},{"k":"add","t":"    \"meaning\": \"关羽只带一口刀和少数随从去赴宴，形容胆识过人。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"GY03\","},{"k":"add","t":"    \"word\": \"水淹七军\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_GUANYU\","},{"k":"add","t":"    \"chars\": [\"水\", \"淹\", \"七\", \"军\"],"},{"k":"add","t":"    \"pinyin\": \"shuǐ yān qī jūn\","},{"k":"add","t":"    \"meaning\": \"关羽借汉水泛滥淹没于禁七军，形容善于借助天时地利。\","},{"k":"add","t":"    \"source\": \"《三国志》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"GY04\","},{"k":"add","t":"    \"word\": \"败走麦城\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_GUANYU\","},{"k":"add","t":"    \"chars\": [\"败\", \"走\", \"麦\", \"城\"],"},{"k":"add","t":"    \"pinyin\": \"bài zǒu mài chéng\","},{"k":"add","t":"    \"meaning\": \"从顺利转为失败、陷入绝境。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"GY05\","},{"k":"add","t":"    \"word\": \"大意失荆州\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_GUANYU\","},{"k":"add","t":"    \"chars\": [\"大\", \"意\", \"失\", \"荆\", \"州\"],"},{"k":"add","t":"    \"pinyin\": \"dà yì shī jīng zhōu\","},{"k":"add","t":"    \"meaning\": \"因疏忽大意而丢失重要的东西或遭受失败。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"GY06\","},{"k":"add","t":"    \"word\": \"刮骨疗毒\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_GUANYU\","},{"k":"add","t":"    \"chars\": [\"刮\", \"骨\", \"疗\", \"毒\"],"},{"k":"add","t":"    \"pinyin\": \"guā gǔ liáo dú\","},{"k":"add","t":"    \"meaning\": \"用刀刮净骨头上的毒，形容意志坚强、忍痛从根本上解决问题。\","},{"k":"add","t":"    \"source\": \"《三国演义》（正史见《三国志·关羽传》）\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"GY07\","},{"k":"add","t":"    \"word\": \"过五关斩六将\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_GUANYU\","},{"k":"add","t":"    \"chars\": [\"过\", \"五\", \"关\", \"斩\", \"六\", \"将\"],"},{"k":"add","t":"    \"pinyin\": \"guò wǔ guān zhǎn liù jiàng\","},{"k":"add","t":"    \"meaning\": \"闯过五道关口、斩杀六员守将，形容克服重重阻难。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"XY01\","},{"k":"add","t":"    \"word\": \"破釜沉舟\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_XIANGYU\","},{"k":"add","t":"    \"chars\": [\"破\", \"釜\", \"沉\", \"舟\"],"},{"k":"add","t":"    \"pinyin\": \"pò fǔ chén zhōu\","},{"k":"add","t":"    \"meaning\": \"砸破锅、凿沉船，下定决心、不留退路。\","},{"k":"add","t":"    \"source\": \"《史记·项羽本纪》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"XY02\","},{"k":"add","t":"    \"word\": \"四面楚歌\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_XIANGYU\","},{"k":"add","t":"    \"chars\": [\"四\", \"面\", \"楚\", \"歌\"],"},{"k":"add","t":"    \"pinyin\": \"sì miàn chǔ gē\","},{"k":"add","t":"    \"meaning\": \"四面都是楚地歌声，比喻陷入四面受敌的孤立境地。\","},{"k":"add","t":"    \"source\": \"《史记·项羽本纪》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"XY03\","},{"k":"add","t":"    \"word\": \"取而代之\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_XIANGYU\","},{"k":"add","t":"    \"chars\": [\"取\", \"而\", \"代\", \"之\"],"},{"k":"add","t":"    \"pinyin\": \"qǔ ér dài zhī\","},{"k":"add","t":"    \"meaning\": \"夺取别人的地位而代替他，也指用一样东西代替另一样。\","},{"k":"add","t":"    \"source\": \"《史记·项羽本纪》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"XY04\","},{"k":"add","t":"    \"word\": \"作壁上观\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_XIANGYU\","},{"k":"add","t":"    \"chars\": [\"作\", \"壁\", \"上\", \"观\"],"},{"k":"add","t":"    \"pinyin\": \"zuò bì shàng guān\","},{"k":"add","t":"    \"meaning\": \"人家交战，自己站在营垒上观看，比喻袖手旁观。\","},{"k":"add","t":"    \"source\": \"《史记·项羽本纪》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"XY05\","},{"k":"add","t":"    \"word\": \"沐猴而冠\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_XIANGYU\","},{"k":"add","t":"    \"chars\": [\"沐\", \"猴\", \"而\", \"冠\"],"},{"k":"add","t":"    \"pinyin\": \"mù hóu ér guān\","},{"k":"add","t":"    \"meaning\": \"猴子戴上帽子装扮成人，比喻虚有其表、成不了大事。\","},{"k":"add","t":"    \"source\": \"《史记·项羽本纪》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"XY06\","},{"k":"add","t":"    \"word\": \"所向披靡\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_XIANGYU\","},{"k":"add","t":"    \"chars\": [\"所\", \"向\", \"披\", \"靡\"],"},{"k":"add","t":"    \"pinyin\": \"suǒ xiàng pī mǐ\","},{"k":"add","t":"    \"meaning\": \"力量所到之处，敌人纷纷溃退，一切障碍都被扫除。\","},{"k":"add","t":"    \"source\": \"《史记·项羽本纪》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"XY07\","},{"k":"add","t":"    \"word\": \"衣锦还乡\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_XIANGYU\","},{"k":"add","t":"    \"chars\": [\"衣\", \"锦\", \"还\", \"乡\"],"},{"k":"add","t":"    \"pinyin\": \"yì jǐn huán xiāng\","},{"k":"add","t":"    \"meaning\": \"富贵后穿着锦绣衣服回故乡，向亲友炫耀。\","},{"k":"add","t":"    \"source\": \"《史记·项羽本纪》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZG01\","},{"k":"add","t":"    \"word\": \"草船借箭\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_ZHUGE\","},{"k":"add","t":"    \"chars\": [\"草\", \"船\", \"借\", \"箭\"],"},{"k":"add","t":"    \"pinyin\": \"cǎo chuán jiè jiàn\","},{"k":"add","t":"    \"meaning\": \"用扎满草人的船「借」来十万支箭，形容善用巧计达成目标。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZG02\","},{"k":"add","t":"    \"word\": \"三顾茅庐\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_ZHUGE\","},{"k":"add","t":"    \"chars\": [\"三\", \"顾\", \"茅\", \"庐\"],"},{"k":"add","t":"    \"pinyin\": \"sān gù máo lú\","},{"k":"add","t":"    \"meaning\": \"刘备三次到草庐拜访诸葛亮，形容诚心诚意邀请贤才。\","},{"k":"add","t":"    \"source\": \"《三国志·诸葛亮传》（出师表）\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZG03\","},{"k":"add","t":"    \"word\": \"鞠躬尽瘁\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHUGE\","},{"k":"add","t":"    \"chars\": [\"鞠\", \"躬\", \"尽\", \"瘁\"],"},{"k":"add","t":"    \"pinyin\": \"jū gōng jìn cuì\","},{"k":"add","t":"    \"meaning\": \"勤勤恳恳，竭尽心力，为事业奋斗到最后一刻。\","},{"k":"add","t":"    \"source\": \"《三国志·诸葛亮传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZG04\","},{"k":"add","t":"    \"word\": \"锦囊妙计\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_ZHUGE\","},{"k":"add","t":"    \"chars\": [\"锦\", \"囊\", \"妙\", \"计\"],"},{"k":"add","t":"    \"pinyin\": \"jǐn náng miào jì\","},{"k":"add","t":"    \"meaning\": \"装在锦囊里的计策，比喻能及时解决危机的巧妙办法。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZG05\","},{"k":"add","t":"    \"word\": \"七擒七纵\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_ZHUGE\","},{"k":"add","t":"    \"chars\": [\"七\", \"擒\", \"七\", \"纵\"],"},{"k":"add","t":"    \"pinyin\": \"qī qín qī zòng\","},{"k":"add","t":"    \"meaning\": \"七次抓住又七次放走，指善于攻心、使对方真心归服。\","},{"k":"add","t":"    \"source\": \"《汉晋春秋》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZG06\","},{"k":"add","t":"    \"word\": \"挥泪斩马谡\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHUGE\","},{"k":"add","t":"    \"chars\": [\"挥\", \"泪\", \"斩\", \"马\", \"谡\"],"},{"k":"add","t":"    \"pinyin\": \"huī lèi zhǎn mǎ sù\","},{"k":"add","t":"    \"meaning\": \"忍着悲痛按制度处理亲近的人，形容执法无私。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZG07\","},{"k":"add","t":"    \"word\": \"神机妙算\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_ZHUGE\","},{"k":"add","t":"    \"chars\": [\"神\", \"机\", \"妙\", \"算\"],"},{"k":"add","t":"    \"pinyin\": \"shén jī miào suàn\","},{"k":"add","t":"    \"meaning\": \"惊人的机智、巧妙的谋划，形容善于估计形势、料事如神。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HX01\","},{"k":"add","t":"    \"word\": \"背水一战\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HANXIN\","},{"k":"add","t":"    \"chars\": [\"背\", \"水\", \"一\", \"战\"],"},{"k":"add","t":"    \"pinyin\": \"bèi shuǐ yī zhàn\","},{"k":"add","t":"    \"meaning\": \"背靠水边列阵，断绝退路、决一死战。\","},{"k":"add","t":"    \"source\": \"《史记·淮阴侯列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HX02\","},{"k":"add","t":"    \"word\": \"多多益善\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_HANXIN\","},{"k":"add","t":"    \"chars\": [\"多\", \"多\", \"益\", \"善\"],"},{"k":"add","t":"    \"pinyin\": \"duō duō yì shàn\","},{"k":"add","t":"    \"meaning\": \"越多越好，不嫌多。\","},{"k":"add","t":"    \"source\": \"《史记·淮阴侯列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HX03\","},{"k":"add","t":"    \"word\": \"十面埋伏\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HANXIN\","},{"k":"add","t":"    \"chars\": [\"十\", \"面\", \"埋\", \"伏\"],"},{"k":"add","t":"    \"pinyin\": \"shí miàn mái fú\","},{"k":"add","t":"    \"meaning\": \"在十个方向设下伏兵，把敌人团团围住。\","},{"k":"add","t":"    \"source\": \"楚汉垓下之战典故\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HX04\","},{"k":"add","t":"    \"word\": \"国士无双\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HANXIN\","},{"k":"add","t":"    \"chars\": [\"国\", \"士\", \"无\", \"双\"],"},{"k":"add","t":"    \"pinyin\": \"guó shì wú shuāng\","},{"k":"add","t":"    \"meaning\": \"一国之中独一无二的人才。\","},{"k":"add","t":"    \"source\": \"《史记·淮阴侯列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HX05\","},{"k":"add","t":"    \"word\": \"胯下之辱\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_HANXIN\","},{"k":"add","t":"    \"chars\": [\"胯\", \"下\", \"之\", \"辱\"],"},{"k":"add","t":"    \"pinyin\": \"kuà xià zhī rǔ\","},{"k":"add","t":"    \"meaning\": \"韩信忍辱从别人胯下钻过，指能忍受常人不能忍的屈辱、成就大业。\","},{"k":"add","t":"    \"source\": \"《史记·淮阴侯列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HX06\","},{"k":"add","t":"    \"word\": \"一饭千金\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_HANXIN\","},{"k":"add","t":"    \"chars\": [\"一\", \"饭\", \"千\", \"金\"],"},{"k":"add","t":"    \"pinyin\": \"yī fàn qiān jīn\","},{"k":"add","t":"    \"meaning\": \"受人小小的恩惠，日后重重报答，形容知恩图报。\","},{"k":"add","t":"    \"source\": \"《史记·淮阴侯列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HX07\","},{"k":"add","t":"    \"word\": \"暗度陈仓\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HANXIN\","},{"k":"add","t":"    \"chars\": [\"暗\", \"度\", \"陈\", \"仓\"],"},{"k":"add","t":"    \"pinyin\": \"àn dù chén cāng\","},{"k":"add","t":"    \"meaning\": \"表面上迷惑对方，暗中采取真正的行动、出其不意。\","},{"k":"add","t":"    \"source\": \"《史记·淮阴侯列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"CC01\","},{"k":"add","t":"    \"word\": \"望梅止渴\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_CAOCAO\","},{"k":"add","t":"    \"chars\": [\"望\", \"梅\", \"止\", \"渴\"],"},{"k":"add","t":"    \"pinyin\": \"wàng méi zhǐ kě\","},{"k":"add","t":"    \"meaning\": \"想到梅子的酸味就流口水，比喻用空想安慰自己。\","},{"k":"add","t":"    \"source\": \"《世说新语》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"CC02\","},{"k":"add","t":"    \"word\": \"老骥伏枥\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_CAOCAO\","},{"k":"add","t":"    \"chars\": [\"老\", \"骥\", \"伏\", \"枥\"],"},{"k":"add","t":"    \"pinyin\": \"lǎo jì fú lì\","},{"k":"add","t":"    \"meaning\": \"老马躺在马棚里仍想驰骋千里，比喻有志之士虽老仍有雄心。\","},{"k":"add","t":"    \"source\": \"曹操《龟虽寿》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"CC03\","},{"k":"add","t":"    \"word\": \"对酒当歌\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_CAOCAO\","},{"k":"add","t":"    \"chars\": [\"对\", \"酒\", \"当\", \"歌\"],"},{"k":"add","t":"    \"pinyin\": \"duì jiǔ dāng gē\","},{"k":"add","t":"    \"meaning\": \"对着酒和歌声抒发情怀，感慨人生。\","},{"k":"add","t":"    \"source\": \"曹操《短歌行》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"CC04\","},{"k":"add","t":"    \"word\": \"唯才是举\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_CAOCAO\","},{"k":"add","t":"    \"chars\": [\"唯\", \"才\", \"是\", \"举\"],"},{"k":"add","t":"    \"pinyin\": \"wéi cái shì jǔ\","},{"k":"add","t":"    \"meaning\": \"只要是有才能的人就予以任用。\","},{"k":"add","t":"    \"source\": \"曹操《求贤令》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"CC05\","},{"k":"add","t":"    \"word\": \"割发代首\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_CAOCAO\","},{"k":"add","t":"    \"chars\": [\"割\", \"发\", \"代\", \"首\"],"},{"k":"add","t":"    \"pinyin\": \"gē fà dài shǒu\","},{"k":"add","t":"    \"meaning\": \"用剪下头发代替砍头受罚，比喻以身作则、严于律己。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"CC06\","},{"k":"add","t":"    \"word\": \"横槊赋诗\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_CAOCAO\","},{"k":"add","t":"    \"chars\": [\"横\", \"槊\", \"赋\", \"诗\"],"},{"k":"add","t":"    \"pinyin\": \"héng shuò fù shī\","},{"k":"add","t":"    \"meaning\": \"横握长矛吟诗作赋，形容能文能武的豪迈气概。\","},{"k":"add","t":"    \"source\": \"苏轼《前赤壁赋》（咏曹操）\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"CC07\","},{"k":"add","t":"    \"word\": \"说曹操曹操到\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_CAOCAO\","},{"k":"add","t":"    \"chars\": [\"说\", \"曹\", \"操\", \"曹\", \"操\", \"到\"],"},{"k":"add","t":"    \"pinyin\": \"shuō cáo cāo cáo cāo dào\","},{"k":"add","t":"    \"meaning\": \"正说起某人，某人恰好就到了。\","},{"k":"add","t":"    \"source\": \"民间俗语\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZL01\","},{"k":"add","t":"    \"word\": \"运筹帷幄\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGLIANG\","},{"k":"add","t":"    \"chars\": [\"运\", \"筹\", \"帷\", \"幄\"],"},{"k":"add","t":"    \"pinyin\": \"yùn chóu wéi wò\","},{"k":"add","t":"    \"meaning\": \"在军帐中谋划全局，比喻从容指挥、制定作战策略。\","},{"k":"add","t":"    \"source\": \"《史记·留侯世家》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZL02\","},{"k":"add","t":"    \"word\": \"孺子可教\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGLIANG\","},{"k":"add","t":"    \"chars\": [\"孺\", \"子\", \"可\", \"教\"],"},{"k":"add","t":"    \"pinyin\": \"rú zǐ kě jiào\","},{"k":"add","t":"    \"meaning\": \"年轻人有出息、谦虚好学，值得教导。\","},{"k":"add","t":"    \"source\": \"《史记·留侯世家》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZL03\","},{"k":"add","t":"    \"word\": \"借箸代筹\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGLIANG\","},{"k":"add","t":"    \"chars\": [\"借\", \"箸\", \"代\", \"筹\"],"},{"k":"add","t":"    \"pinyin\": \"jiè zhù dài chóu\","},{"k":"add","t":"    \"meaning\": \"借筷子来比画天下大势，比喻替人出谋划策。\","},{"k":"add","t":"    \"source\": \"《史记·留侯世家》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZL04\","},{"k":"add","t":"    \"word\": \"功成身退\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGLIANG\","},{"k":"add","t":"    \"chars\": [\"功\", \"成\", \"身\", \"退\"],"},{"k":"add","t":"    \"pinyin\": \"gōng chéng shēn tuì\","},{"k":"add","t":"    \"meaning\": \"事情成功之后便不再贪恋权位、主动隐退，不居功自傲。\","},{"k":"add","t":"    \"source\": \"《道德经》（张良功成不居为其典范）\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LX01\","},{"k":"add","t":"    \"word\": \"火烧连营\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_LUXUN\","},{"k":"add","t":"    \"chars\": [\"火\", \"烧\", \"连\", \"营\"],"},{"k":"add","t":"    \"pinyin\": \"huǒ shāo lián yíng\","},{"k":"add","t":"    \"meaning\": \"用火攻烧毁连成一片的敌军营寨，形容以智取胜。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LX02\","},{"k":"add","t":"    \"word\": \"忍辱负重\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_LUXUN\","},{"k":"add","t":"    \"chars\": [\"忍\", \"辱\", \"负\", \"重\"],"},{"k":"add","t":"    \"pinyin\": \"rěn rǔ fù zhòng\","},{"k":"add","t":"    \"meaning\": \"忍受屈辱，承担重任。\","},{"k":"add","t":"    \"source\": \"《三国志·陆逊传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"JK01\","},{"k":"add","t":"    \"word\": \"图穷匕见\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_JINGKE\","},{"k":"add","t":"    \"chars\": [\"图\", \"穷\", \"匕\", \"见\"],"},{"k":"add","t":"    \"pinyin\": \"tú qióng xiǎ xiàn\","},{"k":"add","t":"    \"meaning\": \"地图展开到尽头，匕首露了出来，比喻事情发展到最后、真相显露。\","},{"k":"add","t":"    \"source\": \"《战国策·燕策三》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"JK02\","},{"k":"add","t":"    \"word\": \"白虹贯日\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_JINGKE\","},{"k":"add","t":"    \"chars\": [\"白\", \"虹\", \"贯\", \"日\"],"},{"k":"add","t":"    \"pinyin\": \"bái hóng guàn rì\","},{"k":"add","t":"    \"meaning\": \"白色长虹穿过太阳，古人认为这是精诚感天的大事将发生的征兆。\","},{"k":"add","t":"    \"source\": \"《史记·鲁仲连邹阳列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"JK03\","},{"k":"add","t":"    \"word\": \"悲歌击筑\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_JINGKE\","},{"k":"add","t":"    \"chars\": [\"悲\", \"歌\", \"击\", \"筑\"],"},{"k":"add","t":"    \"pinyin\": \"bēi gē jī zhù\","},{"k":"add","t":"    \"meaning\": \"荆轲在易水边击筑悲歌，形容悲壮慷慨的送别场面。\","},{"k":"add","t":"    \"source\": \"《史记·刺客列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HML01\","},{"k":"add","t":"    \"word\": \"替父从军\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HUAMULAN\","},{"k":"add","t":"    \"chars\": [\"替\", \"父\", \"从\", \"军\"],"},{"k":"add","t":"    \"pinyin\": \"tì fù cóng jūn\","},{"k":"add","t":"    \"meaning\": \"代替年迈的父亲参军打仗，形容勇敢孝顺。\","},{"k":"add","t":"    \"source\": \"《木兰诗》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HML02\","},{"k":"add","t":"    \"word\": \"巾帼英雄\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_HUAMULAN\","},{"k":"add","t":"    \"chars\": [\"巾\", \"帼\", \"英\", \"雄\"],"},{"k":"add","t":"    \"pinyin\": \"jīn guó yīng xióng\","},{"k":"add","t":"    \"meaning\": \"女中豪杰，指勇敢有作为的女性。\","},{"k":"add","t":"    \"source\": \"花木兰典故\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HML03\","},{"k":"add","t":"    \"word\": \"扑朔迷离\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HUAMULAN\","},{"k":"add","t":"    \"chars\": [\"扑\", \"朔\", \"迷\", \"离\"],"},{"k":"add","t":"    \"pinyin\": \"pū shuò mí lí\","},{"k":"add","t":"    \"meaning\": \"雄兔脚扑朔、雌兔眼迷离，分不清雌雄，形容事物错综复杂、难以辨别。\","},{"k":"add","t":"    \"source\": \"《木兰诗》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZYU01\","},{"k":"add","t":"    \"word\": \"万事俱备\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_ZHOUYU\","},{"k":"add","t":"    \"chars\": [\"万\", \"事\", \"俱\", \"备\"],"},{"k":"add","t":"    \"pinyin\": \"wàn shì jù bèi\","},{"k":"add","t":"    \"meaning\": \"所有事情都准备好了，只差最后一个关键条件。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZYU02\","},{"k":"add","t":"    \"word\": \"羽扇纶巾\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHOUYU\","},{"k":"add","t":"    \"chars\": [\"羽\", \"扇\", \"纶\", \"巾\"],"},{"k":"add","t":"    \"pinyin\": \"yǔ shàn guān jīn\","},{"k":"add","t":"    \"meaning\": \"手摇羽扇、头戴纶巾，形容儒雅从容的儒将风度。\","},{"k":"add","t":"    \"source\": \"苏轼《念奴娇·赤壁怀古》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZYU03\","},{"k":"add","t":"    \"word\": \"顾曲周郎\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_ZHOUYU\","},{"k":"add","t":"    \"chars\": [\"顾\", \"曲\", \"周\", \"郎\"],"},{"k":"add","t":"    \"pinyin\": \"gù qǔ zhōu láng\","},{"k":"add","t":"    \"meaning\": \"周瑜精通音乐，宴席上乐曲有误他必回头看，指精通音律的人。\","},{"k":"add","t":"    \"source\": \"《三国志·吴书·周瑜传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZYU04\","},{"k":"add","t":"    \"word\": \"雅量高致\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_ZHOUYU\","},{"k":"add","t":"    \"chars\": [\"雅\", \"量\", \"高\", \"致\"],"},{"k":"add","t":"    \"pinyin\": \"yǎ liàng gāo zhì\","},{"k":"add","t":"    \"meaning\": \"气度宽宏、情趣高尚，形容人品格不凡。\","},{"k":"add","t":"    \"source\": \"《三国志·吴书·周瑜传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"SB01\","},{"k":"add","t":"    \"word\": \"围魏救赵\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_SUNBIN\","},{"k":"add","t":"    \"chars\": [\"围\", \"魏\", \"救\", \"赵\"],"},{"k":"add","t":"    \"pinyin\": \"wéi wèi jiù zhào\","},{"k":"add","t":"    \"meaning\": \"不直接救援，而是围攻敌人的老巢，迫使敌人撤兵回救。\","},{"k":"add","t":"    \"source\": \"《史记·孙子吴起列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"SB02\","},{"k":"add","t":"    \"word\": \"因势利导\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_SUNBIN\","},{"k":"add","t":"    \"chars\": [\"因\", \"势\", \"利\", \"导\"],"},{"k":"add","t":"    \"pinyin\": \"yīn shì lì dǎo\","},{"k":"add","t":"    \"meaning\": \"顺着事物发展的趋势加以引导，把事情引向有利的方向。\","},{"k":"add","t":"    \"source\": \"《史记·孙子吴起列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"SB03\","},{"k":"add","t":"    \"word\": \"增兵减灶\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_SUNBIN\","},{"k":"add","t":"    \"chars\": [\"增\", \"兵\", \"减\", \"灶\"],"},{"k":"add","t":"    \"pinyin\": \"zēng bīng jiǎn zào\","},{"k":"add","t":"    \"meaning\": \"对外示弱迷惑敌人，暗中增强实力的计策。\","},{"k":"add","t":"    \"source\": \"《史记·孙子吴起列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"SB04\","},{"k":"add","t":"    \"word\": \"批亢捣虚\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_SUNBIN\","},{"k":"add","t":"    \"chars\": [\"批\", \"亢\", \"捣\", \"虚\"],"},{"k":"add","t":"    \"pinyin\": \"pī kàng dǎo xū\","},{"k":"add","t":"    \"meaning\": \"抓住要害，打击敌人防备空虚之处。\","},{"k":"add","t":"    \"source\": \"《史记·孙子吴起列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LP01\","},{"k":"add","t":"    \"word\": \"负荆请罪\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_LIANPO\","},{"k":"add","t":"    \"chars\": [\"负\", \"荆\", \"请\", \"罪\"],"},{"k":"add","t":"    \"pinyin\": \"fù jīng qǐng zuì\","},{"k":"add","t":"    \"meaning\": \"背着荆条向对方请罪，形容主动认错、诚恳赔礼。\","},{"k":"add","t":"    \"source\": \"《史记·廉颇蔺相如列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LP02\","},{"k":"add","t":"    \"word\": \"肉袒负荆\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_LIANPO\","},{"k":"add","t":"    \"chars\": [\"肉\", \"袒\", \"负\", \"荆\"],"},{"k":"add","t":"    \"pinyin\": \"ròu tǎn fù jīng\","},{"k":"add","t":"    \"meaning\": \"光着上身、背着荆条，表示完全认错、任凭责罚。\","},{"k":"add","t":"    \"source\": \"《史记·廉颇蔺相如列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LP03\","},{"k":"add","t":"    \"word\": \"廉颇老矣\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_LIANPO\","},{"k":"add","t":"    \"chars\": [\"廉\", \"颇\", \"老\", \"矣\"],"},{"k":"add","t":"    \"pinyin\": \"lián pō lǎo yǐ\","},{"k":"add","t":"    \"meaning\": \"老将廉颇还能不能上阵？比喻人虽年老、壮志不减。\","},{"k":"add","t":"    \"source\": \"辛弃疾《永遇乐·京口北固亭怀古》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HZ01\","},{"k":"add","t":"    \"word\": \"宝刀未老\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HUANGZHONG\","},{"k":"add","t":"    \"chars\": [\"宝\", \"刀\", \"未\", \"老\"],"},{"k":"add","t":"    \"pinyin\": \"bǎo dāo wèi lǎo\","},{"k":"add","t":"    \"meaning\": \"年纪虽大但本领一点没减。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HZ02\","},{"k":"add","t":"    \"word\": \"箭无虚发\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HUANGZHONG\","},{"k":"add","t":"    \"chars\": [\"箭\", \"无\", \"虚\", \"发\"],"},{"k":"add","t":"    \"pinyin\": \"jiàn wú xū fā\","},{"k":"add","t":"    \"meaning\": \"每一箭都射中目标，形容箭术高超。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HZ03\","},{"k":"add","t":"    \"word\": \"先登陷阵\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_HUANGZHONG\","},{"k":"add","t":"    \"chars\": [\"先\", \"登\", \"陷\", \"阵\"],"},{"k":"add","t":"    \"pinyin\": \"xiān dēng xiàn zhèn\","},{"k":"add","t":"    \"meaning\": \"作战时总是最先冲锋攻入敌阵，形容作战勇猛。\","},{"k":"add","t":"    \"source\": \"《三国志·蜀书·黄忠传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LM01\","},{"k":"add","t":"    \"word\": \"手不释卷\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_LVMENG\","},{"k":"add","t":"    \"chars\": [\"手\", \"不\", \"释\", \"卷\"],"},{"k":"add","t":"    \"pinyin\": \"shǒu bù shì juàn\","},{"k":"add","t":"    \"meaning\": \"书本不离手，形容勤奋好学。\","},{"k":"add","t":"    \"source\": \"《三国志》注引《江表传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LM02\","},{"k":"add","t":"    \"word\": \"吴下阿蒙\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_LVMENG\","},{"k":"add","t":"    \"chars\": [\"吴\", \"下\", \"阿\", \"蒙\"],"},{"k":"add","t":"    \"pinyin\": \"wú xià ā méng\","},{"k":"add","t":"    \"meaning\": \"吕蒙没学习时的样子，比喻学识尚浅、进步空间很大的人。\","},{"k":"add","t":"    \"source\": \"《三国志》注引《江表传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LM03\","},{"k":"add","t":"    \"word\": \"刮目相看\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_LVMENG\","},{"k":"add","t":"    \"chars\": [\"刮\", \"目\", \"相\", \"看\"],"},{"k":"add","t":"    \"pinyin\": \"guā mù xiāng kàn\","},{"k":"add","t":"    \"meaning\": \"擦亮眼睛、用新的眼光看待进步明显的人。\","},{"k":"add","t":"    \"source\": \"《三国志》注引《江表传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LM04\","},{"k":"add","t":"    \"word\": \"士别三日\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_LVMENG\","},{"k":"add","t":"    \"chars\": [\"士\", \"别\", \"三\", \"日\"],"},{"k":"add","t":"    \"pinyin\": \"shì bié sān rì\","},{"k":"add","t":"    \"meaning\": \"读书人分别几天后再见面，就大有长进，要用新眼光看待。\","},{"k":"add","t":"    \"source\": \"《三国志》注引《江表传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HQB01\","},{"k":"add","t":"    \"word\": \"勇冠三军\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_HUOQUBING\","},{"k":"add","t":"    \"chars\": [\"勇\", \"冠\", \"三\", \"军\"],"},{"k":"add","t":"    \"pinyin\": \"yǒng guàn sān jūn\","},{"k":"add","t":"    \"meaning\": \"勇猛居全军第一。霍去病因战功受封「冠军侯」，意即功冠全军。\","},{"k":"add","t":"    \"source\": \"《史记·卫将军骠骑列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HQB02\","},{"k":"add","t":"    \"word\": \"封狼居胥\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_HUOQUBING\","},{"k":"add","t":"    \"chars\": [\"封\", \"狼\", \"居\", \"胥\"],"},{"k":"add","t":"    \"pinyin\": \"fēng láng jū xū\","},{"k":"add","t":"    \"meaning\": \"霍去病大胜后在狼居胥山祭天，后来指建立显赫战功。\","},{"k":"add","t":"    \"source\": \"《史记·卫将军骠骑列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"HQB03\","},{"k":"add","t":"    \"word\": \"饮马瀚海\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_HUOQUBING\","},{"k":"add","t":"    \"chars\": [\"饮\", \"马\", \"瀚\", \"海\"],"},{"k":"add","t":"    \"pinyin\": \"yǐn mǎ hàn hǎi\","},{"k":"add","t":"    \"meaning\": \"让战马喝到远方大湖的水，形容征战到达极远之地。\","},{"k":"add","t":"    \"source\": \"《史记》（「登临翰海」衍生）\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"WZX01\","},{"k":"add","t":"    \"word\": \"日暮途穷\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_WUZIXU\","},{"k":"add","t":"    \"chars\": [\"日\", \"暮\", \"途\", \"穷\"],"},{"k":"add","t":"    \"pinyin\": \"rì mù tú qióng\","},{"k":"add","t":"    \"meaning\": \"太阳落山、路到了尽头，比喻处境艰难、接近末日。\","},{"k":"add","t":"    \"source\": \"《史记·伍子胥列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"WZX02\","},{"k":"add","t":"    \"word\": \"倒行逆施\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_WUZIXU\","},{"k":"add","t":"    \"chars\": [\"倒\", \"行\", \"逆\", \"施\"],"},{"k":"add","t":"    \"pinyin\": \"dào xíng nì shī\","},{"k":"add","t":"    \"meaning\": \"做事违反常理、不择手段，多指胡作非为。\","},{"k":"add","t":"    \"source\": \"《史记·伍子胥列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"WZX03\","},{"k":"add","t":"    \"word\": \"同病相怜\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_WUZIXU\","},{"k":"add","t":"    \"chars\": [\"同\", \"病\", \"相\", \"怜\"],"},{"k":"add","t":"    \"pinyin\": \"tóng bìng xiāng lián\","},{"k":"add","t":"    \"meaning\": \"有同样不幸遭遇的人互相同情、互相帮助。\","},{"k":"add","t":"    \"source\": \"《吴越春秋》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"WZX04\","},{"k":"add","t":"    \"word\": \"吴市吹箫\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_WUZIXU\","},{"k":"add","t":"    \"chars\": [\"吴\", \"市\", \"吹\", \"箫\"],"},{"k":"add","t":"    \"pinyin\": \"wú shì chuī xiāo\","},{"k":"add","t":"    \"meaning\": \"伍子胥落难时在吴国街头吹箫乞食，指英雄落魄、流落他乡。\","},{"k":"add","t":"    \"source\": \"《史记·伍子胥列传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"YF01\","},{"k":"add","t":"    \"word\": \"精忠报国\","},{"k":"add","t":"    \"difficulty\": 1,"},{"k":"add","t":"    \"generalId\": \"G_YUEFEI\","},{"k":"add","t":"    \"chars\": [\"精\", \"忠\", \"报\", \"国\"],"},{"k":"add","t":"    \"pinyin\": \"jīng zhōng bào guó\","},{"k":"add","t":"    \"meaning\": \"竭尽忠诚报效国家。\","},{"k":"add","t":"    \"source\": \"《宋史·岳飞传》（岳母刺字）\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"YF02\","},{"k":"add","t":"    \"word\": \"怒发冲冠\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_YUEFEI\","},{"k":"add","t":"    \"chars\": [\"怒\", \"发\", \"冲\", \"冠\"],"},{"k":"add","t":"    \"pinyin\": \"nù fà chōng guān\","},{"k":"add","t":"    \"meaning\": \"愤怒得头发竖起、顶起了帽子，形容愤怒到极点。\","},{"k":"add","t":"    \"source\": \"岳飞《满江红》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"YF03\","},{"k":"add","t":"    \"word\": \"直捣黄龙\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_YUEFEI\","},{"k":"add","t":"    \"chars\": [\"直\", \"捣\", \"黄\", \"龙\"],"},{"k":"add","t":"    \"pinyin\": \"zhí dǎo huáng lóng\","},{"k":"add","t":"    \"meaning\": \"一直攻打到敌人腹地的老巢，比喻直接摧毁敌方根本。\","},{"k":"add","t":"    \"source\": \"《宋史·岳飞传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"YF04\","},{"k":"add","t":"    \"word\": \"还我河山\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_YUEFEI\","},{"k":"add","t":"    \"chars\": [\"还\", \"我\", \"河\", \"山\"],"},{"k":"add","t":"    \"pinyin\": \"huán wǒ hé shān\","},{"k":"add","t":"    \"meaning\": \"收复被侵占的国土，表达坚定的爱国决心。\","},{"k":"add","t":"    \"source\": \"岳飞题字\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZYN01\","},{"k":"add","t":"    \"word\": \"一身是胆\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHAOYUN\","},{"k":"add","t":"    \"chars\": [\"一\", \"身\", \"是\", \"胆\"],"},{"k":"add","t":"    \"pinyin\": \"yī shēn shì dǎn\","},{"k":"add","t":"    \"meaning\": \"刘备赞赵云「子龙一身都是胆」，形容极其英勇无畏。\","},{"k":"add","t":"    \"source\": \"《三国志·赵云传》注引《云别传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZYN02\","},{"k":"add","t":"    \"word\": \"偃旗息鼓\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHAOYUN\","},{"k":"add","t":"    \"chars\": [\"偃\", \"旗\", \"息\", \"鼓\"],"},{"k":"add","t":"    \"pinyin\": \"yǎn qí xī gǔ\","},{"k":"add","t":"    \"meaning\": \"放倒军旗、停止擂鼓，指隐藏行踪或不声张地行动。\","},{"k":"add","t":"    \"source\": \"《三国志·赵云传》注引《云别传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZYN03\","},{"k":"add","t":"    \"word\": \"单骑救主\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_ZHAOYUN\","},{"k":"add","t":"    \"chars\": [\"单\", \"骑\", \"救\", \"主\"],"},{"k":"add","t":"    \"pinyin\": \"dān qí jiù zhǔ\","},{"k":"add","t":"    \"meaning\": \"赵云长坂坡单枪匹马救出幼主，形容忠勇过人。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZF01\","},{"k":"add","t":"    \"word\": \"万夫不当\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGFEI\","},{"k":"add","t":"    \"chars\": [\"万\", \"夫\", \"不\", \"当\"],"},{"k":"add","t":"    \"pinyin\": \"wàn fū bù dāng\","},{"k":"add","t":"    \"meaning\": \"一万人也抵挡不住，形容非常勇猛。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZF02\","},{"k":"add","t":"    \"word\": \"据水断桥\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGFEI\","},{"k":"add","t":"    \"chars\": [\"据\", \"水\", \"断\", \"桥\"],"},{"k":"add","t":"    \"pinyin\": \"jù shuǐ duàn qiáo\","},{"k":"add","t":"    \"meaning\": \"张飞据守河水、拆断桥梁，一人吓退曹军追兵，形容勇猛镇敌。\","},{"k":"add","t":"    \"source\": \"《三国志·蜀书·张飞传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZF03\","},{"k":"add","t":"    \"word\": \"义释严颜\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGFEI\","},{"k":"add","t":"    \"chars\": [\"义\", \"释\", \"严\", \"颜\"],"},{"k":"add","t":"    \"pinyin\": \"yì shì yán yán\","},{"k":"add","t":"    \"meaning\": \"张飞敬佩老将严颜的气节，义释放了他，形容待人宽宏有义气。\","},{"k":"add","t":"    \"source\": \"《三国志·蜀书·张飞传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"ZF04\","},{"k":"add","t":"    \"word\": \"粗中有细\","},{"k":"add","t":"    \"difficulty\": 2,"},{"k":"add","t":"    \"generalId\": \"G_ZHANGFEI\","},{"k":"add","t":"    \"chars\": [\"粗\", \"中\", \"有\", \"细\"],"},{"k":"add","t":"    \"pinyin\": \"cū zhōng yǒu xì\","},{"k":"add","t":"    \"meaning\": \"看似粗鲁的人其实也有细心周到的一面。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LB01\","},{"k":"add","t":"    \"word\": \"人中吕布\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_LVBU\","},{"k":"add","t":"    \"chars\": [\"人\", \"中\", \"吕\", \"布\"],"},{"k":"add","t":"    \"pinyin\": \"rén zhōng lǚ bù\","},{"k":"add","t":"    \"meaning\": \"人中吕布、马中赤兔，指出类拔萃的人才。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LB02\","},{"k":"add","t":"    \"word\": \"辕门射戟\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_LVBU\","},{"k":"add","t":"    \"chars\": [\"辕\", \"门\", \"射\", \"戟\"],"},{"k":"add","t":"    \"pinyin\": \"yuán mén shè jǐ\","},{"k":"add","t":"    \"meaning\": \"吕布在营门远处一箭射中小戟，化解了一场战事，形容箭术精湛、善于调停。\","},{"k":"add","t":"    \"source\": \"《三国志·吕布传》\""},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"LB03\","},{"k":"add","t":"    \"word\": \"三姓家奴\","},{"k":"add","t":"    \"difficulty\": 3,"},{"k":"add","t":"    \"generalId\": \"G_LVBU\","},{"k":"add","t":"    \"chars\": [\"三\", \"姓\", \"家\", \"奴\"],"},{"k":"add","t":"    \"pinyin\": \"sān xìng jiā nú\","},{"k":"add","t":"    \"meaning\": \"讥讽吕布反复无常、屡换主人，提醒人要有气节、珍惜自己的名声。\","},{"k":"add","t":"    \"source\": \"《三国演义》\""},{"k":"add","t":"  }"},{"k":"add","t":"]"}]}]},{"path":".ui-preview-ZixITS/assets/resources/config/levels.json","status":"A","added":["[","  {","    \"level\": 1,","    \"bossId\": \"B01\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 6,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A01\",","        \"x\": 130,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.144","        ]","      },","      {","        \"anchorId\": \"A02\",","        \"x\": 311.6,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.242","        ]","      },","      {","        \"anchorId\": \"A04\",","        \"x\": 654.3,","        \"y\": 135.9,","        \"rangeCover\": [","          0.137,","          0.353","        ]","      },","      {","        \"anchorId\": \"A07\",","        \"x\": 493.3,","        \"y\": 272,","        \"rangeCover\": [","          0.052,","          0.542","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A16\",","        \"x\": 58,","        \"y\": 607.5,","        \"rangeCover\": [","          0.542,","          0.817","        ]","      }","    ],","    \"gridSeed\": 7919,","    \"unlockGeneral\": \"G_GUANYU\",","    \"baseHpPerMonster\": 89,","    \"monsterSpeed\": 43,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.55,","    \"bossHp\": 3010,","    \"openingChars\": [","      \"义\",","      \"水\",","      \"走\",","      \"桃\",","      \"军\",","      \"淹\",","      \"败\",","      \"结\",","      \"园\",","      \"七\"","    ],","    \"openingIdioms\": [","      \"GY01\",","      \"GY03\"","    ],","    \"refillChars\": [","      [","        \"单\",","        \"军\",","        \"走\",","        \"麦\",","        \"赴\",","        \"会\",","        \"刀\",","        \"水\",","        \"城\",","        \"七\"","      ],","      [","        \"义\",","        \"麦\",","        \"失\",","        \"淹\",","        \"城\",","        \"单\",","        \"走\",","        \"单\",","        \"败\",","        \"城\"","      ],","      [","        \"意\",","        \"州\",","        \"失\",","        \"州\",","        \"义\",","        \"淹\",","        \"桃\",","        \"失\",","        \"荆\",","        \"大\"","      ],","      [","        \"军\",","        \"淹\",","        \"走\",","        \"园\",","        \"园\",","        \"荆\",","        \"走\",","        \"水\",","        \"七\",","        \"麦\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY02\"","      ],","      [","        \"GY04\"","      ],","      [","        \"GY05\"","      ],","      [","        \"GY03\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 1,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1","    },","    \"starMax\": 2,","    \"targetSec\": 352,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 2,","    \"bossId\": \"B02\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 6,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A01\",","        \"x\": 130,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.144","        ]","      },","      {","        \"anchorId\": \"A02\",","        \"x\": 311.6,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.242","        ]","      },","      {","        \"anchorId\": \"A06\",","        \"x\": 311.6,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.621","        ]","      },","      {","        \"anchorId\": \"A05\",","        \"x\": 130,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.654","        ]","      },","      {","        \"anchorId\": \"A12\",","        \"x\": 66.8,","        \"y\": 434.7,","        \"rangeCover\": [","          0,","          0.739","        ]","      },","      {","        \"anchorId\": \"A18\",","        \"x\": 692,","        \"y\": 732.9,","        \"rangeCover\": [","          0.876,","          1","        ]","      }","    ],","    \"gridSeed\": 15838,","    \"unlockGeneral\": \"G_LUXUN\",","    \"baseHpPerMonster\": 91,","    \"monsterSpeed\": 44,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.54,","    \"bossHp\": 3105,","    \"openingChars\": [","      \"麦\",","      \"败\",","      \"结\",","      \"会\",","      \"桃\",","      \"州\",","      \"走\",","      \"城\",","      \"园\",","      \"义\"","    ],","    \"openingIdioms\": [","      \"GY04\",","      \"GY01\"","    ],","    \"refillChars\": [","      [","        \"连\",","        \"荆\",","        \"失\",","        \"意\",","        \"烧\",","        \"单\",","        \"会\",","        \"营\",","        \"大\",","        \"州\"","      ],","      [","        \"荆\",","        \"赴\",","        \"刀\",","        \"烧\",","        \"营\",","        \"刀\",","        \"连\",","        \"单\",","        \"会\",","        \"火\"","      ],","      [","        \"营\",","        \"淹\",","        \"连\",","        \"水\",","        \"麦\",","        \"荆\",","        \"七\",","        \"烧\",","        \"火\",","        \"军\"","      ],","      [","        \"义\",","        \"州\",","        \"负\",","        \"重\",","        \"荆\",","        \"会\",","        \"败\",","        \"单\",","        \"辱\",","        \"忍\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY05\"","      ],","      [","        \"GY02\"","      ],","      [","        \"LX01\"","      ],","      [","        \"LX02\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 1,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 1,","      \"重\": 1","    },","    \"starMax\": 2,","    \"targetSec\": 355,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 3,","    \"bossId\": \"B03\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 6,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A01\",","        \"x\": 130,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.144","        ]","      },","      {","        \"anchorId\": \"A07\",","        \"x\": 493.3,","        \"y\": 272,","        \"rangeCover\": [","          0.052,","          0.542","        ]","      },","      {","        \"anchorId\": \"A06\",","        \"x\": 311.6,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.621","        ]","      },","      {","        \"anchorId\": \"A05\",","        \"x\": 130,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.654","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A18\",","        \"x\": 692,","        \"y\": 732.9,","        \"rangeCover\": [","          0.876,","          1","        ]","      }","    ],","    \"gridSeed\": 23757,","    \"unlockGeneral\": null,","    \"baseHpPerMonster\": 94,","    \"monsterSpeed\": 45,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.53,","    \"bossHp\": 3217,","    \"openingChars\": [","      \"重\",","      \"辱\",","      \"桃\",","      \"火\",","      \"义\",","      \"负\",","      \"忍\",","      \"园\",","      \"结\",","      \"营\"","    ],","    \"openingIdioms\": [","      \"LX02\",","      \"GY01\"","    ],","    \"refillChars\": [","      [","        \"单\",","        \"营\",","        \"连\",","        \"烧\",","        \"刀\",","        \"七\",","        \"刀\",","        \"赴\",","        \"会\",","        \"水\"","      ],","      [","        \"水\",","        \"七\",","        \"军\",","        \"刀\",","        \"淹\",","        \"军\",","        \"连\",","        \"荆\",","        \"水\",","        \"水\"","      ],","      [","        \"营\",","        \"麦\",","        \"结\",","        \"火\",","        \"烧\",","        \"城\",","        \"败\",","        \"连\",","        \"义\",","        \"水\"","      ],","      [","        \"麦\",","        \"意\",","        \"赴\",","        \"大\",","        \"走\",","        \"败\",","        \"城\",","        \"州\",","        \"失\",","        \"败\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY02\"","      ],","      [","        \"GY03\"","      ],","      [","        \"LX01\"","      ],","      [","        \"GY04\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 1,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 1,","      \"重\": 1","    },","    \"starMax\": 2,","    \"targetSec\": 357,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 4,","    \"bossId\": \"B04\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 6,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A03\",","        \"x\": 493.3,","        \"y\": 128,","        \"rangeCover\": [","          0.052,","          0.333","        ]","      },","      {","        \"anchorId\": \"A04\",","        \"x\": 654.3,","        \"y\": 135.9,","        \"rangeCover\": [","          0.137,","          0.353","        ]","      },","      {","        \"anchorId\": \"A08\",","        \"x\": 692,","        \"y\": 293.6,","        \"rangeCover\": [","          0.163,","          0.444","        ]","      },","      {","        \"anchorId\": \"A09\",","        \"x\": 204.6,","        \"y\": 386.7,","        \"rangeCover\": [","          0,","          0.712","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A15\",","        \"x\": 221.1,","        \"y\": 553.9,","        \"rangeCover\": [","          0.444,","          0.889","        ]","      }","    ],","    \"gridSeed\": 31676,","    \"unlockGeneral\": \"G_JINGKE\",","    \"baseHpPerMonster\": 97,","    \"monsterSpeed\": 47,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.53,","    \"bossHp\": 3318,","    \"openingChars\": [","      \"营\",","      \"军\",","      \"结\",","      \"淹\",","      \"烧\",","      \"火\",","      \"刀\",","      \"连\",","      \"七\",","      \"水\"","    ],","    \"openingIdioms\": [","      \"GY03\",","      \"LX01\"","    ],","    \"refillChars\": [","      [","        \"会\",","        \"单\",","        \"荆\",","        \"单\",","        \"义\",","        \"园\",","        \"火\",","        \"赴\",","        \"桃\",","        \"刀\"","      ],","      [","        \"麦\",","        \"穷\",","        \"重\",","        \"败\",","        \"负\",","        \"城\",","        \"走\",","        \"匕\",","        \"见\",","        \"图\"","      ],","      [","        \"火\",","        \"重\",","        \"连\",","        \"刀\",","        \"走\",","        \"辱\",","        \"麦\",","        \"城\",","        \"忍\",","        \"败\"","      ],","      [","        \"辱\",","        \"忍\",","        \"负\",","        \"荆\",","        \"州\",","        \"淹\",","        \"重\",","        \"负\",","        \"忍\",","        \"忍\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY02\"","      ],","      [","        \"JK01\"","      ],","      [","        \"GY04\"","      ],","      [","        \"LX02\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\",","      \"JK01\",","      \"JK02\",","      \"JK03\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 1,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 1,","      \"重\": 1,","      \"图\": 1,","      \"穷\": 1,","      \"匕\": 1,","      \"见\": 1","    },","    \"starMax\": 2,","    \"targetSec\": 360,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 5,","    \"bossId\": \"B05\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 6,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A04\",","        \"x\": 654.3,","        \"y\": 135.9,","        \"rangeCover\": [","          0.137,","          0.353","        ]","      },","      {","        \"anchorId\": \"A08\",","        \"x\": 692,","        \"y\": 293.6,","        \"rangeCover\": [","          0.163,","          0.444","        ]","      },","      {","        \"anchorId\": \"A05\",","        \"x\": 130,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.654","        ]","      },","      {","        \"anchorId\": \"A10\",","        \"x\": 540.2,","        \"y\": 394.9,","        \"rangeCover\": [","          0.118,","          0.556","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A16\",","        \"x\": 58,","        \"y\": 607.5,","        \"rangeCover\": [","          0.542,","          0.817","        ]","      }","    ],","    \"gridSeed\": 39595,","    \"unlockGeneral\": \"G_HUAMULAN\",","    \"baseHpPerMonster\": 100,","    \"monsterSpeed\": 48,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.52,","    \"bossHp\": 3436,","    \"openingChars\": [","      \"义\",","      \"单\",","      \"刀\",","      \"军\",","      \"赴\",","      \"迷\",","      \"会\",","      \"结\",","      \"园\",","      \"桃\"","    ],","    \"openingIdioms\": [","      \"GY01\",","      \"GY02\"","    ],","    \"refillChars\": [","      [","        \"迷\",","        \"淹\",","        \"刀\",","        \"连\",","        \"营\",","        \"水\",","        \"从\",","        \"烧\",","        \"负\",","        \"火\"","      ],","      [","        \"父\",","        \"替\",","        \"离\",","        \"淹\",","        \"军\",","        \"赴\",","        \"朔\",","        \"迷\",","        \"扑\",","        \"从\"","      ],","      [","        \"结\",","        \"军\",","        \"水\",","        \"负\",","        \"淹\",","        \"忍\",","        \"七\",","        \"负\",","        \"重\",","        \"朔\"","      ],","      [","        \"麦\",","        \"失\",","        \"城\",","        \"州\",","        \"走\",","        \"大\",","        \"重\",","        \"意\",","        \"荆\",","        \"负\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"LX01\"","      ],","      [","        \"HML03\"","      ],","      [","        \"GY03\"","      ],","      [","        \"GY05\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\",","      \"JK01\",","      \"JK02\",","      \"JK03\",","      \"HML01\",","      \"HML02\",","      \"HML03\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 2,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 1,","      \"重\": 1,","      \"图\": 1,","      \"穷\": 1,","      \"匕\": 1,","      \"见\": 1,","      \"替\": 1,","      \"父\": 1,","      \"从\": 1,","      \"巾\": 1,","      \"帼\": 1,","      \"英\": 1,","      \"雄\": 1,","      \"扑\": 1,","      \"朔\": 1,","      \"迷\": 1,","      \"离\": 1","    },","    \"starMax\": 2,","    \"targetSec\": 362,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 6,","    \"bossId\": \"B06\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 6,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A02\",","        \"x\": 311.6,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.242","        ]","      },","      {","        \"anchorId\": \"A07\",","        \"x\": 493.3,","        \"y\": 272,","        \"rangeCover\": [","          0.052,","          0.542","        ]","      },","      {","        \"anchorId\": \"A08\",","        \"x\": 692,","        \"y\": 293.6,","        \"rangeCover\": [","          0.163,","          0.444","        ]","      },","      {","        \"anchorId\": \"A11\",","        \"x\": 394.5,","        \"y\": 398,","        \"rangeCover\": [","          0.039,","          0.634","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A13\",","        \"x\": 394.5,","        \"y\": 542,","        \"rangeCover\": [","          0.34,","          0.98","        ]","      }","    ],","    \"gridSeed\": 47514,","    \"unlockGeneral\": \"G_ZHOUYU\",","    \"baseHpPerMonster\": 104,","    \"monsterSpeed\": 49,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.51,","    \"bossHp\": 3543,","    \"openingChars\": [","      \"州\",","      \"大\",","      \"败\",","      \"失\",","      \"意\",","      \"荆\",","      \"城\",","      \"败\",","      \"走\",","      \"麦\"","    ],","    \"openingIdioms\": [","      \"GY04\",","      \"GY05\"","    ],","    \"refillChars\": [","      [","        \"军\",","        \"水\",","        \"会\",","        \"七\",","        \"单\",","        \"替\",","        \"从\",","        \"父\",","        \"败\",","        \"淹\"","      ],","      [","        \"会\",","        \"迷\",","        \"朔\",","        \"扑\",","        \"单\",","        \"离\",","        \"刀\",","        \"城\",","        \"赴\",","        \"水\"","      ],","      [","        \"羽\",","        \"见\",","        \"巾\",","        \"纶\",","        \"图\",","        \"匕\",","        \"帼\",","        \"扇\",","        \"穷\",","        \"结\"","      ],","      [","        \"烧\",","        \"俱\",","        \"穷\",","        \"事\",","        \"火\",","        \"园\",","        \"连\",","        \"万\",","        \"替\",","        \"备\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY03\"","      ],","      [","        \"GY02\"","      ],","      [","        \"ZYU02\"","      ],","      [","        \"ZYU01\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\",","      \"JK01\",","      \"JK02\",","      \"JK03\",","      \"HML01\",","      \"HML02\",","      \"HML03\",","      \"ZYU01\",","      \"ZYU02\",","      \"ZYU03\",","      \"ZYU04\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 2,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 1,","      \"重\": 1,","      \"图\": 1,","      \"穷\": 1,","      \"匕\": 1,","      \"见\": 1,","      \"替\": 1,","      \"父\": 1,","      \"从\": 1,","      \"巾\": 2,","      \"帼\": 1,","      \"英\": 1,","      \"雄\": 1,","      \"扑\": 1,","      \"朔\": 1,","      \"迷\": 1,","      \"离\": 1,","      \"万\": 1,","      \"事\": 1,","      \"俱\": 1,","      \"备\": 1,","      \"羽\": 1,","      \"扇\": 1,","      \"纶\": 1","    },","    \"starMax\": 3,","    \"targetSec\": 365,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 7,","    \"bossId\": \"B07\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 7,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A01\",","        \"x\": 130,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.144","        ]","      },","      {","        \"anchorId\": \"A02\",","        \"x\": 311.6,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.242","        ]","      },","      {","        \"anchorId\": \"A04\",","        \"x\": 654.3,","        \"y\": 135.9,","        \"rangeCover\": [","          0.137,","          0.353","        ]","      },","      {","        \"anchorId\": \"A07\",","        \"x\": 493.3,","        \"y\": 272,","        \"rangeCover\": [","          0.052,","          0.542","        ]","      },","      {","        \"anchorId\": \"A05\",","        \"x\": 130,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.654","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A18\",","        \"x\": 692,","        \"y\": 732.9,","        \"rangeCover\": [","          0.876,","          1","        ]","      }","    ],","    \"gridSeed\": 55433,","    \"unlockGeneral\": null,","    \"baseHpPerMonster\": 107,","    \"monsterSpeed\": 50,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.5,","    \"bossHp\": 3931,","    \"openingChars\": [","      \"单\",","      \"会\",","      \"桃\",","      \"园\",","      \"七\",","      \"事\",","      \"刀\",","      \"结\",","      \"赴\",","      \"义\"","    ],","    \"openingIdioms\": [","      \"GY02\",","      \"GY01\"","    ],","    \"refillChars\": [","      [","        \"备\",","        \"父\",","        \"荆\",","        \"州\",","        \"意\",","        \"失\",","        \"大\",","        \"俱\",","        \"替\",","        \"大\"","      ],","      [","        \"军\",","        \"水\",","        \"纶\",","        \"扑\",","        \"淹\",","        \"离\",","        \"军\",","        \"俱\",","        \"七\",","        \"烧\"","      ],","      [","        \"备\",","        \"城\",","        \"扇\",","        \"麦\",","        \"离\",","        \"城\",","        \"败\",","        \"纶\",","        \"万\",","        \"走\"","      ],","      [","        \"万\",","        \"备\",","        \"七\",","        \"烧\",","        \"园\",","        \"替\",","        \"父\",","        \"俱\",","        \"事\",","        \"朔\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY05\"","      ],","      [","        \"GY03\"","      ],","      [","        \"GY04\"","      ],","      [","        \"ZYU01\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\",","      \"JK01\",","      \"JK02\",","      \"JK03\",","      \"HML01\",","      \"HML02\",","      \"HML03\",","      \"ZYU01\",","      \"ZYU02\",","      \"ZYU03\",","      \"ZYU04\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 2,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 1,","      \"重\": 1,","      \"图\": 1,","      \"穷\": 1,","      \"匕\": 1,","      \"见\": 1,","      \"替\": 1,","      \"父\": 1,","      \"从\": 1,","      \"巾\": 2,","      \"帼\": 1,","      \"英\": 1,","      \"雄\": 1,","      \"扑\": 1,","      \"朔\": 1,","      \"迷\": 1,","      \"离\": 1,","      \"万\": 1,","      \"事\": 1,","      \"俱\": 1,","      \"备\": 1,","      \"羽\": 1,","      \"扇\": 1,","      \"纶\": 1","    },","    \"starMax\": 3,","    \"targetSec\": 367,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 8,","    \"bossId\": \"B08\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 7,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A04\",","        \"x\": 654.3,","        \"y\": 135.9,","        \"rangeCover\": [","          0.137,","          0.353","        ]","      },","      {","        \"anchorId\": \"A07\",","        \"x\": 493.3,","        \"y\": 272,","        \"rangeCover\": [","          0.052,","          0.542","        ]","      },","      {","        \"anchorId\": \"A08\",","        \"x\": 692,","        \"y\": 293.6,","        \"rangeCover\": [","          0.163,","          0.444","        ]","      },","      {","        \"anchorId\": \"A06\",","        \"x\": 311.6,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.621","        ]","      },","      {","        \"anchorId\": \"A10\",","        \"x\": 540.2,","        \"y\": 394.9,","        \"rangeCover\": [","          0.118,","          0.556","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A13\",","        \"x\": 394.5,","        \"y\": 542,","        \"rangeCover\": [","          0.34,","          0.98","        ]","      }","    ],","    \"gridSeed\": 63352,","    \"unlockGeneral\": \"G_SUNBIN\",","    \"baseHpPerMonster\": 110,","    \"monsterSpeed\": 51,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.49,","    \"bossHp\": 4053,","    \"openingChars\": [","      \"会\",","      \"单\",","      \"扇\",","      \"纶\",","      \"淹\",","      \"羽\",","      \"刀\",","      \"巾\",","      \"赴\",","      \"英\"","    ],","    \"openingIdioms\": [","      \"GY02\",","      \"ZYU02\"","    ],","    \"refillChars\": [","      [","        \"荆\",","        \"淹\",","        \"雄\",","        \"赴\",","        \"七\",","        \"图\",","        \"军\",","        \"替\",","        \"从\",","        \"水\"","      ],","      [","        \"赴\",","        \"事\",","        \"导\",","        \"从\",","        \"势\",","        \"因\",","        \"利\",","        \"万\",","        \"围\",","        \"巾\"","      ],","      [","        \"从\",","        \"俱\",","        \"帼\",","        \"巾\",","        \"事\",","        \"穷\",","        \"因\",","        \"利\",","        \"备\",","        \"万\"","      ],","      [","        \"穷\",","        \"围\",","        \"园\",","        \"园\",","        \"义\",","        \"魏\",","        \"桃\",","        \"结\",","        \"军\",","        \"失\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY03\"","      ],","      [","        \"SB02\"","      ],","      [","        \"ZYU01\"","      ],","      [","        \"GY01\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\",","      \"JK01\",","      \"JK02\",","      \"JK03\",","      \"HML01\",","      \"HML02\",","      \"HML03\",","      \"ZYU01\",","      \"ZYU02\",","      \"ZYU03\",","      \"ZYU04\",","      \"SB01\",","      \"SB02\",","      \"SB03\",","      \"SB04\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 2,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 1,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 1,","      \"重\": 1,","      \"图\": 1,","      \"穷\": 1,","      \"匕\": 1,","      \"见\": 1,","      \"替\": 1,","      \"父\": 1,","      \"从\": 1,","      \"巾\": 2,","      \"帼\": 1,","      \"英\": 1,","      \"雄\": 1,","      \"扑\": 1,","      \"朔\": 1,","      \"迷\": 1,","      \"离\": 1,","      \"万\": 1,","      \"事\": 1,","      \"俱\": 1,","      \"备\": 1,","      \"羽\": 1,","      \"扇\": 1,","      \"纶\": 1,","      \"围\": 1,","      \"魏\": 1,","      \"救\": 1,","      \"赵\": 1,","      \"因\": 1,","      \"势\": 1,","      \"利\": 1,","      \"导\": 1","    },","    \"starMax\": 3,","    \"targetSec\": 370,","    \"reward\": {","      \"staminaRefund\": 0","    }","  },","  {","    \"level\": 9,","    \"bossId\": \"B09\",","    \"waves\": 20,","    \"perWave\": 10,","    \"monsterTotal\": 200,","    \"baseHp\": 10,","    \"slots\": 7,","    \"pathId\": \"S_MAIN\",","    \"pathLength\": 1853,","    \"gridSlots\": [","      {","        \"anchorId\": \"A02\",","        \"x\": 311.6,","        \"y\": 128,","        \"rangeCover\": [","          0,","          0.242","        ]","      },","      {","        \"anchorId\": \"A03\",","        \"x\": 493.3,","        \"y\": 128,","        \"rangeCover\": [","          0.052,","          0.333","        ]","      },","      {","        \"anchorId\": \"A04\",","        \"x\": 654.3,","        \"y\": 135.9,","        \"rangeCover\": [","          0.137,","          0.353","        ]","      },","      {","        \"anchorId\": \"A06\",","        \"x\": 311.6,","        \"y\": 272,","        \"rangeCover\": [","          0,","          0.621","        ]","      },","      {","        \"anchorId\": \"A09\",","        \"x\": 204.6,","        \"y\": 386.7,","        \"rangeCover\": [","          0,","          0.712","        ]","      },","      {","        \"anchorId\": \"A14\",","        \"x\": 619.4,","        \"y\": 543.1,","        \"rangeCover\": [","          0.281,","          1","        ]","      },","      {","        \"anchorId\": \"A13\",","        \"x\": 394.5,","        \"y\": 542,","        \"rangeCover\": [","          0.34,","          0.98","        ]","      }","    ],","    \"gridSeed\": 71271,","    \"unlockGeneral\": \"G_LIANPO\",","    \"baseHpPerMonster\": 114,","    \"monsterSpeed\": 53,","    \"waveInterval\": 2.5,","    \"spawnInterval\": 0.49,","    \"bossHp\": 4195,","    \"openingChars\": [","      \"荆\",","      \"大\",","      \"失\",","      \"因\",","      \"势\",","      \"负\",","      \"导\",","      \"州\",","      \"利\",","      \"意\"","    ],","    \"openingIdioms\": [","      \"SB02\",","      \"GY05\"","    ],","    \"refillChars\": [","      [","        \"麦\",","        \"走\",","        \"离\",","        \"利\",","        \"城\",","        \"扑\",","        \"重\",","        \"负\",","        \"败\",","        \"荆\"","      ],","      [","        \"罪\",","        \"水\",","        \"请\",","        \"七\",","        \"英\",","        \"替\",","        \"淹\",","        \"重\",","        \"军\",","        \"父\"","      ],","      [","        \"俱\",","        \"万\",","        \"从\",","        \"备\",","        \"朔\",","        \"离\",","        \"因\",","        \"迷\",","        \"事\",","        \"朔\"","      ],","      [","        \"负\",","        \"负\",","        \"请\",","        \"罪\",","        \"请\",","        \"忍\",","        \"离\",","        \"荆\",","        \"大\",","        \"辱\"","      ]","    ],","    \"refillIdioms\": [","      [","        \"GY04\"","      ],","      [","        \"GY03\"","      ],","      [","        \"ZYU01\"","      ],","      [","        \"LP01\"","      ]","    ],","    \"rerollPool\": [","      \"GY01\",","      \"GY02\",","      \"GY03\",","      \"GY04\",","      \"GY05\",","      \"GY06\",","      \"GY07\",","      \"LX01\",","      \"LX02\",","      \"JK01\",","      \"JK02\",","      \"JK03\",","      \"HML01\",","      \"HML02\",","      \"HML03\",","      \"ZYU01\",","      \"ZYU02\",","      \"ZYU03\",","      \"ZYU04\",","      \"SB01\",","      \"SB02\",","      \"SB03\",","      \"SB04\",","      \"LP01\",","      \"LP02\",","      \"LP03\"","    ],","    \"charPoolWeights\": {","      \"桃\": 1,","      \"园\": 1,","      \"结\": 1,","      \"义\": 1,","      \"单\": 1,","      \"刀\": 1,","      \"赴\": 1,","      \"会\": 1,","      \"水\": 1,","      \"淹\": 1,","      \"七\": 1,","      \"军\": 2,","      \"败\": 1,","      \"走\": 1,","      \"麦\": 1,","      \"城\": 1,","      \"大\": 1,","      \"意\": 1,","      \"失\": 1,","      \"荆\": 2,","      \"州\": 1,","      \"火\": 1,","      \"烧\": 1,","      \"连\": 1,","      \"营\": 1,","      \"忍\": 1,","      \"辱\": 1,","      \"负\": 2,","      \"重\": 1,","      \"图\": 1,","      \"穷\": 1,","      \"匕\": 1,","      \"见\": 1,","      \"替\": 1,","      \"父\": 1,","      \"从\": 1,","      \"巾\": 2,","      \"帼\": 1,","      \"英\": 1,","      \"雄\": 1,","      \"扑\": 1,","      \"朔\": 1,","      \"迷\": 1,","      \"离\": 1,","      \"万\": 1,","      \"事\": 1,","      \"俱\": 1,","      \"备\": 1,","      \"羽\": 1,","      \"扇\": 1,","      \"纶\": 1,","      \"围\": 1,","      \"魏\": 1,","      \"救\": 1,","      \"赵\": 1,","      \"因\": 1,"],"removed":[],"addedOmitted":8055,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"["},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 1,"},{"k":"add","t":"    \"bossId\": \"B01\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 6,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A01\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.144"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A02\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.242"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A04\","},{"k":"add","t":"        \"x\": 654.3,"},{"k":"add","t":"        \"y\": 135.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.137,"},{"k":"add","t":"          0.353"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A07\","},{"k":"add","t":"        \"x\": 493.3,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.052,"},{"k":"add","t":"          0.542"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A16\","},{"k":"add","t":"        \"x\": 58,"},{"k":"add","t":"        \"y\": 607.5,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.542,"},{"k":"add","t":"          0.817"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 7919,"},{"k":"add","t":"    \"unlockGeneral\": \"G_GUANYU\","},{"k":"add","t":"    \"baseHpPerMonster\": 89,"},{"k":"add","t":"    \"monsterSpeed\": 43,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.55,"},{"k":"add","t":"    \"bossHp\": 3010,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"义\","},{"k":"add","t":"      \"水\","},{"k":"add","t":"      \"走\","},{"k":"add","t":"      \"桃\","},{"k":"add","t":"      \"军\","},{"k":"add","t":"      \"淹\","},{"k":"add","t":"      \"败\","},{"k":"add","t":"      \"结\","},{"k":"add","t":"      \"园\","},{"k":"add","t":"      \"七\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY03\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"七\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"义\","},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"失\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"城\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"意\","},{"k":"add","t":"        \"州\","},{"k":"add","t":"        \"失\","},{"k":"add","t":"        \"州\","},{"k":"add","t":"        \"义\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"桃\","},{"k":"add","t":"        \"失\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"大\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"园\","},{"k":"add","t":"        \"园\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"麦\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY02\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY04\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY05\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY03\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 1,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 2,"},{"k":"add","t":"    \"targetSec\": 352,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 2,"},{"k":"add","t":"    \"bossId\": \"B02\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 6,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A01\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.144"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A02\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.242"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A06\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.621"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A05\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.654"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A12\","},{"k":"add","t":"        \"x\": 66.8,"},{"k":"add","t":"        \"y\": 434.7,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.739"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A18\","},{"k":"add","t":"        \"x\": 692,"},{"k":"add","t":"        \"y\": 732.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.876,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 15838,"},{"k":"add","t":"    \"unlockGeneral\": \"G_LUXUN\","},{"k":"add","t":"    \"baseHpPerMonster\": 91,"},{"k":"add","t":"    \"monsterSpeed\": 44,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.54,"},{"k":"add","t":"    \"bossHp\": 3105,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"麦\","},{"k":"add","t":"      \"败\","},{"k":"add","t":"      \"结\","},{"k":"add","t":"      \"会\","},{"k":"add","t":"      \"桃\","},{"k":"add","t":"      \"州\","},{"k":"add","t":"      \"走\","},{"k":"add","t":"      \"城\","},{"k":"add","t":"      \"园\","},{"k":"add","t":"      \"义\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY01\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"失\","},{"k":"add","t":"        \"意\","},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"营\","},{"k":"add","t":"        \"大\","},{"k":"add","t":"        \"州\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"营\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"火\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"营\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"火\","},{"k":"add","t":"        \"军\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"义\","},{"k":"add","t":"        \"州\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"辱\","},{"k":"add","t":"        \"忍\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY05\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY02\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"LX01\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"LX02\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 1,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 1,"},{"k":"add","t":"      \"重\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 2,"},{"k":"add","t":"    \"targetSec\": 355,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 3,"},{"k":"add","t":"    \"bossId\": \"B03\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 6,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A01\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.144"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A07\","},{"k":"add","t":"        \"x\": 493.3,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.052,"},{"k":"add","t":"          0.542"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A06\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.621"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A05\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.654"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A18\","},{"k":"add","t":"        \"x\": 692,"},{"k":"add","t":"        \"y\": 732.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.876,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 23757,"},{"k":"add","t":"    \"unlockGeneral\": null,"},{"k":"add","t":"    \"baseHpPerMonster\": 94,"},{"k":"add","t":"    \"monsterSpeed\": 45,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.53,"},{"k":"add","t":"    \"bossHp\": 3217,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"重\","},{"k":"add","t":"      \"辱\","},{"k":"add","t":"      \"桃\","},{"k":"add","t":"      \"火\","},{"k":"add","t":"      \"义\","},{"k":"add","t":"      \"负\","},{"k":"add","t":"      \"忍\","},{"k":"add","t":"      \"园\","},{"k":"add","t":"      \"结\","},{"k":"add","t":"      \"营\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"LX02\","},{"k":"add","t":"      \"GY01\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"营\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"水\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"水\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"营\","},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"结\","},{"k":"add","t":"        \"火\","},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"义\","},{"k":"add","t":"        \"水\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"意\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"大\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"州\","},{"k":"add","t":"        \"失\","},{"k":"add","t":"        \"败\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY02\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY03\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"LX01\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY04\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 1,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 1,"},{"k":"add","t":"      \"重\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 2,"},{"k":"add","t":"    \"targetSec\": 357,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 4,"},{"k":"add","t":"    \"bossId\": \"B04\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 6,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A03\","},{"k":"add","t":"        \"x\": 493.3,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.052,"},{"k":"add","t":"          0.333"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A04\","},{"k":"add","t":"        \"x\": 654.3,"},{"k":"add","t":"        \"y\": 135.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.137,"},{"k":"add","t":"          0.353"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A08\","},{"k":"add","t":"        \"x\": 692,"},{"k":"add","t":"        \"y\": 293.6,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.163,"},{"k":"add","t":"          0.444"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A09\","},{"k":"add","t":"        \"x\": 204.6,"},{"k":"add","t":"        \"y\": 386.7,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.712"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A15\","},{"k":"add","t":"        \"x\": 221.1,"},{"k":"add","t":"        \"y\": 553.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.444,"},{"k":"add","t":"          0.889"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 31676,"},{"k":"add","t":"    \"unlockGeneral\": \"G_JINGKE\","},{"k":"add","t":"    \"baseHpPerMonster\": 97,"},{"k":"add","t":"    \"monsterSpeed\": 47,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.53,"},{"k":"add","t":"    \"bossHp\": 3318,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"营\","},{"k":"add","t":"      \"军\","},{"k":"add","t":"      \"结\","},{"k":"add","t":"      \"淹\","},{"k":"add","t":"      \"烧\","},{"k":"add","t":"      \"火\","},{"k":"add","t":"      \"刀\","},{"k":"add","t":"      \"连\","},{"k":"add","t":"      \"七\","},{"k":"add","t":"      \"水\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"LX01\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"义\","},{"k":"add","t":"        \"园\","},{"k":"add","t":"        \"火\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"桃\","},{"k":"add","t":"        \"刀\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"穷\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"匕\","},{"k":"add","t":"        \"见\","},{"k":"add","t":"        \"图\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"火\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"辱\","},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"忍\","},{"k":"add","t":"        \"败\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"辱\","},{"k":"add","t":"        \"忍\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"州\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"忍\","},{"k":"add","t":"        \"忍\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY02\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"JK01\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY04\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"LX02\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\","},{"k":"add","t":"      \"JK01\","},{"k":"add","t":"      \"JK02\","},{"k":"add","t":"      \"JK03\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 1,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 1,"},{"k":"add","t":"      \"重\": 1,"},{"k":"add","t":"      \"图\": 1,"},{"k":"add","t":"      \"穷\": 1,"},{"k":"add","t":"      \"匕\": 1,"},{"k":"add","t":"      \"见\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 2,"},{"k":"add","t":"    \"targetSec\": 360,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 5,"},{"k":"add","t":"    \"bossId\": \"B05\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 6,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A04\","},{"k":"add","t":"        \"x\": 654.3,"},{"k":"add","t":"        \"y\": 135.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.137,"},{"k":"add","t":"          0.353"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A08\","},{"k":"add","t":"        \"x\": 692,"},{"k":"add","t":"        \"y\": 293.6,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.163,"},{"k":"add","t":"          0.444"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A05\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.654"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A10\","},{"k":"add","t":"        \"x\": 540.2,"},{"k":"add","t":"        \"y\": 394.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.118,"},{"k":"add","t":"          0.556"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A16\","},{"k":"add","t":"        \"x\": 58,"},{"k":"add","t":"        \"y\": 607.5,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.542,"},{"k":"add","t":"          0.817"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 39595,"},{"k":"add","t":"    \"unlockGeneral\": \"G_HUAMULAN\","},{"k":"add","t":"    \"baseHpPerMonster\": 100,"},{"k":"add","t":"    \"monsterSpeed\": 48,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.52,"},{"k":"add","t":"    \"bossHp\": 3436,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"义\","},{"k":"add","t":"      \"单\","},{"k":"add","t":"      \"刀\","},{"k":"add","t":"      \"军\","},{"k":"add","t":"      \"赴\","},{"k":"add","t":"      \"迷\","},{"k":"add","t":"      \"会\","},{"k":"add","t":"      \"结\","},{"k":"add","t":"      \"园\","},{"k":"add","t":"      \"桃\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"迷\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"营\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"从\","},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"火\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"父\","},{"k":"add","t":"        \"替\","},{"k":"add","t":"        \"离\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"朔\","},{"k":"add","t":"        \"迷\","},{"k":"add","t":"        \"扑\","},{"k":"add","t":"        \"从\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"结\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"忍\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"朔\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"失\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"州\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"大\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"意\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"负\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"LX01\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"HML03\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY03\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY05\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\","},{"k":"add","t":"      \"JK01\","},{"k":"add","t":"      \"JK02\","},{"k":"add","t":"      \"JK03\","},{"k":"add","t":"      \"HML01\","},{"k":"add","t":"      \"HML02\","},{"k":"add","t":"      \"HML03\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 2,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 1,"},{"k":"add","t":"      \"重\": 1,"},{"k":"add","t":"      \"图\": 1,"},{"k":"add","t":"      \"穷\": 1,"},{"k":"add","t":"      \"匕\": 1,"},{"k":"add","t":"      \"见\": 1,"},{"k":"add","t":"      \"替\": 1,"},{"k":"add","t":"      \"父\": 1,"},{"k":"add","t":"      \"从\": 1,"},{"k":"add","t":"      \"巾\": 1,"},{"k":"add","t":"      \"帼\": 1,"},{"k":"add","t":"      \"英\": 1,"},{"k":"add","t":"      \"雄\": 1,"},{"k":"add","t":"      \"扑\": 1,"},{"k":"add","t":"      \"朔\": 1,"},{"k":"add","t":"      \"迷\": 1,"},{"k":"add","t":"      \"离\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 2,"},{"k":"add","t":"    \"targetSec\": 362,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 6,"},{"k":"add","t":"    \"bossId\": \"B06\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 6,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A02\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.242"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A07\","},{"k":"add","t":"        \"x\": 493.3,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.052,"},{"k":"add","t":"          0.542"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A08\","},{"k":"add","t":"        \"x\": 692,"},{"k":"add","t":"        \"y\": 293.6,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.163,"},{"k":"add","t":"          0.444"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A11\","},{"k":"add","t":"        \"x\": 394.5,"},{"k":"add","t":"        \"y\": 398,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.039,"},{"k":"add","t":"          0.634"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A13\","},{"k":"add","t":"        \"x\": 394.5,"},{"k":"add","t":"        \"y\": 542,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.34,"},{"k":"add","t":"          0.98"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 47514,"},{"k":"add","t":"    \"unlockGeneral\": \"G_ZHOUYU\","},{"k":"add","t":"    \"baseHpPerMonster\": 104,"},{"k":"add","t":"    \"monsterSpeed\": 49,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.51,"},{"k":"add","t":"    \"bossHp\": 3543,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"州\","},{"k":"add","t":"      \"大\","},{"k":"add","t":"      \"败\","},{"k":"add","t":"      \"失\","},{"k":"add","t":"      \"意\","},{"k":"add","t":"      \"荆\","},{"k":"add","t":"      \"城\","},{"k":"add","t":"      \"败\","},{"k":"add","t":"      \"走\","},{"k":"add","t":"      \"麦\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"替\","},{"k":"add","t":"        \"从\","},{"k":"add","t":"        \"父\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"淹\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"会\","},{"k":"add","t":"        \"迷\","},{"k":"add","t":"        \"朔\","},{"k":"add","t":"        \"扑\","},{"k":"add","t":"        \"单\","},{"k":"add","t":"        \"离\","},{"k":"add","t":"        \"刀\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"水\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"羽\","},{"k":"add","t":"        \"见\","},{"k":"add","t":"        \"巾\","},{"k":"add","t":"        \"纶\","},{"k":"add","t":"        \"图\","},{"k":"add","t":"        \"匕\","},{"k":"add","t":"        \"帼\","},{"k":"add","t":"        \"扇\","},{"k":"add","t":"        \"穷\","},{"k":"add","t":"        \"结\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"俱\","},{"k":"add","t":"        \"穷\","},{"k":"add","t":"        \"事\","},{"k":"add","t":"        \"火\","},{"k":"add","t":"        \"园\","},{"k":"add","t":"        \"连\","},{"k":"add","t":"        \"万\","},{"k":"add","t":"        \"替\","},{"k":"add","t":"        \"备\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY03\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY02\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"ZYU02\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"ZYU01\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\","},{"k":"add","t":"      \"JK01\","},{"k":"add","t":"      \"JK02\","},{"k":"add","t":"      \"JK03\","},{"k":"add","t":"      \"HML01\","},{"k":"add","t":"      \"HML02\","},{"k":"add","t":"      \"HML03\","},{"k":"add","t":"      \"ZYU01\","},{"k":"add","t":"      \"ZYU02\","},{"k":"add","t":"      \"ZYU03\","},{"k":"add","t":"      \"ZYU04\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 2,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 1,"},{"k":"add","t":"      \"重\": 1,"},{"k":"add","t":"      \"图\": 1,"},{"k":"add","t":"      \"穷\": 1,"},{"k":"add","t":"      \"匕\": 1,"},{"k":"add","t":"      \"见\": 1,"},{"k":"add","t":"      \"替\": 1,"},{"k":"add","t":"      \"父\": 1,"},{"k":"add","t":"      \"从\": 1,"},{"k":"add","t":"      \"巾\": 2,"},{"k":"add","t":"      \"帼\": 1,"},{"k":"add","t":"      \"英\": 1,"},{"k":"add","t":"      \"雄\": 1,"},{"k":"add","t":"      \"扑\": 1,"},{"k":"add","t":"      \"朔\": 1,"},{"k":"add","t":"      \"迷\": 1,"},{"k":"add","t":"      \"离\": 1,"},{"k":"add","t":"      \"万\": 1,"},{"k":"add","t":"      \"事\": 1,"},{"k":"add","t":"      \"俱\": 1,"},{"k":"add","t":"      \"备\": 1,"},{"k":"add","t":"      \"羽\": 1,"},{"k":"add","t":"      \"扇\": 1,"},{"k":"add","t":"      \"纶\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 3,"},{"k":"add","t":"    \"targetSec\": 365,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 7,"},{"k":"add","t":"    \"bossId\": \"B07\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 7,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A01\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.144"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A02\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.242"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A04\","},{"k":"add","t":"        \"x\": 654.3,"},{"k":"add","t":"        \"y\": 135.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.137,"},{"k":"add","t":"          0.353"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A07\","},{"k":"add","t":"        \"x\": 493.3,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.052,"},{"k":"add","t":"          0.542"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A05\","},{"k":"add","t":"        \"x\": 130,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.654"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A18\","},{"k":"add","t":"        \"x\": 692,"},{"k":"add","t":"        \"y\": 732.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.876,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 55433,"},{"k":"add","t":"    \"unlockGeneral\": null,"},{"k":"add","t":"    \"baseHpPerMonster\": 107,"},{"k":"add","t":"    \"monsterSpeed\": 50,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.5,"},{"k":"add","t":"    \"bossHp\": 3931,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"单\","},{"k":"add","t":"      \"会\","},{"k":"add","t":"      \"桃\","},{"k":"add","t":"      \"园\","},{"k":"add","t":"      \"七\","},{"k":"add","t":"      \"事\","},{"k":"add","t":"      \"刀\","},{"k":"add","t":"      \"结\","},{"k":"add","t":"      \"赴\","},{"k":"add","t":"      \"义\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY01\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"备\","},{"k":"add","t":"        \"父\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"州\","},{"k":"add","t":"        \"意\","},{"k":"add","t":"        \"失\","},{"k":"add","t":"        \"大\","},{"k":"add","t":"        \"俱\","},{"k":"add","t":"        \"替\","},{"k":"add","t":"        \"大\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"纶\","},{"k":"add","t":"        \"扑\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"离\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"俱\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"烧\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"备\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"扇\","},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"离\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"纶\","},{"k":"add","t":"        \"万\","},{"k":"add","t":"        \"走\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"万\","},{"k":"add","t":"        \"备\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"烧\","},{"k":"add","t":"        \"园\","},{"k":"add","t":"        \"替\","},{"k":"add","t":"        \"父\","},{"k":"add","t":"        \"俱\","},{"k":"add","t":"        \"事\","},{"k":"add","t":"        \"朔\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY05\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY03\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY04\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"ZYU01\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\","},{"k":"add","t":"      \"JK01\","},{"k":"add","t":"      \"JK02\","},{"k":"add","t":"      \"JK03\","},{"k":"add","t":"      \"HML01\","},{"k":"add","t":"      \"HML02\","},{"k":"add","t":"      \"HML03\","},{"k":"add","t":"      \"ZYU01\","},{"k":"add","t":"      \"ZYU02\","},{"k":"add","t":"      \"ZYU03\","},{"k":"add","t":"      \"ZYU04\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 2,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 1,"},{"k":"add","t":"      \"重\": 1,"},{"k":"add","t":"      \"图\": 1,"},{"k":"add","t":"      \"穷\": 1,"},{"k":"add","t":"      \"匕\": 1,"},{"k":"add","t":"      \"见\": 1,"},{"k":"add","t":"      \"替\": 1,"},{"k":"add","t":"      \"父\": 1,"},{"k":"add","t":"      \"从\": 1,"},{"k":"add","t":"      \"巾\": 2,"},{"k":"add","t":"      \"帼\": 1,"},{"k":"add","t":"      \"英\": 1,"},{"k":"add","t":"      \"雄\": 1,"},{"k":"add","t":"      \"扑\": 1,"},{"k":"add","t":"      \"朔\": 1,"},{"k":"add","t":"      \"迷\": 1,"},{"k":"add","t":"      \"离\": 1,"},{"k":"add","t":"      \"万\": 1,"},{"k":"add","t":"      \"事\": 1,"},{"k":"add","t":"      \"俱\": 1,"},{"k":"add","t":"      \"备\": 1,"},{"k":"add","t":"      \"羽\": 1,"},{"k":"add","t":"      \"扇\": 1,"},{"k":"add","t":"      \"纶\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 3,"},{"k":"add","t":"    \"targetSec\": 367,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 8,"},{"k":"add","t":"    \"bossId\": \"B08\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 7,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A04\","},{"k":"add","t":"        \"x\": 654.3,"},{"k":"add","t":"        \"y\": 135.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.137,"},{"k":"add","t":"          0.353"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A07\","},{"k":"add","t":"        \"x\": 493.3,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.052,"},{"k":"add","t":"          0.542"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A08\","},{"k":"add","t":"        \"x\": 692,"},{"k":"add","t":"        \"y\": 293.6,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.163,"},{"k":"add","t":"          0.444"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A06\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.621"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A10\","},{"k":"add","t":"        \"x\": 540.2,"},{"k":"add","t":"        \"y\": 394.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.118,"},{"k":"add","t":"          0.556"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A13\","},{"k":"add","t":"        \"x\": 394.5,"},{"k":"add","t":"        \"y\": 542,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.34,"},{"k":"add","t":"          0.98"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 63352,"},{"k":"add","t":"    \"unlockGeneral\": \"G_SUNBIN\","},{"k":"add","t":"    \"baseHpPerMonster\": 110,"},{"k":"add","t":"    \"monsterSpeed\": 51,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.49,"},{"k":"add","t":"    \"bossHp\": 4053,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"会\","},{"k":"add","t":"      \"单\","},{"k":"add","t":"      \"扇\","},{"k":"add","t":"      \"纶\","},{"k":"add","t":"      \"淹\","},{"k":"add","t":"      \"羽\","},{"k":"add","t":"      \"刀\","},{"k":"add","t":"      \"巾\","},{"k":"add","t":"      \"赴\","},{"k":"add","t":"      \"英\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"ZYU02\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"雄\","},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"图\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"替\","},{"k":"add","t":"        \"从\","},{"k":"add","t":"        \"水\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"赴\","},{"k":"add","t":"        \"事\","},{"k":"add","t":"        \"导\","},{"k":"add","t":"        \"从\","},{"k":"add","t":"        \"势\","},{"k":"add","t":"        \"因\","},{"k":"add","t":"        \"利\","},{"k":"add","t":"        \"万\","},{"k":"add","t":"        \"围\","},{"k":"add","t":"        \"巾\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"从\","},{"k":"add","t":"        \"俱\","},{"k":"add","t":"        \"帼\","},{"k":"add","t":"        \"巾\","},{"k":"add","t":"        \"事\","},{"k":"add","t":"        \"穷\","},{"k":"add","t":"        \"因\","},{"k":"add","t":"        \"利\","},{"k":"add","t":"        \"备\","},{"k":"add","t":"        \"万\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"穷\","},{"k":"add","t":"        \"围\","},{"k":"add","t":"        \"园\","},{"k":"add","t":"        \"园\","},{"k":"add","t":"        \"义\","},{"k":"add","t":"        \"魏\","},{"k":"add","t":"        \"桃\","},{"k":"add","t":"        \"结\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"失\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY03\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"SB02\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"ZYU01\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY01\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\","},{"k":"add","t":"      \"JK01\","},{"k":"add","t":"      \"JK02\","},{"k":"add","t":"      \"JK03\","},{"k":"add","t":"      \"HML01\","},{"k":"add","t":"      \"HML02\","},{"k":"add","t":"      \"HML03\","},{"k":"add","t":"      \"ZYU01\","},{"k":"add","t":"      \"ZYU02\","},{"k":"add","t":"      \"ZYU03\","},{"k":"add","t":"      \"ZYU04\","},{"k":"add","t":"      \"SB01\","},{"k":"add","t":"      \"SB02\","},{"k":"add","t":"      \"SB03\","},{"k":"add","t":"      \"SB04\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 2,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 1,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 1,"},{"k":"add","t":"      \"重\": 1,"},{"k":"add","t":"      \"图\": 1,"},{"k":"add","t":"      \"穷\": 1,"},{"k":"add","t":"      \"匕\": 1,"},{"k":"add","t":"      \"见\": 1,"},{"k":"add","t":"      \"替\": 1,"},{"k":"add","t":"      \"父\": 1,"},{"k":"add","t":"      \"从\": 1,"},{"k":"add","t":"      \"巾\": 2,"},{"k":"add","t":"      \"帼\": 1,"},{"k":"add","t":"      \"英\": 1,"},{"k":"add","t":"      \"雄\": 1,"},{"k":"add","t":"      \"扑\": 1,"},{"k":"add","t":"      \"朔\": 1,"},{"k":"add","t":"      \"迷\": 1,"},{"k":"add","t":"      \"离\": 1,"},{"k":"add","t":"      \"万\": 1,"},{"k":"add","t":"      \"事\": 1,"},{"k":"add","t":"      \"俱\": 1,"},{"k":"add","t":"      \"备\": 1,"},{"k":"add","t":"      \"羽\": 1,"},{"k":"add","t":"      \"扇\": 1,"},{"k":"add","t":"      \"纶\": 1,"},{"k":"add","t":"      \"围\": 1,"},{"k":"add","t":"      \"魏\": 1,"},{"k":"add","t":"      \"救\": 1,"},{"k":"add","t":"      \"赵\": 1,"},{"k":"add","t":"      \"因\": 1,"},{"k":"add","t":"      \"势\": 1,"},{"k":"add","t":"      \"利\": 1,"},{"k":"add","t":"      \"导\": 1"},{"k":"add","t":"    },"},{"k":"add","t":"    \"starMax\": 3,"},{"k":"add","t":"    \"targetSec\": 370,"},{"k":"add","t":"    \"reward\": {"},{"k":"add","t":"      \"staminaRefund\": 0"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  {"},{"k":"add","t":"    \"level\": 9,"},{"k":"add","t":"    \"bossId\": \"B09\","},{"k":"add","t":"    \"waves\": 20,"},{"k":"add","t":"    \"perWave\": 10,"},{"k":"add","t":"    \"monsterTotal\": 200,"},{"k":"add","t":"    \"baseHp\": 10,"},{"k":"add","t":"    \"slots\": 7,"},{"k":"add","t":"    \"pathId\": \"S_MAIN\","},{"k":"add","t":"    \"pathLength\": 1853,"},{"k":"add","t":"    \"gridSlots\": ["},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A02\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.242"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A03\","},{"k":"add","t":"        \"x\": 493.3,"},{"k":"add","t":"        \"y\": 128,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.052,"},{"k":"add","t":"          0.333"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A04\","},{"k":"add","t":"        \"x\": 654.3,"},{"k":"add","t":"        \"y\": 135.9,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.137,"},{"k":"add","t":"          0.353"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A06\","},{"k":"add","t":"        \"x\": 311.6,"},{"k":"add","t":"        \"y\": 272,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.621"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A09\","},{"k":"add","t":"        \"x\": 204.6,"},{"k":"add","t":"        \"y\": 386.7,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0,"},{"k":"add","t":"          0.712"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A14\","},{"k":"add","t":"        \"x\": 619.4,"},{"k":"add","t":"        \"y\": 543.1,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.281,"},{"k":"add","t":"          1"},{"k":"add","t":"        ]"},{"k":"add","t":"      },"},{"k":"add","t":"      {"},{"k":"add","t":"        \"anchorId\": \"A13\","},{"k":"add","t":"        \"x\": 394.5,"},{"k":"add","t":"        \"y\": 542,"},{"k":"add","t":"        \"rangeCover\": ["},{"k":"add","t":"          0.34,"},{"k":"add","t":"          0.98"},{"k":"add","t":"        ]"},{"k":"add","t":"      }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"gridSeed\": 71271,"},{"k":"add","t":"    \"unlockGeneral\": \"G_LIANPO\","},{"k":"add","t":"    \"baseHpPerMonster\": 114,"},{"k":"add","t":"    \"monsterSpeed\": 53,"},{"k":"add","t":"    \"waveInterval\": 2.5,"},{"k":"add","t":"    \"spawnInterval\": 0.49,"},{"k":"add","t":"    \"bossHp\": 4195,"},{"k":"add","t":"    \"openingChars\": ["},{"k":"add","t":"      \"荆\","},{"k":"add","t":"      \"大\","},{"k":"add","t":"      \"失\","},{"k":"add","t":"      \"因\","},{"k":"add","t":"      \"势\","},{"k":"add","t":"      \"负\","},{"k":"add","t":"      \"导\","},{"k":"add","t":"      \"州\","},{"k":"add","t":"      \"利\","},{"k":"add","t":"      \"意\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"openingIdioms\": ["},{"k":"add","t":"      \"SB02\","},{"k":"add","t":"      \"GY05\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillChars\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"麦\","},{"k":"add","t":"        \"走\","},{"k":"add","t":"        \"离\","},{"k":"add","t":"        \"利\","},{"k":"add","t":"        \"城\","},{"k":"add","t":"        \"扑\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"败\","},{"k":"add","t":"        \"荆\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"罪\","},{"k":"add","t":"        \"水\","},{"k":"add","t":"        \"请\","},{"k":"add","t":"        \"七\","},{"k":"add","t":"        \"英\","},{"k":"add","t":"        \"替\","},{"k":"add","t":"        \"淹\","},{"k":"add","t":"        \"重\","},{"k":"add","t":"        \"军\","},{"k":"add","t":"        \"父\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"俱\","},{"k":"add","t":"        \"万\","},{"k":"add","t":"        \"从\","},{"k":"add","t":"        \"备\","},{"k":"add","t":"        \"朔\","},{"k":"add","t":"        \"离\","},{"k":"add","t":"        \"因\","},{"k":"add","t":"        \"迷\","},{"k":"add","t":"        \"事\","},{"k":"add","t":"        \"朔\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"负\","},{"k":"add","t":"        \"请\","},{"k":"add","t":"        \"罪\","},{"k":"add","t":"        \"请\","},{"k":"add","t":"        \"忍\","},{"k":"add","t":"        \"离\","},{"k":"add","t":"        \"荆\","},{"k":"add","t":"        \"大\","},{"k":"add","t":"        \"辱\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"refillIdioms\": ["},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY04\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"GY03\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"ZYU01\""},{"k":"add","t":"      ],"},{"k":"add","t":"      ["},{"k":"add","t":"        \"LP01\""},{"k":"add","t":"      ]"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"rerollPool\": ["},{"k":"add","t":"      \"GY01\","},{"k":"add","t":"      \"GY02\","},{"k":"add","t":"      \"GY03\","},{"k":"add","t":"      \"GY04\","},{"k":"add","t":"      \"GY05\","},{"k":"add","t":"      \"GY06\","},{"k":"add","t":"      \"GY07\","},{"k":"add","t":"      \"LX01\","},{"k":"add","t":"      \"LX02\","},{"k":"add","t":"      \"JK01\","},{"k":"add","t":"      \"JK02\","},{"k":"add","t":"      \"JK03\","},{"k":"add","t":"      \"HML01\","},{"k":"add","t":"      \"HML02\","},{"k":"add","t":"      \"HML03\","},{"k":"add","t":"      \"ZYU01\","},{"k":"add","t":"      \"ZYU02\","},{"k":"add","t":"      \"ZYU03\","},{"k":"add","t":"      \"ZYU04\","},{"k":"add","t":"      \"SB01\","},{"k":"add","t":"      \"SB02\","},{"k":"add","t":"      \"SB03\","},{"k":"add","t":"      \"SB04\","},{"k":"add","t":"      \"LP01\","},{"k":"add","t":"      \"LP02\","},{"k":"add","t":"      \"LP03\""},{"k":"add","t":"    ],"},{"k":"add","t":"    \"charPoolWeights\": {"},{"k":"add","t":"      \"桃\": 1,"},{"k":"add","t":"      \"园\": 1,"},{"k":"add","t":"      \"结\": 1,"},{"k":"add","t":"      \"义\": 1,"},{"k":"add","t":"      \"单\": 1,"},{"k":"add","t":"      \"刀\": 1,"},{"k":"add","t":"      \"赴\": 1,"},{"k":"add","t":"      \"会\": 1,"},{"k":"add","t":"      \"水\": 1,"},{"k":"add","t":"      \"淹\": 1,"},{"k":"add","t":"      \"七\": 1,"},{"k":"add","t":"      \"军\": 2,"},{"k":"add","t":"      \"败\": 1,"},{"k":"add","t":"      \"走\": 1,"},{"k":"add","t":"      \"麦\": 1,"},{"k":"add","t":"      \"城\": 1,"},{"k":"add","t":"      \"大\": 1,"},{"k":"add","t":"      \"意\": 1,"},{"k":"add","t":"      \"失\": 1,"},{"k":"add","t":"      \"荆\": 2,"},{"k":"add","t":"      \"州\": 1,"},{"k":"add","t":"      \"火\": 1,"},{"k":"add","t":"      \"烧\": 1,"},{"k":"add","t":"      \"连\": 1,"},{"k":"add","t":"      \"营\": 1,"},{"k":"add","t":"      \"忍\": 1,"},{"k":"add","t":"      \"辱\": 1,"},{"k":"add","t":"      \"负\": 2,"},{"k":"add","t":"      \"重\": 1,"},{"k":"add","t":"      \"图\": 1,"},{"k":"add","t":"      \"穷\": 1,"},{"k":"add","t":"      \"匕\": 1,"},{"k":"add","t":"      \"见\": 1,"},{"k":"add","t":"      \"替\": 1,"},{"k":"add","t":"      \"父\": 1,"},{"k":"add","t":"      \"从\": 1,"},{"k":"add","t":"      \"巾\": 2,"},{"k":"add","t":"      \"帼\": 1,"},{"k":"add","t":"      \"英\": 1,"},{"k":"add","t":"      \"雄\": 1,"},{"k":"add","t":"      \"扑\": 1,"},{"k":"add","t":"      \"朔\": 1,"},{"k":"add","t":"      \"迷\": 1,"},{"k":"add","t":"      \"离\": 1,"},{"k":"add","t":"      \"万\": 1,"},{"k":"add","t":"      \"事\": 1,"},{"k":"add","t":"      \"俱\": 1,"},{"k":"add","t":"      \"备\": 1,"},{"k":"add","t":"      \"羽\": 1,"},{"k":"add","t":"      \"扇\": 1,"},{"k":"add","t":"      \"纶\": 1,"},{"k":"add","t":"      \"围\": 1,"},{"k":"add","t":"      \"魏\": 1,"},{"k":"add","t":"      \"救\": 1,"},{"k":"add","t":"      \"赵\": 1,"},{"k":"add","t":"      \"因\": 1,"}]}]},{"path":".ui-preview-ZixITS/assets/resources/config/map-templates.json","status":"A","added":["[","  {","    \"id\": \"S_MAIN\",","    \"name\": \"三横两竖 S 形主道\",","    \"points\": [","      { \"x\": 130, \"y\": 200 },","      { \"x\": 620, \"y\": 200 },","      { \"x\": 620, \"y\": 470 },","      { \"x\": 130, \"y\": 470 },","      { \"x\": 130, \"y\": 710 },","      { \"x\": 620, \"y\": 710 },","      { \"x\": 620, \"y\": 745 }","    ],","    \"cornerRadius\": 90,","    \"band\": { \"minY\": 110, \"maxY\": 780 }","  }","]"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"["},{"k":"add","t":"  {"},{"k":"add","t":"    \"id\": \"S_MAIN\","},{"k":"add","t":"    \"name\": \"三横两竖 S 形主道\","},{"k":"add","t":"    \"points\": ["},{"k":"add","t":"      { \"x\": 130, \"y\": 200 },"},{"k":"add","t":"      { \"x\": 620, \"y\": 200 },"},{"k":"add","t":"      { \"x\": 620, \"y\": 470 },"},{"k":"add","t":"      { \"x\": 130, \"y\": 470 },"},{"k":"add","t":"      { \"x\": 130, \"y\": 710 },"},{"k":"add","t":"      { \"x\": 620, \"y\": 710 },"},{"k":"add","t":"      { \"x\": 620, \"y\": 745 }"},{"k":"add","t":"    ],"},{"k":"add","t":"    \"cornerRadius\": 90,"},{"k":"add","t":"    \"band\": { \"minY\": 110, \"maxY\": 780 }"},{"k":"add","t":"  }"},{"k":"add","t":"]"}]}]},{"path":".ui-preview-ZixITS/assets/resources/config/ui-tokens.json","status":"A","added":["{","  \"version\": \"2.2.0\",","  \"color\": {","    \"brand\": {","      \"red\": \"#C8322B\",","      \"redDark\": \"#A82620\",","      \"blue\": \"#2C4A6E\",","      \"blueLight\": \"#3D6291\",","      \"gold\": \"#C9A227\",","      \"goldBright\": \"#E0BE55\",","      \"green\": \"#2F7047\",","      \"greenBright\": \"#3E8E5A\"","    },","    \"surface\": {","      \"cream\": \"#F5EFE0\",","      \"paper\": \"#FFFCF2\",","      \"field\": \"#EFE7CE\",","      \"fieldSky\": \"#E8F0F2\",","      \"fieldGrass\": \"#E2EBD8\",","      \"hand\": \"#E7DCC0\",","      \"tileArea\": \"#EDE4CB\",","      \"road\": \"#E6DCC0\",","      \"roadEdge\": \"#CBBE9A\"","    },","    \"text\": {","      \"ink\": \"#2B2B2B\",","      \"muted\": \"#635C48\",","      \"onRed\": \"#FFFFFF\",","      \"onBlue\": \"#FFFFFF\",","      \"onGold\": \"#3A2C00\",","      \"hp\": \"#FF8A80\"","    },","    \"tier\": [\"#9DB4C4\", \"#6FA98A\", \"#D0A93E\", \"#D0752E\", \"#C8322B\"],","    \"accent\": {","      \"sky\": \"#8FB8D8\",","      \"meadow\": \"#A8C68A\",","      \"earth\": \"#B08E5E\",","      \"plum\": \"#7A5C8C\",","      \"coral\": \"#E08A6B\",","      \"lily\": \"#F0D98C\"","    },","    \"camp\": {","      \"canvas\": \"#C9B08A\",","      \"wood\": \"#7A5C3A\",","      \"shadow\": \"#9C875F\"","    }","  },","  \"font\": {","    \"family\": \"'PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif\",","    \"familyKai\": \"'STKaiti','KaiTi','楷体',serif\",","    \"size\": {","      \"xs\": 20,","      \"sm\": 24,","      \"md\": 28,","      \"lg\": 32,","      \"xl\": 40,","      \"2xl\": 48,","      \"3xl\": 60,","      \"tile\": 92","    }","  },","  \"spacing\": [4, 8, 12, 16, 24, 32, 48],","  \"radius\": { \"sm\": 6, \"md\": 10, \"lg\": 16 },","  \"shadow\": {","    \"card\": \"0 2px 0 #CBBE9A\",","    \"panel\": \"0 8px 24px rgba(0,0,0,.35)\"","  },","  \"motion\": {","    \"tileFlyMs\": 150,","    \"hitFlashMs\": 100,","    \"meaningCardMs\": 800,","    \"panelPopMs\": 300,","    \"mergeRingMs\": 400,","    \"mergePickMs\": 300,","    \"breathMs\": 800,","    \"baseHitMs\": 200,","    \"bossEntranceMs\": 2000,","    \"recycleFadeMs\": 240,","    \"easingStandard\": \"ease-out\",","    \"easingBounce\": \"cubic-bezier(.34,1.56,.64,1)\"","  },","  \"hotzone\": { \"min\": 88 },","  \"layout\": {","    \"design\": { \"width\": 750, \"height\": 1334 },","    \"safe\": { \"top\": 68, \"bottom\": 52, \"horizontal\": 24 },","    \"zones\": {","      \"hud\": { \"y\": 68, \"h\": 84 },","      \"field\": { \"y\": 152, \"h\": 642 },","      \"hand\": { \"y\": 794, \"h\": 104 },","      \"puzzle\": { \"y\": 898, \"h\": 64 },","      \"tiles\": { \"y\": 962, \"h\": 320 }","    },","    \"tile\": { \"cols\": 6, \"rows\": 3, \"w\": 104, \"h\": 96, \"gapX\": 10, \"gapY\": 8, \"padX\": 12, \"padY\": 7 },","    \"handCard\": { \"w\": 84, \"h\": 92, \"gap\": 4, \"hitW\": 88, \"hitH\": 88 },","    \"puzzleCell\": { \"w\": 88, \"h\": 72, \"hitW\": 88, \"hitH\": 88 },","    \"base\": { \"w\": 160, \"h\": 100, \"anchorRelativeToField\": { \"xRatio\": 0.88, \"yRatio\": 0.91 } }","  },","  \"zindex\": { \"decor\": 5, \"road\": 10, \"slot\": 20, \"camp\": 28, \"hero\": 30, \"fx\": 40, \"overlay\": 50 },","  \"a11y\": {","    \"verifiedPairs\": [","      { \"fg\": \"text.ink\", \"bg\": \"surface.cream\", \"ratio\": 12.34 },","      { \"fg\": \"text.muted\", \"bg\": \"surface.cream\", \"ratio\": 5.8 },","      { \"fg\": \"text.muted\", \"bg\": \"surface.tileArea\", \"ratio\": 5.25 },","      { \"fg\": \"text.muted\", \"bg\": \"surface.hand\", \"ratio\": 4.88 },","      { \"fg\": \"text.onRed\", \"bg\": \"brand.red\", \"ratio\": 5.32 },","      { \"fg\": \"text.onBlue\", \"bg\": \"brand.blue\", \"ratio\": 9.08 },","      { \"fg\": \"brand.goldBright\", \"bg\": \"brand.blue\", \"ratio\": 5.05 },","      { \"fg\": \"brand.green\", \"bg\": \"surface.cream\", \"ratio\": 5.19 }","    ]","  }","}"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"{"},{"k":"add","t":"  \"version\": \"2.2.0\","},{"k":"add","t":"  \"color\": {"},{"k":"add","t":"    \"brand\": {"},{"k":"add","t":"      \"red\": \"#C8322B\","},{"k":"add","t":"      \"redDark\": \"#A82620\","},{"k":"add","t":"      \"blue\": \"#2C4A6E\","},{"k":"add","t":"      \"blueLight\": \"#3D6291\","},{"k":"add","t":"      \"gold\": \"#C9A227\","},{"k":"add","t":"      \"goldBright\": \"#E0BE55\","},{"k":"add","t":"      \"green\": \"#2F7047\","},{"k":"add","t":"      \"greenBright\": \"#3E8E5A\""},{"k":"add","t":"    },"},{"k":"add","t":"    \"surface\": {"},{"k":"add","t":"      \"cream\": \"#F5EFE0\","},{"k":"add","t":"      \"paper\": \"#FFFCF2\","},{"k":"add","t":"      \"field\": \"#EFE7CE\","},{"k":"add","t":"      \"fieldSky\": \"#E8F0F2\","},{"k":"add","t":"      \"fieldGrass\": \"#E2EBD8\","},{"k":"add","t":"      \"hand\": \"#E7DCC0\","},{"k":"add","t":"      \"tileArea\": \"#EDE4CB\","},{"k":"add","t":"      \"road\": \"#E6DCC0\","},{"k":"add","t":"      \"roadEdge\": \"#CBBE9A\""},{"k":"add","t":"    },"},{"k":"add","t":"    \"text\": {"},{"k":"add","t":"      \"ink\": \"#2B2B2B\","},{"k":"add","t":"      \"muted\": \"#635C48\","},{"k":"add","t":"      \"onRed\": \"#FFFFFF\","},{"k":"add","t":"      \"onBlue\": \"#FFFFFF\","},{"k":"add","t":"      \"onGold\": \"#3A2C00\","},{"k":"add","t":"      \"hp\": \"#FF8A80\""},{"k":"add","t":"    },"},{"k":"add","t":"    \"tier\": [\"#9DB4C4\", \"#6FA98A\", \"#D0A93E\", \"#D0752E\", \"#C8322B\"],"},{"k":"add","t":"    \"accent\": {"},{"k":"add","t":"      \"sky\": \"#8FB8D8\","},{"k":"add","t":"      \"meadow\": \"#A8C68A\","},{"k":"add","t":"      \"earth\": \"#B08E5E\","},{"k":"add","t":"      \"plum\": \"#7A5C8C\","},{"k":"add","t":"      \"coral\": \"#E08A6B\","},{"k":"add","t":"      \"lily\": \"#F0D98C\""},{"k":"add","t":"    },"},{"k":"add","t":"    \"camp\": {"},{"k":"add","t":"      \"canvas\": \"#C9B08A\","},{"k":"add","t":"      \"wood\": \"#7A5C3A\","},{"k":"add","t":"      \"shadow\": \"#9C875F\""},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  \"font\": {"},{"k":"add","t":"    \"family\": \"'PingFang SC','Microsoft YaHei','Hiragino Sans GB',sans-serif\","},{"k":"add","t":"    \"familyKai\": \"'STKaiti','KaiTi','楷体',serif\","},{"k":"add","t":"    \"size\": {"},{"k":"add","t":"      \"xs\": 20,"},{"k":"add","t":"      \"sm\": 24,"},{"k":"add","t":"      \"md\": 28,"},{"k":"add","t":"      \"lg\": 32,"},{"k":"add","t":"      \"xl\": 40,"},{"k":"add","t":"      \"2xl\": 48,"},{"k":"add","t":"      \"3xl\": 60,"},{"k":"add","t":"      \"tile\": 92"},{"k":"add","t":"    }"},{"k":"add","t":"  },"},{"k":"add","t":"  \"spacing\": [4, 8, 12, 16, 24, 32, 48],"},{"k":"add","t":"  \"radius\": { \"sm\": 6, \"md\": 10, \"lg\": 16 },"},{"k":"add","t":"  \"shadow\": {"},{"k":"add","t":"    \"card\": \"0 2px 0 #CBBE9A\","},{"k":"add","t":"    \"panel\": \"0 8px 24px rgba(0,0,0,.35)\""},{"k":"add","t":"  },"},{"k":"add","t":"  \"motion\": {"},{"k":"add","t":"    \"tileFlyMs\": 150,"},{"k":"add","t":"    \"hitFlashMs\": 100,"},{"k":"add","t":"    \"meaningCardMs\": 800,"},{"k":"add","t":"    \"panelPopMs\": 300,"},{"k":"add","t":"    \"mergeRingMs\": 400,"},{"k":"add","t":"    \"mergePickMs\": 300,"},{"k":"add","t":"    \"breathMs\": 800,"},{"k":"add","t":"    \"baseHitMs\": 200,"},{"k":"add","t":"    \"bossEntranceMs\": 2000,"},{"k":"add","t":"    \"recycleFadeMs\": 240,"},{"k":"add","t":"    \"easingStandard\": \"ease-out\","},{"k":"add","t":"    \"easingBounce\": \"cubic-bezier(.34,1.56,.64,1)\""},{"k":"add","t":"  },"},{"k":"add","t":"  \"hotzone\": { \"min\": 88 },"},{"k":"add","t":"  \"layout\": {"},{"k":"add","t":"    \"design\": { \"width\": 750, \"height\": 1334 },"},{"k":"add","t":"    \"safe\": { \"top\": 68, \"bottom\": 52, \"horizontal\": 24 },"},{"k":"add","t":"    \"zones\": {"},{"k":"add","t":"      \"hud\": { \"y\": 68, \"h\": 84 },"},{"k":"add","t":"      \"field\": { \"y\": 152, \"h\": 642 },"},{"k":"add","t":"      \"hand\": { \"y\": 794, \"h\": 104 },"},{"k":"add","t":"      \"puzzle\": { \"y\": 898, \"h\": 64 },"},{"k":"add","t":"      \"tiles\": { \"y\": 962, \"h\": 320 }"},{"k":"add","t":"    },"},{"k":"add","t":"    \"tile\": { \"cols\": 6, \"rows\": 3, \"w\": 104, \"h\": 96, \"gapX\": 10, \"gapY\": 8, \"padX\": 12, \"padY\": 7 },"},{"k":"add","t":"    \"handCard\": { \"w\": 84, \"h\": 92, \"gap\": 4, \"hitW\": 88, \"hitH\": 88 },"},{"k":"add","t":"    \"puzzleCell\": { \"w\": 88, \"h\": 72, \"hitW\": 88, \"hitH\": 88 },"},{"k":"add","t":"    \"base\": { \"w\": 160, \"h\": 100, \"anchorRelativeToField\": { \"xRatio\": 0.88, \"yRatio\": 0.91 } }"},{"k":"add","t":"  },"},{"k":"add","t":"  \"zindex\": { \"decor\": 5, \"road\": 10, \"slot\": 20, \"camp\": 28, \"hero\": 30, \"fx\": 40, \"overlay\": 50 },"},{"k":"add","t":"  \"a11y\": {"},{"k":"add","t":"    \"verifiedPairs\": ["},{"k":"add","t":"      { \"fg\": \"text.ink\", \"bg\": \"surface.cream\", \"ratio\": 12.34 },"},{"k":"add","t":"      { \"fg\": \"text.muted\", \"bg\": \"surface.cream\", \"ratio\": 5.8 },"},{"k":"add","t":"      { \"fg\": \"text.muted\", \"bg\": \"surface.tileArea\", \"ratio\": 5.25 },"},{"k":"add","t":"      { \"fg\": \"text.muted\", \"bg\": \"surface.hand\", \"ratio\": 4.88 },"},{"k":"add","t":"      { \"fg\": \"text.onRed\", \"bg\": \"brand.red\", \"ratio\": 5.32 },"},{"k":"add","t":"      { \"fg\": \"text.onBlue\", \"bg\": \"brand.blue\", \"ratio\": 9.08 },"},{"k":"add","t":"      { \"fg\": \"brand.goldBright\", \"bg\": \"brand.blue\", \"ratio\": 5.05 },"},{"k":"add","t":"      { \"fg\": \"brand.green\", \"bg\": \"surface.cream\", \"ratio\": 5.19 }"},{"k":"add","t":"    ]"},{"k":"add","t":"  }"},{"k":"add","t":"}"}]}]},{"path":".ui-preview-ZixITS/assets/resources/config/units.json","status":"A","added":["{","  \"smallUnits\": [","    { \"id\": \"S01\", \"name\": \"斥候\", \"hpMul\": 0.75, \"speedMul\": 1.33, \"art\": \"unit_s01\", \"scale\": 1.0 },","    { \"id\": \"S02\", \"name\": \"弓手\", \"hpMul\": 0.88, \"speedMul\": 1.14, \"art\": \"unit_s02\", \"scale\": 1.0 },","    { \"id\": \"S03\", \"name\": \"枪兵\", \"hpMul\": 1.0, \"speedMul\": 1.0, \"art\": \"unit_s03\", \"scale\": 1.0 },","    { \"id\": \"S04\", \"name\": \"盾兵\", \"hpMul\": 1.15, \"speedMul\": 0.87, \"art\": \"unit_s04\", \"scale\": 1.0 },","    { \"id\": \"S05\", \"name\": \"重甲兵\", \"hpMul\": 1.3, \"speedMul\": 0.77, \"art\": \"unit_s05\", \"scale\": 1.0 }","  ],","  \"eliteUnits\": [","    { \"id\": \"E01\", \"name\": \"山贼头目\", \"hpMul\": 2.4, \"speedMul\": 1.06, \"art\": \"unit_e01\", \"scale\": 1.3 },","    { \"id\": \"E02\", \"name\": \"骠骑校尉\", \"hpMul\": 2.7, \"speedMul\": 0.94, \"art\": \"unit_e02\", \"scale\": 1.3 },","    { \"id\": \"E03\", \"name\": \"披甲将军\", \"hpMul\": 3.0, \"speedMul\": 0.85, \"art\": \"unit_e03\", \"scale\": 1.3 },","    { \"id\": \"E04\", \"name\": \"玄甲统领\", \"hpMul\": 3.3, \"speedMul\": 0.77, \"art\": \"unit_e04\", \"scale\": 1.3 },","    { \"id\": \"E05\", \"name\": \"铁甲巨兽\", \"hpMul\": 3.6, \"speedMul\": 0.71, \"art\": \"unit_e05\", \"scale\": 1.8 }","  ],","  \"wavePlan\": [","    { \"group\": \"A\", \"from\": 1, \"to\": 4, \"smallId\": \"S01\", \"eliteId\": \"E01\" },","    { \"group\": \"B\", \"from\": 5, \"to\": 8, \"smallId\": \"S02\", \"eliteId\": \"E02\" },","    { \"group\": \"C\", \"from\": 9, \"to\": 12, \"smallId\": \"S03\", \"eliteId\": \"E03\" },","    { \"group\": \"D\", \"from\": 13, \"to\": 16, \"smallId\": \"S04\", \"eliteId\": \"E04\" },","    { \"group\": \"E\", \"from\": 17, \"to\": 20, \"smallId\": \"S05\", \"eliteId\": \"E05\" }","  ]","}"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"{"},{"k":"add","t":"  \"smallUnits\": ["},{"k":"add","t":"    { \"id\": \"S01\", \"name\": \"斥候\", \"hpMul\": 0.75, \"speedMul\": 1.33, \"art\": \"unit_s01\", \"scale\": 1.0 },"},{"k":"add","t":"    { \"id\": \"S02\", \"name\": \"弓手\", \"hpMul\": 0.88, \"speedMul\": 1.14, \"art\": \"unit_s02\", \"scale\": 1.0 },"},{"k":"add","t":"    { \"id\": \"S03\", \"name\": \"枪兵\", \"hpMul\": 1.0, \"speedMul\": 1.0, \"art\": \"unit_s03\", \"scale\": 1.0 },"},{"k":"add","t":"    { \"id\": \"S04\", \"name\": \"盾兵\", \"hpMul\": 1.15, \"speedMul\": 0.87, \"art\": \"unit_s04\", \"scale\": 1.0 },"},{"k":"add","t":"    { \"id\": \"S05\", \"name\": \"重甲兵\", \"hpMul\": 1.3, \"speedMul\": 0.77, \"art\": \"unit_s05\", \"scale\": 1.0 }"},{"k":"add","t":"  ],"},{"k":"add","t":"  \"eliteUnits\": ["},{"k":"add","t":"    { \"id\": \"E01\", \"name\": \"山贼头目\", \"hpMul\": 2.4, \"speedMul\": 1.06, \"art\": \"unit_e01\", \"scale\": 1.3 },"},{"k":"add","t":"    { \"id\": \"E02\", \"name\": \"骠骑校尉\", \"hpMul\": 2.7, \"speedMul\": 0.94, \"art\": \"unit_e02\", \"scale\": 1.3 },"},{"k":"add","t":"    { \"id\": \"E03\", \"name\": \"披甲将军\", \"hpMul\": 3.0, \"speedMul\": 0.85, \"art\": \"unit_e03\", \"scale\": 1.3 },"},{"k":"add","t":"    { \"id\": \"E04\", \"name\": \"玄甲统领\", \"hpMul\": 3.3, \"speedMul\": 0.77, \"art\": \"unit_e04\", \"scale\": 1.3 },"},{"k":"add","t":"    { \"id\": \"E05\", \"name\": \"铁甲巨兽\", \"hpMul\": 3.6, \"speedMul\": 0.71, \"art\": \"unit_e05\", \"scale\": 1.8 }"},{"k":"add","t":"  ],"},{"k":"add","t":"  \"wavePlan\": ["},{"k":"add","t":"    { \"group\": \"A\", \"from\": 1, \"to\": 4, \"smallId\": \"S01\", \"eliteId\": \"E01\" },"},{"k":"add","t":"    { \"group\": \"B\", \"from\": 5, \"to\": 8, \"smallId\": \"S02\", \"eliteId\": \"E02\" },"},{"k":"add","t":"    { \"group\": \"C\", \"from\": 9, \"to\": 12, \"smallId\": \"S03\", \"eliteId\": \"E03\" },"},{"k":"add","t":"    { \"group\": \"D\", \"from\": 13, \"to\": 16, \"smallId\": \"S04\", \"eliteId\": \"E04\" },"},{"k":"add","t":"    { \"group\": \"E\", \"from\": 17, \"to\": 20, \"smallId\": \"S05\", \"eliteId\": \"E05\" }"},{"k":"add","t":"  ]"},{"k":"add","t":"}"}]}]},{"path":".ui-preview-ZixITS/assets/resources/ui/rules.json","status":"A","added":["{","  \"fixedStep\": 0.016666666666666666,","  \"maxFrameDelta\": 0.1,","  \"visibilityGraceSeconds\": 0.1,","  \"slowRecoverySeconds\": 0.3,","  \"meaningSeconds\": 0.8,","  \"tileFlySeconds\": 0.15,","  \"toastSeconds\": 2.4,","  \"mergePickDefaultMs\": 300,","  \"discardLongPressMs\": 600,","  \"speedUnlockLevel\": 1,","  \"speeds\": [1, 2],","  \"stages\": [","    { \"name\": \"初出茅庐\", \"subtitle\": \"提笔成词，落字为兵\", \"from\": 1, \"to\": 4 },","    { \"name\": \"群英荟萃\", \"subtitle\": \"集结群英，巧布阵局\", \"from\": 5, \"to\": 12 },","    { \"name\": \"运筹帷幄\", \"subtitle\": \"胸有成竹，谋定而动\", \"from\": 13, \"to\": 24 },","    { \"name\": \"一战成名\", \"subtitle\": \"以文会友，守住最后一程\", \"from\": 25, \"to\": 30 }","  ]","}"],"removed":[],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":1,"rows":[{"k":"add","t":"{"},{"k":"add","t":"  \"fixedStep\": 0.016666666666666666,"},{"k":"add","t":"  \"maxFrameDelta\": 0.1,"},{"k":"add","t":"  \"visibilityGraceSeconds\": 0.1,"},{"k":"add","t":"  \"slowRecoverySeconds\": 0.3,"},{"k":"add","t":"  \"meaningSeconds\": 0.8,"},{"k":"add","t":"  \"tileFlySeconds\": 0.15,"},{"k":"add","t":"  \"toastSeconds\": 2.4,"},{"k":"add","t":"  \"mergePickDefaultMs\": 300,"},{"k":"add","t":"  \"discardLongPressMs\": 600,"},{"k":"add","t":"  \"speedUnlockLevel\": 1,"},{"k":"add","t":"  \"speeds\": [1, 2],"},{"k":"add","t":"  \"stages\": ["},{"k":"add","t":"    { \"name\": \"初出茅庐\", \"subtitle\": \"提笔成词，落字为兵\", \"from\": 1, \"to\": 4 },"},{"k":"add","t":"    { \"name\": \"群英荟萃\", \"subtitle\": \"集结群英，巧布阵局\", \"from\": 5, \"to\": 12 },"},{"k":"add","t":"    { \"name\": \"运筹帷幄\", \"subtitle\": \"胸有成竹，谋定而动\", \"from\": 13, \"to\": 24 },"},{"k":"add","t":"    { \"name\": \"一战成名\", \"subtitle\": \"以文会友，守住最后一程\", \"from\": 25, \"to\": 30 }"},{"k":"add","t":"  ]"},{"k":"add","t":"}"}]}]},{"path":"tsconfig.json","status":"M","added":[],"removed":["    \"src/**/*.ts\","],"addedOmitted":0,"removedOmitted":0,"hunks":[{"start":20,"rows":[{"k":"ctx","t":"    ]"},{"k":"ctx","t":"  },"},{"k":"ctx","t":"  \"include\": ["},{"k":"del","t":"    \"src/**/*.ts\","},{"k":"ctx","t":"    \"assets/scripts/**/*.ts\","},{"k":"ctx","t":"    \"tools/**/*.ts\","},{"k":"ctx","t":"    \"tests/**/*.ts\","}]}]}],"deps":{"files":["package.json"],"added":[],"changed":[],"removed":[]},"tests":[],"api":[],"docs":[{"path":"agent-team-board/data/bugs/BUG-20261217-003/README.md","status":"M"},{"path":"agent-team-board/data/bugs/BUG-20261217-003/design.md","status":"M"}],"productDocs":[{"path":"README.md","status":"M"}],"entryFields":[{"key":"\"exports\"","short":"4a3ce96"}],"testCases":{"total":3,"invalidRefs":[]}}
+```
