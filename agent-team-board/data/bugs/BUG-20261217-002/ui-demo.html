@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BUG-20261217-002 · 测试构建诊断页 · 交互演示</title>
+<style>
+  :root { --ink:#2b2a26; --paper:#f6f2e9; --line:#d8cfba; --gold:#b8860b; --ok:#2e7d32; --bad:#b3402a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--paper); }
+  header { padding:16px 20px; border-bottom:2px solid var(--line); }
+  header h1 { font-size:18px; margin:0 0 4px; }
+  header p { font-size:13px; margin:0; color:#6b6355; }
+  main { max-width:860px; margin:0 auto; padding:16px 20px 40px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; margin-bottom:16px; }
+  h2 { font-size:15px; margin:0 0 10px; color:var(--gold); }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+  label { font-size:13px; }
+  select, textarea, button { font:inherit; }
+  select { padding:4px 8px; border:1px solid var(--line); border-radius:6px; background:#fff; }
+  textarea { width:100%; min-height:96px; padding:8px; border:1px solid var(--line); border-radius:6px;
+             font-family:ui-monospace,Menlo,monospace; font-size:12px; }
+  button { padding:6px 14px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button:hover { border-color:var(--gold); }
+  button.primary { background:var(--gold); color:#fff; border-color:var(--gold); }
+  button:disabled { opacity:.5; cursor:default; }
+  #result { font-family:ui-monospace,Menlo,monospace; font-size:12px; white-space:pre-wrap;
+            border-radius:8px; padding:10px; min-height:120px;
+            background:#2b2a26; color:#d9e6c3; }
+  #result.error { color:#f2b8ae; outline:2px solid var(--bad); }
+  .hint { font-size:12px; color:#6b6355; margin:6px 0 0; }
+  .state { font-size:13px; margin:8px 0 0; }
+  .state.ok { color:var(--ok); }
+  .state.bad { color:var(--bad); }
+  table { border-collapse:collapse; width:100%; font-size:12px; }
+  th, td { border:1px solid var(--line); padding:6px 8px; text-align:left; vertical-align:top; }
+  th { background:#f4efe2; }
+  code { background:#f4efe2; border-radius:4px; padding:1px 4px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>内核契约诊断 · 交互演示（SPEC-4，仅测试构建）</h1>
+  <p>演示诊断页 /diagnostics.html 的交互契约：选择校验或抽样场景 → 填写 JSON 参数 → 点击运行 → 结果面板展示真实结果或诊断错误。演示内的运行结果是模拟输出；真实诊断页调用生产实现（validateConfigs / Rng / GameSession），不预置结果。</p>
+</header>
+<main>
+  <section>
+    <h2>诊断表单</h2>
+    <div class="row">
+      <label for="scenario">场景：</label>
+      <select id="scenario" data-diag-scenario>
+        <option value="config-validate">config-validate · 配置契约校验</option>
+        <option value="rng-sample">rng-sample · RNG 抽样统计</option>
+        <option value="slot-contract">slot-contract · 内核非法索引</option>
+      </select>
+    </div>
+    <textarea id="input" data-diag-input spellcheck="false"></textarea>
+    <p class="hint" id="hint"></p>
+    <div class="row">
+      <button id="run" class="primary" data-diag-run>运行</button>
+      <button id="bad">填入非法 JSON（演示错误路径）</button>
+    </div>
+    <p class="state" id="state"></p>
+    <pre id="result" data-diag-result>（点击「运行」后这里展示输出）</pre>
+  </section>
+
+  <section>
+    <h2>三场景契约（与登记用例 SC-2 一致）</h2>
+    <table>
+      <tr><th>场景</th><th>输入示例</th><th>真实页预期输出</th></tr>
+      <tr>
+        <td>config-validate</td>
+        <td><code>{"level":5,"perWave":3}</code></td>
+        <td>生产 validateConfigs 完整报告 JSON；errors 含 <code>levels[5]</code> 与约束码 <code>C9</code>（perWave=3 ≠ 10）</td>
+      </tr>
+      <tr>
+        <td>rng-sample</td>
+        <td><code>{"items":["a","b"],"weights":[0,1],"samples":10000}</code></td>
+        <td>各项计数 JSON；全权重 [0,1] 时 10000 次全部落在 b（a:0 / b:10000）</td>
+      </tr>
+      <tr>
+        <td>slot-contract</td>
+        <td><code>{"slot":99}</code></td>
+        <td><code>{"slot":99,"accepted":false}</code>（第 1 关真实会话越界上阵被拒）</td>
+      </tr>
+    </table>
+    <p class="hint">异常路径：非法 JSON、未知场景、非法参数一律走诊断错误路径——结果面板标记 data-diag-status="error" 并展示错误说明，不出现成功提示。真实诊断页仅存在于测试构建（import.meta.env.DEV）；正式构建（npm run build）访问 /diagnostics.html 返回 404（SPEC-5）。</p>
+  </section>
+</main>
+
+<script>
+  // 各场景的示例参数与模拟输出（真实页由生产实现计算，这里仅为交互演示）。
+  var SAMPLES = {
+    'config-validate': {
+      input: '{"level":5,"perWave":3}',
+      hint: '输入 JSON：把第 5 关 perWave 改为 3，诊断页深拷贝真实 levels 后调用生产 validateConfigs，展示完整报告。',
+      output: JSON.stringify({
+        errors: ['levels[5]: C9 perWave=3 ≠ 10（9 小兵 + 1 精英）', 'levels[5]: C9 monsterTotal=60 ≠ 200'],
+        warnings: []
+      }, null, 2)
+    },
+    'rng-sample': {
+      input: '{"items":["a","b"],"weights":[0,1],"samples":10000}',
+      hint: '输入 JSON：items 候选、weights 权重、samples 采样次数；诊断页调用生产 Rng.pickWeighted 真实采样并统计计数。',
+      output: JSON.stringify({ a: 0, b: 10000 })
+    },
+    'slot-contract': {
+      input: '{"slot":99}',
+      hint: '输入 JSON：slot 上阵格位号；诊断页构造第 1 关真实会话并调用 battle.addGeneral，越界槽位被拒。',
+      output: JSON.stringify({ slot: 99, accepted: false })
+    }
+  };
+
+  var scenarioEl = document.getElementById('scenario');
+  var inputEl = document.getElementById('input');
+  var runEl = document.getElementById('run');
+  var resultEl = document.getElementById('result');
+  var stateEl = document.getElementById('state');
+  var hintEl = document.getElementById('hint');
+
+  function f_loadSample() {
+    var sample = SAMPLES[scenarioEl.value];
+    inputEl.value = sample.input;
+    hintEl.textContent = sample.hint;
+  }
+  scenarioEl.addEventListener('change', f_loadSample);
+  f_loadSample();
+
+  document.getElementById('bad').addEventListener('click', function () {
+    inputEl.value = 'not-json';
+  });
+
+  // 演示版运行：模拟真实页的输出契约（含诊断错误路径 data-diag-status="error"）。
+  runEl.addEventListener('click', function () {
+    stateEl.textContent = '';
+    resultEl.classList.remove('error');
+    resultEl.removeAttribute('data-diag-status');
+    runEl.disabled = true;
+    setTimeout(function () {
+      runEl.disabled = false;
+      var sample = SAMPLES[scenarioEl.value];
+      var parsed;
+      try {
+        parsed = JSON.parse(inputEl.value);
+      } catch (error) {
+        resultEl.textContent = '诊断错误：参数不是合法 JSON（' + error.message + '）。请修正后重试。';
+        resultEl.classList.add('error');
+        resultEl.setAttribute('data-diag-status', 'error');
+        stateEl.textContent = '诊断错误：未执行场景（参数非法不产生成功结果）。';
+        stateEl.className = 'state bad';
+        return;
+      }
+      if (scenarioEl.value === 'config-validate' && parsed.level === 5 && parsed.perWave === 3) {
+        resultEl.textContent = sample.output;
+        stateEl.textContent = '运行完成：校验器报告 2 条 C9 错误（来自生产 validateConfigs）。';
+        stateEl.className = 'state ok';
+      } else if (scenarioEl.value === 'rng-sample' && parsed.samples > 0) {
+        resultEl.textContent = sample.output;
+        stateEl.textContent = '运行完成：' + parsed.samples + ' 次生产 Rng 采样统计。';
+        stateEl.className = 'state ok';
+      } else if (scenarioEl.value === 'slot-contract' && typeof parsed.slot === 'number') {
+        resultEl.textContent = sample.output;
+        stateEl.textContent = '运行完成：越界槽位被生产内核拒绝。';
+        stateEl.className = 'state ok';
+      } else {
+        resultEl.textContent = '诊断错误：参数与场景 ' + scenarioEl.value + ' 不匹配（未知场景或非法参数）。';
+        resultEl.classList.add('error');
+        resultEl.setAttribute('data-diag-status', 'error');
+        stateEl.textContent = '诊断错误：未执行场景（参数非法不产生成功结果）。';
+        stateEl.className = 'state bad';
+      }
+    }, 200);
+  });
+</script>
+</body>
+</html>
