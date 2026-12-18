@@ -108,7 +108,7 @@ test('迁移：2★ 陆逊法术型攻击 40→56，弹道 spell、射程 300', 
     await slotOf(0, 3);
     const readSlot = async (index) =>
       await page.evaluate((i) => {
-        const observe = globalThis.__idiomObservation;
+        const observe = globalThis.t_idiomObservation;
         return observe ? observe.slot(i) : null;
       }, index);
     const lv1 = await readSlot(4);
@@ -181,7 +181,7 @@ test('迁移：周瑜固定星级属性跨关一致（atk 60/暴击 5%/攻速 1.
       await page.locator('.grid-slot').first().click();
       await page.clock.runFor(20);
       const stats = await page.evaluate(() => {
-        const observe = globalThis.__idiomObservation;
+        const observe = globalThis.t_idiomObservation;
         return observe ? observe.slot(0) : null;
       });
       assert.ok(stats, `第 ${level} 关的首个格位应有武将`);

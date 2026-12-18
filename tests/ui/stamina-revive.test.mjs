@@ -153,7 +153,7 @@ test('复活后基地恢复 5 点', { timeout: 180_000 }, async function testRev
   );
   // 预期（BUG-20261217-002 迁移）：复活后场上无普通/精英小怪残留（本链路漏怪战败时场上已清空）
   const monstersAfter = await page.evaluate(() => {
-    const observe = globalThis.__idiomObservation;
+    const observe = globalThis.t_idiomObservation;
     return observe ? observe.monsters() : [];
   });
   assert.ok(monstersAfter.every((m) => m.kind === 'boss'), '复活后场上不应残留普通/精英小怪');

@@ -42,8 +42,8 @@ test('关羽在指定关卡升星并使用对应攻击力和射程', async funct
       await page.clock.runFor(20);
       const stats = await page.evaluate(() => {
         const observed = (globalThis as typeof globalThis & {
-          __idiomObservation?: { slot(index: number): { generalId: string; star: number; atk: number; range: number } | null };
-        }).__idiomObservation?.slot(0);
+          t_idiomObservation?: { slot(index: number): { generalId: string; star: number; atk: number; range: number } | null };
+        }).t_idiomObservation?.slot(0);
         return observed ?? null;
       });
       assert.ok(stats, `第 ${level} 关的首个格位应有武将`);

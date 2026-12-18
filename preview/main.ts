@@ -199,7 +199,7 @@ async function f_boot(): Promise<void> {
   );
   // SPEC-2（仅测试构建）：进关前在页面设置 __idiomSeedOverride（整数），本局 GameSession 用该种子；
   // 未设置时保持现行为（Date.now()）。生产构建传 undefined 走控制器默认，不暴露该入口。
-  // 顺带记录本局实际种子供 __idiomObservation.seed 回传（startBattle 创建对局时调用一次）。
+  // 顺带记录本局实际种子供 t_idiomObservation.seed 回传（startBattle 创建对局时调用一次）。
   let runSeed = 0;
   const devNextSeed = (): number => {
     const override = (window as unknown as { __idiomSeedOverride?: unknown }).__idiomSeedOverride;
@@ -1186,7 +1186,7 @@ async function f_boot(): Promise<void> {
   if (import.meta.env.DEV) {
     // 开发调试句柄（仅 DEV 构建）：自动化测试用它推进时间，交互仍走真实输入
     const w = window as unknown as {
-      __idiomObservation: {
+      t_idiomObservation: {
         readonly seed: number;
         readonly rngLog: number[];
         slot: (index: number) => Record<string, number | string> | null;
@@ -1194,7 +1194,7 @@ async function f_boot(): Promise<void> {
       };
     };
 
-    // SPEC-1（仅测试构建）：只读观察快照 __idiomObservation，从实际游戏状态返回独立数据：
+    // SPEC-1（仅测试构建）：只读观察快照 t_idiomObservation（页面全局登记入口），从实际游戏状态返回独立数据：
     // seed（本局种子）、rngLog（与本局操作关联的有限 RNG 原始返回记录，值域 [0,1)、有界 ≤200）、
     // slot(index)（格位武将快照，config.resolveStats 按实际星级与等级解析）。
     // BUG-20261217-002 扩展 monsters()：敌军只读快照（兵种/血量/体型/驻留/召唤/护盾），
@@ -1225,7 +1225,7 @@ async function f_boot(): Promise<void> {
       get: () => currentSession,
       set: (session) => devWireSession(session),
     });
-    w.__idiomObservation = {
+    w.t_idiomObservation = {
       get seed(): number {
         return runSeed;
       },

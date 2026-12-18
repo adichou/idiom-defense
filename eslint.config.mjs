@@ -8,6 +8,15 @@ export default [
     testDir: 'tests',
     buildToolDir: 'tools',
     browserDir: 'preview',
+    // 页面全局合法入口登记（atb/no-unregistered-browser-global-export）：按「文件 + 精确属性名」逐条登记，
+    // 新增观察入口须先在此登记再接线源码；测试专用入口以 t_ 前缀命名，双下划线等无级别形态不予登记。
+    browserGlobalEntries: [
+      {
+        file: 'preview/main.ts',
+        property: 't_idiomObservation',
+        description: '测试构建只读观察快照：回传本局种子 seed、有界 RNG 记录 rngLog、格位武将快照 slot(index) 与敌军快照 monsters()，只读、不预置结果',
+      },
+    ],
     uiTest: { startup: 'idiom-defense serve', index: '/' },
   }),
 ];

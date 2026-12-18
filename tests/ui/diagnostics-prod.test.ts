@@ -110,9 +110,9 @@ test('正式构建不暴露诊断入口（serve /diagnostics.html 404）', { tim
   );
   // 预期 3：正式产物不含 DEV 观察/种子句柄（仅测试构建暴露）
   const devHandles = await page.evaluate(() => {
-    const host = globalThis as typeof globalThis & { __idiomObservation?: unknown; __idiomSeedOverride?: unknown };
+    const host = globalThis as typeof globalThis & { t_idiomObservation?: unknown; __idiomSeedOverride?: unknown };
     return {
-      observation: host.__idiomObservation !== undefined,
+      observation: host.t_idiomObservation !== undefined,
       seedOverride: host.__idiomSeedOverride !== undefined,
     };
   });

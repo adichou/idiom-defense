@@ -8,7 +8,7 @@ import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
 
 // BUG-20261217-002：tests/export 战斗内核契约迁移为浏览器用例（对照表见条目 test-cases.md）。
 // 页面可触达的发字节奏/波次编成/HUD 公式经真实对局驱动；种子可复现的补给序列经 __idiomSeedOverride
-// 两局比对；敌军数值与 Boss 技能经 __idiomObservation.monsters() 只读快照对算 units.json；
+// 两局比对；敌军数值与 Boss 技能经 t_idiomObservation.monsters() 只读快照对算 units.json；
 // 挂起冻结经页面可见性事件驱动。Boss 驻留攻城的 4 秒扣血时序页面无法构造（任一能清 20 波的
 // 防守都必然在 Boss 走到终点前击杀它），由诊断页 {siege:true} 内核场景承接（diagnostics-red）。
 
@@ -401,7 +401,7 @@ test('迁移：第 9 波 S03/E03 的血量与体型由 units.json 倍率乘以�
   // 预期：第 9 波（C 组编成）出生 S03 小兵与 E03 精英，maxHp = round(关卡基准 × hpMul)、体型取 units.json scale
   const readMonsters = async () =>
     await page.evaluate(() => {
-      const observe = globalThis.__idiomObservation;
+      const observe = globalThis.t_idiomObservation;
       return observe?.monsters?.() ?? [];
     });
   let smallView = null;
@@ -567,7 +567,7 @@ test('迁移：Boss 技能——19 关召唤 2 只精英亲兵、25 关护盾激
   let summonSeen = null;
   const readMonsters = async () =>
     await page.evaluate(() => {
-      const observe = globalThis.__idiomObservation;
+      const observe = globalThis.t_idiomObservation;
       return observe?.monsters?.() ?? [];
     });
   // 在 Boss 战期间逐帧观察亲兵；用轮询包裹整局推进（召唤发生在迎战后的技能循环里）

@@ -5,12 +5,12 @@ import { i_installClock } from './support/clock.mjs';
 import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
 
 // BUG-20261217-001 红灯基线：tests/export 剩余游戏用例迁入浏览器 UI 测试所需的两个测试构建入口——
-// 观察快照 __idiomObservation（SPEC-1）与种子固定 __idiomSeedOverride（SPEC-2）。
+// 观察快照 t_idiomObservation（SPEC-1）与种子固定 __idiomSeedOverride（SPEC-2）。
 // 两例在接线完成前均为红灯：快照接口缺失、种子仍取 Date.now，无法从页面读到实际业务结果。
 
 // 页面观察快照契约（SPEC-1，测试构建启用，只读，来自实际游戏状态）：
-// __idiomObservation.seed 为本局种子；__idiomObservation.rngLog 为与本局操作关联的有限 RNG 原始返回记录；
-// __idiomObservation.slot(index) 返回格位上武将的独立只读快照（generalId/level/star/atk）。
+// t_idiomObservation.seed 为本局种子；t_idiomObservation.rngLog 为与本局操作关联的有限 RNG 原始返回记录；
+// t_idiomObservation.slot(index) 返回格位上武将的独立只读快照（generalId/level/star/atk）。
 
 // 同文件用例共享同一预览服务与浏览器（首例启动，after 钩子统一收尾，与 stamina-revive 同模式）。
 after(async () => {
@@ -81,14 +81,14 @@ async function f_reachIssue(page, maxTurns = 400) {
 // 注意：page.evaluate 的返回值经序列化会丢弃函数属性，slot() 必须每次传参在页面内调用，
 // 不能在 Node 侧直接调用读回对象的 slot。
 async function f_readObservation(page) {
-  return await page.evaluate(() => globalThis.__idiomObservation ?? null);
+  return await page.evaluate(() => globalThis.t_idiomObservation ?? null);
 }
 
-// 在页面内调用 __idiomObservation.slot(index) 读取格位武将快照（接线前为 null，用例在此红灯）。
+// 在页面内调用 t_idiomObservation.slot(index) 读取格位武将快照（接线前为 null，用例在此红灯）。
 async function f_readSlot(page, index) {
   return await page.evaluate(
     (i) => {
-      const obs = globalThis.__idiomObservation;
+      const obs = globalThis.t_idiomObservation;
       return obs ? obs.slot(i) : null;
     },
     index,
@@ -113,7 +113,7 @@ test('样板一红灯基线：拖拽合成满级关羽并从观察快照读攻�
 
   // 基线：合成前从快照读格位 5 的实际武将与攻击力（2★ 关羽 Lv1 = 40）
   const baseline = await f_readObservation(page);
-  assert.ok(baseline, '测试构建观察接口 __idiomObservation 未接线（BUG-20261217-001 SPEC-1 交付项）');
+  assert.ok(baseline, '测试构建观察接口 t_idiomObservation 未接线（BUG-20261217-001 SPEC-1 交付项）');
   const slot5 = await f_readSlot(page, 4);
   assert.ok(slot5, '快照 slot(4) 应返回格位武将快照（SPEC-1）');
   assert.deepEqual(
@@ -206,7 +206,7 @@ test('样板二红灯基线：固定种子后两次开局牌面与 RNG 记录一
     runs.push({ tiles, obs: firstObs });
   }
   const [first, second] = runs;
-  assert.ok(first.obs && second.obs, '测试构建观察接口 __idiomObservation 未接线（BUG-20261217-001 SPEC-1/SPEC-2 交付项）');
+  assert.ok(first.obs && second.obs, '测试构建观察接口 t_idiomObservation 未接线（BUG-20261217-001 SPEC-1/SPEC-2 交付项）');
   assert.equal(first.obs.seed, 20261217, '快照应回传 __idiomSeedOverride 固定的本局种子（SPEC-2）');
   assert.equal(second.obs.seed, 20261217, '第二次同种子开局快照应回传同一固定种子');
   assert.deepEqual(first.tiles, second.tiles, '同种子两次开局牌面应逐位一致');
