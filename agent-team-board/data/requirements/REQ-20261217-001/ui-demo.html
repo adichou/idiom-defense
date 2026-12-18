@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REQ-20261217-001 · 页面全局写入登记与拦截 · 交互演示</title>
+<style>
+  :root { --ink:#2b2a26; --paper:#f6f2e9; --line:#d8cfba; --gold:#b8860b; --ok:#2e7d32; --bad:#b3402a; --muted:#6b6355; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--paper); }
+  header { padding:16px 20px; border-bottom:2px solid var(--line); }
+  header h1 { font-size:18px; margin:0 0 4px; }
+  header p { font-size:13px; margin:0; color:var(--muted); }
+  main { max-width:960px; margin:0 auto; padding:16px 20px 40px; display:grid; gap:16px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 16px; }
+  h2 { font-size:15px; margin:0 0 10px; color:var(--gold); }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { border:1px solid var(--line); padding:6px 10px; text-align:left; vertical-align:top; }
+  th { background:#faf6ec; }
+  code { font-family:ui-monospace,Menlo,monospace; font-size:12px; background:#f4efe2; border-radius:4px; padding:1px 5px; }
+  .row { display:flex; gap:10px; align-items:center; flex-wrap:wrap; margin:8px 0; }
+  label { font-size:13px; }
+  select { font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:6px; min-width:320px; }
+  button { font:inherit; padding:6px 14px; border-radius:6px; border:1px solid var(--line); background:#fff; cursor:pointer; }
+  button:hover { border-color:var(--gold); }
+  button.primary { background:var(--gold); color:#fff; border-color:var(--gold); }
+  .toggle { display:flex; gap:0; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
+  .toggle button { border:none; border-radius:0; }
+  .toggle button.on { background:var(--gold); color:#fff; }
+  #result { min-height:88px; }
+  .verdict { border-radius:8px; padding:10px 12px; font-size:13px; margin:6px 0; }
+  .verdict.ok { background:#e8f3e8; border:1px solid #bcdcbc; color:var(--ok); }
+  .verdict.bad { background:#f7e8e4; border:1px solid #e3beb2; color:var(--bad); }
+  .verdict.muted { background:#f2f0ea; border:1px solid var(--line); color:var(--muted); }
+  .verdict b { font-weight:700; }
+  .globals { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:8px; }
+  .entry { border:1px solid var(--line); border-radius:8px; padding:8px 10px; font-size:13px; }
+  .entry .name { font-family:ui-monospace,Menlo,monospace; font-weight:700; }
+  .entry .state { display:inline-block; margin-top:4px; font-size:12px; padding:1px 8px; border-radius:10px; }
+  .state.live { background:#e8f3e8; color:var(--ok); }
+  .state.dead { background:#f2f0ea; color:var(--muted); }
+  .state.blocked { background:#f7e8e4; color:var(--bad); }
+  .hint { font-size:12px; color:var(--muted); margin:6px 0 0; }
+  footer { max-width:960px; margin:0 auto; padding:0 20px 32px; font-size:12px; color:var(--muted); }
+</style>
+</head>
+<body>
+<header>
+  <h1>页面全局写入登记与拦截 · 交互演示（SPEC-01 / SPEC-02 / SPEC-03）</h1>
+  <p>模拟 lint 回归核对流程：登记表只有一条合法入口（preview/main.ts × t_idiomObservation，旧名 __idiomObservation 双下划线形态不予登记）。选择一段写入并「运行 lint 回归」，观察放行 / 拦截 / 不属检查面三种裁决；再用构建开关核对测试构建与正式构建的页面全局入口差异。演示数据与真实登记一致，不参与任何测试执行。</p>
+</header>
+<main>
+  <section>
+    <h2>① 登记表（集中登记，按文件 + 精确属性名）</h2>
+    <table>
+      <thead><tr><th>文件</th><th>属性名</th><th>用途</th><th>生效构建</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td><code>preview/main.ts</code></td><td><code>t_idiomObservation</code></td><td>测试构建只读观察快照（seed / rngLog / slot / monsters；原 <code>__idiomObservation</code> 改名，t_ 前缀为测试专用入口约定）</td><td>仅测试构建</td><td>唯一合法入口</td></tr>
+        <tr><td><code>preview/main.ts</code></td><td><code>__idiomObservation</code></td><td>旧名——双下划线无级别形态，即使登记也报 unnamedLevelGlobalExport</td><td>无</td><td>不予登记，写回即拦截</td></tr>
+        <tr><td><code>preview/main.ts</code></td><td><code>__idiomSeedOverride</code></td><td>测试侧 page.evaluate 写入，源码只读（保持现名：改 t_ 名反触发生产消费诊断）</td><td>仅测试构建</td><td>不属源码写入检查面</td></tr>
+        <tr><td><code>preview/*</code></td><td><code>__game</code> / <code>__advance</code> / <code>__render</code></td><td>旧开发句柄，BUG-20261217-001 已删除</td><td>无</td><td>已移除，挂回即拦截</td></tr>
+      </tbody>
+    </table>
+    <p class="hint">确需新增观察入口：先在此表与 lint 配置同步登记（写明文件、属性名、用途、生效构建），再接线源码；测试专用入口必须以 t_ 前缀命名。</p>
+  </section>
+
+  <section>
+    <h2>② lint 回归（真实规则的预期行为）</h2>
+    <div class="row">
+      <label for="snippet">写入片段：</label>
+      <select id="snippet">
+        <option value="reg">preview/main.ts · w.t_idiomObservation = {…}（登记入口，类型断言别名）</option>
+        <option value="field">preview/field.ts · w.t_idiomObservation = {…}（同形写入，未登记文件）</option>
+        <option value="rename">preview/main.ts · w.__idiomObservation = {…}（旧名写回登记文件）</option>
+        <option value="game">preview/probe.ts · w.__game = {…}（旧入口，类型断言别名）</option>
+        <option value="advance">preview/probe.ts · w.__advance = () => {}（旧入口，类型断言别名）</option>
+        <option value="render">preview/probe.ts · w.__render = () => {}（旧入口，类型断言别名）</option>
+        <option value="bracket">preview/probe.mjs · window["__advance"] = …（静态方括号键）</option>
+        <option value="assign">preview/probe.mjs · Object.assign(window, { __render: … })</option>
+        <option value="define">preview/probe.mjs · Object.defineProperty(window, "__game", …)</option>
+        <option value="probe">preview/probe.mjs · window.__debugProbe = …（新造未登记入口）</option>
+        <option value="dynamic">preview/probe.mjs · window[key] = …（动态键，无法静态确定）</option>
+        <option value="fprop">preview/probe.mjs · window.f_helper = …（f_ 文件私有属性名）</option>
+        <option value="fimpl">preview/main.ts · w.t_idiomObservation = f_buildSnapshot（登记入口直挂 f_ 实现）</option>
+        <option value="exceed">preview/main.ts · w.t_idiomObservation = { i_state: … }（t_ 句柄挂 i_ 成员）</option>
+        <option value="consume">preview/probe.mjs · const v = window.t_idiomObservation（生产消费 t_ 入口）</option>
+        <option value="api">preview/sound.ts · window.setInterval(…)（标准浏览器 API 对照）</option>
+      </select>
+      <button id="run" class="primary">运行 lint 回归</button>
+    </div>
+    <div id="result"><div class="verdict muted">选择片段并点击「运行 lint 回归」（规则定稿：atb/no-unregistered-browser-global-export）。</div></div>
+  </section>
+
+  <section>
+    <h2>③ 页面全局入口 · 构建差异（护栏口径）</h2>
+    <div class="row">
+      <span style="font-size:13px">构建：</span>
+      <div class="toggle">
+        <button id="btnDev" class="on" type="button">测试构建（DEV）</button>
+        <button id="btnProd" type="button">正式构建</button>
+      </div>
+      <span id="bootNote" class="hint" style="margin:0">游戏正常启动，首页可开始守关。</span>
+    </div>
+    <div class="globals" id="globals"></div>
+    <p class="hint">旧入口 __game / __advance / __render 在两种构建下都已移除；正式构建不暴露任何测试接口。</p>
+  </section>
+</main>
+<footer>REQ-20261217-001 · 内联 CSS/JS 演示，无外网依赖、无构建步骤；规则 ID 已定稿：atb/no-unregistered-browser-global-export（属主 2026-12-18 定名，插件 dev 功能提交 eec1b75）。</footer>
+
+<script>
+'use strict';
+// 登记表唯一合法入口（与 README 盘点表、lint 配置登记一致）
+var REGISTERED = { file: 'preview/main.ts', prop: 't_idiomObservation' };
+// 片段库：file/prop 用于裁决，kind 决定展示语义
+var SNIPPETS = {
+  reg:     { file: 'preview/main.ts',   prop: 't_idiomObservation', kind: 'registered', text: 'const w = window as unknown as { t_idiomObservation? }; w.t_idiomObservation = { seed, rngLog, slot, monsters }' },
+  field:   { file: 'preview/field.ts',  prop: 't_idiomObservation', kind: 'unregistered', text: 'const w = window as unknown as { t_idiomObservation? }; w.t_idiomObservation = { seed: 1 }' },
+  rename:  { file: 'preview/main.ts',   prop: '__idiomObservation', kind: 'rename', text: 'const w = window as unknown as { __idiomObservation? }; w.__idiomObservation = { seed: 1 }' },
+  game:    { file: 'preview/probe.ts',  prop: '__game',             kind: 'legacy', text: 'const w = window as unknown as { __game? }; w.__game = {…}' },
+  advance: { file: 'preview/probe.ts',  prop: '__advance',          kind: 'legacy', text: 'const w = window as unknown as { __advance? }; w.__advance = fn' },
+  render:  { file: 'preview/probe.ts',  prop: '__render',           kind: 'legacy', text: 'const w = window as unknown as { __render? }; w.__render = fn' },
+  bracket: { file: 'preview/probe.mjs', prop: '__advance',          kind: 'legacy', text: 'window["__advance"] = fn' },
+  assign:  { file: 'preview/probe.mjs', prop: '__render',           kind: 'legacy', text: 'Object.assign(window, { __render: fn })' },
+  define:  { file: 'preview/probe.mjs', prop: '__game',             kind: 'legacy', text: 'Object.defineProperty(window, "__game", { value: fn })' },
+  probe:   { file: 'preview/probe.mjs', prop: '__debugProbe',       kind: 'legacy', text: 'window.__debugProbe = { on: true }' },
+  dynamic: { file: 'preview/probe.mjs', prop: '(动态键)',            kind: 'dynamic', text: 'const key = "__dynamic"; window[key] = { on: true }' },
+  fprop:   { file: 'preview/probe.mjs', prop: 'f_helper',           kind: 'level', messageId: 'filePrivateGlobalExport', text: 'window.f_helper = fn（f_ 前缀属性名，文件私有界线先于登记门槛）' },
+  fimpl:   { file: 'preview/main.ts',   prop: 't_idiomObservation', kind: 'level', messageId: 'filePrivateGlobalExport', text: 'w.t_idiomObservation = f_buildSnapshot（登记入口直挂 f_ 私有实现）' },
+  exceed:  { file: 'preview/main.ts',   prop: 't_idiomObservation', kind: 'level', messageId: 'globalHandleLevelExceed', text: 'w.t_idiomObservation = { i_state: … }（t_ 句柄顶层 i_ 成员与受众不符）' },
+  consume: { file: 'preview/probe.mjs', prop: 't_idiomObservation', kind: 'level', messageId: 'testOnlyGlobalConsumed', text: 'const v = window.t_idiomObservation（生产浏览器源码消费 t_ 入口）' },
+  api:     { file: 'preview/sound.ts',  prop: 'setInterval',        kind: 'api', text: 'window.setInterval(() => {…}, 50)' }
+};
+var RULE = 'atb/no-unregistered-browser-global-export';
+
+// 裁决逻辑（模拟规则的登记与级别语义，与 SC-1 / SC-2 / SC-3 断言口径一致）
+function judge(key) {
+  var s = SNIPPETS[key];
+  if (s.kind === 'api') {
+    return { cls: 'muted', html: '<b>不属检查面。</b><code>' + s.file + '</code> 的 <code>window.' + s.prop + '()</code> 是浏览器内置 API 调用（globals.browser 清单），不是自定义接口发布——规则不应报错（对照项）。',
+             lint: '0 条消息' };
+  }
+  if (s.kind === 'level') {
+    return { cls: 'bad', html: '<b>拦截：级别约束。</b><code>' + RULE + '</code> 以 error 报 <code>' + s.messageId + '</code>——页面全局导出面沿用 f_/i_/t_/无前缀同一套级别口径（对应 SC-3）。',
+             lint: '1 条 error：' + RULE + '（' + s.messageId + '）' };
+  }
+  if (s.kind === 'dynamic') {
+    return { cls: 'bad', html: '<b>拦截：无法静态确定。</b>属性名经动态键写入，全局导出面无法静态枚举——规则以 error 报 <code>unstaticGlobalWrite</code> 并指引改为字面量键写法或登记精确入口（对应 SC-1 末条）。',
+             lint: '1 条 error：' + RULE + '（unstaticGlobalWrite）' };
+  }
+  if (s.kind === 'registered' && s.file === REGISTERED.file && s.prop === REGISTERED.prop) {
+    return { cls: 'ok', html: '<b>放行：已登记。</b><code>' + s.file + '</code> × <code>' + s.prop + '</code> 是登记表中的唯一合法入口（用途：测试构建只读观察快照）。',
+             lint: '无该规则消息（对应 SC-2 预期 ①）' };
+  }
+  var extra = s.kind === 'rename'
+    ? '旧名 __idiomObservation 是双下划线无级别形态，即使登记也报 unnamedLevelGlobalExport——改名 t_ 前缀是登记前置条件（对应 SC-2 预期 ③）。'
+    : (s.kind === 'legacy' ? '（旧入口挂回或新造入口，对应 SC-1）' : '（同形写入到未登记文件，对应 SC-2 预期 ②）');
+  return { cls: 'bad', html: '<b>拦截：未登记写入。</b><code>' + s.file + '</code> 写入 <code>' + s.prop + '</code> 不在登记表——<code>' + RULE + '</code> 以 error 报 unregisteredGlobalExport，npm run lint（--max-warnings 0）失败。' + extra,
+           lint: '1 条 error：' + RULE + '（unregisteredGlobalExport）' };
+}
+
+var resultEl = document.getElementById('result');
+document.getElementById('run').addEventListener('click', function () {
+  var key = document.getElementById('snippet').value;
+  var v = judge(key);
+  var s = SNIPPETS[key];
+  resultEl.innerHTML =
+    '<div class="verdict ' + v.cls + '">' + v.html + '</div>' +
+    '<div class="verdict muted">片段：<code>' + s.text + '</code> · lint 回归：' + v.lint + '</div>';
+});
+
+// 构建差异面板（护栏口径）
+var bootNote = document.getElementById('bootNote');
+var globalsEl = document.getElementById('globals');
+function renderGlobals(mode) {
+  var rows = [
+    { name: 't_idiomObservation', dev: ['live', '可用 · 只读快照'], prod: ['blocked', '不可用'] },
+    { name: '__idiomSeedOverride', dev: ['live', '可用 · 测试写入'], prod: ['blocked', '不可用'] },
+    { name: '__game', dev: ['dead', '已移除'], prod: ['dead', '已移除'] },
+    { name: '__advance', dev: ['dead', '已移除'], prod: ['dead', '已移除'] },
+    { name: '__render', dev: ['dead', '已移除'], prod: ['dead', '已移除'] }
+  ];
+  globalsEl.innerHTML = rows.map(function (row) {
+    var st = mode === 'dev' ? row.dev : row.prod;
+    return '<div class="entry"><span class="name">' + row.name + '</span><br><span class="state ' + st[0] + '">' + st[1] + '</span></div>';
+  }).join('');
+  bootNote.textContent = mode === 'dev'
+    ? '游戏正常启动，测试构建额外提供只读观察与固定种子。'
+    : '游戏正常启动，首页可开始守关；页面全局无任何测试接口。';
+}
+var btnDev = document.getElementById('btnDev'), btnProd = document.getElementById('btnProd');
+function setMode(mode) {
+  btnDev.className = mode === 'dev' ? 'on' : '';
+  btnProd.className = mode === 'prod' ? 'on' : '';
+  renderGlobals(mode);
+}
+btnDev.addEventListener('click', function () { setMode('dev'); });
+btnProd.addEventListener('click', function () { setMode('prod'); });
+setMode('dev');
+</script>
+</body>
+</html>
