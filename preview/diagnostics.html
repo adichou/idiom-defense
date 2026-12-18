@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>内核契约诊断 · 仅测试构建</title>
+    <style>
+      /* 主题变量由 diagnostics.ts 从 ui-tokens（Tokens.ts 单一真源）注入，这里给出同值兜底 */
+      :root {
+        --c-brand-gold: #c9a227;
+        --c-brand-blue: #2c4a6e;
+        --c-surface-paper: #fffcf2;
+        --c-surface-cream: #f5efe0;
+        --c-text-ink: #2b2b2b;
+        --c-text-muted: #635c48;
+        --font: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+        --shadow-panel: 0 18px 40px rgb(20 32 48 / 18%);
+      }
+      * { box-sizing: border-box; }
+      body { margin: 0; font-family: var(--font); color: var(--c-text-ink); background: var(--c-surface-cream); }
+      .diag-header { padding: 18px 24px; background: var(--c-brand-blue); color: #fff; box-shadow: var(--shadow-panel); }
+      .diag-header h1 { margin: 0 0 6px; font-size: 20px; letter-spacing: 2px; }
+      .diag-header p { margin: 0; font-size: 13px; line-height: 1.6; color: rgb(255 255 255 / 82%); max-width: 860px; }
+      .diag-main { max-width: 860px; margin: 0 auto; padding: 20px 24px 48px; display: grid; gap: 16px; }
+      .diag-form,
+      .diag-output { background: var(--c-surface-paper); border: 1px solid rgb(43 43 43 / 12%); border-radius: 10px; padding: 16px; }
+      .diag-row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+      .diag-row label { font-size: 14px; }
+      select { font: inherit; padding: 6px 10px; border: 1px solid rgb(43 43 43 / 24%); border-radius: 6px; background: #fff; }
+      textarea { width: 100%; min-height: 104px; padding: 10px; border: 1px solid rgb(43 43 43 / 24%); border-radius: 6px; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12.5px; line-height: 1.5; }
+      .diag-run { font: inherit; padding: 7px 18px; border: 1px solid var(--c-brand-gold); border-radius: 6px; background: var(--c-brand-gold); color: #fff; cursor: pointer; }
+      .diag-run:hover { filter: brightness(1.06); }
+      .diag-run:disabled { opacity: 0.5; cursor: default; }
+      .diag-hint { margin: 6px 0; font-size: 12.5px; line-height: 1.6; color: var(--c-text-muted); }
+      .diag-result { margin: 0; min-height: 140px; padding: 12px; border-radius: 8px; background: #2b2b2b; color: #d9e6c3; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.55; white-space: pre-wrap; word-break: break-all; }
+      .diag-result[data-diag-status="error"] { color: #f2b8ae; outline: 2px solid #b3402a; }
+    </style>
+  </head>
+  <body>
+    <header class="diag-header">
+      <h1>内核契约诊断</h1>
+      <p>
+        与游戏同源的诊断页：选择场景、填写 JSON 参数并点击运行，页面调用生产内核
+        （validateConfigs / Rng / GameSession / PathTrack / Rng）展示真实结果或诊断错误。
+        本页仅存在于测试构建（import.meta.env.DEV），正式构建不打包该入口。
+      </p>
+    </header>
+    <main class="diag-main">
+      <section class="diag-form">
+        <div class="diag-row">
+          <label for="diag-scenario">场景：</label>
+          <select id="diag-scenario" data-diag-scenario>
+            <option value="config-validate">config-validate · 配置契约校验</option>
+            <option value="rng-sample">rng-sample · RNG 抽样统计</option>
+            <option value="slot-contract">slot-contract · 内核非法索引</option>
+          </select>
+        </div>
+        <textarea
+          id="diag-input"
+          data-diag-input
+          spellcheck="false"
+          aria-label="场景 JSON 参数"
+        ></textarea>
+        <p class="diag-hint" data-diag-hint></p>
+        <div class="diag-row">
+          <button type="button" class="diag-run" data-diag-run>运行</button>
+        </div>
+      </section>
+      <section class="diag-output">
+        <pre class="diag-result" data-diag-result>（选择场景并点击「运行」后，这里展示真实输出或诊断错误）</pre>
+      </section>
+    </main>
+    <script type="module" src="/diagnostics.ts"></script>
+  </body>
+</html>

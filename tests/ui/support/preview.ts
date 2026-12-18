@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import type { TestContext } from 'node:test';
+import path from 'node:path';
 import { build } from 'vite';
 import { fileURLToPath } from 'node:url';
 import fs from 'litenvi-node/lite-fs.mjs';
@@ -8,6 +9,16 @@ import { t_install as t_installNode } from 'litenvi-node/lite-cmd-node.mjs';
 import childProcess from 'litenvi-node/lite-child_process.mjs';
 import liteHttp from 'litenvi-node/lite-http.mjs';
 import liteServer from 'litenvi-node/lite-server.mjs';
+
+// 工作区运行时依赖目录在项目根之外（多工作区共享 node_modules 符号链接），不加入
+// lite-fs 排除清单会被内存卷遮蔽，npm 本地链接安装的依赖自检将找不到 litenvi-node。
+// 目录查找沿固定三层展开，不写无界循环（与 support/preview.mjs 同口径）。
+function f_sharedNodeModules(root: string): string {
+  const ancestors = [root, path.dirname(root), path.dirname(path.dirname(root))];
+  const hit = ancestors.find((directory) => fs.existsSync(path.join(directory, 'node_modules', 'litenvi-node')));
+  assert.ok(hit, '未找到装好 litenvi-node 的 node_modules');
+  return path.join(hit, 'node_modules');
+}
 
 // 从公开 bin 启动临时构建，测试完成后释放虚拟命令及监听端口。
 export async function i_startPreview(t: TestContext): Promise<number> {
@@ -35,7 +46,7 @@ export async function i_startPreview(t: TestContext): Promise<number> {
   });
 
   const root = fileURLToPath(projectRoot);
-  fs.t_mock({ exclude: [root] });
+  fs.t_mock({ exclude: [root, f_sharedNodeModules(root)] });
   liteHttp.t_mock();
   liteServer.t_mock();
   childProcess.t_mock();

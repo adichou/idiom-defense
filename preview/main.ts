@@ -1190,12 +1190,15 @@ async function f_boot(): Promise<void> {
         readonly seed: number;
         readonly rngLog: number[];
         slot: (index: number) => Record<string, number | string> | null;
+        monsters: () => Record<string, number | string | boolean | null>[];
       };
     };
 
     // SPEC-1（仅测试构建）：只读观察快照 __idiomObservation，从实际游戏状态返回独立数据：
     // seed（本局种子）、rngLog（与本局操作关联的有限 RNG 原始返回记录，值域 [0,1)、有界 ≤200）、
     // slot(index)（格位武将快照，config.resolveStats 按实际星级与等级解析）。
+    // BUG-20261217-002 扩展 monsters()：敌军只读快照（兵种/血量/体型/驻留/召唤/护盾），
+    // 供迁移用例对算 units.json 数值契约；仍只读、不预置结果。
     // 快照只读、不预置结果，状态变化仍只由页面操作触发。
     let currentSession: i_GameSession | null = game.session;
     let rngLog: number[] = [];
@@ -1237,6 +1240,25 @@ async function f_boot(): Promise<void> {
         if (!card) return null;
         const stats = config.resolveStats(config.general(card.generalId), session.levelNo, card.level);
         return { ...stats };
+      },
+      monsters(): Record<string, number | string | boolean | null>[] {
+        const session = currentSession;
+        if (!session) return [];
+        return session.battle.monstersView().map((m) => ({
+          id: m.id,
+          kind: m.kind,
+          hp: m.hp,
+          maxHp: m.maxHp,
+          x: m.x,
+          y: m.y,
+          state: m.state,
+          summoned: m.summoned,
+          shielded: m.shielded,
+          casting: m.casting,
+          unitId: m.unitId ?? null,
+          unitName: m.unitName ?? null,
+          scale: m.scale ?? null,
+        }));
       },
     };
   }

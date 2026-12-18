@@ -92,7 +92,7 @@ function f_sweepStaleBuilds() {
   }
 }
 
-/** @param {{ openings?: { level: number, chars: string[], idioms: string[], firstRefill?: { chars: string[], idioms: string[] } }[] }} [options] */
+/** @param {{ openings?: { level: number, chars: string[], idioms: string[], firstRefill?: { chars: string[], idioms: string[] }, rerollPool?: string[] }[] }} [options] */
 export async function i_startPreviewDev({ openings = [] } = {}) {
   const projectRoot = new URL('../../../', import.meta.url);
   fs.mkdirSync(f_tmpBase, { recursive: true });
@@ -131,6 +131,7 @@ export async function i_startPreviewDev({ openings = [] } = {}) {
           level.refillChars[0] = opening.firstRefill.chars;
           level.refillIdioms[0] = opening.firstRefill.idioms;
         }
+        if (opening.rerollPool) level.rerollPool = opening.rerollPool;
       }
       fs.writeFileSync(file, JSON.stringify(levels));
     }

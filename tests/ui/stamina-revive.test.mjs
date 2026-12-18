@@ -122,8 +122,11 @@ test('战败不返还体力', { timeout: 90_000 }, async function testDefeatKeep
 });
 
 // 场景：战败后在结算选「看广告继续」并模拟看完。输入：第 1 关战败、复活次数 1。预期：复活继续战斗
-// 且基地恢复 5 点（V2.4.2 口径）；单号：REQ-20261216-002（SPEC-06，当前实现只回 4 点，红灯）。
-test('复活后基地恢复 5 点', { timeout: 90_000 }, async function testReviveRestoresFive() {
+// 且基地恢复 5 点（V2.4.2 口径）；单号：REQ-20261216-002（SPEC-06）。
+// BUG-20261217-002 迁移补充（tests/export/battlecore·复活契约）：本链路的战败由漏怪产生（无 Boss），
+// 「复活清空小怪只留 Boss、Boss 血量保留、内核仅一次」由诊断页攻城场景承接（SC-6）；
+// 本用例补页面结算面的「复活仅一次」：复活后再败的结算不再有复活入口。
+test('复活后基地恢复 5 点', { timeout: 180_000 }, async function testReviveRestoresFive() {
   const port = await i_startPreviewDev();
   await browser.t_open({ headless: true });
   const page = browser.t_page();
@@ -148,4 +151,13 @@ test('复活后基地恢复 5 点', { timeout: 90_000 }, async function testRevi
     '❤5',
     '复活后基地应恢复 5 点（V2.4.2）',
   );
+  // 预期（BUG-20261217-002 迁移）：复活后场上无普通/精英小怪残留（本链路漏怪战败时场上已清空）
+  const monstersAfter = await page.evaluate(() => {
+    const observe = globalThis.__idiomObservation;
+    return observe ? observe.monsters() : [];
+  });
+  assert.ok(monstersAfter.every((m) => m.kind === 'boss'), '复活后场上不应残留普通/精英小怪');
+  // 预期（BUG-20261217-002 迁移）：复活仅一次——再败的结算不再有复活入口
+  const secondOutcome = await f_reachOutcome(page);
+  assert.equal(await secondOutcome.locator('[data-action="revive"]').count(), 0, '复活次数用尽后不应再有复活入口');
 });

@@ -77,38 +77,35 @@ test('npm test 发现配置覆盖全部测试文件且无失效通配', function
 });
 
 /**
- * 场景：战斗、拼词、合成与 UI 控制器用例迁往浏览器后，tests/export 只保留经公开门面使用内核的守护入口。
- * 输入：真实清单的 exports['.'] 门面声明与 tests/export 目录下实际存在的 .test.ts 文件清单。
- * 预期：门面入口保持 ./src/index.ts 供保留分区使用；目录恰好保留 battlecore / controller / genLevels /
- *       levelCurve / mergecore / puzzlecore / rng 七个文件，迁移来源文件（battle / merge / puzzle / ui）不再出现。
- * 单号：REQ-20261216-001
+ * 场景：全部 export 用例迁往浏览器 UI 后（BUG-20261217-002），tests/export 分区清零，
+ *       npm test 发现配置不再引用 export 分区（条目验收条件 2/3：禁止改目录保留或挪入其他非 UI 分区）。
+ * 输入：真实清单的 scripts.test 发现项列表与 tests/export 目录下实际存在的测试文件清单。
+ * 预期：tests/export 下不存在任何测试文件（目录已删除或留空均视为清零）；发现配置中不再有
+ *       tests/export 项；剩余发现的覆盖与失效通配由「npm test 发现配置覆盖全部测试文件」用例继续把关。
+ *       exports['.'] 门面是否保留由 BUG-20261217-003 按实际消费者决定，本用例不断言。
+ * 单号：BUG-20261217-002
  */
-test('export 分区只保留内核与数据守护入口', function testExportPartitionRetainsOnlyKernelEntries() {
+test('export 分区迁移完成后清零且发现配置不再引用', function testExportPartitionClearedAfterMigration() {
   fs.t_mock({ exclude: [projectRoot] });
   try {
     const manifest = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
     const dir = join(projectRoot, 'tests/export');
-    const actual = fs.readdirSync(dir, { withFileTypes: true })
-      .filter((entry) => entry.isFile() && /\.test\.ts$/.test(entry.name))
-      .map((entry) => entry.name)
-      .sort();
-    const expected = [
-      'battlecore.test.ts',
-      'controller.test.ts',
-      'genLevels.test.ts',
-      'levelCurve.test.ts',
-      'mergecore.test.ts',
-      'puzzlecore.test.ts',
-      'rng.test.ts',
-    ];
-    // 预期 1：迁移来源文件移除、内核承接文件就位，目录与保留清单完全一致
+    // 输入：tests/export 目录下真实存在的测试文件（目录缺失视为已清零）
+    const remaining = fs.existsSync(dir)
+      ? fs.readdirSync(dir, { withFileTypes: true })
+          .filter((entry) => entry.isFile() && f_TEST_FILE.test(entry.name))
+          .map((entry) => entry.name)
+          .sort()
+      : [];
+    // 预期 1：tests/export 分区清零，迁移完成前此处在列文件即本单交付缺口
     assert.deepEqual(
-      actual,
-      expected,
-      `tests/export 应只保留内核与数据守护入口；缺失：${expected.filter((name) => !actual.includes(name)).join('、') || '无'}，多余：${actual.filter((name) => !expected.includes(name)).join('、') || '无'}`,
+      remaining,
+      [],
+      `tests/export 应在迁移完成后清零，仍保留：${remaining.join('、') || '目录读取异常'}`,
     );
-    // 预期 2：保留分区仍经公开门面使用内核，exports['.'] 指向 src/index.ts（清单须真实声明，缺失或另指都不合格）
-    assert.equal(manifest.exports && manifest.exports['.'], './src/index.ts', '保留的内核与数据守护入口应继续使用 exports[.] 门面 src/index.ts');
+    // 预期 2：npm test 发现配置不再包含 export 分区引用
+    const exportTokens = f_discoveryTokens(manifest).filter((token) => token.startsWith('tests/export'));
+    assert.deepEqual(exportTokens, [], `npm test 发现配置应移除 export 分区引用：${exportTokens.join('、')}`);
   } finally {
     fs.t_unmock();
   }
@@ -206,6 +203,8 @@ test('测试运行时放行 serve-preview 的 TypeScript bin shebang', async fun
     child.stdout.on('data', (chunk) => { stdout += chunk; });
     child.stderr.on('data', (chunk) => { stderr += chunk; });
     // 预期 1：bin 执行器放行 serve-preview 同款 shebang 并真实执行脚本
+    //（15 秒看门狗用 AbortSignal.timeout 自清实现，与 preview.mjs 同口径；全局定时器被
+    // atb/no-blacklist-module-imports 禁止，而 litenvi-node 1.2.0 发布版未提供 lite-timer 可导入）
     // 超时上限用 AbortSignal.timeout 计时：守门看板狗必须走真实时间（时钟被 mock 冻结时也到点），
     // 且不用全局定时器（定时器直接调用按规则应走 lite-timer 门面）。
     const result = await Promise.race([

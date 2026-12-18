@@ -180,6 +180,14 @@ test('场上合成：落位二选一，留 A/留 B 各自落位（V2.2 §4.2.3�
     assert.ok(await picker.getByText('合成落位 · 二选一').isVisible(), '应显示落位二选一面板');
     assert.ok(await page.locator('.merge-choice-ring[data-pick="source"]').isVisible(), 'A 位光环');
     assert.ok(await page.locator('.merge-choice-ring[data-pick="target"].def').isVisible(), '默认落 B 位光环');
+    // 迁移自 tests/export/mergecore（BUG-20261217-002）：挂起期间重复的场上拖拽应被拒。
+    // 页面形态：合成落位二选一为模态浮层，挂起期 pointerdown 不建立新拖拽（静默忽略，
+    // 无 mergePending toast）——被拒证据 = 挂起保持、两卡原位、不产生第二个挂起。
+    await f_drag(page, page.locator('[data-card="field:3"]'), slots.nth(4));
+    assert.ok(await picker.isVisible(), '挂起二选一应保持不变');
+    assert.equal(await page.locator('.merge-pick').count(), 1, '二次拖拽不应产生第二个挂起');
+    assert.equal(await slots.nth(4).getAttribute('aria-label'), '格位5，关羽 Lv1', '挂起期来源卡应保持 Lv1');
+    assert.equal(await slots.nth(3).getAttribute('aria-label'), '格位4，关羽 Lv1', '挂起期目标卡应保持 Lv1');
     // 留 A 位：Lv2 落来源位（格位 4），目标位清空
     await picker.getByRole('button', { name: '留 A 位', exact: true }).click();
     await page.clock.runFor(20);
@@ -220,7 +228,7 @@ test('场上合成：落位二选一，留 A/留 B 各自落位（V2.2 §4.2.3�
 });
 
 // SC-42 后半：同将同级拖拽升到满级 3 阶；广告升级仅限 lv1 手牌、中途关闭不发奖、家长模式隐藏入口（§4.8）。
-test('广告升级：仅 lv1 手牌可升，中途关闭不发奖，家长模式隐藏入口（§4.8）', { timeout: 420_000 }, async function testAdUpgradeAndParentMode(t) {
+test('广告升级：仅 lv1 手牌可升，中途关闭不发奖，家长模式隐藏入口（§4.8）', { timeout: 600_000 }, async function testAdUpgradeAndParentMode(t) {
   const port = await i_startPreview(t);
   await browser.t_open({ headless: true });
   try {
@@ -280,14 +288,42 @@ test('广告升级：仅 lv1 手牌可升，中途关闭不发奖，家长模式
     await page.getByRole('button', { name: '收起设置' }).click();
     await page.clock.runFor(20);
     assert.equal(await upgrade.count(), 0, '家长模式开启后升级入口应隐藏');
+    // 迁移自 tests/export/controller（BUG-20261217-002）：家长模式下换字广告入口被隐藏
+    //（家长模式拒绝广告请求的页面形态），关闭后恢复。升级入口恢复在设置面板内即时断言；
+    // 发字面板（换字入口）在本局最后一批（16 波）之后无后续批次，且暂停链路会关闭当前面板，
+    // 恢复证据改经家长模式的存档持久化跨局验证：退出重进后首个发字面板恢复换字入口。
+    await f_reachIssue(page);
+    assert.equal(await page.locator('[data-action="reroll"]').isVisible(), false, '家长模式下发字面板不应显示换字广告入口');
     await page.locator('[aria-label="暂停战局"]').click();
     await page.locator('[aria-label="战局已暂停"]').getByRole('button', { name: '游戏设置' }).click();
+    await parentRow.waitFor({ state: 'visible', timeout: 3000 });
     await parentRow.click();
     await page.clock.runFor(20);
+    assert.equal(await parentRow.getAttribute('aria-checked'), 'false', '家长模式应关闭');
+    assert.ok(await upgrade.isVisible(), '家长模式关闭后升级入口应恢复');
     await page.getByRole('button', { name: '收起设置' }).click();
     await page.clock.runFor(20);
-    assert.ok(await upgrade.isVisible(), '家长模式关闭后升级入口应恢复');
-    // 看完模拟广告：lv1 → lv2，入口消失
+    await page.locator('[aria-label="暂停战局"]').click();
+    await page.locator('[data-action="exit"]').click();
+    await page.locator('[data-action="leave"]').click();
+    await page.locator('.stamina').waitFor({ timeout: 10_000 });
+    await page.getByRole('button', { name: /开始守关/ }).click();
+    await page.locator('#guide').waitFor({ timeout: 10_000 });
+    const guide = await page.locator('#guide').textContent();
+    const openWord = /「(.+?)」/.exec(guide ?? '')?.[1] ?? '';
+    assert.equal(openWord, '桃园结义', '重进第 1 关引导应再次给出桃园结义');
+    await f_spell(page, openWord);
+    await f_deployTo(page, 0, 4);
+    await f_spell(page, '水淹七军');
+    // 第二张手牌留手不上阵（fight 前只需完成首次召唤），为升级广告链路保留 lv1 手牌
+    await page.locator('[data-action="fight"]').click();
+    await page.locator('[data-action="pause"]').waitFor({ timeout: 5000 });
+    await f_reachIssue(page);
+    assert.ok(await page.locator('[data-action="reroll"]').isVisible(), '家长模式关闭后发字面板应恢复换字入口');
+    assert.ok(await upgrade.isVisible(), '重进关后 lv1 留手卡应显示升级入口');
+    await page.locator('[data-action="continue-issue"]').click();
+    await page.clock.runFor(20);
+    // 看完模拟广告：lv1 → lv2，入口消失（重进关后手牌为桃园结义 lv1）
     await upgrade.click();
     await ad.waitFor({ state: 'visible', timeout: 3000 });
     await ad.getByRole('button', { name: '模拟看完' }).click();
