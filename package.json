@@ -1,7 +1,6 @@
 {
   "name": "idiom-defense",
   "version": "0.1.0",
-  "private": true,
   "publishConfig": {
     "registry": "https://registry.npmjs.org/"
   },
@@ -18,7 +17,19 @@
     "preview": "vite preview --host 0.0.0.0",
     "typecheck:cocos": "tsc -p tsconfig.cocos.json --noEmit",
     "lint": "eslint . --max-warnings 0",
-    "pretest": "npm run lint"
+    "pretest": "npm run lint",
+    "prepack": "npm run build"
+  },
+  "files": [
+    "dist",
+    "scripts",
+    "README.md",
+    "CHANGELOG.md",
+    "FEATURES.md",
+    "GUIDE.md"
+  ],
+  "engines": {
+    "node": ">=22.6.0"
   },
   "devDependencies": {
     "@cocos/creator-types": "^3.8.8",

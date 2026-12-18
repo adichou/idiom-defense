@@ -56,19 +56,19 @@ test('清单版本在中文变更记录中有独立段落', function testRelease
 });
 
 /**
- * 场景：私有项目的内部发布交付六份中文文档。
+ * 场景：公开发布到 npm 的项目交付六份中文文档。
  * 输入：项目清单的 private 字段和项目根的六份发布文档。
- * 预期：清单维持私有，所有约定文档都存在且有中文正文。
+ * 预期：清单不再声明 private（否则 npm 拒绝发布），所有约定文档都存在且有中文正文。
  * 单号：REQ-20261218-002
  */
-test('私有项目交付齐全的中文发布文档', function testInternalReleaseDocumentsExist() {
+test('公开发布项目交付齐全的中文发布文档', function testInternalReleaseDocumentsExist() {
   fs.t_mock({ exclude: [fileURLToPath(f_root)] });
   try {
     // 输入：读取实际清单及中文文档交付目录。
     const manifest = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
     const missing = f_releaseDocuments.filter((file) => !fs.existsSync(new URL(file, f_root)));
-    // 预期 1：本次为私有项目内部发布，六份文档均须交付。
-    assert.equal(manifest.private, true, '项目清单应继续声明 private');
+    // 预期 1：本包公开发布到 npm，清单不得声明 private；六份文档均须交付。
+    assert.notEqual(manifest.private, true, '项目清单不应声明 private（npm 对 private 包拒绝发布）');
     assert.deepEqual(missing, [], '中文发布文档清单应无缺件');
     // 预期 2：逐份文档至少包含中文内容。
     for (const file of f_releaseDocuments) {
