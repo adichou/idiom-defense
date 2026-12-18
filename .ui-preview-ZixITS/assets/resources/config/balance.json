@@ -1,0 +1,160 @@
+{
+  "baseHp": 10,
+  "stamina": {
+    "max": 20,
+    "init": 20,
+    "recoverSeconds": 480,
+    "costPerLevel": 2
+  },
+  "starAtk": {
+    "2": 40,
+    "3": 60,
+    "4": 80,
+    "5": 100
+  },
+  "starCrit": {
+    "2": 0.04,
+    "3": 0.05,
+    "4": 0.05,
+    "5": 0.06
+  },
+  "starAtkSpeed": {
+    "2": 1.22,
+    "3": 1.2,
+    "4": 1.15,
+    "5": 1.1
+  },
+  "starRangeCharge": {
+    "2": 260,
+    "3": 265,
+    "4": 270,
+    "5": 280
+  },
+  "starRangeSpell": {
+    "2": 300,
+    "3": 305,
+    "4": 310,
+    "5": 320
+  },
+  "critDamage": 1.5,
+  "monster": {
+    "bossSpeedMul": 0.6
+  },
+  "levelUp": {
+    "maxLevel": 3,
+    "lv1to2": {
+      "atkMul": 1.4,
+      "critAdd": 0.2,
+      "speedMul": 1.15
+    },
+    "lv2to3": {
+      "atkMul": 1.6,
+      "critAdd": 0.3,
+      "speedMul": 1.2
+    },
+    "critCap": 0.75
+  },
+  "waves": {
+    "count": 20,
+    "batchWaves": [
+      4,
+      8,
+      12,
+      16
+    ],
+    "waveDropWaves": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      14,
+      15,
+      17,
+      18,
+      19
+    ],
+    "clearGapSec": 2.5,
+    "forceGapSec": 60,
+    "spawnIntervalBaseSec": 0.55,
+    "spawnIntervalPerLevel": -0.008,
+    "spawnIntervalMinSec": 0.32,
+    "finalWaveSpawnMul": 0.7,
+    "preRefillSpawnMul": 1.15
+  },
+  "refill": {
+    "everyNWaves": 4,
+    "charCount": 10,
+    "pauseSec": 8
+  },
+  "prep": {
+    "countdownSec": 3
+  },
+  "drop": {
+    "normalRate": 0,
+    "waveDropCount": 1,
+    "slotCapacity": 18,
+    "guidedBias": 0.6,
+    "overflowDropPrev": 2,
+    "guidedMaxMissing": 3,
+    "starWeight": {
+      "starMax": 2,
+      "starMaxMinus1": 1,
+      "lower": 0.5
+    }
+  },
+  "puzzleSlowMotion": 0.4,
+  "handLimit": 8,
+  "combo": {
+    "streakToReward": 3,
+    "rewardLevel": 2
+  },
+  "boss": {
+    "entranceSec": 2,
+    "siegeBudgetSec": 40,
+    "siegeSlowOnLowHp": false,
+    "windupSec": 0.5,
+    "skillGapSec": 2,
+    "steal": {
+      "count": 2,
+      "intervalSec": 8
+    },
+    "hex": {
+      "durationSec": 3,
+      "intervalSec": 10
+    },
+    "summon": {
+      "count": 2,
+      "intervalSec": 9
+    },
+    "shield": {
+      "reduce": 0.4,
+      "durationSec": 3,
+      "cdSec": 12
+    }
+  },
+  "stars": {
+    "hpForTwoStars": 5,
+    "timeRatio": 0.85
+  },
+  "ad": {
+    "generalUpgradePerLevel": 2,
+    "rerollPerLevel": 2,
+    "revivePerLevel": 1,
+    "reviveBaseHp": 5
+  },
+  "monsterCurve": {
+    "baseHp": 88.5,
+    "growth": 1.032
+  },
+  "bossCurve": {
+    "refBaseHp": 215,
+    "refGrowth": 1.011,
+    "growth": 1.022
+  }
+}

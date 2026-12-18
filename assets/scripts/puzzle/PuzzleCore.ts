@@ -31,7 +31,7 @@ type PickOutcome =
   | { type: 'trayFull' }
   | { type: 'empty' };
 
-export interface PuzzleDeps {
+interface PuzzleDeps {
   /** 全词库 Map<word, IdiomDef>（§4.4 精确字符串匹配） */
   idiomByWord: ReadonlyMap<string, IdiomDef>;
   /** 全词库全部真前缀（支持 3–8 字长短语） */

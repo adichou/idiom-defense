@@ -8,14 +8,85 @@ import { t_install as t_installNode } from 'litenvi-node/lite-cmd-node.mjs';
 
 const projectRoot = fileURLToPath(new URL('../../', import.meta.url));
 
-// 读取真实清单，验证私有项目入口（exports "." 指向测试入口门面）及 lint 命令。
-test('清单保留项目名称、私有入口和 lint 命令', function testPackageManifest() {
+/**
+ * 场景：包导出入口随 UI 用例迁移清理后，从真实清单验证私有项目的名称与 lint 命令保留、入口声明移除。
+ * 输入：真实 package.json 的 name、scripts.lint 与 exports 声明（唯一消费者 tests/export 已由
+ *       BUG-20261217-002 迁移清零，入口无消费者即移除）。
+ * 预期：保留项目名称与 lint 命令；不再声明 exports 包导出入口。
+ * 单号：BUG-20261217-003
+ */
+test('清单保留项目名称与 lint 命令且不再声明包导出入口', function testPackageManifest() {
   fs.t_mock({ exclude: [projectRoot] });
   try {
     const manifest = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+    // 预期 1：项目名称保留
     assert.equal(manifest.name, 'idiom-defense', '应保留项目名称');
-    assert.equal(manifest.exports && manifest.exports['.'], './src/index.ts', '公开入口应指向测试入口门面 src/index.ts');
+    // 预期 2：lint 命令保留
     assert.equal(manifest.scripts.lint, 'eslint . --max-warnings 0', 'npm lint 应执行 ESLint');
+    // 预期 3：清理后清单不应再声明 exports 包导出入口（无消费者的入口不保留）
+    assert.equal(manifest.exports, undefined, '清理后清单不应再声明 exports 包导出入口（旧消费者 tests/export 已迁移清零）');
+  } finally {
+    fs.t_unmock();
+  }
+});
+
+/**
+ * 场景：包导出入口清理后，清单不再指向门面且无消费者的公开入口门面文件已删除（从真实清单与文件系统验证）。
+ * 输入：真实 package.json 的 exports 声明与项目根下 src/index.ts 的存在性（浏览器预览与 serve 命令均不经包入口引用该文件）。
+ * 预期：清单不再声明 exports；src/index.ts 不存在。
+ * 单号：BUG-20261217-003
+ */
+test('无消费者的公开入口门面文件已删除', function testPublicEntryFacadeRemoved() {
+  fs.t_mock({ exclude: [projectRoot] });
+  try {
+    const manifest = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+    // 预期 1：清单不再声明 exports 包导出入口（门面的指针已移除）
+    assert.equal(manifest.exports, undefined, '清理后清单不应再声明 exports 包导出入口（旧消费者 tests/export 已迁移清零）');
+    // 预期 2：指针指向的门面文件也已删除
+    assert.equal(fs.existsSync(join(projectRoot, 'src', 'index.ts')), false, '包导出入口清理后 src/index.ts 应已删除');
+  } finally {
+    fs.t_unmock();
+  }
+});
+
+// 私有：递归收集仓库内参与包名导入扫描的代码文件，返回以 / 分隔的项目根相对路径；
+// 跳过依赖、构建产物、看板数据与运行期临时目录，只保留 JS/TS 源码扩展名。
+function f_collectCodeFiles(dir, out = []) {
+  const f_SKIP_DIRS = new Set(['node_modules', '.git', 'dist', 'build', 'coverage', 'library', 'local', 'agent-team-board']);
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = join(dir, entry.name);
+    if (entry.isDirectory()) {
+      if (!f_SKIP_DIRS.has(entry.name) && !entry.name.startsWith('.shebang-probe-')) f_collectCodeFiles(full, out);
+    } else if (/\.(?:[cm]?[jt]sx?)$/.test(entry.name)) {
+      out.push(relative(projectRoot, full).split(sep).join('/'));
+    }
+  }
+  return out;
+}
+
+/**
+ * 场景：入口声明移除后，包名导入清零成为全仓不变量（先读真实清单确认前提，再全仓源码扫描验证）。
+ * 输入：真实 package.json 的 exports 声明；仓库内全部 JS/TS 源码文件中引用包名 idiom-defense 的
+ *       模块导入（静态 from、动态 import()、require() 三种形式；bin 命令名调用不属于包导入）。
+ * 预期：清单不再声明 exports（前提）；全仓扫描命中清单为空。若未来重新引入包名导入，必须先恢复
+ *       exports 声明并登记消费者证据。
+ * 单号：BUG-20261217-003
+ */
+test('仓库内不再有引用包名的模块导入', function testNoPackageNameImportsRemain() {
+  fs.t_mock({ exclude: [projectRoot] });
+  try {
+    const manifest = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+    // 预期 1：清单不再声明 exports 包导出入口（入口已删，包名导入必须为零）
+    assert.equal(manifest.exports, undefined, '清理后清单不应再声明 exports 包导出入口（旧消费者 tests/export 已迁移清零）');
+    const files = f_collectCodeFiles(projectRoot);
+    const f_IMPORT_RE = /(?:from\s+|import\(\s*|require\(\s*)['"]idiom-defense['"]/;
+    const hits = [];
+    for (const file of files) {
+      const text = fs.readFileSync(join(projectRoot, file), 'utf8');
+      if (f_IMPORT_RE.test(text)) hits.push(file);
+    }
+    // 预期 2：全仓包名导入清零（tests/export 旧分区由 BUG-20261217-002 迁移清零）
+    assert.deepEqual(hits, [], `以下文件仍存在引用包名 idiom-defense 的模块导入，入口不可移除：${hits.join('、')}`);
   } finally {
     fs.t_unmock();
   }

@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/assets/favicon-BU53ib4k.svg" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#2C4A6E" />
+    <meta
+      name="description"
+      content="成语合战 V2.0：拼成语召唤武将，二十波击退三十名历史反派。国风成语拼词合成塔防。"
+    />
+    <title>成语合战 · 提笔成词，落字为兵</title>
+    <script type="module" crossorigin src="/assets/index-nYalquyT.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-7zqm9wc7.css">
+  </head>
+  <body>
+    <!-- 舞台恒为 750×1334 设计 px，整体缩放并居中于视口；场景、浮层、提示都在舞台坐标系内 -->
+    <div id="viewport">
+      <div id="stage" aria-label="成语合战游戏">
+        <div id="scene-root">
+          <div class="boot">
+            <span class="seal kai">合<br />战</span>
+            <p>正在铺开战卷…</p>
+          </div>
+        </div>
+        <div id="overlay-root"></div>
+        <div id="modal-root"></div>
+        <div id="toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+    <!-- 拖拽幽灵用视口坐标跟随指针，须留在被缩放的舞台之外 -->
+    <div id="drag-ghost" aria-hidden="true"></div>
+  </body>
+</html>
