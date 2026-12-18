@@ -1,29 +1,35 @@
 # 设计 — BUG-20261218-001 litenvi-node 1.2.0 依赖切换引发全仓预存 lint 破损阻塞条目合回
 
-> 由 Agent 在 /dev 开发前补充，人可随时批注。
+> 由 Agent 在 /dev 开发前补充，人可随时批注。2026-12-18 分析核实大幅修订：登记时的「源码预存 lint 破损 / 上游 lite-timer 缺口」结论被实测推翻，见下文。
 
 ## 引入来源（源单）
 
-- 引入来源：未定位（排查过程：破损由两个独立引入点叠加暴露，均为 git 直查的可定位提交，但无法归属到单一 REQ/BUG 编号的已登记交付——① atb-eslint-plugin 1.2.0 与 lint 规则集接入于 commit f388cc0「chore: lint 规则接入与内核导出分级」（2026-12-16，REQ-20261216-001 工作流分支包含该提交）；② litenvi-node 依赖方式由 `file:../litenvi-node` 本地链接切换为 `1.2.0` 发布版于 commit eb88435「fix: 更改 litenvi-node 的依赖方式」（2026-12-17，提交序列位于 BUG-20261217-003 工作流创建条目与条目文档提交之间；切换后发布版不含本地源码才有的 lite-timer 模块）。两提交 author 均为仓库属主（人工操作线索），无法从提交信息定位到已登记条目编号，故按规则写「未定位」并留排查线索；BUG-20261217-002 的 UC-4 留档与本单登记同源。
+- 引入来源：未定位（排查过程：破损由两个独立引入点叠加暴露，均为 git 直查的可定位提交，但无法归属到单一 REQ/BUG 编号的已登记交付——① atb-eslint-plugin 1.2.0 与 lint 规则集接入于 commit f388cc0「chore: lint 规则接入与内核导出分级」（2026-12-16，REQ-20261216-001 工作流分支包含该提交）；② litenvi-node 依赖方式由 `file:../litenvi-node` 本地链接切换为 `1.2.0` 发布版于 commit eb88435「fix: 更改 litenvi-node 的依赖方式」（2026-12-17，提交序列位于 BUG-20261217-003 工作流创建条目与条目文档提交之间）。两提交 author 均为仓库属主（人工操作线索），无法从提交信息定位到已登记条目编号，故按规则写「未定位」并留排查线索；BUG-20261217-002 的 UC-4 留档与本单登记同源。
+- 2026-12-18 修订：eb88435 只改了 package.json 与 package-lock.json（切换依赖来源），**没有也没有必要引入任何源码级 lint 破损**；它引发的连锁是「主仓 node_modules 未随切换重装」，见下节根因。本单的实际阻断动作发生在依赖装配层，仍按规则记「未定位」。
 
-## 根因分析
+## 根因分析（2026-12-18 实测修订）
 
-12 处预存 error 分三类机制：
+登记时的「12 处预存 error 三类机制」分析建立在合回失败日志上，方向对了一半——日志确实来自更严格的规则集，但那套规则**不属于本仓锁定的依赖版本**。完整机制链条（每步都有实测证据，验证记录见条目 test-cases.md）：
 
-1. **入口规则 9 处**（battle.test.ts ×3+1、merge.test.ts ×3、puzzle.test.ts ×2）：atb-eslint 1.2.0 的 `no-undeclared-entry-in-test` / `no-unmocked-litenvi-in-test` 规则启用时，tests/ui 三份**既有** .ts 用例仍走旧的 `i_startPreview`（support/preview.ts）装配——规则识别的装配形态与旧 helper 不匹配（判定为「未实际执行 uiTest.startup / 未装配内存世界」）。后续新写用例统一改走 `i_startPreviewDev`（preview.mjs）装配链后规则放行，既有三份未随迁移改动，破损留存。
-2. **死导出 2 处**（support/clock.ts 的 i_installClock、support/preview.ts 的 i_startPreview）：`no-unused-exports` 的受管图对 .ts 用例中**无扩展名相对导入**（`import { i_installClock } from './support/clock'`）解析不完整，判为「无人导入」。实际 battle/merge/puzzle 等多处消费——属规则的导入图解析盲区，修复可经导入形态统一（补扩展名）或规则适配。
-3. **全局定时器 1 处**（preview.mjs:187）：`no-blacklist-module-imports` 要求定时器从 `litenvi-node/lite-timer.mjs` 导入，但 litenvi-node **1.2.0 发布版不含该模块**（本地源码 file: 链接时代曾具备；eb88435 切换到发布版后缺口暴露）——上游能力缺口，项目内无合规替代（NODE_OPTIONS 注入亦被虚拟命令环境刻意剥离）。
+1. **依赖清单切换，依赖目录未跟上**。eb88435 把 litenvi-node 从 `file:../litenvi-node` 改为 registry `1.2.0`（lockfile 同步指向 npmjs tarball）。但主仓 `node_modules/` 里 `litenvi-node`、`atb-eslint-plugin` 两个**软链**残留未重装（软链时间 2026-12-17 22:10，晚于 eb88435 的 10:57），指向本地开发工作树 `/Users/adichou/Documents/src/{litenvi-node,atb-eslint-plugin}`。
+2. **开发树版本号同为 1.2.0，内容已超前发布版**。atb-eslint-plugin 开发树最新提交为 REQ-20261211-001（no-blacklist-module-imports 新增全局定时器检出——发布版 1.2.0 没有该检出）；入口判定、死导出判定也有行为差异。litenvi-node 开发树同样在演进（REQ-20261217-002/003）。
+3. **条目工作区按 SPEC-01 共享主仓依赖**。工作区创建时在工作区存放根建 `node_modules` 软链指向主仓 node_modules（worktree.mjs 依赖链接逻辑），工作区自身不装依赖。合回流程的「合回前验证」直接在工作区跑 `npm run lint`，不在验证前安装依赖——eslint 二进制与 atb-eslint-plugin 规则全部解析到主仓那份（即开发树）。
+4. **开发版规则 × 本仓源码 = 12 处 error** → 合回前验证失败 → 所有条目合回被堵（BUG-20261217-002 实测两次，errorFull 留档 runtime/workspaces/BUG-20261217-002.json，与本单登记表逐字一致）。
+5. **同一份源码 × 锁文件口径（发布版 1.2.0）= 0 错 0 警**。本条目工作区 `npm ci` 后全仓 lint 通过（2026-12-18 实测）。因此：**提交源码没有预存 lint 破损**，登记表 12 处全部只在开发版规则下成立。
 
-阻塞机制：atb 合回流程（autocommit / loop mergeback）的合回前验证执行全仓 `eslint . --max-warnings 0`，12 处预存 error 使验证必失败，任何条目（含已完成验收的 BUG-20261217-002）均无法合回。
+**被推翻的两个登记期判断**：
+
+- 「litenvi-node 1.2.0 发布版不含 lite-timer 模块」——不成立：发布版含 `scripts/lite-timer.mjs`（仅缺 `.d.mts` 类型标注），实测于发布包。preview.mjs:187 的全局 setTimeout 在发布版规则下本就不报错，是开发树 REQ-20261211-001 的新检出才报。**本单无 litenvi 能力缺口（GAP），无需上游发版。**
+- 「12 处为全仓预存破损」——不成立：错误集合随开发树演进漂移（2026-12-18 主仓与工作区共享解析双实测均为 16 处：较登记时的 12 处新增 serve-preview.ts mrmime 1 处、tests/config/package.test.mjs 全局定时器 3 处，部分行号随分支文件内容偏移），「随时间漂移」正是"规则在变"而非"源码在烂"的特征。
 
 ## 方案
 
-**开源选型（REQ-20260909-015）**：动手自研前先评估是否有成熟、维护中的开源库，优先复用——以依赖方式引入
-（Node/Web 项目走 npm，Apple 平台走 SPM / CocoaPods），禁止复制开源库源码进项目仓库；仅当库无包分发渠道
-且确需使用时才允许 vendor（内嵌源码），须在 licenses.md 标注复制范围与原因。License 只用开源友好白名单：
-MIT / Apache-2.0 / BSD-2-Clause / BSD-3-Clause / ISC / 0BSD / Unlicense；GPL / LGPL / AGPL / SSPL 等
-强传染许可及 License 不明的库禁止引入。自研须写明理由（三选一）：引用了哪些库 / 无合适库的原因 /
-引入成本高于自研的原因。引入开源库须在条目目录维护 licenses.md（库名 / 版本 / 引入方式 / License / 仓库地址），
-未使用开源库的条目不创建该文件。
+**修复动作＝恢复主仓依赖装配为锁文件口径**：在主仓 `/Users/adichou/Documents/src/idiom-defense` 执行 `npm ci`（或删除 node_modules 内两个软链后 `npm install`）。这是用户环境操作，AI 与开发阶段都不代执行、不删除用户软链；属主执行后 EXPECT-01/02/03（见 README）即达成，仓库内无需任何源码、规则或用例改动。
+
+**开源选型（REQ-20260909-015）**：本单不引入任何新依赖，该节约定继续适用于后续条目——动手自研前先评估是否有成熟、维护中的开源库，优先复用——以依赖方式引入（Node/Web 项目走 npm，Apple 平台走 SPM / CocoaPods），禁止复制开源库源码进项目仓库；仅当库无包分发渠道且确需使用时才允许 vendor（内嵌源码），须在 licenses.md 标注复制范围与原因。License 只用开源友好白名单：MIT / Apache-2.0 / BSD-2-Clause / BSD-3-Clause / ISC / 0BSD / Unlicense；GPL / LGPL / AGPL / SSPL 等强传染许可及 License 不明的库禁止引入。
 
 ## 风险与边界
+
+1. **属主决策点（待确认，唯一未决事实）**：主仓那两个软链若正被属主用于「以本地开发树联调本项目」，`npm ci` 会切断联调——此时应属主定夺：联调结束后重装恢复锁文件口径，或走「等 atb-eslint-plugin 正式发版 → 项目按需求升版引入 → 按新规则清理既有用例装配」的路线（该路线期间合回阻塞持续，且 12 处清单会随开发树漂移需届时重测）。若软链只是切换后未重装的残留，直接 `npm ci` 即可。
+2. **本单不改规则、不改源码**：即使将来升版到带新检出的 atb-eslint-plugin，届时也应按需求流程登记适配，而不是现在迁就未发布规则（与「不得改规则换通过」同口径）。
+3. **机制性提醒（给后续条目）**：在工作区看到 lint 错误时，先核对 `node_modules` 解析来源是否与锁文件一致（本单教训：错误集合跟着本地开发树走，不是跟着提交走）。
