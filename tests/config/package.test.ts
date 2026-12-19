@@ -632,3 +632,59 @@ test('npm test 发现配置按 .ts 形态覆盖三分区', function testDiscover
     fs.t_unmock();
   }
 });
+
+// ---- npm pack 产物核对（看板 dev 本地打包按同一口径读取 --json 输出）----
+
+// 私有：把 prepack 脚本解析到最终执行的命令——`npm run <脚本名>` 顺着清单取到被调用脚本的原命令，
+// 其余形态原样返回。
+function f_resolvePrepackCommand(scripts: Record<string, string>): string {
+  let command = scripts.prepack ?? '';
+  for (let i = 0; i < 5; i++) {
+    const chain = /^npm run ([\w.-]+)(?:\s.*)?$/.exec(command.trim());
+    if (!chain) break;
+    command = scripts[chain[1]] ?? '';
+  }
+  return command;
+}
+
+// 私有：判断命令是否调用 vite build；vite build 默认把转换与产物日志打到 stdout（info 级）。
+function f_runsViteBuild(command: string): boolean {
+  return /(^|\s)(?:\S*\/)?vite(?:\s|$)/.test(command) && /(^|\s)build(\s|$)/.test(command);
+}
+
+// 私有：判断命令是否显式压掉 vite 的 stdout 日志（--logLevel warn|error / -l warn|error / --silent）。
+function f_silencesViteLog(command: string): boolean {
+  return /--logLevel[= ](?:warn|error)(?=\s|$)|(?:^|\s)-l[ ](?:warn|error)(?=\s|$)|(?:^|\s)--silent(?=\s|$)/.test(command);
+}
+
+/**
+ * 场景：看板本地打包用 `npm pack --json` 的 stdout 核对包名、版本与文件名；prepack 钩子的输出
+ *       会混在同一段 stdout 里，钩子里的 vite build 默认把构建日志打到 stdout，打包成功也会被判为
+ *       「产物校验失败 ?@?（无文件名）」。
+ * 输入：真实清单的 scripts（prepack 钩子及其经 `npm run` 引用到的脚本命令）。
+ * 预期：清单声明 prepack 钩子且能解析到具体命令；钩子链路调用 vite build 时显式压掉 stdout 日志。
+ *       （项目纪律要求测试内子进程门面必须 mock，不能在用例里真实执行 npm pack，故按配置守护。）
+ * 单号：REQ-20261218-002
+ */
+test('prepack 钩子不让 vite build 往 stdout 打印日志', function testPrepackKeepsNpmPackJsonOutputClean() {
+  fs.t_mock({ exclude: [projectRoot] });
+  try {
+    const manifest = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+    const scripts: Record<string, string> = manifest.scripts ?? {};
+    const command = f_resolvePrepackCommand(scripts);
+    // 预期 1：清单声明 prepack 钩子（产物含 dist，打包前必须构建）
+    assert.ok(typeof scripts.prepack === 'string' && scripts.prepack.trim(), '清单应声明 prepack 钩子，打包前先构建 dist');
+    // 预期 2：钩子链路解析得到可执行命令（npm run 引用的脚本必须在清单里存在）
+    assert.ok(command.trim(), `prepack 钩子应能解析到具体命令：${scripts.prepack}`);
+    // 预期 3：钩子链路调用 vite build 时必须显式压掉 stdout 日志，否则 npm pack --json 的输出被
+    //构建日志污染，看板本地打包的产物校验会误报失败
+    if (f_runsViteBuild(command)) {
+      assert.ok(
+        f_silencesViteLog(command),
+        `prepack 钩子的 vite build 应带 --logLevel warn（或更低）以免污染 npm pack --json 的 stdout：${command}`,
+      );
+    }
+  } finally {
+    fs.t_unmock();
+  }
+});

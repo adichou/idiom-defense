@@ -18,7 +18,7 @@
     "typecheck:cocos": "tsc -p tsconfig.cocos.json --noEmit",
     "lint": "eslint . --max-warnings 0",
     "pretest": "npm run lint",
-    "prepack": "npm run build"
+    "prepack": "vite build --logLevel warn"
   },
   "files": [
     "dist",
