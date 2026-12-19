@@ -44,6 +44,21 @@ async function f_deployTo(page: Page, handIndex: number, slotIndex: number): Pro
   await page.clock.runFor(20);
 }
 
+// 从准备态进入战斗（无新手引导的关卡，如第 23 关）：准备阶段 3 秒倒计时到点自动开战
+// （需求 v2.0 §3.1「[准备 3 秒]」；BattleCore.step prep→beginFight），且倒计时随真实时间
+// 推进——测试装配的虚拟时钟（clock.install）本身就跟随真实时间自走，并不冻结它。
+// 高负载下开战前的拼词与上阵动作延迟可能耗尽 3 秒窗口，此时迎战按钮已被暂停/倍速按钮
+// 顶掉，无条件 click 会等满 30 秒超时假败（BUG-20261218-003 两轮全量测试的实跑记录）。
+// 因此按钮在场才点（点了即提前开战），不在场即倒计时已自动开战；两种路径最后都等
+// 倍速按钮出现，确认对局已离开准备态（只调等待与装配，断言集合不变）。
+async function f_startFight(page) {
+  const fight = page.locator('[data-action="fight"]');
+  if (await fight.isVisible().catch(() => false)) {
+    await fight.click({ timeout: 2000 }).catch(() => {});
+  }
+  await page.locator('[data-action="speed"]').waitFor({ state: 'visible', timeout: 5000 });
+}
+
 // 真实指针拖拽：pointerdown → 多段位移（>8px 阈值）→ 落点由 elementFromPoint 命中 [data-drop]。
 async function f_drag(page: Page, from: Locator, to: Locator): Promise<void> {
   const source = await from.boundingBox();
@@ -258,7 +273,7 @@ test('5 星关羽真实合成后逐阶应用攻击力、暴击率和攻速', { t
     '上阵后应应用 5 星关羽一阶属性',
   );
 
-  await page.locator('[data-action="fight"]').click();
+  await f_startFight(page);
   await page.locator('[data-action="speed"]').click();
   await f_reachIssue(page, 200);
   await page.locator('[data-action="continue-issue"]').click();

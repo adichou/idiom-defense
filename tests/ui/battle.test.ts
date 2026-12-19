@@ -341,7 +341,19 @@ test('首关通关持久化：引导开战、Boss 过场与守城结算、解锁
           assert.ok(intro.includes('一档'), 'Boss 过场应显示档次');
           assert.ok(intro.includes('玩物丧志'), 'Boss 过场应显示 Boss 专属成语');
         }
-        await bossIntro.getByRole('button', { name: '迎战 ▷' }).click();
+        // 迎战按钮只是「跳过过场」的提前入口：Boss 登场过场仅 2 秒即自动迎战（
+        // balance.boss.entranceSec=2，BattleCore bossIntro introLeft 到点 spawnBoss），
+        // 且过场倒计时随真实时间推进——测试装配的虚拟时钟（clock.install）本身跟随
+        // 真实时间自走，并不冻结它。高负载下上面四项过场文本断言与点击动作性检查可能
+        // 耗尽 2 秒窗口，遮罩随状态切换整体移除，无条件 click 会等满 30 秒超时假败
+        // （BUG-20261218-003：fulltest-2026-12-18T02-03-09-459Z 本用例实跑记录，
+        // 与 BUG-20261217-002「过场点迎战交互的页面点击窗口不可依赖」口径一致）。
+        // 有限时长容错点击：错过窗口即由自动迎战接管，Boss 战照常推进，
+        // 胜利/波次/过场观察断言集合不变。
+        await bossIntro
+          .getByRole('button', { name: '迎战 ▷' })
+          .click({ timeout: 1500 })
+          .catch(() => {});
       } else if (await issue.isVisible()) {
         await issue.click();
       } else {
