@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import browser from 'litenvi-node/lite-browser.mjs';
 import { i_installClock } from './support/clock';
-import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview';
 
 const SAVE_KEY = 'idiom-defense.save.v2';
 type Page = ReturnType<typeof browser.t_page>;

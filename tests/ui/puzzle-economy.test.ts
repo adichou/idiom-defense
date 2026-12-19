@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import { resolve } from 'node:path';
 import fs from 'litenvi-node/lite-fs.mjs';
 import browser from 'litenvi-node/lite-browser.mjs';
-import { i_installClock } from './support/clock.mjs';
-import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
+import { i_installClock } from './support/clock';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview';
 
 // BUG-20261217-002：tests/export 拼词字块经济契约迁移为浏览器用例（对照表见条目 test-cases.md）。
 // 溢出保护与满槽作废经「囤字 + 种子固定两局」在页面上构造并比对；补缺优先（差 1 字成词给缺字）
@@ -12,9 +12,10 @@ import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
 
 
 const PROJECT_ROOT = resolve(import.meta.dirname, '../..');
+type Page = ReturnType<typeof browser.t_page>;
 
 // 读取仓库内真实配置（lite-fs 未 mock 时透传真实 fs；用例链内装配纪律由本 helper 内置 t_mock/t_unmock）。
-function f_config(name) {
+function f_config(name: string) {
   fs.t_mock({ exclude: [PROJECT_ROOT] });
   try {
     return JSON.parse(fs.readFileSync(resolve(PROJECT_ROOT, 'assets/resources/config', `${name}.json`), 'utf8'));
@@ -24,12 +25,12 @@ function f_config(name) {
 }
 
 // 拼词槽字块按钮（排除已选入拼词槽的字）。
-function f_tiles(page) {
+function f_tiles(page: Page) {
   return page.locator('[data-tile]:not(.in-tray)');
 }
 
 // 依次点击字块拼出指定成语，等待释义卡展示完毕（0.8s）后返回。
-async function f_spell(page, word) {
+async function f_spell(page: Page, word: string): Promise<void> {
   for (const char of word) {
     await f_tiles(page).filter({ hasText: char }).first().click();
     await page.clock.runFor(20);
@@ -39,7 +40,7 @@ async function f_spell(page, word) {
 }
 
 // 点选手牌后点击格位：等价于把选中的武将放到该格位（上阵即锁定）。
-async function f_deployTo(page, handIndex, slotIndex) {
+async function f_deployTo(page: Page, handIndex: number, slotIndex: number): Promise<void> {
   await page.locator('.hcard').nth(handIndex).click();
   await page.clock.runFor(20);
   await page.locator('.grid-slot').nth(slotIndex).click();
@@ -47,10 +48,10 @@ async function f_deployTo(page, handIndex, slotIndex) {
 }
 
 // 多重集差：currentChars 相对 prevChars 消失的字（偷字/溢出/回收都以「消失」观察）。
-function f_removedChars(prevChars, currentChars) {
-  const counts = new Map();
+function f_removedChars(prevChars: string[], currentChars: string[]): string[] {
+  const counts = new Map<string, number>();
   for (const char of currentChars) counts.set(char, (counts.get(char) ?? 0) + 1);
-  const removed = [];
+  const removed: string[] = [];
   for (const char of prevChars) {
     const rest = counts.get(char) ?? 0;
     if (rest > 0) counts.set(char, rest - 1);
@@ -60,7 +61,7 @@ function f_removedChars(prevChars, currentChars) {
 }
 
 // 单帧字块快照：在盘字面、上一批（旧代）标记、发字面板可见性与 toast 文本。
-async function f_boardFrame(page) {
+async function f_boardFrame(page: Page) {
   return await page.evaluate(() => {
     const doc = globalThis.document;
     const info = [...doc.querySelectorAll('#tiles .tile:not(.empty)')].map((tile) => ({
@@ -76,14 +77,25 @@ async function f_boardFrame(page) {
   });
 }
 
+// 囤字对局的逐帧观察结果：面板提示、溢出丢弃计数、面板打开时的棋盘、代际标记与满槽作废证据。
+type f_HoardResult = {
+  panelToast: string | null;
+  overflowDroppedCount: number;
+  boardAtPanel: string[] | null;
+  panelChars: string[];
+  generationOldSeen: boolean;
+  freshDropAfterIssueSeen: boolean;
+  slotsFullToast: string | null;
+  slotsFullTiles: string[] | null;
+};
 
 /**
  * 囤字对局（种子固定）：准备期拼两个开局成语并布阵两名武将，第 4 波发字后拼保底并布阵第三人，
  * 其后不再拼词——字块只增不减，第 8 波发字批必然触发溢出保护；继续推进直至满 18 格后
  * 下一次波次补给作废（slotsFull）。全程逐帧快照，记录溢出丢弃字面、代际标记与满槽作废。
  */
-async function f_hoardRun(page, port, level) {
-  const result = {
+async function f_hoardRun(page: Page, port: number, level: { level: number }): Promise<f_HoardResult> {
+  const result: f_HoardResult = {
     panelToast: null,
     overflowDroppedCount: 0,
     boardAtPanel: null,
@@ -96,7 +108,7 @@ async function f_hoardRun(page, port, level) {
   await i_installClock(page);
   await page.goto(`http://127.0.0.1:${port}/`);
   await page.evaluate(() => {
-    globalThis.__idiomSeedOverride = 20261218;
+    (globalThis as typeof globalThis & { __idiomSeedOverride?: number }).__idiomSeedOverride = 20261218;
   });
   await page.getByRole('button', { name: /开始守关/ }).click();
   await f_spell(page, '桃园结义');
@@ -110,7 +122,7 @@ async function f_hoardRun(page, port, level) {
   const defeat = page.getByRole('heading', { name: '再接再厉' });
   const spellAfterFirstIssue = ['单刀赴会'];
   let spelledAfterIssue = 0;
-  let prevTiles = [];
+  let prevTiles: string[] = [];
   let prevOldCount = 0;
   let sawFreshDrop = false;
   let slotsFull = false;
@@ -183,7 +195,7 @@ async function f_hoardRun(page, port, level) {
 // 溢出保护同 seed 可复现 + 波次补给标当前代、满 18 格作废。
 test('迁移：溢出保护同种子可复现、补给标当前代、满槽作废', { timeout: 900_000 }, async function testMigratedOverflowDeterministicAndGenerations(t) {
   const levels = f_config('levels');
-  const level = levels.find((entry) => entry.level === 1);
+  const level = levels.find((entry: { level: number }) => entry.level === 1);
   assert.ok(level, '配置应有第 1 关');
   const port = await i_startPreviewDev();
   t.after(async () => {
@@ -224,12 +236,12 @@ test('迁移：波次补给补缺优先，差 1 字成词即给缺字', { timeou
   });
   await browser.t_open({ headless: true });
   const page = browser.t_page();
-  const runs = [];
+  const runs: string[][] = [];
   for (let round = 0; round < 2; round++) {
     await i_installClock(page);
     await page.goto(`http://127.0.0.1:${port}/`);
     await page.evaluate(() => {
-      globalThis.__idiomSeedOverride = 77;
+      (globalThis as typeof globalThis & { __idiomSeedOverride?: number }).__idiomSeedOverride = 77;
     });
     await page.getByRole('button', { name: /开始守关/ }).click();
     await f_spell(page, '桃园结义');
@@ -238,7 +250,7 @@ test('迁移：波次补给补缺优先，差 1 字成词即给缺字', { timeou
     await page.locator('[data-action="speed"]').click();
     await page.clock.runFor(20);
     // 逐帧观察波次补给（+1 时刻），记录前三个补给字面
-    const drops = [];
+    const drops: string[] = [];
     let prevTiles = await page.evaluate(() =>
       [...globalThis.document.querySelectorAll('#tiles .tile:not(.empty)')].map((tile) => tile.textContent ?? ''),
     );
@@ -302,7 +314,7 @@ test('迁移：全部成语拼出后发字批字面保持原样（无可换字�
   await page.locator('[data-action="speed"]').click();
   await page.clock.runFor(20);
   const defeat = page.getByRole('heading', { name: '再接再厉' });
-  let panelChars = null;
+  let panelChars: string[] | null = null;
   for (let turn = 0; turn < 600 && !panelChars; turn++) {
     assert.ok(!(await defeat.isVisible()), '无可换字观察期不应战败');
     if (await page.locator('[aria-label="发字面板"]').isVisible()) {

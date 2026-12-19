@@ -2,13 +2,19 @@ import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
 import fs from 'litenvi-node/lite-fs.mjs';
 import browser from 'litenvi-node/lite-browser.mjs';
-import { i_installClock } from './support/clock.mjs';
-import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
+import { i_installClock } from './support/clock';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview';
 
 // REQ-20261216-002（V2.4.2 口径）的结算规则红灯：主动退出与战败不返还体力、复活恢复 5 点。
 // 三例在当前实现下均为红灯（退出/失败会返还体力、复活只回 4 点），开发落地 V2.4.2 后转绿。
 
 const SAVE_KEY = 'idiom-defense.save.v2';
+type Page = ReturnType<typeof browser.t_page>;
+type Locator = ReturnType<Page['locator']>;
+// 页面观察句柄的只读形态（与 preview/main.ts 测试构建登记一致；类型仅编译期使用，tsx 运行时剥离）。
+type t_PageGlobals = {
+  t_idiomObservation?: { monsters?(): { kind: string }[] };
+};
 
 // 同文件用例共享同一预览服务（首例启动，after 钩子统一收尾）。
 after(async () => {
@@ -25,9 +31,9 @@ function f_costPerLevel() {
 }
 
 // 按新手引导拼出目标词并上阵一位武将，点「开始守关」进入战斗（引导期战局挂起，必须先召唤）。
-async function f_startBattle(page) {
+async function f_startBattle(page: Page): Promise<void> {
   const guide = await page.locator('#guide').textContent();
-  const word = /「(.+?)」/.exec(guide)?.[1] ?? '';
+  const word = /「(.+?)」/.exec(guide ?? '')?.[1] ?? '';
   assert.ok(word, `引导应给出目标成语：${guide}`);
   const chars = [...word];
   for (const [index, char] of chars.entries()) {
@@ -46,7 +52,7 @@ async function f_startBattle(page) {
 }
 
 // 无后续布阵推进战局直至结算弹出（守不住一路漏怪或 Boss 攻城破城，均为败局）。
-async function f_reachOutcome(page) {
+async function f_reachOutcome(page: Page): Promise<Locator> {
   const result = page.locator('.result-screen');
   await page.locator('[data-action="speed"]').click();
   for (let frame = 0; frame < 4200 && !(await result.isVisible()); frame++) {
@@ -62,10 +68,10 @@ async function f_reachOutcome(page) {
 }
 
 // 从首页读体力，返回界面显示值与存档持久值（两路独立观测）。
-async function f_readStamina(page) {
+async function f_readStamina(page: Page) {
   const shown = await page.locator('.stamina').textContent();
-  const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key)).stamina, SAVE_KEY);
-  return { shown: Number((shown.match(/\d+/) ?? ['NaN'])[0]), saved };
+  const saved = await page.evaluate((key) => JSON.parse(localStorage.getItem(key) ?? 'null').stamina, SAVE_KEY);
+  return { shown: Number(((shown ?? '').match(/\d+/) ?? ['NaN'])[0]), saved };
 }
 
 // 场景：进关后主动退出（暂停战局 → 退出本关 → 确认退出）。输入：第 1 关、退出前体力 N。预期：只保留
@@ -153,8 +159,8 @@ test('复活后基地恢复 5 点', { timeout: 180_000 }, async function testRev
   );
   // 预期（BUG-20261217-002 迁移）：复活后场上无普通/精英小怪残留（本链路漏怪战败时场上已清空）
   const monstersAfter = await page.evaluate(() => {
-    const observe = globalThis.t_idiomObservation;
-    return observe ? observe.monsters() : [];
+    const observe = (globalThis as typeof globalThis & t_PageGlobals).t_idiomObservation;
+    return observe ? (observe.monsters?.() ?? []) : [];
   });
   assert.ok(monstersAfter.every((m) => m.kind === 'boss'), '复活后场上不应残留普通/精英小怪');
   // 预期（BUG-20261217-002 迁移）：复活仅一次——再败的结算不再有复活入口

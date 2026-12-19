@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import browser from 'litenvi-node/lite-browser.mjs';
-// 入口链分析按 js 系候选优先解析无扩展名说明符，会命中同名 .mjs 形态；
-// 按 TS 约定写 .js 说明符（运行时由 tsx 解析到同名 .ts），两条解析口径都落到本分区用的 .ts helper。
-import { i_installClock } from './support/clock.js';
-import { i_startPreview } from './support/preview.js';
+import { i_installClock } from './support/clock';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview';
 
 type Page = ReturnType<typeof browser.t_page>;
 type Locator = ReturnType<Page['locator']>;
@@ -105,7 +103,8 @@ async function f_openLevel1(page: Page, port: number, keepSecond = false): Promi
 
 // SC-41：点选上阵与占用锁定、手牌间合成、同将异级拒绝、拖到空白处取消。
 test('上阵与手牌合成：点选上阵锁定，异级拒绝提示，手牌间升阶（§4.4/§4.5）', { timeout: 420_000 }, async function testDeployHandMergeAndRejects(t) {
-  const port = await i_startPreview(t);
+  const port = await i_startPreviewDev();
+  t.after(i_stopPreviewDev);
   await browser.t_open({ headless: true });
   try {
     const page = browser.t_page();
@@ -167,7 +166,8 @@ test('上阵与手牌合成：点选上阵锁定，异级拒绝提示，手牌�
 
 // SC-42 前半：场上合成落位二选一——留 A/留 B 各自落位、另一位清空（页面观察战场实体与阵位一致）。
 test('场上合成：落位二选一，留 A/留 B 各自落位（V2.2 §4.2.3）', { timeout: 420_000 }, async function testFieldMergeChoicePicker(t) {
-  const port = await i_startPreview(t);
+  const port = await i_startPreviewDev();
+  t.after(i_stopPreviewDev);
   await browser.t_open({ headless: true });
   try {
     const page = browser.t_page();
@@ -229,7 +229,8 @@ test('场上合成：落位二选一，留 A/留 B 各自落位（V2.2 §4.2.3�
 
 // SC-42 后半：同将同级拖拽升到满级 3 阶；广告升级仅限 lv1 手牌、中途关闭不发奖、家长模式隐藏入口（§4.8）。
 test('广告升级：仅 lv1 手牌可升，中途关闭不发奖，家长模式隐藏入口（§4.8）', { timeout: 600_000 }, async function testAdUpgradeAndParentMode(t) {
-  const port = await i_startPreview(t);
+  const port = await i_startPreviewDev();
+  t.after(i_stopPreviewDev);
   await browser.t_open({ headless: true });
   try {
     const page = browser.t_page();

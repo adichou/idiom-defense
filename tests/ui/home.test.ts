@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import browser from 'litenvi-node/lite-browser.mjs';
-import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview';
 
 // 启动预览命令（开发构建，含模拟广告与自动化句柄），在真实浏览器中等待关卡首页完成渲染。
 test('首页展示首关和开始守关按钮', async function testGameHome(t) {

@@ -4,7 +4,7 @@ import browser from 'litenvi-node/lite-browser.mjs';
 import fs from 'litenvi-node/lite-fs.mjs';
 import { resolve } from 'node:path';
 import { i_installClock } from './support/clock';
-import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview';
 
 type Page = ReturnType<typeof browser.t_page>;
 type Idiom = { word: string; chars: string[]; generalId: string };

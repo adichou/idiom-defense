@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict';
 import { after, test } from 'node:test';
 import browser from 'litenvi-node/lite-browser.mjs';
-import { i_installClock } from './support/clock.mjs';
-import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
+import { i_installClock } from './support/clock';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview';
 
 // BUG-20261217-001 红灯基线：tests/export 剩余游戏用例迁入浏览器 UI 测试所需的两个测试构建入口——
 // 观察快照 t_idiomObservation（SPEC-1）与种子固定 __idiomSeedOverride（SPEC-2）。
@@ -18,13 +18,16 @@ after(async () => {
   await i_stopPreviewDev();
 });
 
+type Page = ReturnType<typeof browser.t_page>;
+type Locator = ReturnType<Page['locator']>;
+
 // 拼词槽字块按钮（排除已选入拼词槽的字）。
-function f_tiles(page) {
+function f_tiles(page: Page): Locator {
   return page.locator('[data-tile]:not(.in-tray)');
 }
 
 // 依次点击字块拼出指定成语，等待释义卡展示完毕（0.8s）后返回。
-async function f_spell(page, word) {
+async function f_spell(page: Page, word: string): Promise<void> {
   for (const char of word) {
     await f_tiles(page).filter({ hasText: char }).first().click();
     await page.clock.runFor(20);
@@ -34,7 +37,7 @@ async function f_spell(page, word) {
 }
 
 // 点选手牌后点击格位：等价于把选中的武将放到该格位（上阵即锁定）。
-async function f_deployTo(page, handIndex, slotIndex) {
+async function f_deployTo(page: Page, handIndex: number, slotIndex: number): Promise<void> {
   await page.locator('.hcard').nth(handIndex).click();
   await page.clock.runFor(20);
   await page.locator('.grid-slot').nth(slotIndex).click();
@@ -42,7 +45,7 @@ async function f_deployTo(page, handIndex, slotIndex) {
 }
 
 // 真实指针拖拽：pointerdown → 多段位移（>8px 阈值）→ 落点由 elementFromPoint 命中 [data-drop]。
-async function f_drag(page, from, to) {
+async function f_drag(page: Page, from: Locator, to: Locator): Promise<void> {
   const source = await from.boundingBox();
   const target = await to.boundingBox();
   assert.ok(source && target, '拖拽两端都应有布局盒');
@@ -59,12 +62,12 @@ async function f_drag(page, from, to) {
 }
 
 // 以 100ms 步长推进对局（与游戏 100ms 帧间隔上限一致）。
-async function f_runFor(page, ms) {
+async function f_runFor(page: Page, ms: number): Promise<void> {
   for (let frame = 0; frame < Math.ceil(ms / 100); frame++) await page.clock.fastForward(100);
 }
 
 // 推进战斗直到发字面板出现（不点掉面板，由调用方显式点「继续」），并守卫不战败。
-async function f_reachIssue(page, maxTurns = 400) {
+async function f_reachIssue(page: Page, maxTurns = 400): Promise<void> {
   const panel = page.locator('[aria-label="发字面板"]');
   const defeat = page.getByRole('heading', { name: '再接再厉' });
   for (let turn = 0; turn < maxTurns && !(await panel.isVisible()); turn++) {
@@ -80,16 +83,20 @@ async function f_reachIssue(page, maxTurns = 400) {
 // 从页面读取观察快照的数据属性（seed/rngLog 等；接线前为 null，用例在此红灯）。
 // 注意：page.evaluate 的返回值经序列化会丢弃函数属性，slot() 必须每次传参在页面内调用，
 // 不能在 Node 侧直接调用读回对象的 slot。
-async function f_readObservation(page) {
-  return await page.evaluate(() => globalThis.t_idiomObservation ?? null);
+async function f_readObservation(page: Page) {
+  return await page.evaluate(
+    () => (globalThis as typeof globalThis & { t_idiomObservation?: { seed?: number; rngLog: number[] } }).t_idiomObservation ?? null,
+  );
 }
 
 // 在页面内调用 t_idiomObservation.slot(index) 读取格位武将快照（接线前为 null，用例在此红灯）。
-async function f_readSlot(page, index) {
+async function f_readSlot(page: Page, index: number) {
   return await page.evaluate(
     (i) => {
-      const obs = globalThis.t_idiomObservation;
-      return obs ? obs.slot(i) : null;
+      const obs = (globalThis as typeof globalThis & {
+        t_idiomObservation?: { slot(index: number): { generalId: string; level: number; star: number; atk: number; atkSpeed: number; critRate?: number } | null };
+      }).t_idiomObservation;
+      return obs ? (obs.slot(i) ?? null) : null;
     },
     index,
   );
@@ -177,7 +184,7 @@ test('样板二红灯基线：固定种子后两次开局牌面与 RNG 记录一
     const page = browser.t_page();
     await i_installClock(page);
     await page.goto(`http://127.0.0.1:${port}/`);
-    await page.evaluate(() => { globalThis.__idiomSeedOverride = 20261217; });
+    await page.evaluate(() => { (globalThis as typeof globalThis & { __idiomSeedOverride?: number }).__idiomSeedOverride = 20261217; });
     await page.getByRole('button', { name: /开始守关/ }).click();
     await page.locator('[data-tile]').first().waitFor({ timeout: 5000 });
     const tiles = await page.locator('[data-tile]').allTextContents();
@@ -266,12 +273,12 @@ test('5 星关羽真实合成后逐阶应用攻击力、暴击率和攻速', { t
   await page.clock.runFor(20);
   const lv2 = await f_readSlot(page, 8);
   assert.deepEqual({ level: lv2?.level, atk: lv2?.atk, critRate: lv2?.critRate }, { level: 2, atk: 140, critRate: 0.26 }, '合成后应应用二阶攻击和暴击');
-  assert.ok(Math.abs(lv2.atkSpeed - 1.265) < 1e-9, `二阶攻速应为 1.265，实际 ${lv2.atkSpeed}`);
+  assert.ok(Math.abs(Number(lv2?.atkSpeed) - 1.265) < 1e-9, `二阶攻速应为 1.265，实际 ${lv2?.atkSpeed}`);
 
   await f_drag(page, page.locator('[data-card="field:7"]'), slots.nth(8));
   await picker.getByRole('button', { name: '留 B 位 ✓', exact: true }).click();
   await page.clock.runFor(20);
   const lv3 = await f_readSlot(page, 8);
   assert.deepEqual({ level: lv3?.level, atk: lv3?.atk, critRate: lv3?.critRate }, { level: 3, atk: 224, critRate: 0.56 }, '再次合成应应用三阶攻击和暴击');
-  assert.ok(Math.abs(lv3.atkSpeed - 1.518) < 1e-9, `三阶攻速应为 1.518，实际 ${lv3.atkSpeed}`);
+  assert.ok(Math.abs(Number(lv3?.atkSpeed) - 1.518) < 1e-9, `三阶攻速应为 1.518，实际 ${lv3?.atkSpeed}`);
 });

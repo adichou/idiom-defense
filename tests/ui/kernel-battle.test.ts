@@ -3,8 +3,8 @@ import { test } from 'node:test';
 import { resolve } from 'node:path';
 import fs from 'litenvi-node/lite-fs.mjs';
 import browser from 'litenvi-node/lite-browser.mjs';
-import { i_installClock } from './support/clock.mjs';
-import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
+import { i_installClock } from './support/clock';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview';
 
 // BUG-20261217-002：tests/export 战斗内核契约迁移为浏览器用例（对照表见条目 test-cases.md）。
 // 页面可触达的发字节奏/波次编成/HUD 公式经真实对局驱动；种子可复现的补给序列经 __idiomSeedOverride
@@ -13,9 +13,23 @@ import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
 // 防守都必然在 Boss 走到终点前击杀它），由诊断页 {siege:true} 内核场景承接（diagnostics-red）。
 
 const PROJECT_ROOT = resolve(import.meta.dirname, '../..');
+type Page = ReturnType<typeof browser.t_page>;
+type Locator = ReturnType<Page['locator']>;
+type Idiom = { id: string; word: string; chars: string[]; generalId: string };
+type General = { id: string; unlockLevel: number; star: number; starCurve?: { fromLevel: number; star: number }[] };
+type LevelConfig = { level: number; gridSlots: { rangeCover: number[] }[] };
+// 观察快照 monsters() 的敌军只读形态（与 preview/main.ts 测试构建登记一致；仅编译期使用）。
+type t_Monster = { kind: string; unitId?: string; summoned?: boolean; shielded?: boolean; maxHp?: number; scale?: number; unitName?: string };
+type f_StrictBattleOutcome = {
+  waveLabels: Map<number, string>;
+  banners: string[];
+  panels: { heading: string; chars: string[]; toast: string }[];
+  drops: { wave: number; char: string }[];
+  won: boolean;
+};
 
 // 读取仓库内真实配置（lite-fs 未 mock 时透传真实 fs；用例链内装配纪律由本 helper 内置 t_mock/t_unmock）。
-function f_config(name) {
+function f_config(name: string) {
   fs.t_mock({ exclude: [PROJECT_ROOT] });
   try {
     return JSON.parse(fs.readFileSync(resolve(PROJECT_ROOT, 'assets/resources/config', `${name}.json`), 'utf8'));
@@ -24,19 +38,19 @@ function f_config(name) {
   }
 }
 
-function f_idiomWord(idioms, id) {
+function f_idiomWord(idioms: Idiom[], id: string): string {
   const idiom = idioms.find((entry) => entry.id === id);
   assert.ok(idiom, `idioms.json 应含 ${id}`);
   return idiom.word;
 }
 
 // 拼词槽字块按钮（排除已选入拼词槽的字）。
-function f_tiles(page) {
+function f_tiles(page: Page): Locator {
   return page.locator('[data-tile]:not(.in-tray)');
 }
 
 // 依次点击字块拼出指定成语，等待释义卡展示完毕（0.8s）后返回。
-async function f_spell(page, word) {
+async function f_spell(page: Page, word: string): Promise<void> {
   for (const char of word) {
     await f_tiles(page).filter({ hasText: char }).first().click();
     await page.clock.runFor(20);
@@ -46,7 +60,7 @@ async function f_spell(page, word) {
 }
 
 // 点选手牌后点击格位：等价于把选中的武将放到该格位（上阵即锁定）。
-async function f_deployTo(page, handIndex, slotIndex) {
+async function f_deployTo(page: Page, handIndex: number, slotIndex: number): Promise<void> {
   await page.locator('.hcard').nth(handIndex).click();
   await page.clock.runFor(20);
   await page.locator('.grid-slot').nth(slotIndex).click();
@@ -54,7 +68,7 @@ async function f_deployTo(page, handIndex, slotIndex) {
 }
 
 /** 布阵 bot：把手牌全部上阵到覆盖权重最高的空格位（与战役用例同一策略） */
-async function f_deployAll(page, level) {
+async function f_deployAll(page: Page, level: LevelConfig): Promise<void> {
   const hand = page.locator('.hcard');
   const empty = page.locator('.grid-slot:not(.occupied)');
   for (let placed = 0; placed < level.gridSlots.length && await hand.count() && await empty.count(); placed++) {
@@ -81,7 +95,7 @@ async function f_deployAll(page, level) {
 }
 
 // 单帧页面快照：波次标签、在盘字块字面、发字面板 / Boss 过场可见性（一次 evaluate 取全量）。
-async function f_snapshot(page) {
+async function f_snapshot(page: Page) {
   return await page.evaluate(() => {
     // 页面回调里不引入具名内联函数：tsx 的 keepNames 会给推断命名的函数注入 __name 探针，
     // 序列化到浏览器执行时该标识符不存在（其余 evaluate 回调同样保持匿名直传）。
@@ -102,10 +116,10 @@ async function f_snapshot(page) {
 }
 
 // 多重集差：newChars 相对 oldChars 新增的字（波次补给恰 +1 字时返回该字）。
-function f_charDiff(oldChars, newChars) {
-  const counts = new Map();
+function f_charDiff(oldChars: string[], newChars: string[]): string[] {
+  const counts = new Map<string, number>();
   for (const char of oldChars) counts.set(char, (counts.get(char) ?? 0) + 1);
-  const added = [];
+  const added: string[] = [];
   for (const char of newChars) {
     const rest = counts.get(char) ?? 0;
     if (rest > 0) counts.set(char, rest - 1);
@@ -115,7 +129,7 @@ function f_charDiff(oldChars, newChars) {
 }
 
 // 读取第 1 波波次号（标签形如「波次 5/20 · …」；准备期返回 0）。
-function f_waveOf(label) {
+function f_waveOf(label: string): number {
   return Number(/波次 (\d+)\/20/.exec(label)?.[1] ?? 0);
 }
 
@@ -124,8 +138,8 @@ function f_waveOf(label) {
  * 波次清空与下一次采样之间唯一的变化就是白名单波次的 +1 补给，字块计数可精确归因。
  * steps 覆盖 1–20 波全程（stopAtWave 提供时到该波出现即止，不迎战 Boss）。
  */
-async function f_runStrictBattle(page, level, refillWords, options = {}) {
-  const outcome = {
+async function f_runStrictBattle(page: Page, level: LevelConfig, refillWords: string[], options: { stopAtWave?: number } = {}): Promise<f_StrictBattleOutcome> {
+  const outcome: f_StrictBattleOutcome = {
     waveLabels: new Map(),
     banners: [],
     panels: [],
@@ -135,7 +149,7 @@ async function f_runStrictBattle(page, level, refillWords, options = {}) {
   const victory = page.getByRole('heading', { name: '守城成功' });
   const defeat = page.getByRole('heading', { name: '再接再厉' });
   let lastWave = 0;
-  let lastTiles = [];
+  let lastTiles: string[] = [];
   let panelIndex = 0;
   let doubled = false;
   for (let turn = 0; turn < 2600 && !outcome.won; turn++) {
@@ -196,8 +210,8 @@ async function f_runStrictBattle(page, level, refillWords, options = {}) {
   if (!outcome.won) assert.ok(await victory.isVisible(), '严格脚本对局未在推进预算内通关');
   // 换组横幅按页面 DOM 变迁读取（MutationObserver 记录，抗采样竞态），保留可见态文本并去重连续重复
   outcome.banners = await page.evaluate(() => {
-    const log = globalThis.__unitNoticeLog ?? [];
-    const visibleTexts = [];
+    const log = (globalThis as typeof globalThis & { __unitNoticeLog?: { text: string; visible: boolean }[] }).__unitNoticeLog ?? [];
+    const visibleTexts: string[] = [];
     for (const entry of log) {
       if (!entry.visible || !entry.text) continue;
       if (visibleTexts[visibleTexts.length - 1] !== entry.text) visibleTexts.push(entry.text);
@@ -210,12 +224,12 @@ async function f_runStrictBattle(page, level, refillWords, options = {}) {
 // 进入第 1 关（严格脚本开局）：拼出开局保底成语与刮骨疗毒并布阵两名武将后开战。
 // 第二词选刮骨疗毒：其字面不出现在任何发字批中，拼掉后不影响后续批次的保底字保护
 // （已拼成语的字面会在发字批里被废字替换逻辑换掉，若拼水淹七军会破坏第 5 批的水淹七军保底）。
-async function f_enterLevel1Strict(page, port, seed) {
+async function f_enterLevel1Strict(page: Page, port: number, seed?: number): Promise<string[]> {
   await i_installClock(page);
   await page.goto(`http://127.0.0.1:${port}/`);
   if (seed !== undefined) {
     await page.evaluate((value) => {
-      globalThis.__idiomSeedOverride = value;
+      (globalThis as typeof globalThis & { __idiomSeedOverride?: number }).__idiomSeedOverride = value;
     }, seed);
   }
   await page.getByRole('button', { name: /开始守关/ }).click();
@@ -246,7 +260,7 @@ test('迁移：第 1 关满配通关的发字节奏、65 字守恒、波次编�
   const idioms = f_config('idioms');
   const balance = f_config('balance');
   const units = f_config('units');
-  const level = levels.find((entry) => entry.level === 1);
+  const level = levels.find((entry: { level: number }) => entry.level === 1);
   assert.ok(level, '配置应有第 1 关');
   const refillWords = level === undefined ? [] : ['GY02', 'GY04', 'GY05', 'GY03'].map((id) => f_idiomWord(idioms, id));
   const port = await i_startPreviewDev({
@@ -264,8 +278,8 @@ test('迁移：第 1 关满配通关的发字节奏、65 字守恒、波次编�
   await page.evaluate(() => {
     const el = globalThis.document.querySelector('#unit-notice');
     if (!el) throw new Error('战斗场景未找到换组横幅元素 #unit-notice');
-    const log = [];
-    globalThis.__unitNoticeLog = log;
+    const log: { text: string; visible: boolean }[] = [];
+    (globalThis as typeof globalThis & { __unitNoticeLog?: { text: string; visible: boolean }[] }).__unitNoticeLog = log;
     const Observer = globalThis.MutationObserver;
     new Observer(() => {
       log.push({ text: el.textContent ?? '', visible: el.classList.contains('visible') });
@@ -292,15 +306,15 @@ test('迁移：第 1 关满配通关的发字节奏、65 字守恒、波次编�
   // 预期 4（迁移自 testWaveCompositionAndUnitGroups 的页面可见面）：20 波逐波推进 + A–E 换组提示
   const reached = [...outcome.waveLabels.keys()].sort((a, b) => a - b);
   assert.deepEqual(reached, Array.from({ length: 20 }, (_, i) => i + 1), '应逐波观察到全部 20 波');
-  const planByWave = new Map();
+  const planByWave = new Map<number, { smallId: string; eliteId: string }>();
   for (const group of units.wavePlan) {
     for (let wave = group.from; wave <= group.to; wave++) planByWave.set(wave, { smallId: group.smallId, eliteId: group.eliteId });
   }
   const expectedBanners = [5, 9, 13, 17].map((wave) => {
     const plan = planByWave.get(wave);
     assert.ok(plan, `units.json 波次编成应覆盖第 ${wave} 波`);
-    const small = [...units.smallUnits, ...units.eliteUnits].find((u) => u.id === plan?.smallId);
-    const elite = [...units.smallUnits, ...units.eliteUnits].find((u) => u.id === plan?.eliteId);
+    const small = [...units.smallUnits, ...units.eliteUnits].find((u: { id: string }) => u.id === plan?.smallId);
+    const elite = [...units.smallUnits, ...units.eliteUnits].find((u: { id: string }) => u.id === plan?.eliteId);
     return `第 ${wave} 波起新兵种：${small?.name} + ${elite?.name}`;
   });
   assert.deepEqual(
@@ -315,7 +329,7 @@ test('迁移：第 1 关满配通关的发字节奏、65 字守恒、波次编�
     } else if (wave >= 17) {
       assert.match(label, /发字已收官/, `第 ${wave} 波 HUD 应显示发字已收官`);
     } else {
-      const nextBatch = batchWaves.find((batch) => batch >= wave) ?? 0;
+      const nextBatch = batchWaves.find((batch: number) => batch >= wave) ?? 0;
       assert.match(label, new RegExp(`距发字还差 ${nextBatch - wave} 波`), `第 ${wave} 波 HUD 应显示距发字还差 ${nextBatch - wave} 波`);
     }
   }
@@ -326,7 +340,7 @@ test('迁移：固定种子两局的波次补给字面序列逐字一致且不�
   const levels = f_config('levels');
   const idioms = f_config('idioms');
   const balance = f_config('balance');
-  const level = levels.find((entry) => entry.level === 1);
+  const level = levels.find((entry: { level: number }) => entry.level === 1);
   assert.ok(level, '配置应有第 1 关');
   const refillWords = ['GY02', 'GY04', 'GY05', 'GY03'].map((id) => f_idiomWord(idioms, id));
   const port = await i_startPreviewDev({
@@ -338,7 +352,7 @@ test('迁移：固定种子两局的波次补给字面序列逐字一致且不�
   });
   await browser.t_open({ headless: true });
   const page = browser.t_page();
-  const runs = [];
+  const runs: { drops: { wave: number; char: string }[]; panels: string[] }[] = [];
   for (let round = 0; round < 2; round++) {
     await f_enterLevel1Strict(page, port, 20261218);
     const outcome = await f_runStrictBattle(page, level, refillWords, { stopAtWave: 20 });
@@ -381,11 +395,11 @@ test('迁移：第 9 波 S03/E03 的血量与体型由 units.json 倍率乘以�
   const levels = f_config('levels');
   const idioms = f_config('idioms');
   const units = f_config('units');
-  const level = levels.find((entry) => entry.level === 1);
+  const level = levels.find((entry: { level: number }) => entry.level === 1);
   assert.ok(level, '配置应有第 1 关');
   const refillWords = ['GY02', 'GY04', 'GY05', 'GY03'].map((id) => f_idiomWord(idioms, id));
-  const small = units.smallUnits.find((u) => u.id === 'S03');
-  const elite = units.eliteUnits.find((u) => u.id === 'E03');
+  const small = units.smallUnits.find((u: { id: string }) => u.id === 'S03');
+  const elite = units.eliteUnits.find((u: { id: string }) => u.id === 'E03');
   assert.ok(small && elite, 'units.json 应含 S03 与 E03');
   const port = await i_startPreviewDev({
     openings: [{ level: 1, chars: [...'桃园结义刮骨疗毒甲乙'], idioms: ['GY01', 'GY06'] }],
@@ -399,18 +413,18 @@ test('迁移：第 9 波 S03/E03 的血量与体型由 units.json 倍率乘以�
   await f_enterLevel1Strict(page, port);
   await f_runStrictBattle(page, level, refillWords, { stopAtWave: 9 });
   // 预期：第 9 波（C 组编成）出生 S03 小兵与 E03 精英，maxHp = round(关卡基准 × hpMul)、体型取 units.json scale
-  const readMonsters = async () =>
+  const readMonsters = async (): Promise<t_Monster[]> =>
     await page.evaluate(() => {
-      const observe = globalThis.t_idiomObservation;
+      const observe = (globalThis as typeof globalThis & { t_idiomObservation?: { monsters?(): t_Monster[] } }).t_idiomObservation;
       return observe?.monsters?.() ?? [];
     });
-  let smallView = null;
-  let eliteView = null;
+  let smallView: t_Monster | null = null;
+  let eliteView: t_Monster | null = null;
   for (let frame = 0; frame < 400 && (!smallView || !eliteView); frame++) {
     await page.clock.fastForward(100);
     const monsters = await readMonsters();
-    smallView ??= monsters.find((m) => m.kind === 'normal' && m.unitId === 'S03') ?? null;
-    eliteView ??= monsters.find((m) => m.kind === 'elite' && m.unitId === 'E03') ?? null;
+    smallView ??= monsters.find((m: t_Monster) => m.kind === 'normal' && m.unitId === 'S03') ?? null;
+    eliteView ??= monsters.find((m: t_Monster) => m.kind === 'elite' && m.unitId === 'E03') ?? null;
   }
   assert.ok(smallView && eliteView, '第 9 波应出生 S03 小兵与 E03 精英（观察快照可读）');
   const expectedSmallHp = Math.round(level.baseHpPerMonster * small.hpMul);
@@ -430,17 +444,17 @@ test('迁移：Boss 技能——19 关召唤 2 只精英亲兵、25 关护盾激
   const idioms = f_config('idioms');
   const generals = f_config('generals');
   const balance = f_config('balance');
-  const level19 = levels.find((entry) => entry.level === 19);
-  const level25 = levels.find((entry) => entry.level === 25);
+  const level19 = levels.find((entry: { level: number }) => entry.level === 19);
+  const level25 = levels.find((entry: { level: number }) => entry.level === 25);
   assert.ok(level19 && level25, '配置应有第 19/25 关');
   // 候选词库与 30 关战役用例同口径：解锁等级不超过本关的武将成语，按当局星级降序（高星先拼）。
-  const f_star = (general, level) =>
+  const f_star = (general: General, level: number): number =>
     general.starCurve?.slice().reverse().find((step) => step.fromLevel <= level)?.star ?? general.star;
-  const f_candidatesFor = (level) => {
-    const weights = new Map(
-      generals.filter((general) => general.unlockLevel <= level.level).map((general) => [general.id, f_star(general, level.level)]),
+  const f_candidatesFor = (level: { level: number }): Idiom[] => {
+    const weights = new Map<string, number>(
+      generals.filter((general: General) => general.unlockLevel <= level.level).map((general: General) => [general.id, f_star(general, level.level)]),
     );
-    return idioms.filter((idiom) => weights.has(idiom.generalId)).sort((a, b) => weights.get(b.generalId) - weights.get(a.generalId));
+    return idioms.filter((idiom: Idiom) => weights.has(idiom.generalId)).sort((a: Idiom, b: Idiom) => (weights.get(b.generalId) ?? 0) - (weights.get(a.generalId) ?? 0));
   };
   const port = await i_startPreviewDev({
     openings: [{ level: 1, chars: [...'桃园结义刮骨疗毒甲乙'], idioms: ['GY01', 'GY06'] }],
@@ -464,9 +478,9 @@ test('迁移：Boss 技能——19 关召唤 2 只精英亲兵、25 关护盾激
   // 19/25 关非新手关，无引导词，开局由全词库拼出可组成语后布阵开战）。
   // openBattle（开局段）与 runToVictory（主循环）拆开：开局段同步完成后才启动外层
   // 逐帧观察循环，避免两个协程争抢虚拟时钟导致开局竞态。
-  function f_battleBot(level, candidates) {
-    const used = new Set();
-    const spellable = (chars, available) => {
+  function f_battleBot(level: LevelConfig, candidates: Idiom[]) {
+    const used = new Set<string>();
+    const spellable = (chars: string[], available: string[]): boolean => {
       const rest = available.slice();
       return chars.every((char) => {
         const index = rest.indexOf(char);
@@ -475,14 +489,14 @@ test('迁移：Boss 技能——19 关召唤 2 只精英亲兵、25 关护盾激
         return true;
       });
     };
-    const spellAny = async () => {
+    const spellAny = async (): Promise<void> => {
       const available = await f_tiles(page).allTextContents();
       const idiom = candidates.find((entry) => !used.has(entry.word) && spellable(entry.chars, available));
       if (!idiom) return;
       await f_spell(page, idiom.word);
       used.add(idiom.word);
     };
-    const openBattle = async () => {
+    const openBattle = async (): Promise<void> => {
       // 开局：拼出可组成语并全部布阵后开战；fight 不可用（未召唤）时等掉字再试。
       let opened = false;
       for (let attempt = 0; attempt < 6 && !opened; attempt++) {
@@ -500,7 +514,7 @@ test('迁移：Boss 技能——19 关召唤 2 只精英亲兵、25 关护盾激
       await page.locator('[data-action="speed"]').waitFor({ timeout: 5000 });
       await page.locator('[data-action="speed"]').click();
     };
-    const runToVictory = async (options = {}) => {
+    const runToVictory = async (options: { stopDeployAtWave?: number } = {}): Promise<void> => {
       // stopDeployAtWave：该波起不再上阵后续发字增援（对应拼词一并留手）——SC-10 观察的
       // Boss 技能计时只在 bossFight 期间走（护盾首施放≈迎战+12.5s、持续 3s），满配 bot
       // 的 DPS 会让 Boss 恰在首个护盾窗口边缘倒下，快照采样是否落窗成为抽彩（单跑循环
@@ -509,7 +523,7 @@ test('迁移：Boss 技能——19 关召唤 2 只精英亲兵、25 关护盾激
       let reachedBoss = false;
       // 操作段门禁：冻结观察协程（paused）并等其当前一帧快进结束（busy），状态读取与
       // 点击期间虚拟时钟不被并发推进；逐帧推进段（下方 fastForward 循环）保持交错。
-      const holdGate = async () => {
+      const holdGate = async (): Promise<void> => {
         gate.paused = true;
         while (gate.busy) await page.evaluate(() => undefined);
       };
@@ -564,10 +578,10 @@ test('迁移：Boss 技能——19 关召唤 2 只精英亲兵、25 关护盾激
   await page.getByRole('tablist', { name: '关卡阶段' }).getByRole('tab').nth(2).click();
   await page.getByRole('button', { name: '第19关，可挑战', exact: true }).click();
   await page.getByRole('button', { name: /开始守关/ }).click();
-  let summonSeen = null;
-  const readMonsters = async () =>
+  let summonSeen: t_Monster[] | null = null;
+  const readMonsters = async (): Promise<t_Monster[]> =>
     await page.evaluate(() => {
-      const observe = globalThis.t_idiomObservation;
+      const observe = (globalThis as typeof globalThis & { t_idiomObservation?: { monsters?(): t_Monster[] } }).t_idiomObservation;
       return observe?.monsters?.() ?? [];
     });
   // 在 Boss 战期间逐帧观察亲兵；用轮询包裹整局推进（召唤发生在迎战后的技能循环里）
@@ -584,7 +598,7 @@ test('迁移：Boss 技能——19 关召唤 2 只精英亲兵、25 关护盾激
       gate.busy = false;
     }
     const monsters = await readMonsters();
-    const summoned = monsters.filter((m) => m.summoned === true);
+    const summoned = monsters.filter((m: t_Monster) => m.summoned === true);
     if (summoned.length >= 1) summonSeen = summoned;
   }
   await play19;
@@ -602,9 +616,9 @@ test('迁移：Boss 技能——19 关召唤 2 只精英亲兵、25 关护盾激
   await page.getByRole('button', { name: '第25关，可挑战', exact: true }).click();
   await page.getByRole('button', { name: /开始守关/ }).click();
   let shieldSeen = false;
-  let stealSeen = null;
-  let prevTiles = [];
-  let prevDead = [];
+  let stealSeen: { stolen: string[]; fromDead: boolean } | null = null;
+  let prevTiles: string[] = [];
+  let prevDead: string[] = [];
   const readStealFrame = async () =>
     await page.evaluate(() => {
       const doc = globalThis.document;
@@ -628,7 +642,7 @@ test('迁移：Boss 技能——19 关召唤 2 只精英亲兵、25 关护盾激
       gate.busy = false;
     }
     const monsters = await readMonsters();
-    if (monsters.some((m) => m.kind === 'boss' && m.shielded === true)) shieldSeen = true;
+    if (monsters.some((m: t_Monster) => m.kind === 'boss' && m.shielded === true)) shieldSeen = true;
     const frameData = await readStealFrame();
     if (/偷走了 2 个字块/.test(frameData.toast) && !stealSeen) {
       // 偷字发生帧：相对上一帧消失的恰 2 个字块（f_charDiff(current, previous) = 移除的字）
@@ -666,7 +680,7 @@ test('迁移：后台挂起冻结对局，回前台弹窗仍暂停，关闭弹�
   await f_deployTo(page, 0, 4);
   await page.locator('[data-action="fight"]').click();
   await page.clock.runFor(3000);
-  const labelOf = async () => (await page.locator('#wave-label').textContent()) ?? '';
+  const labelOf = async (): Promise<string> => (await page.locator('#wave-label').textContent()) ?? '';
   const pausedModal = page.locator('[aria-label="战局已暂停"]');
   assert.match(await labelOf(), /波次 1\/20/, '开战后应进入第 1 波');
   const awake = await labelOf();

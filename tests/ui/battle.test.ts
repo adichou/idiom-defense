@@ -2,10 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import browser from 'litenvi-node/lite-browser.mjs';
 import fs from 'litenvi-node/lite-fs.mjs';
-// 入口链分析按 js 系候选优先解析无扩展名说明符，会命中同名 .mjs 形态；
-// 按 TS 约定写 .js 说明符（运行时由 tsx 解析到同名 .ts），两条解析口径都落到本分区用的 .ts helper。
-import { i_installClock } from './support/clock.js';
-import { i_startPreview } from './support/preview.js';
+import { i_installClock } from './support/clock';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview';
 
 type Page = ReturnType<typeof browser.t_page>;
 type Locator = ReturnType<Page['locator']>;
@@ -138,7 +136,8 @@ async function f_readSave(page: Page): Promise<f_SaveData | null> {
 // SC-22：发字暂停冻结波次、换字广告放行且看完才扣次数、暂停弹窗冻结、倍速切换、
 // 退出只保留进关扣减不返还体力（V2.4.2）。
 test('战斗控制面：发字暂停冻结波次，换字广告放行，暂停弹窗与倍速，退出不返还体力（V2.4.2 §3.1/§4.3.4）', { timeout: 300_000 }, async function testBattleControlsAndExitRefund(t) {
-  const port = await i_startPreview(t);
+  const port = await i_startPreviewDev();
+  t.after(i_stopPreviewDev);
   await browser.t_open({ headless: true });
   try {
     const page = browser.t_page();
@@ -210,7 +209,8 @@ test('战斗控制面：发字暂停冻结波次，换字广告放行，暂停�
 // SC-23：不设防漏怪 HUD ❤ 持续扣减至失败结算（V2.4.2 战败不返还体力）；
 // 复活广告中途关闭不扣次数、看完恢复 5 点续战；复活后再败无复活入口且体力仍只保留进关扣减。
 test('失败与复活：战败不返还体力，复活广告看完恢复 5 点续战（V2.4.2 §4.6）', { timeout: 300_000 }, async function testLoseRefundAndReviveAds(t) {
-  const port = await i_startPreview(t);
+  const port = await i_startPreviewDev();
+  t.after(i_stopPreviewDev);
   await browser.t_open({ headless: true });
   try {
     const page = browser.t_page();
@@ -295,7 +295,8 @@ test('首关通关持久化：引导开战、Boss 过场与守城结算、解锁
   const weights = new Map(generals.filter((general) => general.unlockLevel <= 1).map((general) => [general.id, starOf(general)]));
   const candidates = idioms.filter((idiom) => weights.has(idiom.generalId))
     .sort((a, b) => (weights.get(b.generalId) ?? 0) - (weights.get(a.generalId) ?? 0));
-  const port = await i_startPreview(t);
+  const port = await i_startPreviewDev();
+  t.after(i_stopPreviewDev);
   await browser.t_open({ headless: true });
   try {
     const page = browser.t_page();

@@ -5,7 +5,7 @@ import { fileURLToPath, URL } from "node:url";
  * 页面入口按构建模式门控（BUG-20261217-002 SPEC-4/SPEC-5）：
  * - 正式构建（npm run build，mode production）只打包游戏主页 index.html，
  *   诊断页 /diagnostics.html 不进产物，serve 正式目录访问返回 404（SPEC-5）。
- * - 测试/开发构建（mode development，与 tests/ui/support/preview.mjs 的
+ * - 测试/开发构建（mode development，与 tests/ui/support/preview.ts 的
  *   i_startPreviewDev 同口径）额外打包 diagnostics.html（SPEC-4），页面模块
  *   import 生产内核（validateConfigs / Rng / GameSession / PathTrack）真实执行。
  */

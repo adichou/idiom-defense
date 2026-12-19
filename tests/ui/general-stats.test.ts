@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import browser from 'litenvi-node/lite-browser.mjs';
 import { i_installClock } from './support/clock';
-import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview';
 
 // 预置解锁存档和相同开局字，逐关经真实拼词、上阵观察关羽实际属性。
 test('关羽在指定关卡升星并使用对应攻击力和射程', async function testBrowserGuanYuStarCurve(t) {

@@ -10,8 +10,20 @@ import liteHttp from 'litenvi-node/lite-http.mjs';
 import liteServer from 'litenvi-node/lite-server.mjs';
 import { t_install as t_installNode } from 'litenvi-node/lite-cmd-node.mjs';
 import { register } from 'node:module';
+import path from 'node:path';
 
 const projectRoot = fileURLToPath(new URL('../../', import.meta.url));
+
+// 工作区运行时依赖目录在项目根之外（多工作区共享 node_modules 符号链接，worktree 根没有
+// 项目内 node_modules），不加入 lite-fs 排除清单会被内存卷遮蔽，npm 本地链接安装的依赖
+// 自检将找不到 litenvi-node（与 serve-preview-help-tests / tests/ui/support/preview.ts 同口径）。
+// 目录查找沿固定三层展开，不写无界循环。
+function f_sharedNodeModules(root: string): string {
+  const ancestors = [root, path.dirname(root), path.dirname(path.dirname(root))];
+  const hit = ancestors.find((directory) => fs.existsSync(path.join(directory, 'node_modules', 'litenvi-node')));
+  assert.ok(hit, '未找到装好 litenvi-node 的 node_modules');
+  return path.join(hit, 'node_modules');
+}
 
 // 纯 node:test 进程没有 --experimental-strip-types 与 tsx 管线，虚拟 Node 以 import 加载
 // scripts/serve-preview.ts（bin 声明入口）时需要类型剥离。这里以 data: 模块内联注册 loader
@@ -48,12 +60,12 @@ test('预览 bin 的 Content-Type 映射由 mrmime 提供', async function testP
   const fixtureReal = fs.realpathSync(fixtureDir);
   fs.writeFileSync(join(fixtureDir, 'clip.mp4'), 'fake mp4 bytes');
   fs.writeFileSync(join(fixtureDir, 'page.html'), '<!doctype html>');
-  fs.t_mock({ exclude: [projectRoot, fixtureDir, fixtureReal] });
+  fs.t_mock({ exclude: [projectRoot, f_sharedNodeModules(projectRoot), fixtureDir, fixtureReal] });
   childProcess.t_mock();
   liteServer.t_mock();
   liteHttp.t_mock();
   t_installNode();
-  let server;
+  let server: ReturnType<typeof childProcess.spawn> | undefined;
   try {
     const prefix = '/mock/idiom-defense-install';
     const install = childProcess.spawnSync('npm', ['install', '-g', projectRoot, '--prefix', prefix], { cwd: projectRoot, encoding: 'utf8' });
@@ -64,11 +76,11 @@ test('预览 bin 的 Content-Type 映射由 mrmime 提供', async function testP
       stdio: ['pipe', 'pipe', 'pipe'],
     });
     let stderr = '';
-    server.stderr.on('data', (chunk) => { stderr += String(chunk); });
+    server.stderr!.on('data', (chunk: Buffer) => { stderr += chunk.toString(); });
     const closed = childProcess.waitForClose(server);
     // 就绪输出只用于同步，端口由服务门面提供；提前退出按失败处理并带回 stderr。
     await Promise.race([
-      once(server.stdout, 'data', { signal: AbortSignal.timeout(30_000) }),
+      once(server.stdout!, 'data', { signal: AbortSignal.timeout(30_000) }),
       closed.then(({ code }) => { throw new Error(stderr || `预览命令提前退出：${code}`); }),
     ]);
     const port = liteServer.t_port();
@@ -103,7 +115,7 @@ test('预览 bin 的 Content-Type 映射由 mrmime 提供', async function testP
 });
 
 // 私有：向预览服务发一次 GET，取回状态码与 Content-Type 头；响应体不参与断言，读到结束即弃。
-async function f_fetchResponse(port, requestPath) {
+async function f_fetchResponse(port: number, requestPath: string): Promise<{ statusCode: number | undefined; contentType: string | string[] | undefined }> {
   return new Promise((resolve, reject) => {
     const request = liteHttp.get(`http://127.0.0.1:${port}${requestPath}`, (response) => {
       response.resume();

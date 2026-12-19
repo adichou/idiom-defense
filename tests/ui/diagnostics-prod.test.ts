@@ -17,7 +17,7 @@ import { build } from 'vite';
 // /diagnostics.html 返回 404，游戏主页返回 200 且无 DEV 观察句柄。
 test('正式构建不暴露诊断入口（serve /diagnostics.html 404）', { timeout: 240_000 }, async function testProductionBuildExcludesDiagnostics(t) {
   const projectRoot = fileURLToPath(new URL('../../', import.meta.url));
-  // 临时基地放在项目外的系统临时目录（与 tests/ui/support/preview.mjs 同口径，
+  // 临时基地放在项目外的系统临时目录（与 tests/ui/support/preview.ts 同口径，
   // 用例被中断时也不在工作区留未跟踪目录）。
   const tmpBase = path.join(liteOs.tmpdir(), 'idiom-defense-prod-build');
   fs.mkdirSync(tmpBase, { recursive: true });
@@ -68,7 +68,7 @@ test('正式构建不暴露诊断入口（serve /diagnostics.html 404）', { tim
 
   // serve 正式构建目录（项目 bin 声明入口，与 tests/ui 其余用例同口径）。
   // 工作区运行时依赖目录在项目根之外（多工作区共享 node_modules 符号链接），必须加入排除，
-  // 否则虚拟 npm 的本地链接安装自检找不到 litenvi-node（与 tests/ui/support/preview.mjs 同口径）。
+  // 否则虚拟 npm 的本地链接安装自检找不到 litenvi-node（与 tests/ui/support/preview.ts 同口径）。
   const root = projectRoot;
   const ancestors = [root, path.dirname(root), path.dirname(path.dirname(root))];
   const sharedNodeModules = ancestors.find((dir) => fs.existsSync(path.join(dir, 'node_modules', 'litenvi-node')));

@@ -3,9 +3,10 @@ import { after, test } from 'node:test';
 import { resolve } from 'node:path';
 import fs from 'litenvi-node/lite-fs.mjs';
 import browser from 'litenvi-node/lite-browser.mjs';
-import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview';
 
 const PROJECT_ROOT = resolve(import.meta.dirname, '../..');
+type Page = ReturnType<typeof browser.t_page>;
 
 // BUG-20261217-002 红灯基线：tests/export 内核契约迁移所需的测试构建诊断界面（README EXPECT-04 交付项）。
 // 诊断页 /diagnostics.html 仅测试构建输出，覆盖普通界面无法触发的三类契约——
@@ -19,7 +20,7 @@ after(async () => {
 });
 
 // 在诊断页选择场景、填写 JSON 参数并点击运行，返回结果面板文本与诊断错误标记。
-async function f_runScenario(page, scenario, input) {
+async function f_runScenario(page: Page, scenario: string, input: string): Promise<{ text: string; isError: boolean }> {
   await page.locator('[data-diag-scenario]').selectOption(scenario);
   await page.locator('[data-diag-input]').fill(input);
   await page.locator('[data-diag-run]').click();
@@ -61,7 +62,7 @@ test('诊断页三类契约场景经界面运行并展示真实结果', { timeou
   assert.equal(c9.isError, false, `合法场景参数不应标记为诊断错误，实际：${c9.text}`);
   const c9Report = JSON.parse(c9.text);
   assert.ok(
-    Array.isArray(c9Report.errors) && c9Report.errors.some((e) => e.includes('levels[5]') && e.includes('C9')),
+    Array.isArray(c9Report.errors) && c9Report.errors.some((e: string) => e.includes('levels[5]') && e.includes('C9')),
     `诊断页应展示 C9 校验错误（含 levels[5] 与 C9），实际：${c9.text}`,
   );
 
@@ -95,7 +96,7 @@ test('诊断页三类契约场景经界面运行并展示真实结果', { timeou
 });
 
 // 读取仓库内真实配置（lite-fs 未 mock 时透传真实 fs；用例链内装配纪律由本 helper 内置 t_mock/t_unmock）。
-function f_config(name) {
+function f_config(name: string) {
   fs.t_mock({ exclude: [PROJECT_ROOT] });
   try {
     return JSON.parse(fs.readFileSync(new URL(`../../assets/resources/config/${name}.json`, import.meta.url), 'utf8'));
@@ -105,7 +106,7 @@ function f_config(name) {
 }
 
 // 在诊断页运行一个场景并返回结果面板文本与诊断错误标记（与 SC-2 同一交互面）。
-async function f_diagRun(page, scenario, input) {
+async function f_diagRun(page: Page, scenario: string, input: string) {
   await page.locator('[data-diag-scenario]').selectOption(scenario);
   await page.locator('[data-diag-input]').fill(input);
   await page.locator('[data-diag-run]').click();
@@ -127,7 +128,7 @@ async function f_diagRun(page, scenario, input) {
  */
 test('诊断页轨道契约：第 1 关 PathTrack 等距采样与出口几何', { timeout: 120_000 }, async function testDiagnosticsTrackContract() {
   const levels = f_config('levels');
-  const level = levels.find((entry) => entry.level === 1);
+  const level = levels.find((entry: { level: number }) => entry.level === 1);
   assert.ok(level, '配置应有第 1 关');
   const port = await i_startPreviewDev();
   await browser.t_open({ headless: true });
@@ -175,7 +176,7 @@ test('诊断页烘焙契约：空补丁全量放行，非法补丁族报错含�
     assert.deepEqual(clean.errors, [], `烘焙数据应通过全部契约校验，实际：${clean.errors.join('; ')}`);
 
     // 预期 2：C11 发字批数破坏 → 报错含 levels[1] 与 C11
-    const level1 = levels.find((entry) => entry.level === 1);
+    const level1 = levels.find((entry: { level: number }) => entry.level === 1);
     const fiveBatches = [...level1.refillChars, level1.refillChars[0]];
     const fiveIdioms = [...level1.refillIdioms, level1.refillIdioms[0]];
     const c11 = await f_diagRun(page, 'config-validate', JSON.stringify({
@@ -184,14 +185,14 @@ test('诊断页烘焙契约：空补丁全量放行，非法补丁族报错含�
       refillIdioms: fiveIdioms,
     }));
     assert.ok(
-      c11.errors.some((e) => e.includes('levels[1]') && e.includes('C11')),
+      c11.errors.some((e: string) => e.includes('levels[1]') && e.includes('C11')),
       `应报告第 1 关 C11 发字批数，实际：${c11.errors.join('; ')}`,
     );
 
     // 预期 3：C15 Boss 血量超窗 → 报错含 levels[30] 与 C15
     const c15 = await f_diagRun(page, 'config-validate', JSON.stringify({ level: 30, bossHp: 99_999_999 }));
     assert.ok(
-      c15.errors.some((e) => e.includes('levels[30]') && e.includes('C15')),
+      c15.errors.some((e: string) => e.includes('levels[30]') && e.includes('C15')),
       `应报告第 30 关 C15 血量超窗，实际：${c15.errors.join('; ')}`,
     );
 
@@ -199,21 +200,21 @@ test('诊断页烘焙契约：空补丁全量放行，非法补丁族报错含�
     const c16 = await f_diagRun(page, 'config-validate', JSON.stringify({
       units: { ...units, eliteUnits: units.eliteUnits.slice(0, 4) },
     }));
-    assert.ok(c16.errors.some((e) => e.includes('C16')), `应报告 C16 兵种数量，实际：${c16.errors.join('; ')}`);
+    assert.ok(c16.errors.some((e: string) => e.includes('C16')), `应报告 C16 兵种数量，实际：${c16.errors.join('; ')}`);
 
     // 预期 5：C18 击杀窗口守恒破坏 → 报错含 C18（S03 hpMul×speedMul 超出 [0.99,1.01]）
-    const stretched = units.smallUnits.map((u) => (u.id === 'S03' ? { ...u, hpMul: 1.3, speedMul: 1.3 } : u));
+    const stretched = units.smallUnits.map((u: { id: string }) => (u.id === 'S03' ? { ...u, hpMul: 1.3, speedMul: 1.3 } : u));
     const c18 = await f_diagRun(page, 'config-validate', JSON.stringify({
       units: { ...units, smallUnits: stretched },
     }));
     assert.ok(
-      c18.errors.some((e) => e.includes('C18') && e.includes('S03')),
+      c18.errors.some((e: string) => e.includes('C18') && e.includes('S03')),
       `应报告 C18 S03 击杀窗口，实际：${c18.errors.join('; ')}`,
     );
 
     // 预期 6：游戏首页佐证——30 关选关列表齐全（四卷阶段页签遍历），第 1 关面板呈现 Boss
     await page.goto(`http://127.0.0.1:${port}/`);
-    const levelNames = new Set();
+    const levelNames = new Set<string | null>();
     const tabs = page.getByRole('tablist', { name: '关卡阶段' }).getByRole('tab');
     assert.equal(await tabs.count(), 4, '选关列表应有四个阶段卷');
     for (let i = 0; i < await tabs.count(); i++) {
@@ -320,7 +321,7 @@ test('诊断页攻城契约：Boss 驻留后按 4 秒间隔恰扣满基地生命
   assert.equal(siege.revivedBaseHp, balance.ad.reviveBaseHp, '复活应恢复配置的基地生命（V2.4.1：5 点）');
   assert.equal(siege.bossHpPreserved, true, '复活应保留 Boss 血量（Boss 不受复活恢复影响）');
   assert.ok(
-    siege.monstersAfterRevive.length === 1 && siege.monstersAfterRevive.every((m) => m.kind === 'boss'),
+    siege.monstersAfterRevive.length === 1 && siege.monstersAfterRevive.every((m: { kind: string }) => m.kind === 'boss'),
     '复活应清空全部小怪只留 Boss',
   );
   assert.equal(siege.secondRevive, false, '复活仅一次（第二次复活应被拒）');

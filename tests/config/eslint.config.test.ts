@@ -24,14 +24,14 @@ const f_ENTRY = { file: 'preview/main.ts', property: 't_idiomObservation' };
 // 用 Linter 官方 API + 项目真实配置数组，夹具代码不落盘、不改业务源码；
 // 虚拟文件名决定命中的配置块（preview/ 为受管浏览器源码目录）。
 const f_linter = new Linter();
-function f_ruleHits(filename, code, cfg = config) {
-  return f_linter.verify(code, cfg, { filename }).filter(
+function f_ruleHits(filename: string, code: string, cfg = config): Linter.LintMessage[] {
+  return f_linter.verify(code, cfg as Linter.Config, { filename }).filter(
     message => message.ruleId === f_RULE_ID && message.severity === 2,
   );
 }
 
 // 私有：断言一条写入片段恰好报出指定 messageId 的目标规则 error（登记/级别诊断逐形态钉死）。
-function f_assertDiagnostic(label, filename, code, messageId, cfg) {
+function f_assertDiagnostic(label: string, filename: string, code: string, messageId: string, cfg = config): void {
   const hits = f_ruleHits(filename, code, cfg);
   assert.ok(
     hits.some(hit => hit.messageId === messageId),
@@ -41,7 +41,7 @@ function f_assertDiagnostic(label, filename, code, messageId, cfg) {
 
 // 私有：以真实项目配置为基础，把登记清单替换为探针条目的派生配置（仅用于验证「登记形态本身
 // 不豁免双下划线」；登记数据是规则选项，插件、解析面与全部规则块保持项目真实配置不变）。
-function f_probeConfig(entry) {
+function f_probeConfig(entry: { file: string; property: string; description: string }) {
   return config.map((block) => {
     const ruleOptions = block?.rules?.[f_RULE_ID];
     if (!ruleOptions) return block;

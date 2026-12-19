@@ -3,17 +3,18 @@ import { test } from 'node:test';
 import { resolve } from 'node:path';
 import fs from 'litenvi-node/lite-fs.mjs';
 import browser from 'litenvi-node/lite-browser.mjs';
-import { i_installClock } from './support/clock.mjs';
-import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
+import { i_installClock } from './support/clock';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview';
 
 // BUG-20261217-002：tests/export 升星节点 / 收官段 / 武将曲线契约迁移为浏览器用例
 // （对照表见条目 test-cases.md；原登记于 general-stats.test.ts，因合回复测只认
 // js/.mjs/.cjs/java/swift 形态改写为本 .mjs 文件，断言逻辑与场景完全不变）。
 
 const PROJECT_ROOT = resolve(import.meta.dirname, '../..');
+type Page = ReturnType<typeof browser.t_page>;
 
 // 读取仓库内真实配置（lite-fs 未 mock 时透传真实 fs；用例链内装配纪律由本 helper 内置 t_mock/t_unmock）。
-function f_config(name) {
+function f_config(name: string) {
   fs.t_mock({ exclude: [PROJECT_ROOT] });
   try {
     return JSON.parse(fs.readFileSync(resolve(PROJECT_ROOT, 'assets/resources/config', `${name}.json`), 'utf8'));
@@ -45,7 +46,7 @@ test('迁移：第 6/16/23 关结识周瑜/岳飞/项羽，26–30 关无新解�
       { level: 16, name: '岳飞', stage: 2 },
       { level: 23, name: '项羽', stage: 2 },
     ]) {
-      const def = levels.find((entry) => entry.level === level);
+      const def = levels.find((entry: { level: number }) => entry.level === level);
       assert.ok(def, `配置应有第 ${level} 关`);
       await page.goto(`http://127.0.0.1:${port}/`);
       await page.getByRole('tablist', { name: '关卡阶段' }).getByRole('tab').nth(stage).click();
@@ -57,7 +58,7 @@ test('迁移：第 6/16/23 关结识周瑜/岳飞/项羽，26–30 关无新解�
     }
     // 预期 2：26–30 关收官段不再结识新武将（面板回到「群英集结」文案）
     for (const no of [26, 27, 28, 29, 30]) {
-      const def = levels.find((entry) => entry.level === no);
+      const def = levels.find((entry: { level: number; unlockGeneral: string | null }) => entry.level === no);
       assert.ok(def && def.unlockGeneral === null, `配置中第 ${no} 关不应解锁武将`);
       await page.goto(`http://127.0.0.1:${port}/`);
       await page.getByRole('tablist', { name: '关卡阶段' }).getByRole('tab').nth(3).click();
@@ -99,17 +100,19 @@ test('迁移：2★ 陆逊法术型攻击 40→56，弹道 spell、射程 300', 
       await page.getByRole('heading', { name: word, exact: true }).waitFor();
       await page.clock.runFor(900);
     }
-    const slotOf = (handIndex, slotIndex) =>
+    const slotOf = (handIndex: number, slotIndex: number) =>
       page.locator('.hcard').nth(handIndex).click()
         .then(() => page.clock.runFor(20))
         .then(() => page.locator('.grid-slot').nth(slotIndex).click())
         .then(() => page.clock.runFor(20));
     await slotOf(0, 4);
     await slotOf(0, 3);
-    const readSlot = async (index) =>
+    const readSlot = async (index: number) =>
       await page.evaluate((i) => {
-        const observe = globalThis.t_idiomObservation;
-        return observe ? observe.slot(i) : null;
+        const observe = (globalThis as typeof globalThis & {
+          t_idiomObservation?: { slot(index: number): { generalId?: string; level?: number; star?: number; atk?: number; critRate?: number; atkSpeed?: number; projectileType?: string; range?: number } | null };
+        }).t_idiomObservation;
+        return observe ? (observe.slot(i) ?? null) : null;
       }, index);
     const lv1 = await readSlot(4);
     assert.deepEqual(
@@ -160,7 +163,7 @@ test('迁移：周瑜固定星级属性跨关一致（atk 60/暴击 5%/攻速 1.
     await page.addInitScript(() => {
       localStorage.setItem('idiom-defense.save.v2', JSON.stringify({ version: 1, maxUnlockedLevel: 9, stamina: 20 }));
     });
-    const snapshots = [];
+    const snapshots: unknown[] = [];
     for (const { level, stage } of [
       { level: 6, stage: 1 },
       { level: 9, stage: 1 },
@@ -181,8 +184,10 @@ test('迁移：周瑜固定星级属性跨关一致（atk 60/暴击 5%/攻速 1.
       await page.locator('.grid-slot').first().click();
       await page.clock.runFor(20);
       const stats = await page.evaluate(() => {
-        const observe = globalThis.t_idiomObservation;
-        return observe ? observe.slot(0) : null;
+        const observe = (globalThis as typeof globalThis & {
+          t_idiomObservation?: { slot(index: number): { generalId?: string; level?: number; star?: number; atk?: number; critRate?: number; atkSpeed?: number; range?: number } | null };
+        }).t_idiomObservation;
+        return observe ? (observe.slot(0) ?? null) : null;
       });
       assert.ok(stats, `第 ${level} 关的首个格位应有武将`);
       assert.deepEqual(

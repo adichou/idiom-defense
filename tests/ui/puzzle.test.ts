@@ -1,10 +1,8 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import browser from 'litenvi-node/lite-browser.mjs';
-// 入口链分析按 js 系候选优先解析无扩展名说明符，会命中同名 .mjs 形态；
-// 按 TS 约定写 .js 说明符（运行时由 tsx 解析到同名 .ts），两条解析口径都落到本分区用的 .ts helper。
-import { i_installClock } from './support/clock.js';
-import { i_startPreview } from './support/preview.js';
+import { i_installClock } from './support/clock';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview';
 
 type Page = ReturnType<typeof browser.t_page>;
 type Locator = ReturnType<Page['locator']>;
@@ -69,7 +67,8 @@ function f_completesIdiom(chars: string[], candidates: string[][]): boolean {
 
 // SC-31：成词命中/错误前缀退回/非法拒绝三分支，单字退回与清空，长按弃字（弃置/取消/空位），释义卡不透传。
 test('拼词三分支与退字清空：命中、前缀、拒绝退回，长按弃字（§4.2/§4.3.3）', { timeout: 120_000 }, async function testSpellBranchesGiveBackDiscard(t) {
-  const port = await i_startPreview(t);
+  const port = await i_startPreviewDev();
+  t.after(i_stopPreviewDev);
   await browser.t_open({ headless: true });
   try {
     const page = browser.t_page();
@@ -163,7 +162,8 @@ test('拼词三分支与退字清空：命中、前缀、拒绝退回，长按�
 
 // SC-32：开局批次标签、连击文思泉涌、已拼成语字不再投放、两代标记与过期回收、换字保底与溢出提示。
 test('批次经济：连击文思泉涌、已拼成语字不再投放、两代回收与换字保底（§4.3/§14.1）', { timeout: 420_000 }, async function testBatchEconomyAndFeedback(t) {
-  const port = await i_startPreview(t);
+  const port = await i_startPreviewDev();
+  t.after(i_stopPreviewDev);
   await browser.t_open({ headless: true });
   try {
     const page = browser.t_page();

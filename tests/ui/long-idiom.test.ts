@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import browser from 'litenvi-node/lite-browser.mjs';
 import { i_installClock } from './support/clock';
-import { i_startPreviewDev, i_stopPreviewDev } from './support/preview.mjs';
+import { i_startPreviewDev, i_stopPreviewDev } from './support/preview';
 
 // 开局准备完整的六字成语，逐字操作保留前缀，完成后验证手牌等级。
 test('逐字拼出过五关斩六将并直接召唤二阶关羽', async function testLongIdiomSummon(t) {
