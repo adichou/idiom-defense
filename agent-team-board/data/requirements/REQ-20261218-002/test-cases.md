@@ -2,11 +2,11 @@
 
 ## 用例统计
 
-共 4 个关联用例。分析阶段新增 3 个交付验收用例，另有 1 个版本一致性用例。开发阶段沿用四个用例。
+共 5 个关联用例。分析阶段新增 3 个交付验收用例，另有 1 个版本一致性用例。开发阶段沿用四个用例；公开发布到 npm 后追加 1 个 prepack 钩子守护用例。
 
 - 定向：`node --import tsx --test tests/config/package.test.ts`
 - lint：`npm run lint` 通过。
-- 定向结果：4 个关联用例全部通过。
+- 定向结果：5 个关联用例全部通过。
 - 人工复核：对照实际 dev 提交核对插件清单（工作区未发现）、变更内容、八项合入依据、文档准确性和逐份处理结论。
 
 ## 场景登记
@@ -55,4 +55,16 @@
 
 ```code-ref-js
 {"path":"tests/config/package.test.ts","method":"testInternalReleaseReportEvidence"}
+```
+
+### SPEC-04 打包钩子不污染 npm pack 的 JSON 输出。
+
+公开发布到 npm 后清单带 prepack 钩子（打包前构建 dist）。看板本地打包用 `npm pack --json` 的 stdout 核对包名、版本与文件名；钩子里的 vite build 默认把构建日志打到 stdout，会使整段输出不是合法 JSON，打包成功也被判为「产物校验失败 ?@?（无文件名）」（ATB 侧解析缺陷另见其仓库 BUG-20261219-012）。钩子链路调用 vite build 时必须显式压掉 stdout 日志。
+
+##### SC-04
+
+从真实清单顺着 `npm run` 把 prepack 解析到最终命令；命令调用 vite build 而未带 `--logLevel warn|error`、`-l warn|error` 或 `--silent` 时断言失败。把钩子改回 `npm run build`（build 为 `vite build`）时本例红灯。
+
+```code-ref-js
+{"path":"tests/config/package.test.ts","method":"testPrepackKeepsNpmPackJsonOutputClean"}
 ```
