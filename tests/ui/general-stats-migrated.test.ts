@@ -23,6 +23,22 @@ function f_config(name: string) {
   }
 }
 
+// 从准备态进入战斗（无新手引导的关卡，如本文件第 2 关）：准备阶段 3 秒倒计时到点自动开战
+// （需求 v2.0 §3.1「[准备 3 秒]」，balance.json prep.countdownSec: 3；GameController.tick 仅
+// levelNo===1 且未过引导挂起倒计时，BattleCore.step prep→beginFight），且 clock.install 的虚拟
+// 时钟跟随真实时间自走——本用例点击前的两轮拼词与上阵已快进约 2 秒虚拟时长，剩余窗口仅约
+// 1 秒墙钟；高负载下延迟耗尽窗口，迎战按钮被暂停/倍速按钮顶掉，无条件 click 等满 30 秒假败
+// （BUG-20261218-004 全量日志实跑记录，与 BUG-20261218-003 同源，修法沿用其 f_startFight 口径）。
+// 因此按钮在场才点（点了即提前开战），不在场即倒计时已自动开战；两种路径最后都等倍速按钮
+// 出现，确认对局已离开准备态（只调等待与装配，断言集合不变）。
+async function f_startFight(page) {
+  const fight = page.locator('[data-action="fight"]');
+  if (await fight.isVisible().catch(() => false)) {
+    await fight.click({ timeout: 2000 }).catch(() => {});
+  }
+  await page.locator('[data-action="speed"]').waitFor({ state: 'visible', timeout: 5000 });
+}
+
 // ── BUG-20261217-002 迁移用例（tests/export/genLevels 升星节点 / 收官段 / levelCurve 武将曲线）──
 
 
@@ -122,7 +138,7 @@ test('迁移：2★ 陆逊法术型攻击 40→56，弹道 spell、射程 300', 
     );
     assert.ok(Math.abs(Number(lv1?.atkSpeed) - 1.22) < 1e-9, `陆逊一阶攻速应为 1.22，实际 ${lv1?.atkSpeed}`);
     // 开战后场上 → 场上拖拽合成（留 B 位）：二阶 40×1.4 = 56
-    await page.locator('[data-action="fight"]').click();
+    await f_startFight(page);
     await page.clock.runFor(20);
     const source = await page.locator('[data-card="field:4"]').boundingBox();
     const target = await page.locator('.grid-slot').nth(3).boundingBox();
