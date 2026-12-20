@@ -4,4 +4,6 @@
 
 执行 `npm run build` 生成浏览器试玩产物。局域网预览和调参步骤见[调试与协作指南](docs/调试与协作指南.md)。测试构建可在 `/diagnostics.html` 检查配置和内核契约。
 
-本版为内部检查。微信小游戏的场景接入和真机指标按[接入说明](docs/UI预览与接入.md)另行核对。
+已通过 npm 全局安装时，在任意目录执行 `idiom-defense serve` 启动浏览器试玩，安装步骤见 [README](README.md)。
+
+本版已公开发布到 npm，采用 MIT 许可证，正文见 [LICENSE](LICENSE)。微信小游戏的场景接入和真机指标按[接入说明](docs/UI预览与接入.md)另行核对。
