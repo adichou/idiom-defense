@@ -688,3 +688,62 @@ test('prepack 钩子不让 vite build 往 stdout 打印日志', function testPre
     fs.t_unmock();
   }
 });
+
+/**
+ * 场景：0.2.0 稳定版首次发布检查完成后，检查结论必须留痕在条目报告里，缺检查、缺结论时无法追溯。
+ * 输入：REQ-20261219-003 的 0.2.0 发布检查报告、当前清单版本与版本计划 BLD-20261219-001。
+ * 预期：报告存在，写明第 1 次、版本 0.2.0、版本计划、四个已合入依据条目和六份发布文档的处理结论。
+ * 单号：REQ-20261219-003
+ */
+test('0.2.0 发布检查报告具备完整的复核依据', function testStableReleaseReportEvidence() {
+  fs.t_mock({ exclude: [fileURLToPath(f_root)] });
+  try {
+    // 输入：读取当前清单，并定位 0.2.0 发布检查的真实交付报告。
+    const manifest = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+    const reportPath = new URL('agent-team-board/data/requirements/REQ-20261219-003/test-report.md', f_root);
+    // 预期 1：清单版本为本次发布检查对应的 0.2.0；0.2.0 的首次检查必须交付报告。
+    assert.equal(manifest.version, '0.2.0', '本次发布检查对应的清单版本应为 0.2.0');
+    assert.ok(fs.existsSync(reportPath), '条目应交付 0.2.0 发布检查 test-report.md，缺少报告时验收失败');
+    const report = fs.readFileSync(reportPath, 'utf8');
+    // 预期 2：报告定位检查轮次、发布版本和版本计划。
+    assert.match(report, /第\s*1\s*次/, '报告应写明第 1 次发布检查');
+    assert.ok(report.includes('0.2.0'), '报告应写明发布版本 0.2.0');
+    assert.ok(report.includes('BLD-20261219-001'), '报告应写明版本计划 BLD-20261219-001');
+    // 预期 3：每个已合入依据条目和每份发布文档的处理结论均可在报告中定位。
+    for (const id of ['BUG-20261218-003', 'BUG-20261218-004', 'REQ-20261218-001', 'REQ-20261218-002']) {
+      assert.ok(report.includes(id), `报告应记录合入依据 ${id}`);
+    }
+    for (const file of f_releaseDocuments) {
+      assert.ok(report.includes(file), `报告应记录 ${file} 的处理结论`);
+    }
+  } finally {
+    fs.t_unmock();
+  }
+});
+
+/**
+ * 场景：包已公开发布到 npm（清单不再声明 private），仓库必须交付一份且仅一份许可证正文。
+ * 输入：项目根下的许可证候选文件（LICENSE、LICENSE.md、LICENSE.txt、COPYING）与清单的 license 字段。
+ * 预期：候选文件中恰好存在一份许可证正文，内容为 MIT 授权文本；清单声明 license 为 MIT
+ *       （项目清单未声明许可协议时按默认 MIT 准备），不因扩展名重复生成多份副本。
+ * 单号：REQ-20261219-003
+ */
+test('公开发布的仓库交付唯一一份 MIT 许可证', function testPublicReleaseHasSingleMitLicense() {
+  fs.t_mock({ exclude: [fileURLToPath(f_root)] });
+  try {
+    // 输入：读取实际清单和许可证候选文件。
+    const manifest = JSON.parse(fs.readFileSync(new URL('../../package.json', import.meta.url), 'utf8'));
+    const candidates = ['LICENSE', 'LICENSE.md', 'LICENSE.txt', 'COPYING'];
+    const present = candidates.filter((file) => fs.existsSync(new URL(file, f_root)));
+    // 预期 1：根目录恰好保留一份许可证正文，无重复副本。
+    assert.equal(present.length, 1, `根目录应恰好保留一份许可证正文（候选：${candidates.join('、')}），当前发现 ${present.length} 份`);
+    // 预期 2：许可证正文为 MIT 授权文本（项目清单未声明许可协议时默认按 MIT 准备）。
+    const license = fs.readFileSync(new URL(present[0], f_root), 'utf8');
+    assert.match(license, /\bMIT\b/, '许可证正文应声明 MIT 许可协议');
+    assert.match(license, /Permission is hereby granted, free of charge/, '许可证正文应包含 MIT 授权条款原文');
+    // 预期 3：清单把许可协议声明为 MIT，与许可证正文一致。
+    assert.equal(manifest.license, 'MIT', '项目清单应声明 license 为 MIT，与许可证正文一致');
+  } finally {
+    fs.t_unmock();
+  }
+});
