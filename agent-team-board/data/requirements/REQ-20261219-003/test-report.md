@@ -47,8 +47,14 @@ ok 2 - 公开发布的仓库交付唯一一份 MIT 许可证
 
 ## 合回后复验
 
-依赖安装尚未运行。
+- 2026-12-20T03:25:00.468Z · /Users/adichou/Documents/src/idiom-defense · 7192aca4ed39ae8bf54578b1671864e7ae03f329 · `npm install` · 通过（退出码 0）
 
-关联用例尚未运行。
+- 2026-12-20T03:25:01.243Z · /Users/adichou/Documents/src/idiom-defense · 7192aca4ed39ae8bf54578b1671864e7ae03f329 · `node --import tsx --test --test --test-name-pattern ^(?:0\.2\.0 发布检查报告具备完整的复核依据|公开发布的仓库交付唯一一份 MIT 许可证)$ tests/config/package.test.ts` · 通过（退出码 0）
+
+````text
+ok 1 - 0.2.0 发布检查报告具备完整的复核依据
+ok 2 - 公开发布的仓库交付唯一一份 MIT 许可证
+````
+
 
 完整命令和日志保存在 `/Users/adichou/Documents/src/idiom-defense/agent-team-board/runtime/commits/verification/REQ-20261219-003/1797737096677-929b8d95`。
