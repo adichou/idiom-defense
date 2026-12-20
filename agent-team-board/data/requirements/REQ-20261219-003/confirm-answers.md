@@ -1,3 +1,3 @@
 ## q1
-答复：a、b、c 都不选——问题前提不成立，不需要升级，也不需要豁免通道。前两次 done 失败是因为 PATH 上的 atb 是 12-15 的旧构建，早于 12-16 的 TypeScript 支持（REQ-20261216-009），对 .ts 引用一律报「扩展名与语言不符」。现行构建（源码仓库 d3d64ea09，即 7777 看板所用）对 tests/config/package.test.ts 的两个引用实测可解析。请保留 test-cases.md 中 testStableReleaseReportEvidence、testPublicReleaseHasSingleMitLicense 两个 code-ref-js 引用块，去掉「按 --no-red-tests 交回」的文字标注，用现行构建的命令入口执行 refine done，不带 --no-red-tests，走常规核验。
-补充说明：--no-red-tests 与引用块互斥是设计如此（有引用走常规核验），不是核验矛盾。若常规核验仍被拒，按拒绝信息原文修正后重试，不要再用 --no-red-tests 或去掉引用块。
+答复：选 b。本轮以 NODE_OPTIONS="--import tsx" 执行同一命令入口重试 refine done，保留两个 code-ref-js 引用块，不带 --no-red-tests，走常规核验。a（修 atb）不在本单处理，另行登记。
+补充说明：已实测——不带该环境变量时裸 node --test 加载 .ts 报 ERR_UNKNOWN_FILE_EXTENSION；带上后两例均为 ERR_ASSERTION 有效断言红灯（2 测 2 红），与项目 npm test（node --import tsx --test）同口径。请知悉本次红灯核验账本记在非默认环境下，并在 test-cases.md「工具核验说明」里如实写明这一点和原因（现行构建对 .ts 文件用裸 node --test，未带项目声明的 tsx 加载器，Node 22.12 无法加载）。
