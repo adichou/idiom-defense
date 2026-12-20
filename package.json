@@ -5,6 +5,7 @@
     "registry": "https://registry.npmjs.org/"
   },
   "type": "module",
+  "license": "MIT",
   "description": "成语合战 · 合成塔防 + 成语拼词（微信小游戏，Cocos Creator 3.8.x）",
   "scripts": {
     "typecheck": "tsc --noEmit",
